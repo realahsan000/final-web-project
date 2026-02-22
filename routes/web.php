@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\PatientController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -47,9 +48,10 @@ Route::middleware('auth')->group(function () {
 
     // ─── Receptionist Routes (Admin + Receptionist) ────────
     Route::middleware('receptionist')->group(function () {
-        Route::get('/patients', function () {
-            return view('patients');
-        })->name('patients');
+        Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
+        Route::get('/patients/create', [PatientController::class, 'create'])->name('patients.create');
+        Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
+        Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
 
         Route::get('/billing', function () {
             return view('billing');

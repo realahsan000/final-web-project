@@ -76,6 +76,14 @@ class User extends Authenticatable
         return $this->hasMany(SecurityLog::class);
     }
 
+    /**
+     * Get patients registered by this user.
+     */
+    public function patients(): HasMany
+    {
+        return $this->hasMany(\App\Models\Patient::class, 'created_by');
+    }
+
     // ─── Role Helper Methods ───────────────────────────────
 
     /**

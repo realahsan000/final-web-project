@@ -39,7 +39,7 @@
 
             {{-- Patients — Admin + Receptionist --}}
             @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
-            <a href="{{ route('patients') }}" class="nav-item {{ request()->is('patients') ? 'active' : '' }}">
+            <a href="{{ route('patients.index') }}" class="nav-item {{ request()->is('patients*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                     <circle cx="9" cy="7" r="4"/>

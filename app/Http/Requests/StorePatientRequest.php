@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StorePatientRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     * Only Admin or Receptionist may register patients.
+     */
+    public function authorize(): bool
+    {
+        return $this->user() && ($this->user()->isAdmin() || $this->user()->isReceptionist());
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name'             => ['required', 'string', 'max:255'],
+            'age'              => ['required', 'numeric', 'integer', 'min:0', 'max:150'],
+            'gender'           => ['required', Rule::in(['Male', 'Female', 'Other'])],
+            'phone'            => ['required', 'string', 'regex:/^03\d{2}-?\d{7}$/'],
+            'address'          => ['nullable', 'string', 'max:500'],
+            'referring_doctor' => ['required', 'string', 'max:255'],
+        ];
+    }
+
+    /**
+     * Custom validation messages.
+     */
+    public function messages(): array
+    {
+        return [
+            'phone.regex'   => 'Phone must be a valid Pakistani number (e.g. 0300-1234567 or 03001234567).',
+            'gender.in'     => 'Gender must be Male, Female, or Other.',
+            'age.min'       => 'Age cannot be negative.',
+            'age.max'       => 'Age cannot exceed 150.',
+        ];
+    }
+}
