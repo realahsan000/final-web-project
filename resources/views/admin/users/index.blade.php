@@ -85,6 +85,12 @@
                                     </button>
                                 </form>
                                 @if ($user->id !== auth()->id())
+                                    <form action="{{ route('admin.users.reset-password', $user) }}" method="POST" style="display:inline;" onsubmit="return confirm('Reset password for {{ $user->name }}? A temporary password will be generated.');">
+                                        @csrf
+                                        <button type="submit" class="action-btn reset" title="Reset Password">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        </button>
+                                    </form>
                                     <form action="{{ route('admin.users.destroy', $user) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
                                         @csrf
                                         @method('DELETE')

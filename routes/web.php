@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,13 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
+    // ─── Password Management (exempt from force-change middleware) ──
+    Route::get('password/change', [PasswordController::class, 'showChangeForm'])
+        ->name('password.change');
+
+    Route::post('password/change', [PasswordController::class, 'changePassword'])
+        ->name('password.update');
+
     // Dashboard — accessible by all authenticated users
     Route::get('/', function () {
         return view('dashboard');
@@ -33,6 +41,7 @@ Route::middleware('auth')->group(function () {
         Route::get('users/{user}/edit', [UserManagementController::class, 'edit'])->name('users.edit');
         Route::put('users/{user}', [UserManagementController::class, 'update'])->name('users.update');
         Route::patch('users/{user}/toggle-status', [UserManagementController::class, 'toggleStatus'])->name('users.toggle-status');
+        Route::post('users/{user}/reset-password', [UserManagementController::class, 'resetPassword'])->name('users.reset-password');
         Route::delete('users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
     });
 

@@ -28,19 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Redirect based on role
         $user = Auth::user();
 
-        if ($user->isAdmin()) {
-            return redirect()->intended(route('dashboard'));
-        }
-
-        if ($user->isReceptionist()) {
-            return redirect()->intended(route('dashboard'));
-        }
-
-        if ($user->isTechnician()) {
-            return redirect()->intended(route('dashboard'));
+        // If user must change their password, redirect there instead of dashboard
+        if ($user->mustChangePassword()) {
+            return redirect()->route('password.change');
         }
 
         return redirect()->intended(route('dashboard'));

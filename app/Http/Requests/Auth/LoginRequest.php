@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\SecurityLog;
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Models\User;
 
 class LoginRequest extends FormRequest
 {
@@ -52,9 +53,24 @@ class LoginRequest extends FormRequest
             'password'  => $this->input('password'),
         ];
 
-        // Check if user exists and is active before attempting login
+        // Look up the user for per-user lockout checks
         $user = User::where($loginField, $this->input('login'))->first();
 
+        // ── Check if account is locked ────────────────────────
+        if ($user && $user->isLocked()) {
+            $minutes = $user->lockRemainingMinutes();
+
+            throw ValidationException::withMessages([
+                'login' => "Your account is locked due to too many failed attempts. Try again in {$minutes} minute(s).",
+            ]);
+        }
+
+        // ── Auto-unlock if lock has expired ───────────────────
+        if ($user && $user->locked_until !== null && ! $user->isLocked()) {
+            $user->unlockAccount();
+        }
+
+        // ── Check if user is deactivated ──────────────────────
         if ($user && ! $user->isActive()) {
             RateLimiter::hit($this->throttleKey());
 
@@ -63,15 +79,34 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // ── Attempt authentication ────────────────────────────
         if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
+
+            // Increment per-user failed attempts
+            if ($user) {
+                $user->incrementFailedAttempts();
+
+                // Re-check if account just got locked
+                $user->refresh();
+                if ($user->isLocked()) {
+                    throw ValidationException::withMessages([
+                        'login' => 'Your account has been locked due to 5 failed login attempts. Try again in 30 minutes.',
+                    ]);
+                }
+            }
 
             throw ValidationException::withMessages([
                 'login' => trans('auth.failed'),
             ]);
         }
 
+        // ── Successful login — clear counters ─────────────────
         RateLimiter::clear($this->throttleKey());
+
+        if ($user) {
+            $user->resetFailedAttempts();
+        }
     }
 
     /**
@@ -81,7 +116,7 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 10)) {
             return;
         }
 

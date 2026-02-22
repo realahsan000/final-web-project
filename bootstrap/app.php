@@ -12,9 +12,15 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin'        => \App\Http\Middleware\AdminMiddleware::class,
-            'receptionist' => \App\Http\Middleware\ReceptionMiddleware::class,
-            'technician'   => \App\Http\Middleware\TechnicianMiddleware::class,
+            'admin'           => \App\Http\Middleware\AdminMiddleware::class,
+            'receptionist'    => \App\Http\Middleware\ReceptionMiddleware::class,
+            'technician'      => \App\Http\Middleware\TechnicianMiddleware::class,
+            'password.change' => \App\Http\Middleware\ForcePasswordChangeMiddleware::class,
+        ]);
+
+        // Force password change check on every authenticated web request
+        $middleware->appendToGroup('web', [
+            \App\Http\Middleware\ForcePasswordChangeMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
