@@ -29,7 +29,7 @@ class PasswordController extends Controller
         $user = $request->user();
 
         $user->update([
-            'password'             => Hash::make($request->password),
+            'password'             => $request->password,
             'must_change_password' => false,
         ]);
 

@@ -22,7 +22,7 @@ class AdminUserSeeder extends Seeder
                 [
                     'name'      => 'Admin User',
                     'username'  => 'admin',
-                    'password'  => Hash::make('password'),
+                    'password'  => 'password',
                     'role_id'   => $adminRole->id,
                     'is_active' => true,
                 ]

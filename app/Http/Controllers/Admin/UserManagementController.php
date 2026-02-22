@@ -44,7 +44,7 @@ class UserManagementController extends Controller
             'name'                 => $request->name,
             'username'             => $request->username,
             'email'                => $request->email,
-            'password'             => Hash::make($request->password),
+            'password'             => $request->password,
             'role_id'              => $request->role_id,
             'is_active'            => true,
             'must_change_password' => true, // Force new users to change on first login
@@ -78,7 +78,7 @@ class UserManagementController extends Controller
 
         // Only update password if provided
         if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+            $data['password'] = $request->password;
         }
 
         $user->update($data);
@@ -118,7 +118,7 @@ class UserManagementController extends Controller
         $tempPassword = 'Temp@' . Str::random(8);
 
         $user->update([
-            'password'             => Hash::make($tempPassword),
+            'password'             => $tempPassword,
             'must_change_password' => true,
             'failed_attempts'      => 0,
             'locked_until'         => null,
