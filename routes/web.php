@@ -1,35 +1,73 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('dashboard');
+// ─── Guest Routes ──────────────────────────────────────────
+Route::middleware('guest')->group(function () {
+    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+        ->name('login');
+
+    Route::post('login', [AuthenticatedSessionController::class, 'store']);
 });
 
-Route::get('/patients', function () {
-    return view('patients');
-});
+// ─── Authenticated Routes ──────────────────────────────────
+Route::middleware('auth')->group(function () {
 
-Route::get('/tests', function () {
-    return view('tests');
-});
+    // Logout
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+        ->name('logout');
 
-Route::get('/reports', function () {
-    return view('reports');
-});
+    // Dashboard — accessible by all authenticated users
+    Route::get('/', function () {
+        return view('dashboard');
+    })->name('dashboard');
 
-Route::get('/billing', function () {
-    return view('billing');
-});
+    // ─── Routes accessible by Admin (full access) ──────────
+    // Admin user management
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('users', [UserManagementController::class, 'index'])->name('users.index');
+        Route::get('users/create', [UserManagementController::class, 'create'])->name('users.create');
+        Route::post('users', [UserManagementController::class, 'store'])->name('users.store');
+        Route::get('users/{user}/edit', [UserManagementController::class, 'edit'])->name('users.edit');
+        Route::put('users/{user}', [UserManagementController::class, 'update'])->name('users.update');
+        Route::patch('users/{user}/toggle-status', [UserManagementController::class, 'toggleStatus'])->name('users.toggle-status');
+        Route::delete('users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+    });
 
-Route::get('/accounts', function () {
-    return view('accounts');
-});
+    // ─── Receptionist Routes (Admin + Receptionist) ────────
+    Route::middleware('receptionist')->group(function () {
+        Route::get('/patients', function () {
+            return view('patients');
+        })->name('patients');
 
-Route::get('/inventory', function () {
-    return view('inventory');
-});
+        Route::get('/billing', function () {
+            return view('billing');
+        })->name('billing');
+    });
 
-Route::get('/settings', function () {
-    return view('settings');
+    // ─── Technician Routes (Admin + Technician) ────────────
+    Route::middleware('technician')->group(function () {
+        Route::get('/tests', function () {
+            return view('tests');
+        })->name('tests');
+
+        Route::get('/reports', function () {
+            return view('reports');
+        })->name('reports');
+    });
+
+    // ─── Shared Routes (all authenticated users) ───────────
+    Route::get('/accounts', function () {
+        return view('accounts');
+    })->name('accounts');
+
+    Route::get('/inventory', function () {
+        return view('inventory');
+    })->name('inventory');
+
+    Route::get('/settings', function () {
+        return view('settings');
+    })->name('settings');
 });

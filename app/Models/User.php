@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -19,8 +20,11 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
+        'role_id',
+        'is_active',
     ];
 
     /**
@@ -43,6 +47,51 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    // ─── Relationships ─────────────────────────────────────
+
+    /**
+     * Get the role that this user belongs to.
+     */
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    // ─── Role Helper Methods ───────────────────────────────
+
+    /**
+     * Check if the user has the Admin role.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role?->name === 'Admin';
+    }
+
+    /**
+     * Check if the user has the Receptionist role.
+     */
+    public function isReceptionist(): bool
+    {
+        return $this->role?->name === 'Receptionist';
+    }
+
+    /**
+     * Check if the user has the Technician role.
+     */
+    public function isTechnician(): bool
+    {
+        return $this->role?->name === 'Technician';
+    }
+
+    /**
+     * Check if the user account is active.
+     */
+    public function isActive(): bool
+    {
+        return (bool) $this->is_active;
     }
 }
