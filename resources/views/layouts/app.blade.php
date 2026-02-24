@@ -60,6 +60,14 @@
             </a>
             @endif
 
+            {{-- Patient Search — all roles --}}
+            <a href="{{ route('patient.search') }}" class="nav-item {{ request()->is('patient-search*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span>Search Patient</span>
+            </a>
+
             {{-- Tests — Admin + Technician --}}
             @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
             <a href="{{ route('tests') }}" class="nav-item {{ request()->is('tests') ? 'active' : '' }}">
@@ -209,5 +217,6 @@
             @yield('content')
         </main>
     </div>
+    @yield('scripts')
 </body>
 </html>

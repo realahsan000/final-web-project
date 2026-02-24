@@ -78,6 +78,31 @@ class Patient extends Model
         });
     }
 
+    /**
+     * Scope: optimized smart search with exact-MR-match priority.
+     *
+     * - MR Number: prefix LIKE (index-friendly) + exact match ordering
+     * - Name: partial LIKE (uses index on short prefix)
+     * - Phone: prefix LIKE (index-friendly)
+     */
+    public function scopeSmartSearch(Builder $query, ?string $term): Builder
+    {
+        if (empty($term)) {
+            return $query;
+        }
+
+        $term = trim($term);
+
+        return $query->where(function (Builder $q) use ($term) {
+            $q->where('mr_number', '=', $term)               // exact MR match (fastest)
+              ->orWhere('mr_number', 'like', "{$term}%")      // MR prefix
+              ->orWhere('name', 'like', "%{$term}%")          // partial name
+              ->orWhere('phone', 'like', "{$term}%");         // phone prefix
+        })
+        // Bring exact MR matches to the top
+        ->orderByRaw('CASE WHEN mr_number = ? THEN 0 WHEN mr_number LIKE ? THEN 1 ELSE 2 END', [$term, "{$term}%"]);
+    }
+
     // ─── Helpers ───────────────────────────────────────────
 
     /**

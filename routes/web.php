@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PatientSearchController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -80,6 +81,10 @@ Route::middleware('auth')->group(function () {
             return view('reports');
         })->name('reports');
     });
+
+    // ─── Patient Smart Search (all authenticated roles) ─────
+    Route::get('/patient-search', [PatientSearchController::class, 'index'])->name('patient.search');
+    Route::get('/patient-search/results', [PatientSearchController::class, 'search'])->name('patient.search.results');
 
     // ─── Shared Routes (all authenticated users) ───────────
     Route::get('/accounts', function () {
