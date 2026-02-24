@@ -1,0 +1,19 @@
+✓ admin can register patient
+✓ receptionist can register patient
+✓ technician cannot register patient
+✓ mr number is unique per patient
+✓ mr number format is correct
+✓ admin can edit patient
+✓ receptionist can edit patient
+✓ technician cannot edit patient
+✓ admin can record visit
+✓ receptionist can record visit
+✓ technician cannot record visit
+✓ multiple visits are maintained under same mr
+✓ technician can view patient record readonly
+✓ admin can soft delete patient without visits
+✓ patient cannot be deleted if visits exist
+✓ patient registration requires mandatory fields
+✓ visit date cannot be in future
+✓ patient show page displays visit history
+✓ patient index page loads for admin

@@ -84,6 +84,14 @@ class User extends Authenticatable
         return $this->hasMany(\App\Models\Patient::class, 'created_by');
     }
 
+    /**
+     * Get patient visits recorded by this user.
+     */
+    public function patientVisits(): HasMany
+    {
+        return $this->hasMany(\App\Models\PatientVisit::class, 'created_by');
+    }
+
     // ─── Role Helper Methods ───────────────────────────────
 
     /**

@@ -1,0 +1,115 @@
+@extends('layouts.app')
+
+@section('title', 'Edit Patient')
+@section('breadcrumb', 'Home / Patients / ' . $patient->mr_number . ' / Edit')
+
+@section('content')
+    <div class="page-header">
+        <h2>Edit Patient</h2>
+        <p>MR Number: <strong>{{ $patient->mr_number }}</strong> — Update patient details below.</p>
+    </div>
+
+    {{-- Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Please fix the errors below and try again.
+        </div>
+    @endif
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Patient Information</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ route('patients.update', $patient) }}" class="user-form">
+                @csrf
+                @method('PUT')
+
+                <div class="form-grid">
+                    {{-- MR Number (Read Only) --}}
+                    <div class="form-group">
+                        <label class="form-label">MR Number</label>
+                        <input type="text" class="form-input" value="{{ $patient->mr_number }}" disabled
+                               style="background:var(--gray-700);color:var(--gray-300);cursor:not-allowed">
+                    </div>
+
+                    {{-- Patient Name --}}
+                    <div class="form-group">
+                        <label class="form-label">Patient Name <span class="required">*</span></label>
+                        <input type="text" name="name" class="form-input @error('name') is-invalid @enderror"
+                               placeholder="Enter patient full name" value="{{ old('name', $patient->name) }}" required>
+                        @error('name')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Age --}}
+                    <div class="form-group">
+                        <label class="form-label">Age <span class="required">*</span></label>
+                        <input type="number" name="age" class="form-input @error('age') is-invalid @enderror"
+                               placeholder="e.g. 34" value="{{ old('age', $patient->age) }}" min="0" max="150" required>
+                        @error('age')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Gender --}}
+                    <div class="form-group">
+                        <label class="form-label">Gender <span class="required">*</span></label>
+                        <select name="gender" class="form-input form-select @error('gender') is-invalid @enderror" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male" {{ old('gender', $patient->gender) === 'Male' ? 'selected' : '' }}>Male</option>
+                            <option value="Female" {{ old('gender', $patient->gender) === 'Female' ? 'selected' : '' }}>Female</option>
+                            <option value="Other" {{ old('gender', $patient->gender) === 'Other' ? 'selected' : '' }}>Other</option>
+                        </select>
+                        @error('gender')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Phone --}}
+                    <div class="form-group">
+                        <label class="form-label">Phone Number <span class="required">*</span></label>
+                        <input type="text" name="phone" class="form-input @error('phone') is-invalid @enderror"
+                               placeholder="e.g. 0300-1234567" value="{{ old('phone', $patient->phone) }}" required>
+                        @error('phone')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Referring Doctor --}}
+                    <div class="form-group">
+                        <label class="form-label">Referring Doctor <span class="required">*</span></label>
+                        <input type="text" name="referring_doctor" class="form-input @error('referring_doctor') is-invalid @enderror"
+                               placeholder="Enter doctor name" value="{{ old('referring_doctor', $patient->referring_doctor) }}" required>
+                        @error('referring_doctor')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Address --}}
+                    <div class="form-group">
+                        <label class="form-label">Address <span class="optional">(optional)</span></label>
+                        <input type="text" name="address" class="form-input @error('address') is-invalid @enderror"
+                               placeholder="Enter address" value="{{ old('address', $patient->address) }}">
+                        @error('address')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        Save Changes
+                    </button>
+                    <a href="{{ route('patients.show', $patient) }}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection

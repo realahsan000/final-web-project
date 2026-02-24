@@ -9,13 +9,39 @@
             <h2>{{ $patient->name }}</h2>
             <p>MR Number: <strong>{{ $patient->mr_number }}</strong></p>
         </div>
-        <a href="{{ route('patients.index') }}" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Back to List
-        </a>
+        <div style="display:flex;gap:8px;align-items:center">
+            @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
+                <a href="{{ route('patients.edit', $patient) }}" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Edit Patient
+                </a>
+            @endif
+            <a href="{{ route('patients.index') }}" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Back to List
+            </a>
+        </div>
     </div>
+
+    {{-- Success / Error Alerts --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            {{ session('error') }}
+        </div>
+    @endif
 
     {{-- Patient Info Card --}}
     <div class="card" style="margin-bottom:24px">
@@ -59,31 +85,120 @@
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Registration Date</span>
-                    <span class="detail-value">{{ $patient->created_at->format('d M Y — h:i A') }}</span>
+                    <span class="detail-value">{{ $patient->registration_date ? $patient->registration_date->format('d M Y') : $patient->created_at->format('d M Y') }}</span>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Visit History (Placeholder for future report linking) --}}
+    {{-- Record New Visit (Admin + Receptionist Only) --}}
+    @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
+    <div class="card" style="margin-bottom:24px">
+        <div class="card-header">
+            <h3>Record New Visit</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ route('patients.visits.store', $patient) }}" class="user-form">
+                @csrf
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Visit Date <span class="required">*</span></label>
+                        <input type="date" name="visit_date" class="form-input @error('visit_date') is-invalid @enderror"
+                               value="{{ old('visit_date', now()->toDateString()) }}" required>
+                        @error('visit_date')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes <span class="optional">(optional)</span></label>
+                        <input type="text" name="notes" class="form-input @error('notes') is-invalid @enderror"
+                               placeholder="e.g. Follow-up, blood test..." value="{{ old('notes') }}">
+                        @error('notes')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top:12px">
+                    <button type="submit" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Record Visit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endif
+
+    {{-- Visit History --}}
     <div class="card">
         <div class="card-header">
             <h3>Visit History & Lab Reports</h3>
+            <span class="role-badge role-admin">{{ $visits->total() }} {{ Str::plural('Visit', $visits->total()) }}</span>
         </div>
-        <div class="card-body">
-            <div class="placeholder-content">
-                <div class="placeholder-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <polyline points="10 9 9 9 8 9"/>
-                    </svg>
-                </div>
-                <h3>No Lab Reports Yet</h3>
-                <p>Lab reports and visit history for this patient will appear here once tests are conducted.</p>
+        <div class="card-body" style="padding:0">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Visit Date</th>
+                            <th>Notes</th>
+                            <th>Recorded By</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($visits as $index => $visit)
+                            <tr>
+                                <td>{{ $visits->firstItem() + $index }}</td>
+                                <td><strong>{{ $visit->visit_date->format('d M Y') }}</strong></td>
+                                <td>{{ $visit->notes ?? '—' }}</td>
+                                <td>{{ $visit->creator->name ?? 'N/A' }}</td>
+                                <td>{{ $visit->created_at->format('d M Y — h:i A') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" style="text-align:center;padding:40px;color:var(--gray-400)">
+                                    No visits recorded yet.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
+
+    {{-- Visit Pagination --}}
+    @if ($visits->hasPages())
+        <div class="pagination-wrapper">
+            {{ $visits->links() }}
+        </div>
+    @endif
+
+    {{-- Delete Patient (Admin Only — only if no visits) --}}
+    @if (auth()->user()->isAdmin() && $patient->isDeletable())
+        <div class="card" style="margin-top:24px;border-color:rgba(239,68,68,0.3)">
+            <div class="card-header">
+                <h3 style="color:#ef4444">Danger Zone</h3>
+            </div>
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between">
+                <p style="margin:0;color:var(--gray-300)">Permanently delete this patient record. This action cannot be undone.</p>
+                <form method="POST" action="{{ route('patients.destroy', $patient) }}"
+                      onsubmit="return confirm('Are you sure you want to delete patient {{ $patient->mr_number }}? This cannot be undone.')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn" style="background:#ef4444;color:#fff;border:none">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14H7L5 6"/>
+                            <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+                        </svg>
+                        Delete Patient
+                    </button>
+                </form>
+            </div>
+        </div>
+    @endif
 @endsection
