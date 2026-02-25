@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 22, 2026 at 06:42 PM
+-- Generation Time: Feb 25, 2026 at 10:04 PM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -118,7 +118,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (3, '0001_01_01_000001_create_cache_table', 1),
 (4, '0001_01_01_000002_create_jobs_table', 1),
 (5, '2026_02_22_220000_add_password_security_fields', 2),
-(6, '2026_02_22_220001_create_security_logs_table', 2);
+(6, '2026_02_22_220001_create_security_logs_table', 2),
+(7, '2026_02_23_000000_create_patients_table', 3),
+(8, '2026_02_24_000001_add_soft_deletes_and_registration_date_to_patients_table', 4),
+(9, '2026_02_24_000002_create_patient_visits_table', 4);
 
 -- --------------------------------------------------------
 
@@ -131,6 +134,65 @@ CREATE TABLE `password_reset_tokens` (
   `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patients`
+--
+
+CREATE TABLE `patients` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `mr_number` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `age` tinyint(3) UNSIGNED NOT NULL,
+  `gender` enum('Male','Female','Other') NOT NULL,
+  `phone` varchar(20) NOT NULL,
+  `address` varchar(500) DEFAULT NULL,
+  `registration_date` date NOT NULL DEFAULT '2026-02-24',
+  `referring_doctor` varchar(255) NOT NULL,
+  `created_by` bigint(20) UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `patients`
+--
+
+INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `phone`, `address`, `registration_date`, `referring_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'LAB-2026-00001', 'Ahmed Khan', 34, 'Male', '0300-1234567', '123 Main Street, Lahore', '2026-02-24', 'Dr. Ali Raza', 1, '2026-02-22 14:27:08', '2026-02-22 14:27:08', NULL),
+(2, 'LAB-2026-00002', 'Sara Ali', 28, 'Female', '0321-9876543', NULL, '2026-02-24', 'Dr. Fatima Noor', 1, '2026-02-22 14:27:08', '2026-02-22 14:27:08', NULL),
+(3, 'LAB-2026-00003', 'Hamza', 21, 'Male', '03007787168', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-22 14:30:35', '2026-02-22 14:30:35', NULL),
+(4, 'LAB-2026-00004', 'Maaz Ali Mudassar', 22, 'Male', '03007729424', 'House 155 Town Rasool Pura Mailsi District Vehari Pakistan', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 09:48:31', '2026-02-24 09:48:31', NULL),
+(5, 'LAB-2026-00005', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 2, '2026-02-24 09:52:06', '2026-02-24 09:52:06', NULL),
+(6, 'LAB-2026-00006', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 10:00:06', '2026-02-24 10:00:06', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patient_visits`
+--
+
+CREATE TABLE `patient_visits` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `patient_id` bigint(20) UNSIGNED NOT NULL,
+  `visit_date` date NOT NULL,
+  `notes` text DEFAULT NULL,
+  `created_by` bigint(20) UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `patient_visits`
+--
+
+INSERT INTO `patient_visits` (`id`, `patient_id`, `visit_date`, `notes`, `created_by`, `created_at`, `updated_at`) VALUES
+(1, 4, '2026-02-24', 'Initial registration visit.', 1, '2026-02-24 09:48:31', '2026-02-24 09:48:31'),
+(2, 5, '2026-02-24', 'Initial registration visit.', 2, '2026-02-24 09:52:07', '2026-02-24 09:52:07'),
+(3, 6, '2026-02-24', 'Initial registration visit.', 1, '2026-02-24 10:00:06', '2026-02-24 10:00:06');
 
 -- --------------------------------------------------------
 
@@ -176,7 +238,8 @@ INSERT INTO `security_logs` (`id`, `user_id`, `action`, `ip_address`, `created_a
 (1, 1, 'password_change', '127.0.0.1', '2026-02-22 17:37:15'),
 (2, 3, 'password_reset', '127.0.0.1', '2026-02-22 17:37:38'),
 (3, 3, 'password_change', '127.0.0.1', '2026-02-22 17:38:29'),
-(4, 3, 'account_locked', '127.0.0.1', '2026-02-22 17:40:00');
+(4, 3, 'account_locked', '127.0.0.1', '2026-02-22 17:40:00'),
+(5, 3, 'account_unlocked', '127.0.0.1', '2026-02-24 14:53:32');
 
 -- --------------------------------------------------------
 
@@ -192,6 +255,13 @@ CREATE TABLE `sessions` (
   `payload` longtext NOT NULL,
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sessions`
+--
+
+INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('CIESZ4vbzEwKsn7b8b1Qc4ft7sVmY1SuUqz8ru0b', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoieW52aFpYN3ZSUEpwOWhBeGg0eFlOTTdKRnFZT252MnBQT2ltNzdEeSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NTI6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wYXRpZW50LXNlYXJjaC9yZXN1bHRzP3E9MDAwMDQiO3M6NToicm91dGUiO3M6MjI6InBhdGllbnQuc2VhcmNoLnJlc3VsdHMiO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToyO30=', 1771956469);
 
 -- --------------------------------------------------------
 
@@ -221,9 +291,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role_id`, `is_active`, `must_change_password`, `failed_attempts`, `locked_until`, `email_verified_at`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$tSp6Tr5gYk2cu6jqBtDLvukYzM2UCZZJ/pWK6ev3A3.Nn8th2QEYu', 1, 1, 0, 0, NULL, NULL, 'WfufljUgqaEUsJ5Gypo5pQ9Qfm3cVrLKPWfeo7ryMRl4UnpvyT3Xf3x8Dfr5', '2026-02-22 11:53:44', '2026-02-22 12:37:15'),
+(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$YYcHzP6wmJs9bcnN8XJZsOLhVEVd.svoTTIChuf16qVSnG08rrfVm', 1, 1, 0, 0, NULL, NULL, 'Kf0mLLpAATY7qbtE6VBKd29XK9T0UnC8khwehTcvG5W3MVPDnIAIHFQ9VFMd', '2026-02-22 11:53:44', '2026-02-22 14:17:14'),
 (2, 'Muhammad adeel', 'Adeel16', 'adeel@labsys.com', '$2y$12$zfxgEYtP.Kj3NjTC.I7.Ru.XjxbGSGIjRTJCD04pDfSHI313LtFjC', 2, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:20', '2026-02-22 12:00:20'),
-(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$GyCXCSH0dYtcQnUMLkoYs.cOEWlIO4WZZsFUW2IgH2orC89qSDRzi', 3, 1, 0, 0, '2026-02-22 13:10:00', NULL, NULL, '2026-02-22 12:00:56', '2026-02-22 12:40:00');
+(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$W7ptn2cfy03J2IkVYQya6e/hseGxgtLdDX9U93sMR7RZQUXX3tKWO', 3, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:56', '2026-02-24 09:56:18');
 
 --
 -- Indexes for dumped tables
@@ -274,6 +344,25 @@ ALTER TABLE `migrations`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
+
+--
+-- Indexes for table `patients`
+--
+ALTER TABLE `patients`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `patients_mr_number_unique` (`mr_number`),
+  ADD KEY `patients_created_by_foreign` (`created_by`),
+  ADD KEY `patients_name_index` (`name`),
+  ADD KEY `patients_phone_index` (`phone`);
+
+--
+-- Indexes for table `patient_visits`
+--
+ALTER TABLE `patient_visits`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `patient_visits_created_by_foreign` (`created_by`),
+  ADD KEY `patient_visits_patient_id_index` (`patient_id`),
+  ADD KEY `patient_visits_visit_date_index` (`visit_date`);
 
 --
 -- Indexes for table `roles`
@@ -328,7 +417,19 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `patients`
+--
+ALTER TABLE `patients`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `patient_visits`
+--
+ALTER TABLE `patient_visits`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -340,7 +441,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `security_logs`
 --
 ALTER TABLE `security_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -351,6 +452,19 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `patients`
+--
+ALTER TABLE `patients`
+  ADD CONSTRAINT `patients_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `patient_visits`
+--
+ALTER TABLE `patient_visits`
+  ADD CONSTRAINT `patient_visits_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
+  ADD CONSTRAINT `patient_visits_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `security_logs`
