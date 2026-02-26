@@ -60,6 +60,14 @@ class Patient extends Model
         return $this->hasMany(PatientVisit::class);
     }
 
+    /**
+     * Get all reports for this patient.
+     */
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class);
+    }
+
     // ─── Scopes ────────────────────────────────────────────
 
     /**

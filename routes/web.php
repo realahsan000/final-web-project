@@ -3,8 +3,12 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientSearchController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -65,6 +69,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/billing', function () {
             return view('billing');
         })->name('billing');
+
+        // Receptionist: read-only report access
+        Route::get('/reports-view', [ReportController::class, 'index'])->name('reports.readonly');
+        Route::get('/reports-view/{report}', [ReportController::class, 'show'])->name('reports.readonly.show');
     });
 
     // ─── Technician Routes (Admin + Technician) ────────────
@@ -73,13 +81,71 @@ Route::middleware('auth')->group(function () {
         Route::get('/patients-view', [PatientController::class, 'index'])->name('patients.readonly');
         Route::get('/patients-view/{patient}', [PatientController::class, 'show'])->name('patients.readonly.show');
 
-        Route::get('/tests', function () {
-            return view('tests');
-        })->name('tests');
+        // ═══════════════════════════════════════════════════════
+        //  REPORT MODULE (R7)
+        // ═══════════════════════════════════════════════════════
+        Route::prefix('reports')->name('reports.')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('index');
+            Route::get('/create', [ReportController::class, 'create'])->name('create');
+            Route::post('/', [ReportController::class, 'store'])->name('store');
+            Route::get('/{report}', [ReportController::class, 'show'])->name('show');
+            Route::get('/{report}/results', [ReportController::class, 'enterResults'])->name('results.enter');
+            Route::put('/{report}/results', [ReportController::class, 'saveResults'])->name('results.save');
+            Route::patch('/{report}/complete', [ReportController::class, 'markCompleted'])->name('complete');
+        });
 
-        Route::get('/reports', function () {
-            return view('reports');
-        })->name('reports');
+        // AJAX: get tests for a package
+        Route::get('/api/packages/{package}/tests', [ReportController::class, 'packageTests'])->name('api.package.tests');
+    });
+
+    // ═══════════════════════════════════════════════════════
+    //  TEST MANAGEMENT MODULE (R6)
+    // ═══════════════════════════════════════════════════════
+    Route::prefix('test-management')->name('test-management.')->group(function () {
+
+        // ─── Admin CUD routes (must be BEFORE wildcard routes) ─────
+        Route::middleware('admin')->group(function () {
+            // Categories
+            Route::get('categories/create', [CategoryController::class, 'create'])->name('categories.create');
+            Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+            Route::get('categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+            Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+            Route::delete('categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+            // Tests
+            Route::get('tests/create', [TestController::class, 'create'])->name('tests.create');
+            Route::post('tests', [TestController::class, 'store'])->name('tests.store');
+            Route::get('tests/{test}/edit', [TestController::class, 'edit'])->name('tests.edit');
+            Route::put('tests/{test}', [TestController::class, 'update'])->name('tests.update');
+            Route::patch('tests/{test}/toggle-active', [TestController::class, 'toggleActive'])->name('tests.toggle-active');
+            Route::delete('tests/{test}', [TestController::class, 'destroy'])->name('tests.destroy');
+
+            // Normal Ranges (nested under test)
+            Route::post('tests/{test}/normal-ranges', [TestController::class, 'storeNormalRange'])->name('tests.normal-ranges.store');
+            Route::put('tests/{test}/normal-ranges/{range}', [TestController::class, 'updateNormalRange'])->name('tests.normal-ranges.update');
+            Route::delete('tests/{test}/normal-ranges/{range}', [TestController::class, 'destroyNormalRange'])->name('tests.normal-ranges.destroy');
+
+            // Packages
+            Route::get('packages/create', [PackageController::class, 'create'])->name('packages.create');
+            Route::post('packages', [PackageController::class, 'store'])->name('packages.store');
+            Route::get('packages/{package}/edit', [PackageController::class, 'edit'])->name('packages.edit');
+            Route::put('packages/{package}', [PackageController::class, 'update'])->name('packages.update');
+            Route::delete('packages/{package}', [PackageController::class, 'destroy'])->name('packages.destroy');
+        });
+
+        // ─── Read routes (Admin + Technician) ──────────────────
+        Route::middleware('technician')->group(function () {
+            // Categories
+            Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+
+            // Tests
+            Route::get('tests', [TestController::class, 'index'])->name('tests.index');
+            Route::get('tests/{test}', [TestController::class, 'show'])->name('tests.show');
+
+            // Packages
+            Route::get('packages', [PackageController::class, 'index'])->name('packages.index');
+            Route::get('packages/{package}', [PackageController::class, 'show'])->name('packages.show');
+        });
     });
 
     // ─── Patient Smart Search (all authenticated roles) ─────
