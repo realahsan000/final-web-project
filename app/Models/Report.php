@@ -17,6 +17,7 @@ class Report extends Model
     protected $fillable = [
         'patient_id',
         'doctor_id',
+        'package_id',
         'report_number',
         'report_date',
         'created_by',
@@ -47,6 +48,14 @@ class Report extends Model
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
+    }
+
+    /**
+     * Get the package this report originated from (if any).
+     */
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(Package::class);
     }
 
     /**

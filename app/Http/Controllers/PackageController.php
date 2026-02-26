@@ -44,11 +44,25 @@ class PackageController extends Controller
     public function store(StorePackageRequest $request): RedirectResponse
     {
         DB::transaction(function () use ($request) {
-            $package = Package::create([
-                'name'        => $request->name,
-                'total_price' => $request->total_price,
-                'is_active'   => $request->boolean('is_active', true),
+            // Lock the selected rows for update to ensure consistency
+            $tests = Test::whereIn('id', $request->tests)->lockForUpdate()->get();
+
+            if ($tests->contains('is_active', false) || $tests->count() !== count($request->tests)) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'tests' => 'One or more selected tests are unexpectedly invalid or inactive.'
+                ]);
+            }
+
+            $package = new Package([
+                'name'           => $request->name,
+                'description'    => $request->description,
+                'discount_type'  => $request->discount_type,
+                'discount_value' => $request->discount_value,
+                'is_active'      => $request->boolean('is_active', true),
             ]);
+
+            $package->total_price = $package->calculateTotalPrice($tests);
+            $package->save();
 
             $package->tests()->attach($request->tests);
         });
@@ -86,11 +100,25 @@ class PackageController extends Controller
     public function update(UpdatePackageRequest $request, Package $package): RedirectResponse
     {
         DB::transaction(function () use ($request, $package) {
-            $package->update([
-                'name'        => $request->name,
-                'total_price' => $request->total_price,
-                'is_active'   => $request->boolean('is_active', true),
+            // Lock the selected rows for update to ensure consistency
+            $tests = Test::whereIn('id', $request->tests)->lockForUpdate()->get();
+
+            if ($tests->contains('is_active', false) || $tests->count() !== count($request->tests)) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'tests' => 'One or more selected tests are unexpectedly invalid or inactive.'
+                ]);
+            }
+
+            $package->fill([
+                'name'           => $request->name,
+                'description'    => $request->description,
+                'discount_type'  => $request->discount_type,
+                'discount_value' => $request->discount_value,
+                'is_active'      => $request->boolean('is_active', true),
             ]);
+
+            $package->total_price = $package->calculateTotalPrice($tests);
+            $package->save();
 
             $package->tests()->sync($request->tests);
         });

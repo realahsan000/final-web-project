@@ -73,6 +73,7 @@ class ReportController extends Controller
             $report = Report::create([
                 'patient_id'    => $request->patient_id,
                 'doctor_id'     => $request->doctor_id,
+                'package_id'    => $request->package_id,
                 'report_number' => $reportNumber,
                 'report_date'   => $request->report_date,
                 'created_by'    => auth()->id(),
@@ -109,10 +110,11 @@ class ReportController extends Controller
                 $normalRange = $this->rangeService->getNormalRange($test, $gender, $age);
 
                 $report->reportTests()->create([
-                    'test_id'       => $testId,
-                    'normal_min'    => $normalRange?->min_value,
-                    'normal_max'    => $normalRange?->max_value,
-                    'unit_snapshot' => $test->unit,
+                    'test_id'        => $testId,
+                    'price_snapshot' => $test->price, // Snapshot actual price from test model
+                    'normal_min'     => $normalRange?->min_value,
+                    'normal_max'     => $normalRange?->max_value,
+                    'unit_snapshot'  => $test->unit,
                 ]);
             }
 

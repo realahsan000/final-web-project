@@ -44,6 +44,15 @@
                     </div>
                 </div>
 
+                <div class="form-group" style="margin-bottom:24px">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-input @error('description') is-invalid @enderror"
+                              placeholder="Describe this package (optional)" rows="3">{{ old('description', $package->description) }}</textarea>
+                    @error('description')
+                        <span class="form-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
                 @php
                     $selectedTestIds = old('tests', $package->tests->pluck('id')->toArray());
                 @endphp
@@ -76,10 +85,31 @@
                     </div>
                 </div>
 
+                {{-- Discount Section --}}
+                <div class="form-grid" style="margin-bottom:24px">
+                    <div class="form-group">
+                        <label class="form-label">Discount Type</label>
+                        <select name="discount_type" id="discount-type" class="form-input form-select">
+                            <option value="">None (Manual Override)</option>
+                            <option value="fixed" {{ old('discount_type', $package->discount_type) == 'fixed' ? 'selected' : '' }}>Fixed Amount</option>
+                            <option value="percentage" {{ old('discount_type', $package->discount_type) == 'percentage' ? 'selected' : '' }}>Percentage (%)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Discount Value</label>
+                        <input type="number" name="discount_value" id="discount-value" class="form-input @error('discount_value') is-invalid @enderror"
+                               placeholder="e.g. 500 or 10" value="{{ old('discount_value', $package->discount_value) }}" min="0" step="0.01">
+                        @error('discount_value')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
                 {{-- Price Section --}}
                 <div class="form-grid" style="margin-bottom:0">
                     <div class="form-group">
-                        <label class="form-label">Calculated Price (Rs)</label>
+                        <label class="form-label">Calculated Base Price (Rs)</label>
                         <input type="text" id="calculated-price" class="form-input" value="0.00" disabled style="background:var(--gray-50)">
                     </div>
 
@@ -90,7 +120,7 @@
                         @error('total_price')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
-                        <span style="font-size:11px;color:var(--gray-400);margin-top:4px">You can override the calculated price to apply a discount.</span>
+                        <span style="font-size:11px;color:var(--gray-400);margin-top:4px">You can override the calculated price to apply a manual discount.</span>
                     </div>
                 </div>
 
@@ -111,17 +141,43 @@
     document.addEventListener('DOMContentLoaded', function () {
         const checkboxes = document.querySelectorAll('.test-checkbox');
         const calculatedEl = document.getElementById('calculated-price');
+        const totalEl = document.getElementById('total-price');
+        const typeEl = document.getElementById('discount-type');
+        const valueEl = document.getElementById('discount-value');
 
         function recalculate() {
             let sum = 0;
             checkboxes.forEach(cb => {
                 if (cb.checked) sum += parseFloat(cb.dataset.price) || 0;
             });
+
             calculatedEl.value = sum.toFixed(2);
+
+            let discountType = typeEl.value;
+            let discountValue = parseFloat(valueEl.value) || 0;
+            let finalPrice = sum;
+
+            if (discountType === 'fixed') {
+                finalPrice = Math.max(0, sum - discountValue);
+            } else if (discountType === 'percentage') {
+                finalPrice = Math.max(0, sum - (sum * (discountValue / 100)));
+            }
+
+            // In Edit, if nothing changed yet, the total price should be what's in DB
+            // But usually we want the JS to be the source of truth if type/value changes
+            totalEl.value = finalPrice.toFixed(2);
         }
 
         checkboxes.forEach(cb => cb.addEventListener('change', recalculate));
-        recalculate();
+        typeEl.addEventListener('change', recalculate);
+        valueEl.addEventListener('input', recalculate);
+
+        // Initial sum check
+        let initialSum = 0;
+        checkboxes.forEach(cb => {
+            if (cb.checked) initialSum += parseFloat(cb.dataset.price) || 0;
+        });
+        calculatedEl.value = initialSum.toFixed(2);
     });
 </script>
 @endsection

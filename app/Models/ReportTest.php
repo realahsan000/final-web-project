@@ -15,6 +15,7 @@ class ReportTest extends Model
     protected $fillable = [
         'report_id',
         'test_id',
+        'price_snapshot',
         'result_value',
         'normal_min',
         'normal_max',
@@ -30,9 +31,10 @@ class ReportTest extends Model
     protected function casts(): array
     {
         return [
-            'result_value' => 'decimal:4',
-            'normal_min'   => 'decimal:4',
-            'normal_max'   => 'decimal:4',
+            'price_snapshot' => 'decimal:2',
+            'result_value'   => 'decimal:4',
+            'normal_min'     => 'decimal:4',
+            'normal_max'     => 'decimal:4',
         ];
     }
 

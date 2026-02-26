@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin'           => \App\Http\Middleware\AdminMiddleware::class,
             'receptionist'    => \App\Http\Middleware\ReceptionMiddleware::class,
             'technician'      => \App\Http\Middleware\TechnicianMiddleware::class,
+            'staff'           => \App\Http\Middleware\StaffMiddleware::class,
             'password.change' => \App\Http\Middleware\ForcePasswordChangeMiddleware::class,
         ]);
 

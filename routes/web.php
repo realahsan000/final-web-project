@@ -133,8 +133,8 @@ Route::middleware('auth')->group(function () {
             Route::delete('packages/{package}', [PackageController::class, 'destroy'])->name('packages.destroy');
         });
 
-        // ─── Read routes (Admin + Technician) ──────────────────
-        Route::middleware('technician')->group(function () {
+        // ─── Read routes (Admin + Technician + Receptionist) ──────────
+        Route::middleware('staff')->group(function () {
             // Categories
             Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
 

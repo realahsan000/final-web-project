@@ -68,6 +68,10 @@
                         {{ $discount > 0 ? 'Rs ' . number_format($discount, 2) : 'No discount' }}
                     </span>
                 </div>
+                <div class="detail-item" style="grid-column: span 2">
+                    <span class="detail-label">Description</span>
+                    <span class="detail-value">{{ $package->description ?? 'No description provided.' }}</span>
+                </div>
                 <div class="detail-item">
                     <span class="detail-label">Created</span>
                     <span class="detail-value">{{ $package->created_at->format('d M Y') }}</span>

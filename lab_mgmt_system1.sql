@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 26, 2026 at 08:04 AM
+-- Generation Time: Feb 26, 2026 at 05:52 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -129,7 +129,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (14, '2026_02_26_100004_create_package_test_table', 5),
 (15, '2026_02_26_150000_create_reports_table', 6),
 (16, '2026_02_26_150001_create_report_tests_table', 6),
-(17, '2026_02_26_160000_add_unit_snapshot_to_report_tests_table', 7);
+(17, '2026_02_26_160000_add_unit_snapshot_to_report_tests_table', 7),
+(20, '2026_02_26_154116_add_discount_fields_to_packages_table', 8),
+(21, '2026_02_26_154116_add_pricing_fields_to_report_tables', 8);
 
 -- --------------------------------------------------------
 
@@ -140,20 +142,32 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 CREATE TABLE `packages` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(255) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
   `total_price` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `discount_type` enum('fixed','percentage') DEFAULT NULL,
+  `discount_value` decimal(10,2) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 --
 -- Dumping data for table `packages`
 --
 
-INSERT INTO `packages` (`id`, `name`, `total_price`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 'complete health packages', 5000.00, 1, '2026-02-26 01:05:36', '2026-02-26 01:05:55', '2026-02-26 01:05:55'),
-(2, 'complete health packages', 5000.00, 1, '2026-02-26 01:29:16', '2026-02-26 01:29:16', NULL);
+INSERT INTO `packages` (`id`, `name`, `description`, `total_price`, `discount_type`, `discount_value`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'complete health packages', NULL, 5000.00, NULL, NULL, 1, '2026-02-26 01:05:36', '2026-02-26 01:05:55', '2026-02-26 01:05:55'),
+(2, 'complete health packages', NULL, 5000.00, NULL, NULL, 1, '2026-02-26 01:29:16', '2026-02-26 11:34:08', '2026-02-26 11:34:08'),
+(3, 'Verification Package 1772123410', NULL, 600.00, NULL, NULL, 1, '2026-02-26 11:30:10', '2026-02-26 11:34:30', NULL),
+(4, 'Verification Package 1772124041', NULL, 580.00, 'fixed', 20.00, 1, '2026-02-26 11:40:41', '2026-02-26 11:40:41', NULL),
+(5, 'Override Package 1772124041', NULL, 120.00, 'fixed', 30.00, 1, '2026-02-26 11:40:41', '2026-02-26 11:40:41', NULL),
+(6, 'Verification Package 1772124062', NULL, 420.00, 'percentage', 30.00, 1, '2026-02-26 11:41:02', '2026-02-26 11:44:47', NULL),
+(7, 'Override Package 1772124062', NULL, 120.00, 'fixed', 30.00, 1, '2026-02-26 11:41:02', '2026-02-26 11:41:02', NULL),
+(8, 'Verification Package 1772124238', NULL, 130.00, 'fixed', 20.00, 1, '2026-02-26 11:43:58', '2026-02-26 11:43:58', NULL),
+(9, 'Override Package 1772124238', NULL, 120.00, 'fixed', 30.00, 1, '2026-02-26 11:43:58', '2026-02-26 11:43:58', NULL),
+(10, 'Verification Package 1772124260', NULL, 570.00, 'fixed', 30.00, 1, '2026-02-26 11:44:20', '2026-02-26 11:46:45', NULL),
+(11, 'Override Package 1772124260', NULL, 120.00, 'fixed', 30.00, 1, '2026-02-26 11:44:20', '2026-02-26 11:44:20', NULL);
 
 -- --------------------------------------------------------
 
@@ -172,7 +186,17 @@ CREATE TABLE `package_test` (
 --
 
 INSERT INTO `package_test` (`id`, `package_id`, `test_id`) VALUES
-(2, 2, 3);
+(2, 2, 3),
+(3, 3, 6),
+(4, 3, 7),
+(5, 4, 6),
+(6, 4, 7),
+(7, 6, 6),
+(8, 6, 7),
+(9, 8, 6),
+(10, 8, 7),
+(11, 10, 6),
+(12, 10, 7);
 
 -- --------------------------------------------------------
 
@@ -219,7 +243,8 @@ INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `phone`, `ad
 (4, 'LAB-2026-00004', 'Maaz Ali Mudassar', 22, 'Male', '03007729424', 'House 155 Town Rasool Pura Mailsi District Vehari Pakistan', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 09:48:31', '2026-02-24 09:48:31', NULL),
 (5, 'LAB-2026-00005', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 2, '2026-02-24 09:52:06', '2026-02-24 09:52:06', NULL),
 (6, 'LAB-2026-00006', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 10:00:06', '2026-02-24 10:00:06', NULL),
-(7, 'LAB-2026-00007', 'Muhammad adeel', 22, 'Male', '03198509625', NULL, '2026-02-26', 'dr arfat', 1, '2026-02-26 00:39:25', '2026-02-26 00:39:36', NULL);
+(7, 'LAB-2026-00007', 'Muhammad adeel', 22, 'Male', '03198509625', NULL, '2026-02-26', 'dr arfat', 1, '2026-02-26 00:39:25', '2026-02-26 00:39:36', NULL),
+(8, 'MR-V-02', 'Patient Verify', 30, 'Male', '1234567890', 'Verify Address', '2026-02-24', 'Verify Doctor', 4, '2026-02-26 11:28:37', '2026-02-26 11:28:37', NULL);
 
 -- --------------------------------------------------------
 
@@ -256,6 +281,7 @@ INSERT INTO `patient_visits` (`id`, `patient_id`, `visit_date`, `notes`, `create
 CREATE TABLE `reports` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `patient_id` bigint(20) UNSIGNED NOT NULL,
+  `package_id` bigint(20) UNSIGNED DEFAULT NULL,
   `doctor_id` bigint(20) UNSIGNED DEFAULT NULL,
   `report_number` varchar(20) NOT NULL,
   `report_date` date NOT NULL,
@@ -269,8 +295,13 @@ CREATE TABLE `reports` (
 -- Dumping data for table `reports`
 --
 
-INSERT INTO `reports` (`id`, `patient_id`, `doctor_id`, `report_number`, `report_date`, `status`, `created_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 'RPT-2026-00001', '2026-02-26', 'completed', 1, '2026-02-26 01:29:33', '2026-02-26 01:30:32');
+INSERT INTO `reports` (`id`, `patient_id`, `package_id`, `doctor_id`, `report_number`, `report_date`, `status`, `created_by`, `created_at`, `updated_at`) VALUES
+(1, 1, NULL, 1, 'RPT-2026-00001', '2026-02-26', 'completed', 1, '2026-02-26 01:29:33', '2026-02-26 01:30:32'),
+(2, 8, 3, NULL, 'RPT-V-1772123410', '2026-02-26', 'completed', 4, '2026-02-26 11:30:10', '2026-02-26 11:38:05'),
+(3, 8, 4, NULL, 'RPT-V-1772124041', '2026-02-26', 'pending', 4, '2026-02-26 11:40:41', '2026-02-26 11:40:41'),
+(4, 8, 6, NULL, 'RPT-V-1772124062', '2026-02-26', 'pending', 4, '2026-02-26 11:41:02', '2026-02-26 11:41:02'),
+(5, 8, 8, NULL, 'RPT-V-1772124238', '2026-02-26', 'pending', 4, '2026-02-26 11:43:58', '2026-02-26 11:43:58'),
+(6, 8, 10, NULL, 'RPT-V-1772124260', '2026-02-26', 'pending', 4, '2026-02-26 11:44:20', '2026-02-26 11:44:20');
 
 -- --------------------------------------------------------
 
@@ -282,6 +313,7 @@ CREATE TABLE `report_tests` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `report_id` bigint(20) UNSIGNED NOT NULL,
   `test_id` bigint(20) UNSIGNED NOT NULL,
+  `price_snapshot` decimal(10,2) DEFAULT NULL,
   `result_value` decimal(10,4) DEFAULT NULL,
   `normal_min` decimal(10,4) DEFAULT NULL,
   `normal_max` decimal(10,4) DEFAULT NULL,
@@ -289,14 +321,24 @@ CREATE TABLE `report_tests` (
   `flag` enum('normal','high','low') DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 --
 -- Dumping data for table `report_tests`
 --
 
-INSERT INTO `report_tests` (`id`, `report_id`, `test_id`, `result_value`, `normal_min`, `normal_max`, `unit_snapshot`, `flag`, `created_at`, `updated_at`) VALUES
-(1, 1, 3, 70.0000, NULL, NULL, NULL, NULL, '2026-02-26 01:29:33', '2026-02-26 01:29:59');
+INSERT INTO `report_tests` (`id`, `report_id`, `test_id`, `price_snapshot`, `result_value`, `normal_min`, `normal_max`, `unit_snapshot`, `flag`, `created_at`, `updated_at`) VALUES
+(1, 1, 3, NULL, 70.0000, NULL, NULL, NULL, NULL, '2026-02-26 01:29:33', '2026-02-26 01:29:59'),
+(2, 2, 6, 50.00, 10.0000, NULL, NULL, NULL, NULL, '2026-02-26 11:30:10', '2026-02-26 11:37:40'),
+(3, 2, 7, 100.00, 11.0000, NULL, NULL, NULL, NULL, '2026-02-26 11:30:10', '2026-02-26 11:37:59'),
+(4, 3, 6, 500.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:40:41', '2026-02-26 11:40:41'),
+(5, 3, 7, 100.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:40:41', '2026-02-26 11:40:41'),
+(6, 4, 6, 50.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:41:02', '2026-02-26 11:41:02'),
+(7, 4, 7, 100.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:41:02', '2026-02-26 11:41:02'),
+(8, 5, 6, 50.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:43:58', '2026-02-26 11:43:58'),
+(9, 5, 7, 100.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:43:58', '2026-02-26 11:43:58'),
+(10, 6, 6, 50.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:44:20', '2026-02-26 11:44:20'),
+(11, 6, 7, 100.00, NULL, NULL, NULL, NULL, NULL, '2026-02-26 11:44:20', '2026-02-26 11:44:20');
 
 -- --------------------------------------------------------
 
@@ -392,9 +434,11 @@ CREATE TABLE `tests` (
 --
 
 INSERT INTO `tests` (`id`, `category_id`, `name`, `short_name`, `price`, `unit`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(3, 3, 'blood count', 'CBC', 5000.00, 'mg', 1, '2026-02-26 01:29:04', '2026-02-26 01:29:04', NULL),
+(3, 3, 'blood count', 'CBC', 5000.00, 'mg', 1, '2026-02-26 01:29:04', '2026-02-26 11:36:52', NULL),
 (4, 3, 'blood count complete', 'CBC', 5000.00, 'mg', 1, '2026-02-26 01:55:38', '2026-02-26 01:55:38', NULL),
-(5, 3, 'GPU', 'CBC', 3000.00, 'mg', 1, '2026-02-26 01:57:20', '2026-02-26 01:57:30', NULL);
+(5, 3, 'GPU', 'CBC', 3000.00, 'mg', 1, '2026-02-26 01:57:20', '2026-02-26 01:57:30', NULL),
+(6, 4, 'Verify Test 1', NULL, 500.00, NULL, 1, '2026-02-26 11:16:40', '2026-02-26 11:44:20', NULL),
+(7, 4, 'Verify Test 2', NULL, 100.00, NULL, 1, '2026-02-26 11:16:40', '2026-02-26 11:16:40', NULL);
 
 -- --------------------------------------------------------
 
@@ -415,7 +459,8 @@ CREATE TABLE `test_categories` (
 --
 
 INSERT INTO `test_categories` (`id`, `name`, `description`, `created_at`, `updated_at`) VALUES
-(3, 'bio', NULL, '2026-02-26 01:28:45', '2026-02-26 01:28:45');
+(3, 'bio', NULL, '2026-02-26 01:28:45', '2026-02-26 01:28:45'),
+(4, 'Testing Verify', 'Test', '2026-02-26 11:16:40', '2026-02-26 11:16:40');
 
 -- --------------------------------------------------------
 
@@ -469,9 +514,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role_id`, `is_active`, `must_change_password`, `failed_attempts`, `locked_until`, `email_verified_at`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$kIO98eb6Ucq7QVbc5HM7zOrR5zku6jcIyHp5RYAV/pNEVGXR3CYkS', 1, 1, 0, 0, NULL, NULL, 'Kf0mLLpAATY7qbtE6VBKd29XK9T0UnC8khwehTcvG5W3MVPDnIAIHFQ9VFMd', '2026-02-22 11:53:44', '2026-02-26 00:36:41'),
+(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$kIO98eb6Ucq7QVbc5HM7zOrR5zku6jcIyHp5RYAV/pNEVGXR3CYkS', 1, 1, 0, 0, NULL, NULL, 'zpFnS3apqS0R1URzrmlNdta5vDM4t8jQ50QKRFCKfqjpLwF8rwlK69tG1hrq', '2026-02-22 11:53:44', '2026-02-26 00:36:41'),
 (2, 'Muhammad adeel', 'Adeel16', 'adeel@labsys.com', '$2y$12$zfxgEYtP.Kj3NjTC.I7.Ru.XjxbGSGIjRTJCD04pDfSHI313LtFjC', 2, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:20', '2026-02-22 12:00:20'),
-(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$W7ptn2cfy03J2IkVYQya6e/hseGxgtLdDX9U93sMR7RZQUXX3tKWO', 3, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:56', '2026-02-24 09:56:18');
+(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$W7ptn2cfy03J2IkVYQya6e/hseGxgtLdDX9U93sMR7RZQUXX3tKWO', 3, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:56', '2026-02-24 09:56:18'),
+(4, 'Admin Verify', 'admin_v_1772123260', 'admin_verify@example.com', '$2y$12$BhTMB0zePGJAZGOCQ3vcjOhElItwdPAXpwvI31MaDrCOqFQplfjMm', 1, 1, 0, 0, NULL, NULL, NULL, '2026-02-26 11:27:40', '2026-02-26 11:27:40');
 
 --
 -- Indexes for dumped tables
@@ -565,7 +611,8 @@ ALTER TABLE `reports`
   ADD KEY `reports_doctor_id_foreign` (`doctor_id`),
   ADD KEY `reports_created_by_foreign` (`created_by`),
   ADD KEY `reports_patient_id_report_date_index` (`patient_id`,`report_date`),
-  ADD KEY `reports_status_index` (`status`);
+  ADD KEY `reports_status_index` (`status`),
+  ADD KEY `reports_package_id_foreign` (`package_id`);
 
 --
 -- Indexes for table `report_tests`
@@ -651,25 +698,25 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `packages`
 --
 ALTER TABLE `packages`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `package_test`
 --
 ALTER TABLE `package_test`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `patient_visits`
@@ -681,13 +728,13 @@ ALTER TABLE `patient_visits`
 -- AUTO_INCREMENT for table `reports`
 --
 ALTER TABLE `reports`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `report_tests`
 --
 ALTER TABLE `report_tests`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -705,13 +752,13 @@ ALTER TABLE `security_logs`
 -- AUTO_INCREMENT for table `tests`
 --
 ALTER TABLE `tests`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `test_categories`
 --
 ALTER TABLE `test_categories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `test_normal_ranges`
@@ -723,7 +770,7 @@ ALTER TABLE `test_normal_ranges`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
@@ -755,6 +802,7 @@ ALTER TABLE `patient_visits`
 ALTER TABLE `reports`
   ADD CONSTRAINT `reports_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `reports_doctor_id_foreign` FOREIGN KEY (`doctor_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `reports_package_id_foreign` FOREIGN KEY (`package_id`) REFERENCES `packages` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `reports_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`);
 
 --

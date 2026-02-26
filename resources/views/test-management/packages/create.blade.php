@@ -43,10 +43,19 @@
                     </div>
                 </div>
 
+                <div class="form-group" style="margin-bottom:24px">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-input @error('description') is-invalid @enderror"
+                              placeholder="Describe this package (optional)" rows="3">{{ old('description') }}</textarea>
+                    @error('description')
+                        <span class="form-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
                 {{-- Test Selection --}}
                 <div class="form-group" style="margin-bottom:24px">
                     <label class="form-label">Select Tests <span class="required">*</span></label>
-                    <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px">Select the tests to include in this package. The calculated price will update automatically.</p>
+                    <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px">Select the tests to include in this package. Total price will update automatically.</p>
 
                     @error('tests')
                         <div class="alert alert-danger" style="margin-bottom:12px">
@@ -71,21 +80,42 @@
                     </div>
                 </div>
 
+                {{-- Discount Section --}}
+                <div class="form-grid" style="margin-bottom:24px">
+                    <div class="form-group">
+                        <label class="form-label">Discount Type</label>
+                        <select name="discount_type" id="discount-type" class="form-input form-select">
+                            <option value="">None (Manual Override)</option>
+                            <option value="fixed" {{ old('discount_type') == 'fixed' ? 'selected' : '' }}>Fixed Amount</option>
+                            <option value="percentage" {{ old('discount_type') == 'percentage' ? 'selected' : '' }}>Percentage (%)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Discount Value</label>
+                        <input type="number" name="discount_value" id="discount-value" class="form-input @error('discount_value') is-invalid @enderror"
+                               placeholder="e.g. 500 or 10" value="{{ old('discount_value') }}" min="0" step="0.01">
+                        @error('discount_value')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
                 {{-- Price Section --}}
                 <div class="form-grid" style="margin-bottom:0">
                     <div class="form-group">
-                        <label class="form-label">Calculated Price (Rs)</label>
+                        <label class="form-label">Calculated Base Price (Rs)</label>
                         <input type="text" id="calculated-price" class="form-input" value="0.00" disabled style="background:var(--gray-50)">
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Final Price (Rs) <span class="required">*</span></label>
                         <input type="number" name="total_price" id="total-price" class="form-input @error('total_price') is-invalid @enderror"
-                               placeholder="Enter discounted price or use calculated" value="{{ old('total_price', '0') }}" min="0" step="0.01" required>
+                               placeholder="Enter discounted price" value="{{ old('total_price', '0') }}" min="0" step="0.01" required>
                         @error('total_price')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
-                        <span style="font-size:11px;color:var(--gray-400);margin-top:4px">You can override the calculated price to apply a discount.</span>
+                        <span style="font-size:11px;color:var(--gray-400);margin-top:4px">You can override the calculated price to apply a manual discount.</span>
                     </div>
                 </div>
 
@@ -107,17 +137,36 @@
         const checkboxes = document.querySelectorAll('.test-checkbox');
         const calculatedEl = document.getElementById('calculated-price');
         const totalEl = document.getElementById('total-price');
+        const typeEl = document.getElementById('discount-type');
+        const valueEl = document.getElementById('discount-value');
 
         function recalculate() {
             let sum = 0;
             checkboxes.forEach(cb => {
                 if (cb.checked) sum += parseFloat(cb.dataset.price) || 0;
             });
+
             calculatedEl.value = sum.toFixed(2);
-            totalEl.value = sum.toFixed(2);
+
+            let discountType = typeEl.value;
+            let discountValue = parseFloat(valueEl.value) || 0;
+            let finalPrice = sum;
+
+            if (discountType === 'fixed') {
+                finalPrice = Math.max(0, sum - discountValue);
+            } else if (discountType === 'percentage') {
+                finalPrice = Math.max(0, sum - (sum * (discountValue / 100)));
+            }
+
+            // Only update total price if it was 0 or matches previous sum to preserve manual override if intended
+            // But usually, when changing checkboxes or discount type, the user expects it to update.
+            totalEl.value = finalPrice.toFixed(2);
         }
 
         checkboxes.forEach(cb => cb.addEventListener('change', recalculate));
+        typeEl.addEventListener('change', recalculate);
+        valueEl.addEventListener('input', recalculate);
+
         recalculate();
     });
 </script>
