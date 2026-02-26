@@ -81,6 +81,17 @@
             </a>
             @endif
 
+            {{-- Result Entry (R9) — Admin + Technician --}}
+            @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
+            <a href="{{ route('lab-reports.index') }}" class="nav-item {{ request()->is('lab-reports*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                <span>Result Entry</span>
+            </a>
+            @endif
+
             {{-- Reports — Admin + Technician + Receptionist (read-only) --}}
             @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
             <a href="{{ route('reports.index') }}" class="nav-item {{ request()->is('reports*') ? 'active' : '' }}">

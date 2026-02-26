@@ -1,0 +1,134 @@
+@extends('layouts.app')
+
+@section('title', 'Report ' . $labReport->report_number)
+@section('breadcrumb', 'Home / Result Entry / ' . $labReport->report_number)
+
+@section('content')
+    {{-- Flash Messages --}}
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+    @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+    @if (session('info'))
+        <div class="alert alert-info">{{ session('info') }}</div>
+    @endif
+
+    {{-- Report Header --}}
+    <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Report: {{ $labReport->report_number }}</h3>
+            <span class="status {{ $labReport->isCompleted() ? 'completed' : 'pending' }}" style="font-size:0.9rem">
+                {{ $labReport->status }}
+            </span>
+        </div>
+        <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem">
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Patient</small>
+                    <strong>{{ $labReport->patient->name }}</strong>
+                    <div style="color:var(--text-secondary);font-size:0.85rem">{{ $labReport->patient->mr_number }}</div>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Gender / Age</small>
+                    <strong>{{ $labReport->patient->gender }}, {{ $labReport->patient->age }} yrs</strong>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Visit Date</small>
+                    <strong>{{ $labReport->visit->visit_date->format('d M Y') }}</strong>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Report Date</small>
+                    <strong>{{ $labReport->report_date->format('d M Y') }}</strong>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Created By</small>
+                    <strong>{{ $labReport->creator->name }}</strong>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Referring Doctor</small>
+                    <strong>{{ $labReport->patient->referring_doctor }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Results Table --}}
+    <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+            <h3>Test Results</h3>
+        </div>
+        <div class="card-body" style="padding:0">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Component</th>
+                            <th>Result</th>
+                            <th>Unit</th>
+                            <th>Normal Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @php $currentTestId = null; @endphp
+                        @forelse ($labReport->results->sortBy('test_id') as $result)
+                            <tr>
+                                <td>
+                                    @if ($result->test_id !== $currentTestId)
+                                        <strong>{{ $result->test->name }}</strong>
+                                        <div style="color:var(--text-secondary);font-size:0.8rem">{{ $result->test->category->name ?? '' }}</div>
+                                        @php $currentTestId = $result->test_id; @endphp
+                                    @endif
+                                </td>
+                                <td>{{ $result->test_component_name }}</td>
+                                <td>
+                                    @if ($result->result_value)
+                                        <strong>{{ $result->result_value }}</strong>
+                                    @else
+                                        <span style="color:var(--text-secondary);font-style:italic">Not entered</span>
+                                    @endif
+                                </td>
+                                <td>{{ $result->unit ?? '—' }}</td>
+                                <td>{{ $result->normal_range ?? '—' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary)">
+                                    No results entered yet.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {{-- Action Buttons --}}
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+        @if ($labReport->isPending())
+            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-primary">
+                ✏️ Enter / Edit Results
+            </a>
+
+            @if ($labReport->allResultsFilled())
+                <form method="POST" action="{{ route('lab-reports.complete', $labReport) }}" style="display:inline"
+                    onsubmit="return confirm('Mark this report as completed? This action restricts further editing.')">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn btn-primary" style="background:var(--success,#10b981)">
+                        ✅ Mark as Completed
+                    </button>
+                </form>
+            @endif
+        @elseif (auth()->user()->isAdmin())
+            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-outline">
+                ✏️ Edit Results (Admin)
+            </a>
+        @endif
+
+        <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">← Back to Reports</a>
+    </div>
+@endsection

@@ -1,0 +1,244 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\SaveReportResultsRequest;
+use App\Http\Requests\StoreLabReportRequest;
+use App\Models\LabReport;
+use App\Models\Patient;
+use App\Models\PatientVisit;
+use App\Models\ReportResult;
+use App\Models\Test;
+use App\Services\LabReportNumberGenerator;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class LabReportController extends Controller
+{
+    public function __construct(
+        private readonly LabReportNumberGenerator $numberGenerator,
+    ) {}
+
+    // ─── List ──────────────────────────────────────────────
+
+    /**
+     * Display a paginated list of lab reports with search & filter.
+     */
+    public function index(Request $request): View
+    {
+        $reports = LabReport::with(['patient', 'visit', 'creator'])
+            ->withCount('results')
+            ->search($request->input('search'))
+            ->when($request->input('status'), function ($q, $status) {
+                $q->where('status', $status);
+            })
+            ->orderByDesc('created_at')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('lab-reports.index', compact('reports'));
+    }
+
+    // ─── Create ────────────────────────────────────────────
+
+    /**
+     * Show the form for creating a new lab report.
+     */
+    public function create(Request $request): View
+    {
+        $patients = Patient::orderBy('name')->get();
+        $tests    = Test::where('is_active', true)
+            ->with('category')
+            ->orderBy('name')
+            ->get();
+
+        // Pre-select patient if passed via query string (from R5 search)
+        $selectedPatientId = $request->input('patient_id');
+
+        // Pre-load visits if patient is pre-selected
+        $visits = [];
+        if ($selectedPatientId) {
+            $visits = PatientVisit::where('patient_id', $selectedPatientId)
+                ->orderByDesc('visit_date')
+                ->get();
+        }
+
+        return view('lab-reports.create', compact('patients', 'tests', 'selectedPatientId', 'visits'));
+    }
+
+    /**
+     * Store a newly created lab report with its initial result rows.
+     */
+    public function store(StoreLabReportRequest $request): RedirectResponse
+    {
+        $labReport = DB::transaction(function () use ($request) {
+            // Generate unique report number
+            $reportNumber = $this->numberGenerator->generate();
+
+            // Create the lab report
+            $labReport = LabReport::create([
+                'patient_id'    => $request->patient_id,
+                'visit_id'      => $request->visit_id,
+                'report_number' => $reportNumber,
+                'report_date'   => $request->report_date,
+                'status'        => LabReport::STATUS_PENDING,
+                'created_by'    => auth()->id(),
+            ]);
+
+            // Create placeholder result rows for each selected test
+            // (one row per test as a starting point — technician adds components during result entry)
+            foreach ($request->test_ids as $testId) {
+                $test = Test::find($testId);
+                if (! $test) {
+                    continue;
+                }
+
+                ReportResult::create([
+                    'lab_report_id'       => $labReport->id,
+                    'test_id'             => $testId,
+                    'test_component_name' => $test->name,
+                    'unit'                => $test->unit,
+                ]);
+            }
+
+            return $labReport;
+        });
+
+        return redirect()
+            ->route('lab-reports.results.enter', $labReport)
+            ->with('success', "Lab report {$labReport->report_number} created. Enter results below.");
+    }
+
+    // ─── Show ──────────────────────────────────────────────
+
+    /**
+     * Display the specified lab report with all results.
+     */
+    public function show(LabReport $labReport): View
+    {
+        $labReport->load([
+            'patient',
+            'visit',
+            'creator',
+            'results.test.category',
+        ]);
+
+        return view('lab-reports.show', compact('labReport'));
+    }
+
+    // ─── Result Entry ──────────────────────────────────────
+
+    /**
+     * Show the dynamic result entry form.
+     */
+    public function enterResults(LabReport $labReport): View
+    {
+        // Only Admin can edit completed reports
+        $user = auth()->user();
+        if ($labReport->isCompleted() && ! $user->isAdmin()) {
+            abort(403, 'This report has been completed and cannot be edited.');
+        }
+
+        $labReport->load([
+            'patient',
+            'visit',
+            'results.test.category',
+        ]);
+
+        // Get all tests for adding new components
+        $availableTests = Test::where('is_active', true)
+            ->with('category')
+            ->orderBy('name')
+            ->get();
+
+        return view('lab-reports.enter-results', compact('labReport', 'availableTests'));
+    }
+
+    /**
+     * Save the entered results (component-level).
+     */
+    public function saveResults(SaveReportResultsRequest $request, LabReport $labReport): RedirectResponse
+    {
+        // Only Admin can edit completed reports
+        $user = auth()->user();
+        if ($labReport->isCompleted() && ! $user->isAdmin()) {
+            abort(403, 'This report has been completed and cannot be edited.');
+        }
+
+        DB::transaction(function () use ($request, $labReport) {
+            // Delete existing results and replace with new ones
+            $labReport->results()->delete();
+
+            foreach ($request->input('results') as $row) {
+                ReportResult::create([
+                    'lab_report_id'       => $labReport->id,
+                    'test_id'             => $row['test_id'],
+                    'test_component_name' => $row['test_component_name'],
+                    'result_value'        => $row['result_value'],
+                    'unit'                => $row['unit'] ?? null,
+                    'normal_range'        => $row['normal_range'] ?? null,
+                ]);
+            }
+        });
+
+        return redirect()
+            ->route('lab-reports.show', $labReport)
+            ->with('success', 'Results saved successfully.');
+    }
+
+    // ─── Mark Completed ────────────────────────────────────
+
+    /**
+     * Mark the lab report as completed.
+     */
+    public function markCompleted(LabReport $labReport): RedirectResponse
+    {
+        $user = auth()->user();
+
+        if (! $user->isAdmin() && ! $user->isTechnician()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        if ($labReport->isCompleted()) {
+            return redirect()
+                ->route('lab-reports.show', $labReport)
+                ->with('info', 'This report is already completed.');
+        }
+
+        // Check that all result rows have values
+        $emptyResults = $labReport->results()->whereNull('result_value')->count();
+        if ($emptyResults > 0) {
+            return redirect()
+                ->route('lab-reports.results.enter', $labReport)
+                ->with('error', "Cannot complete: {$emptyResults} result(s) still have no value entered.");
+        }
+
+        $labReport->update(['status' => LabReport::STATUS_COMPLETED]);
+
+        return redirect()
+            ->route('lab-reports.show', $labReport)
+            ->with('success', 'Report marked as completed.');
+    }
+
+    // ─── AJAX Endpoints ────────────────────────────────────
+
+    /**
+     * API: Get visits for a patient (used by create form AJAX).
+     */
+    public function visitsByPatient(Patient $patient): JsonResponse
+    {
+        $visits = $patient->visits()
+            ->orderByDesc('visit_date')
+            ->get()
+            ->map(fn ($visit) => [
+                'id'         => $visit->id,
+                'visit_date' => $visit->visit_date->format('Y-m-d'),
+                'notes'      => $visit->notes,
+            ]);
+
+        return response()->json(['visits' => $visits]);
+    }
+}

@@ -1,0 +1,162 @@
+@extends('layouts.app')
+
+@section('title', 'Create Lab Report')
+@section('breadcrumb', 'Home / Result Entry / Create')
+
+@section('content')
+    <div class="page-header">
+        <h2>Create Lab Report</h2>
+        <p>Select a patient, visit, and tests to generate a new report</p>
+    </div>
+
+    {{-- Flash Messages --}}
+    @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+
+    <div class="card">
+        <div class="card-header">
+            <h3>New Report</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ route('lab-reports.store') }}" id="createReportForm">
+                @csrf
+
+                {{-- Step 1: Select Patient --}}
+                <div class="form-group" style="margin-bottom:1.5rem">
+                    <label class="form-label" for="patient_id">Patient <span style="color:var(--danger)">*</span></label>
+                    <select name="patient_id" id="patient_id" class="form-control @error('patient_id') is-invalid @enderror" required>
+                        <option value="">— Select Patient —</option>
+                        @foreach ($patients as $patient)
+                            <option value="{{ $patient->id }}" {{ (old('patient_id', $selectedPatientId) == $patient->id) ? 'selected' : '' }}>
+                                {{ $patient->mr_number }} — {{ $patient->name }} ({{ $patient->phone }})
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('patient_id')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                {{-- Step 2: Select Visit (AJAX-loaded) --}}
+                <div class="form-group" style="margin-bottom:1.5rem">
+                    <label class="form-label" for="visit_id">Patient Visit <span style="color:var(--danger)">*</span></label>
+                    <select name="visit_id" id="visit_id" class="form-control @error('visit_id') is-invalid @enderror" required>
+                        <option value="">— Select a patient first —</option>
+                        @foreach ($visits as $visit)
+                            <option value="{{ $visit->id }}" {{ old('visit_id') == $visit->id ? 'selected' : '' }}>
+                                {{ $visit->visit_date->format('d M Y') }} — {{ $visit->notes ?? 'No notes' }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('visit_id')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <small id="visitLoading" style="display:none;color:var(--text-secondary)">Loading visits…</small>
+                </div>
+
+                {{-- Step 3: Select Tests --}}
+                <div class="form-group" style="margin-bottom:1.5rem">
+                    <label class="form-label">Select Tests <span style="color:var(--danger)">*</span></label>
+                    @error('test_ids')
+                        <div class="invalid-feedback" style="display:block">{{ $message }}</div>
+                    @enderror
+                    <div class="tests-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:8px">
+                        @foreach ($tests as $test)
+                            <label class="test-checkbox-card" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--border-color);border-radius:8px;cursor:pointer;transition:all 0.15s">
+                                <input type="checkbox" name="test_ids[]" value="{{ $test->id }}"
+                                    {{ in_array($test->id, old('test_ids', [])) ? 'checked' : '' }}
+                                    style="width:18px;height:18px;accent-color:var(--primary)">
+                                <div>
+                                    <strong style="display:block">{{ $test->name }}</strong>
+                                    <small style="color:var(--text-secondary)">
+                                        {{ $test->category->name ?? '—' }}
+                                        @if ($test->short_name) · {{ $test->short_name }} @endif
+                                        @if ($test->unit) · {{ $test->unit }} @endif
+                                    </small>
+                                </div>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- Step 4: Report Date --}}
+                <div class="form-group" style="margin-bottom:1.5rem">
+                    <label class="form-label" for="report_date">Report Date <span style="color:var(--danger)">*</span></label>
+                    <input type="date" name="report_date" id="report_date"
+                        class="form-control @error('report_date') is-invalid @enderror"
+                        value="{{ old('report_date', now()->toDateString()) }}" required max="{{ now()->toDateString() }}">
+                    @error('report_date')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                {{-- Submit --}}
+                <div style="display:flex;gap:12px;margin-top:2rem">
+                    <button type="submit" class="btn btn-primary">Create Report & Enter Results</button>
+                    <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .test-checkbox-card:hover {
+            border-color: var(--primary) !important;
+            background: rgba(var(--primary-rgb, 99,102,241), 0.04);
+        }
+        .test-checkbox-card:has(input:checked) {
+            border-color: var(--primary) !important;
+            background: rgba(var(--primary-rgb, 99,102,241), 0.08);
+        }
+    </style>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const patientSelect = document.getElementById('patient_id');
+        const visitSelect   = document.getElementById('visit_id');
+        const visitLoading  = document.getElementById('visitLoading');
+
+        patientSelect.addEventListener('change', function () {
+            const patientId = this.value;
+            visitSelect.innerHTML = '<option value="">— Loading… —</option>';
+
+            if (!patientId) {
+                visitSelect.innerHTML = '<option value="">— Select a patient first —</option>';
+                return;
+            }
+
+            visitLoading.style.display = 'inline';
+
+            fetch(`/api/patients/${patientId}/visits`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                visitLoading.style.display = 'none';
+                visitSelect.innerHTML = '<option value="">— Select Visit —</option>';
+
+                if (data.visits && data.visits.length > 0) {
+                    data.visits.forEach(v => {
+                        const opt = document.createElement('option');
+                        opt.value = v.id;
+                        opt.textContent = `${v.visit_date} — ${v.notes || 'No notes'}`;
+                        visitSelect.appendChild(opt);
+                    });
+                } else {
+                    visitSelect.innerHTML = '<option value="">No visits found for this patient</option>';
+                }
+            })
+            .catch(() => {
+                visitLoading.style.display = 'none';
+                visitSelect.innerHTML = '<option value="">Error loading visits</option>';
+            });
+        });
+    });
+</script>
+@endsection

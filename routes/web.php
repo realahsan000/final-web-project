@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LabReportController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientSearchController;
@@ -96,6 +97,22 @@ Route::middleware('auth')->group(function () {
 
         // AJAX: get tests for a package
         Route::get('/api/packages/{package}/tests', [ReportController::class, 'packageTests'])->name('api.package.tests');
+
+        // ═══════════════════════════════════════════════════════
+        //  RESULT ENTRY MODULE (R9)
+        // ═══════════════════════════════════════════════════════
+        Route::prefix('lab-reports')->name('lab-reports.')->group(function () {
+            Route::get('/', [LabReportController::class, 'index'])->name('index');
+            Route::get('/create', [LabReportController::class, 'create'])->name('create');
+            Route::post('/', [LabReportController::class, 'store'])->name('store');
+            Route::get('/{labReport}', [LabReportController::class, 'show'])->name('show');
+            Route::get('/{labReport}/results', [LabReportController::class, 'enterResults'])->name('results.enter');
+            Route::put('/{labReport}/results', [LabReportController::class, 'saveResults'])->name('results.save');
+            Route::patch('/{labReport}/complete', [LabReportController::class, 'markCompleted'])->name('complete');
+        });
+
+        // AJAX: get visits for a patient (used by R9 create form)
+        Route::get('/api/patients/{patient}/visits', [LabReportController::class, 'visitsByPatient'])->name('api.patient.visits');
     });
 
     // ═══════════════════════════════════════════════════════

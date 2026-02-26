@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -23,8 +24,10 @@ return new class extends Migration
             $table->decimal('price_snapshot', 10, 2)->nullable()->after('test_id');
         });
 
-        // Add CHECK constraint (requires MySQL 8.0.16+)
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE report_tests ADD CONSTRAINT chk_report_tests_price_snapshot CHECK (price_snapshot >= 0)');
+        // Add CHECK constraint (MySQL 8.0.16+ only — skip for SQLite in tests)
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE report_tests ADD CONSTRAINT chk_report_tests_price_snapshot CHECK (price_snapshot >= 0)');
+        }
     }
 
     /**
@@ -32,7 +35,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        \Illuminate\Support\Facades\DB::statement('ALTER TABLE report_tests DROP CHECK chk_report_tests_price_snapshot');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE report_tests DROP CHECK chk_report_tests_price_snapshot');
+        }
 
         Schema::table('report_tests', function (Blueprint $table) {
             $table->dropColumn('price_snapshot');

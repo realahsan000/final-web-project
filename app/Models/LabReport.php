@@ -1,0 +1,133 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
+
+class LabReport extends Model
+{
+    // ─── Status Constants ─────────────────────────────────
+    const STATUS_PENDING   = 'Pending';
+    const STATUS_COMPLETED = 'Completed';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'patient_id',
+        'visit_id',
+        'report_number',
+        'report_date',
+        'status',
+        'created_by',
+    ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'report_date' => 'date',
+        ];
+    }
+
+    // ─── Relationships ─────────────────────────────────────
+
+    /**
+     * Get the patient this report belongs to.
+     */
+    public function patient(): BelongsTo
+    {
+        return $this->belongsTo(Patient::class);
+    }
+
+    /**
+     * Get the visit this report is linked to.
+     */
+    public function visit(): BelongsTo
+    {
+        return $this->belongsTo(PatientVisit::class, 'visit_id');
+    }
+
+    /**
+     * Get the user who created this report.
+     */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * Get all result entries for this report.
+     */
+    public function results(): HasMany
+    {
+        return $this->hasMany(ReportResult::class);
+    }
+
+    // ─── Scopes ────────────────────────────────────────────
+
+    /**
+     * Scope: search reports by report number or patient name.
+     */
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (empty($term)) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($term) {
+            $q->where('report_number', 'like', "%{$term}%")
+              ->orWhereHas('patient', function (Builder $pq) use ($term) {
+                  $pq->where('name', 'like', "%{$term}%")
+                     ->orWhere('mr_number', 'like', "%{$term}%");
+              });
+        });
+    }
+
+    // ─── Helpers ───────────────────────────────────────────
+
+    /**
+     * Check if the report is still pending.
+     */
+    public function isPending(): bool
+    {
+        return $this->status === self::STATUS_PENDING;
+    }
+
+    /**
+     * Check if the report has been completed.
+     */
+    public function isCompleted(): bool
+    {
+        return $this->status === self::STATUS_COMPLETED;
+    }
+
+    /**
+     * Check if all result rows have a value entered.
+     */
+    public function allResultsFilled(): bool
+    {
+        if ($this->results()->count() === 0) {
+            return false;
+        }
+
+        return $this->results()->whereNull('result_value')->count() === 0;
+    }
+
+    /**
+     * Get unique test IDs referenced by this report's results.
+     */
+    public function uniqueTestIds(): array
+    {
+        return $this->results()->distinct()->pluck('test_id')->toArray();
+    }
+}
