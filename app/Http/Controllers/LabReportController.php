@@ -93,6 +93,8 @@ class LabReportController extends Controller
                 'created_by'    => auth()->id(),
             ]);
 
+            $patient = Patient::find($request->patient_id);
+
             // Create result rows — use pre-defined components if available
             foreach ($request->test_ids as $testId) {
                 $test = Test::with('components')->find($testId);
@@ -102,14 +104,19 @@ class LabReportController extends Controller
 
                 if ($test->components->isNotEmpty()) {
                     foreach ($test->components as $component) {
+                        $range = $component->getRangeForPatient($patient);
+                        $rangeStr = $range['type'] !== 'Default' 
+                                      ? "{$range['min']} - {$range['max']}" 
+                                      : $component->normal_range;
+
                         ReportResult::create([
                             'lab_report_id'       => $labReport->id,
                             'test_id'             => $testId,
                             'test_component_name' => $component->component_name,
                             'unit'                => $component->unit,
-                            'normal_range'        => $component->normal_range,
-                            'normal_range_min'    => $component->normal_range_min,
-                            'normal_range_max'    => $component->normal_range_max,
+                            'normal_range'        => $rangeStr,
+                            'normal_range_min'    => $range['min'],
+                            'normal_range_max'    => $range['max'],
                         ]);
                     }
                 } else {
@@ -187,19 +194,38 @@ class LabReportController extends Controller
         }
 
         DB::transaction(function () use ($request, $labReport) {
+            $patient = $labReport->patient;
+
             // Delete existing results and replace with new ones
             $labReport->results()->delete();
 
             foreach ($request->input('results') as $row) {
+                $min = $row['normal_range_min'] ?? null;
+                $max = $row['normal_range_max'] ?? null;
+                $rangeStr = $row['normal_range'] ?? null;
+
+                $component = \App\Models\TestComponent::where('test_id', $row['test_id'])
+                    ->where('component_name', $row['test_component_name'])
+                    ->first();
+
+                if ($component) {
+                    $range = $component->getRangeForPatient($patient);
+                    $min = $range['min'];
+                    $max = $range['max'];
+                    $rangeStr = $range['type'] !== 'Default' 
+                                  ? "{$range['min']} - {$range['max']}" 
+                                  : $component->normal_range;
+                }
+
                 ReportResult::create([
                     'lab_report_id'       => $labReport->id,
                     'test_id'             => $row['test_id'],
                     'test_component_name' => $row['test_component_name'],
                     'result_value'        => $row['result_value'],
                     'unit'                => $row['unit'] ?? null,
-                    'normal_range'        => $row['normal_range'] ?? null,
-                    'normal_range_min'    => $row['normal_range_min'] ?? null,
-                    'normal_range_max'    => $row['normal_range_max'] ?? null,
+                    'normal_range'        => $rangeStr,
+                    'normal_range_min'    => $min,
+                    'normal_range_max'    => $max,
                 ]);
             }
         });

@@ -28,6 +28,19 @@
         </div>
     </div>
 
+    {{-- Demographic Reference Indicator --}}
+    <div class="alert alert-info" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <strong>Reference Bounds Configured For:</strong> 
+        @if($labReport->patient->age < 18)
+            Child (&lt; 18 yrs)
+        @else
+            Adult {{ ucfirst($labReport->patient->gender) }} ({{ $labReport->patient->age }} yrs)
+        @endif
+    </div>
+
     {{-- Result Entry Form --}}
     <form method="POST" action="{{ route('lab-reports.results.save', $labReport) }}" id="resultsForm">
         @csrf
