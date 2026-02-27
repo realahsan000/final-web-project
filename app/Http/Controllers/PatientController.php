@@ -5,11 +5,16 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\StorePatientVisitRequest;
 use App\Http\Requests\UpdatePatientRequest;
+use App\Models\LabReport;
 use App\Models\Patient;
 use App\Models\PatientVisit;
+use App\Models\ReportResult;
+use App\Models\Test;
+use App\Services\LabReportNumberGenerator;
 use App\Services\MrNumberGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PatientController extends Controller
@@ -33,36 +38,92 @@ class PatientController extends Controller
      */
     public function create(): View
     {
-        return view('patients.create');
+        $tests = Test::where('is_active', true)
+            ->with('category')
+            ->orderBy('name')
+            ->get();
+
+        return view('patients.create', compact('tests'));
     }
 
     /**
      * Store a newly registered patient.
+     * If tests are selected, also creates a Pending lab report.
      */
-    public function store(StorePatientRequest $request, MrNumberGenerator $generator): RedirectResponse
+    public function store(StorePatientRequest $request, MrNumberGenerator $mrGenerator): RedirectResponse
     {
-        $patient = Patient::create([
-            'mr_number'         => $generator->generate(),
-            'name'              => $request->name,
-            'age'               => $request->age,
-            'gender'            => $request->gender,
-            'phone'             => $request->phone,
-            'address'           => $request->address,
-            'referring_doctor'  => $request->referring_doctor,
-            'registration_date' => now()->toDateString(),
-            'created_by'        => auth()->id(),
-        ]);
+        $result = DB::transaction(function () use ($request, $mrGenerator) {
+            $patient = Patient::create([
+                'mr_number'         => $mrGenerator->generate(),
+                'name'              => $request->name,
+                'age'               => $request->age,
+                'gender'            => $request->gender,
+                'phone'             => $request->phone,
+                'address'           => $request->address,
+                'referring_doctor'  => $request->referring_doctor,
+                'registration_date' => now()->toDateString(),
+                'created_by'        => auth()->id(),
+            ]);
 
-        // Automatically create the first visit record
-        PatientVisit::create([
-            'patient_id' => $patient->id,
-            'visit_date' => now()->toDateString(),
-            'notes'      => 'Initial registration visit.',
-            'created_by' => auth()->id(),
-        ]);
+            // Automatically create the first visit record
+            $visit = PatientVisit::create([
+                'patient_id' => $patient->id,
+                'visit_date' => now()->toDateString(),
+                'notes'      => 'Initial registration visit.',
+                'created_by' => auth()->id(),
+            ]);
 
-        return redirect()->route('patients.index')
-            ->with('success', "Patient registered successfully. MR Number: {$patient->mr_number}");
+            $labReport = null;
+
+            // If tests were selected, create a Pending lab report
+            $testIds = $request->input('test_ids', []);
+            if (!empty($testIds)) {
+                $reportGenerator = new LabReportNumberGenerator();
+
+                $labReport = LabReport::create([
+                    'patient_id'    => $patient->id,
+                    'visit_id'      => $visit->id,
+                    'report_number' => $reportGenerator->generate(),
+                    'report_date'   => now()->toDateString(),
+                    'status'        => LabReport::STATUS_PENDING,
+                    'created_by'    => auth()->id(),
+                ]);
+
+                // Create result rows — use pre-defined components if available
+                $tests = Test::with('components')->whereIn('id', $testIds)->get();
+                foreach ($tests as $test) {
+                    if ($test->components->isNotEmpty()) {
+                        foreach ($test->components as $component) {
+                            ReportResult::create([
+                                'lab_report_id'       => $labReport->id,
+                                'test_id'             => $test->id,
+                                'test_component_name' => $component->component_name,
+                                'unit'                => $component->unit,
+                                'normal_range'        => $component->normal_range,
+                                'normal_range_min'    => $component->normal_range_min,
+                                'normal_range_max'    => $component->normal_range_max,
+                            ]);
+                        }
+                    } else {
+                        ReportResult::create([
+                            'lab_report_id'       => $labReport->id,
+                            'test_id'             => $test->id,
+                            'test_component_name' => $test->name,
+                            'unit'                => $test->unit,
+                        ]);
+                    }
+                }
+            }
+
+            return compact('patient', 'labReport');
+        });
+
+        $msg = "Patient registered successfully. MR Number: {$result['patient']->mr_number}";
+        if ($result['labReport']) {
+            $msg .= " | Lab Report {$result['labReport']->report_number} created (Pending).";
+        }
+
+        return redirect()->route('patients.index')->with('success', $msg);
     }
 
     /**

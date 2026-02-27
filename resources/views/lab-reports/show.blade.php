@@ -131,4 +131,41 @@
 
         <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">← Back to Reports</a>
     </div>
+
+    {{-- PDF Export & Print Actions (R11) --}}
+    @if ($labReport->isCompleted() && auth()->user()->role->name !== 'Technician')
+        <div class="card" style="margin-top: 1.5rem; background-color: #f8fafc; border-left: 4px solid #2563eb;">
+            <div class="card-header">
+                <h3>Report Actions (PDF)</h3>
+            </div>
+            <div class="card-body" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <!-- Preview -->
+                <a href="{{ route('lab-reports.preview', $labReport) }}" target="_blank" class="btn btn-outline" style="border-color: #64748b; color: #475569;">
+                    👁️ Preview
+                </a>
+                
+                <!-- Print -->
+                <a href="{{ route('lab-reports.print', $labReport) }}" target="_blank" class="btn btn-primary" style="background-color: #4f46e5; border-color: #4338ca;">
+                    🖨️ Print
+                </a>
+
+                <!-- Export/Generate & Download -->
+                <form method="POST" action="{{ route('lab-reports.generate-pdf', $labReport) }}" style="display:inline">
+                    @csrf
+                    <button type="submit" class="btn btn-primary" style="background-color: #2563eb;">
+                        📄 Generate & Save PDF
+                    </button>
+                </form>
+
+                @if($labReport->pdf_file_path)
+                    <a href="{{ route('lab-reports.download', $labReport) }}" class="btn btn-outline" style="color: #10b981; border-color: #10b981;">
+                        ⬇️ Download Latest PDF
+                    </a>
+                    <span style="font-size: 0.85rem; color: #64748b; margin-left: 10px;">
+                        Last generated: {{ $labReport->generated_at->diffForHumans() }}
+                    </span>
+                @endif
+            </div>
+        </div>
+    @endif
 @endsection

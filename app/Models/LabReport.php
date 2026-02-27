@@ -25,6 +25,9 @@ class LabReport extends Model
         'report_date',
         'status',
         'created_by',
+        'generated_by',
+        'generated_at',
+        'pdf_file_path',
     ];
 
     /**
@@ -36,6 +39,7 @@ class LabReport extends Model
     {
         return [
             'report_date' => 'date',
+            'generated_at' => 'datetime',
         ];
     }
 
@@ -63,6 +67,14 @@ class LabReport extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * Get the user who generated the PDF.
+     */
+    public function generatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'generated_by');
     }
 
     /**

@@ -23,32 +23,62 @@
         <div class="alert alert-info">{{ session('info') }}</div>
     @endif
 
-    {{-- Search & Filter --}}
-    <div class="card" style="margin-bottom: 1.5rem">
+    {{-- Search Bar --}}
+    <div class="card" style="margin-bottom: 1rem">
         <div class="card-body">
-            <form method="GET" action="{{ route('lab-reports.index') }}" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
-                <div style="flex:1;min-width:200px">
-                    <label class="form-label">Search</label>
-                    <input type="text" name="search" class="form-control" placeholder="Report number, patient name, MR#…" value="{{ request('search') }}">
-                </div>
-                <div style="min-width:150px">
-                    <label class="form-label">Status</label>
-                    <select name="status" class="form-control">
-                        <option value="">All</option>
-                        <option value="Pending" {{ request('status') === 'Pending' ? 'selected' : '' }}>Pending</option>
-                        <option value="Completed" {{ request('status') === 'Completed' ? 'selected' : '' }}>Completed</option>
-                    </select>
+            <form method="GET" action="{{ route('lab-reports.index') }}" id="searchForm" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+                {{-- Preserve current status filter --}}
+                @if(request('status'))
+                    <input type="hidden" name="status" value="{{ request('status') }}">
+                @endif
+                <div style="flex:1;min-width:250px">
+                    <label class="form-label">Search by Patient Name, MR Number or Report #</label>
+                    <input type="text" name="search" class="form-control" placeholder="e.g. John Doe, LAB-2026-00001, REP-…" value="{{ request('search') }}">
                 </div>
                 <button type="submit" class="btn btn-primary">Search</button>
-                <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">Clear</a>
+                @if(request('search'))
+                    <a href="{{ route('lab-reports.index', ['status' => request('status')]) }}" class="btn btn-outline">Clear</a>
+                @endif
             </form>
         </div>
+    </div>
+
+    {{-- Status Tabs --}}
+    @php
+        $currentStatus = request('status', '');
+        $currentSearch = request('search', '');
+    @endphp
+    <div style="display:flex;gap:8px;margin-bottom:1.5rem">
+        <a href="{{ route('lab-reports.index', array_filter(['search' => $currentSearch])) }}"
+           class="status-tab {{ $currentStatus === '' ? 'active' : '' }}">
+            All
+            <span class="tab-badge">{{ $totalCount }}</span>
+        </a>
+        <a href="{{ route('lab-reports.index', array_filter(['status' => 'Pending', 'search' => $currentSearch])) }}"
+           class="status-tab pending {{ $currentStatus === 'Pending' ? 'active' : '' }}">
+            Pending
+            <span class="tab-badge">{{ $pendingCount }}</span>
+        </a>
+        <a href="{{ route('lab-reports.index', array_filter(['status' => 'Completed', 'search' => $currentSearch])) }}"
+           class="status-tab completed {{ $currentStatus === 'Completed' ? 'active' : '' }}">
+            Completed
+            <span class="tab-badge">{{ $completedCount }}</span>
+        </a>
     </div>
 
     {{-- Reports Table --}}
     <div class="card">
         <div class="card-header">
-            <h3>Reports ({{ $reports->total() }})</h3>
+            <h3>
+                @if($currentStatus === 'Pending')
+                    Pending Reports
+                @elseif($currentStatus === 'Completed')
+                    Completed Reports
+                @else
+                    All Reports
+                @endif
+                ({{ $reports->total() }})
+            </h3>
         </div>
         <div class="card-body" style="padding:0">
             <div class="table-wrapper">
@@ -60,7 +90,7 @@
                             <th>MR Number</th>
                             <th>Visit Date</th>
                             <th>Report Date</th>
-                            <th>Results</th>
+                            <th>Tests</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -91,7 +121,13 @@
                         @empty
                             <tr>
                                 <td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary)">
-                                    No lab reports found. <a href="{{ route('lab-reports.create') }}">Create one</a>.
+                                    @if($currentStatus === 'Pending')
+                                        No pending reports.
+                                    @elseif($currentStatus === 'Completed')
+                                        No completed reports.
+                                    @else
+                                        No lab reports found. <a href="{{ route('lab-reports.create') }}">Create one</a>.
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse
@@ -107,4 +143,55 @@
             {{ $reports->links() }}
         </div>
     @endif
+
+    <style>
+        .status-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            background: var(--bg-card, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            transition: all 0.15s ease;
+        }
+        .status-tab:hover {
+            border-color: var(--primary, #6366f1);
+            color: var(--primary, #6366f1);
+        }
+        .status-tab.active {
+            background: var(--primary, #6366f1);
+            color: #fff;
+            border-color: var(--primary, #6366f1);
+        }
+        .status-tab.active .tab-badge {
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+        .status-tab.pending.active {
+            background: #f59e0b;
+            border-color: #f59e0b;
+        }
+        .status-tab.completed.active {
+            background: #10b981;
+            border-color: #10b981;
+        }
+        .tab-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--bg-hover, #f3f4f6);
+            color: var(--text-secondary, #6b7280);
+        }
+    </style>
 @endsection

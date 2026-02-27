@@ -39,7 +39,12 @@ class LabReportController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('lab-reports.index', compact('reports'));
+        // Counts for tab badges
+        $pendingCount   = LabReport::where('status', LabReport::STATUS_PENDING)->count();
+        $completedCount = LabReport::where('status', LabReport::STATUS_COMPLETED)->count();
+        $totalCount     = $pendingCount + $completedCount;
+
+        return view('lab-reports.index', compact('reports', 'pendingCount', 'completedCount', 'totalCount'));
     }
 
     // ─── Create ────────────────────────────────────────────
@@ -88,20 +93,33 @@ class LabReportController extends Controller
                 'created_by'    => auth()->id(),
             ]);
 
-            // Create placeholder result rows for each selected test
-            // (one row per test as a starting point — technician adds components during result entry)
+            // Create result rows — use pre-defined components if available
             foreach ($request->test_ids as $testId) {
-                $test = Test::find($testId);
+                $test = Test::with('components')->find($testId);
                 if (! $test) {
                     continue;
                 }
 
-                ReportResult::create([
-                    'lab_report_id'       => $labReport->id,
-                    'test_id'             => $testId,
-                    'test_component_name' => $test->name,
-                    'unit'                => $test->unit,
-                ]);
+                if ($test->components->isNotEmpty()) {
+                    foreach ($test->components as $component) {
+                        ReportResult::create([
+                            'lab_report_id'       => $labReport->id,
+                            'test_id'             => $testId,
+                            'test_component_name' => $component->component_name,
+                            'unit'                => $component->unit,
+                            'normal_range'        => $component->normal_range,
+                            'normal_range_min'    => $component->normal_range_min,
+                            'normal_range_max'    => $component->normal_range_max,
+                        ]);
+                    }
+                } else {
+                    ReportResult::create([
+                        'lab_report_id'       => $labReport->id,
+                        'test_id'             => $testId,
+                        'test_component_name' => $test->name,
+                        'unit'                => $test->unit,
+                    ]);
+                }
             }
 
             return $labReport;
@@ -180,6 +198,8 @@ class LabReportController extends Controller
                     'result_value'        => $row['result_value'],
                     'unit'                => $row['unit'] ?? null,
                     'normal_range'        => $row['normal_range'] ?? null,
+                    'normal_range_min'    => $row['normal_range_min'] ?? null,
+                    'normal_range_max'    => $row['normal_range_max'] ?? null,
                 ]);
             }
         });

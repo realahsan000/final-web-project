@@ -30,6 +30,8 @@ class StorePatientRequest extends FormRequest
             'phone'            => ['required', 'string', 'regex:/^03\d{2}-?\d{7}$/'],
             'address'          => ['nullable', 'string', 'max:500'],
             'referring_doctor' => ['required', 'string', 'max:255'],
+            'test_ids'         => ['nullable', 'array'],
+            'test_ids.*'       => ['exists:tests,id'],
         ];
     }
 

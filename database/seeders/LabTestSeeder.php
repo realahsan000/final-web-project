@@ -1,0 +1,86 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Test;
+use App\Models\TestCategory;
+use App\Models\TestComponent;
+use Illuminate\Database\Seeder;
+
+class LabTestSeeder extends Seeder
+{
+    /**
+     * Seed 3 medical tests with categories, prices, and pre-defined components.
+     */
+    public function run(): void
+    {
+        // ── Categories ────────────────────────────────────
+        $hematology = TestCategory::firstOrCreate(
+            ['name' => 'Hematology'],
+            ['description' => 'Blood cell and component analysis']
+        );
+
+        $biochemistry = TestCategory::firstOrCreate(
+            ['name' => 'Biochemistry'],
+            ['description' => 'Chemical analysis of blood and body fluids']
+        );
+
+        // ── Tests ─────────────────────────────────────────
+
+        // 1. Complete Blood Count (CBC) — with 6 sub-components
+        $cbc = Test::firstOrCreate(
+            ['name' => 'Complete Blood Count'],
+            [
+                'category_id' => $hematology->id,
+                'short_name'  => 'CBC',
+                'price'       => 800.00,
+                'unit'        => null,
+                'is_active'   => true,
+            ]
+        );
+
+        // Delete old components and re-seed with updated data
+        $cbc->components()->delete();
+
+        $cbcComponents = [
+            ['component_name' => 'Hemoglobin',                      'unit' => 'g/dL',     'normal_range' => '13.5 - 17.5',   'normal_range_min' => 13.5,  'normal_range_max' => 17.5,  'sort_order' => 1],
+            ['component_name' => 'WBC (White Blood Cells)',          'unit' => '×10³/µL',  'normal_range' => '4.5 - 11.0',    'normal_range_min' => 4.5,   'normal_range_max' => 11.0,  'sort_order' => 2],
+            ['component_name' => 'RBC (Red Blood Cells)',            'unit' => '×10⁶/µL',  'normal_range' => '4.7 - 6.1',     'normal_range_min' => 4.7,   'normal_range_max' => 6.1,   'sort_order' => 3],
+            ['component_name' => 'Platelets',                        'unit' => '×10³/µL',  'normal_range' => '150 - 400',     'normal_range_min' => 150,   'normal_range_max' => 400,   'sort_order' => 4],
+            ['component_name' => 'Hematocrit (HCT)',                 'unit' => '%',        'normal_range' => '38.3 - 48.6',   'normal_range_min' => 38.3,  'normal_range_max' => 48.6,  'sort_order' => 5],
+            ['component_name' => 'MCV (Mean Corpuscular Volume)',    'unit' => 'fL',       'normal_range' => '80 - 100',      'normal_range_min' => 80,    'normal_range_max' => 100,   'sort_order' => 6],
+        ];
+
+        foreach ($cbcComponents as $comp) {
+            TestComponent::create(array_merge($comp, ['test_id' => $cbc->id]));
+        }
+
+        $this->command->info('  → CBC: 6 components seeded with min/max ranges');
+
+        // 2. Lipid Profile
+        Test::firstOrCreate(
+            ['name' => 'Lipid Profile'],
+            [
+                'category_id' => $biochemistry->id,
+                'short_name'  => 'LP',
+                'price'       => 1500.00,
+                'unit'        => 'mg/dL',
+                'is_active'   => true,
+            ]
+        );
+
+        // 3. Fasting Blood Sugar
+        Test::firstOrCreate(
+            ['name' => 'Fasting Blood Sugar'],
+            [
+                'category_id' => $biochemistry->id,
+                'short_name'  => 'FBS',
+                'price'       => 400.00,
+                'unit'        => 'mg/dL',
+                'is_active'   => true,
+            ]
+        );
+
+        $this->command->info('✅ 3 medical tests seeded (CBC with 6 components + min/max, Lipid Profile, FBS).');
+    }
+}

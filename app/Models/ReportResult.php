@@ -19,7 +19,17 @@ class ReportResult extends Model
         'result_value',
         'unit',
         'normal_range',
+        'normal_range_min',
+        'normal_range_max',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'normal_range_min' => 'decimal:2',
+            'normal_range_max' => 'decimal:2',
+        ];
+    }
 
     // ─── Relationships ─────────────────────────────────────
 

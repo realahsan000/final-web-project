@@ -73,6 +73,14 @@ class Test extends Model
         return $this->hasMany(ReportTest::class);
     }
 
+    /**
+     * Get pre-defined components for this test (e.g. CBC → Hemoglobin, WBC, RBC, Platelets).
+     */
+    public function components(): HasMany
+    {
+        return $this->hasMany(TestComponent::class)->orderBy('sort_order');
+    }
+
     // ─── Helpers ───────────────────────────────────────────
 
     /**

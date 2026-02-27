@@ -109,10 +109,22 @@ Route::middleware('auth')->group(function () {
             Route::get('/{labReport}/results', [LabReportController::class, 'enterResults'])->name('results.enter');
             Route::put('/{labReport}/results', [LabReportController::class, 'saveResults'])->name('results.save');
             Route::patch('/{labReport}/complete', [LabReportController::class, 'markCompleted'])->name('complete');
+            
+            // ─── PDF Export & Print (R11) ───
+            // Technicians cannot access these, so we apply a middleware restriction inline or group them
         });
 
         // AJAX: get visits for a patient (used by R9 create form)
         Route::get('/api/patients/{patient}/visits', [LabReportController::class, 'visitsByPatient'])->name('api.patient.visits');
+    });
+
+    // ─── PDF Routes (Admin + Receptionist) ───
+    // Note: Technician authorization is handled inside the ReportPdfController
+    Route::middleware('receptionist')->prefix('lab-reports/{labReport}')->name('lab-reports.')->group(function () {
+        Route::get('/preview', [\App\Http\Controllers\ReportPdfController::class, 'preview'])->name('preview');
+        Route::post('/generate-pdf', [\App\Http\Controllers\ReportPdfController::class, 'generate'])->name('generate-pdf');
+        Route::get('/download', [\App\Http\Controllers\ReportPdfController::class, 'download'])->name('download');
+        Route::get('/print', [\App\Http\Controllers\ReportPdfController::class, 'print'])->name('print');
     });
 
     // ═══════════════════════════════════════════════════════
