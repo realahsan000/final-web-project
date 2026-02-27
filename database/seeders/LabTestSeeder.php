@@ -43,19 +43,67 @@ class LabTestSeeder extends Seeder
         $cbc->components()->delete();
 
         $cbcComponents = [
-            ['component_name' => 'Hemoglobin',                      'unit' => 'g/dL',     'normal_range' => '13.5 - 17.5',   'normal_range_min' => 13.5,  'normal_range_max' => 17.5,  'sort_order' => 1],
-            ['component_name' => 'WBC (White Blood Cells)',          'unit' => '×10³/µL',  'normal_range' => '4.5 - 11.0',    'normal_range_min' => 4.5,   'normal_range_max' => 11.0,  'sort_order' => 2],
-            ['component_name' => 'RBC (Red Blood Cells)',            'unit' => '×10⁶/µL',  'normal_range' => '4.7 - 6.1',     'normal_range_min' => 4.7,   'normal_range_max' => 6.1,   'sort_order' => 3],
-            ['component_name' => 'Platelets',                        'unit' => '×10³/µL',  'normal_range' => '150 - 400',     'normal_range_min' => 150,   'normal_range_max' => 400,   'sort_order' => 4],
-            ['component_name' => 'Hematocrit (HCT)',                 'unit' => '%',        'normal_range' => '38.3 - 48.6',   'normal_range_min' => 38.3,  'normal_range_max' => 48.6,  'sort_order' => 5],
-            ['component_name' => 'MCV (Mean Corpuscular Volume)',    'unit' => 'fL',       'normal_range' => '80 - 100',      'normal_range_min' => 80,    'normal_range_max' => 100,   'sort_order' => 6],
+            [
+                'component_name' => 'Hemoglobin', 'unit' => 'g/dL',     
+                'normal_range' => 'M: 13.5-17.5 | F: 12.0-15.5 | C: 11.0-16.0', 
+                'normal_range_min' => 13.5,  'normal_range_max' => 17.5, // Default (Male)
+                'male_min' => 13.5, 'male_max' => 17.5,
+                'female_min' => 12.0, 'female_max' => 15.5,
+                'child_min' => 11.0, 'child_max' => 16.0,
+                'sort_order' => 1
+            ],
+            [
+                'component_name' => 'WBC (White Blood Cells)', 'unit' => '×10³/µL',  
+                'normal_range' => 'A: 4.5-11.0 | C: 5.0-14.5',    
+                'normal_range_min' => 4.5,   'normal_range_max' => 11.0, // Default (Adult)
+                'male_min' => 4.5, 'male_max' => 11.0,
+                'female_min' => 4.5, 'female_max' => 11.0,
+                'child_min' => 5.0, 'child_max' => 14.5,
+                'sort_order' => 2
+            ],
+            [
+                'component_name' => 'RBC (Red Blood Cells)', 'unit' => '×10⁶/µL',  
+                'normal_range' => 'M: 4.7-6.1 | F: 4.2-5.4 | C: 4.0-5.5',     
+                'normal_range_min' => 4.7,   'normal_range_max' => 6.1, // Default (Male)
+                'male_min' => 4.7, 'male_max' => 6.1,
+                'female_min' => 4.2, 'female_max' => 5.4,
+                'child_min' => 4.0, 'child_max' => 5.5,
+                'sort_order' => 3
+            ],
+            [
+                'component_name' => 'Platelets', 'unit' => '×10³/µL',  
+                'normal_range' => '150 - 400',     
+                'normal_range_min' => 150,   'normal_range_max' => 400, // Shared across demographics
+                'male_min' => 150, 'male_max' => 400,
+                'female_min' => 150, 'female_max' => 400,
+                'child_min' => 150, 'child_max' => 400,
+                'sort_order' => 4
+            ],
+            [
+                'component_name' => 'Hematocrit (HCT)', 'unit' => '%',        
+                'normal_range' => 'M: 41-50 | F: 36-48 | C: 35-45',   
+                'normal_range_min' => 41.0,  'normal_range_max' => 50.0, // Default (Male)
+                'male_min' => 41.0, 'male_max' => 50.0,
+                'female_min' => 36.0, 'female_max' => 48.0,
+                'child_min' => 35.0, 'child_max' => 45.0,
+                'sort_order' => 5
+            ],
+            [
+                'component_name' => 'MCV (Mean Corpuscular Volume)', 'unit' => 'fL',       
+                'normal_range' => '80 - 100',      
+                'normal_range_min' => 80,    'normal_range_max' => 100, // Shared across demographics
+                'male_min' => 80, 'male_max' => 100,
+                'female_min' => 80, 'female_max' => 100,
+                'child_min' => 80, 'child_max' => 100,
+                'sort_order' => 6
+            ],
         ];
 
         foreach ($cbcComponents as $comp) {
             TestComponent::create(array_merge($comp, ['test_id' => $cbc->id]));
         }
 
-        $this->command->info('  → CBC: 6 components seeded with min/max ranges');
+        $this->command->info('  → CBC: 6 components seeded with demographic min/max ranges');
 
         // 2. Lipid Profile
         Test::firstOrCreate(

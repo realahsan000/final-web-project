@@ -14,6 +14,12 @@ class TestComponent extends Model
         'normal_range',
         'normal_range_min',
         'normal_range_max',
+        'child_min',
+        'child_max',
+        'male_min',
+        'male_max',
+        'female_min',
+        'female_max',
         'sort_order',
     ];
 
@@ -22,6 +28,12 @@ class TestComponent extends Model
         return [
             'normal_range_min' => 'decimal:2',
             'normal_range_max' => 'decimal:2',
+            'child_min'        => 'decimal:2',
+            'child_max'        => 'decimal:2',
+            'male_min'         => 'decimal:2',
+            'male_max'         => 'decimal:2',
+            'female_min'       => 'decimal:2',
+            'female_max'       => 'decimal:2',
             'sort_order'       => 'integer',
         ];
     }
@@ -32,5 +44,43 @@ class TestComponent extends Model
     public function test(): BelongsTo
     {
         return $this->belongsTo(Test::class);
+    }
+
+    /**
+     * Evaluate the patient's age and gender against the configured component reference bounds.
+     * Returns an array containing the matched min/max values and a string defining the range type used.
+     */
+    public function getRangeForPatient(Patient $patient): array
+    {
+        // Default to the standard minimum/maximum generic range
+        $min = $this->normal_range_min;
+        $max = $this->normal_range_max;
+        $type = 'Default';
+
+        // Apply rules based on age AND configured presence of explicit bounds
+        if ($patient->age < 18) {
+            if ($this->child_min !== null && $this->child_max !== null) {
+                $min = $this->child_min;
+                $max = $this->child_max;
+                $type = 'Child';
+            }
+        } else {
+            // Adults (>= 18)
+            if (strtolower($patient->gender) === 'male' && $this->male_min !== null && $this->male_max !== null) {
+                $min = $this->male_min;
+                $max = $this->male_max;
+                $type = 'Adult Male';
+            } elseif (strtolower($patient->gender) === 'female' && $this->female_min !== null && $this->female_max !== null) {
+                $min = $this->female_min;
+                $max = $this->female_max;
+                $type = 'Adult Female';
+            }
+        }
+
+        return [
+            'min'  => $min,
+            'max'  => $max,
+            'type' => $type,
+        ];
     }
 }
