@@ -1,0 +1,81 @@
+MANUAL TEST CASES FOR BILLING MODULE (R12)
+===========================================
+
+Please follow these steps manually in your browser to verify that the Billing Module works perfectly.
+
+---
+TEST CASE 1: ACCESS & PERMISSIONS
+---
+1. Login with Technician credentials (e.g., Arfat17).
+2. Look at the left sidebar.
+   EXPECTED: "Billing" menu item should NOT be visible.
+3. Try navigating directly to: http://localhost:8000/invoices/create
+   EXPECTED: Access Denied / 403 Forbidden Error.
+4. Logout.
+
+
+---
+TEST CASE 2: INVOICE GENERATION & SUBTOTAL CALCULATION
+---
+1. Login with Admin credentials (username: admin, password: password123).
+2. Click on "Billing" in the sidebar, then click on "Create Invoice".
+3. Select any Patient from the dropdown (e.g., Ahmed Khan).
+4. Under "Add Test / Package", select ONE Test (e.g., "blood count" for Rs. 5000) and click "+ Add".
+5. Change the "Quantity" input of the added test from 1 to 2.
+   EXPECTED: The "Total" column in the table should update to Rs. 10000.00. The "Subtotal" on the right should update to Rs. 10000.00.
+6. Under "Add Test / Package", select ONE Package (e.g., "blood count complete" for Rs. 8000) and click "+ Add".
+   EXPECTED: Subtotal on the right should update to Rs. 18000.00.
+
+
+---
+TEST CASE 3: DISCOUNT APPLICATION & LIMITS
+---
+(Continuing from Test Case 2)
+1. On the right side, change the discount dropdown to "% Percentage".
+2. Enter "10" in the discount input box.
+   EXPECTED: "Discount Amount" should appear as "- Rs. 1800.00" and the "Total" should change to "Rs. 16200.00".
+3. Click "Generate Invoice".
+   EXPECTED: You are redirected to the Invoice Preview page. It should show a Green Success message. The Remaining Balance should be exactly Rs. 16200.00. Status should say "UNPAID".
+
+
+---
+TEST CASE 4: PARTIAL PAYMENT 
+---
+(Continuing from Test Case 3 on the Invoice Preview page)
+1. Look at the "Add Payment" panel on the right. 
+2. The input field will default to the full amount (16200). Change it to "5000".
+3. Set the Method to "Cash" and add "Advance" as a note.
+4. Click "Receive Payment".
+   EXPECTED: 
+   - Success message appears.
+   - Status badge changes from "UNPAID" to the yellow "PARTIAL" badge.
+   - "Amount Paid" in the main invoice area shows Rs. 5000.00.
+   - "Remaining Balance" drops to Rs. 11200.00.
+   - "Payment History" window shows a new record of Rs. 5000.00.
+
+
+---
+TEST CASE 5: FULL PAYMENT COMPLETION
+---
+(Continuing from Test Case 4)
+1. In the "Add Payment" section, the system should automatically suggest the exact remaining balance (11200).
+2. Change the method to "Card".
+3. Click "Receive Payment".
+   EXPECTED:
+   - Status badge changes to the green "PAID" badge.
+   - "Amount Paid" becomes Rs. 16200.00.
+   - "Remaining Balance" becomes Rs. 0.00.
+   - The "Add Payment" form completely disappears because no more money is owed.
+   - "Payment History" lists both the 5000 and 11200 payments.
+
+
+---
+TEST CASE 6: RECEPTIONIST DISCOUNT VALIDATION
+---
+1. Logout of the Admin account.
+2. Login as the Receptionist (e.g., username: Adeel16).
+3. Navigate to Billing -> Create Invoice.
+4. Add any single test. 
+5. Try to apply a Percentage Discount of "20".
+6. Click "Generate Invoice".
+   EXPECTED: The system will block it and show a red error saying Receptionists cannot apply discounts greater than 15%. This proves financial protections are active.
