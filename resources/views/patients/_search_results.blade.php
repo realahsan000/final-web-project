@@ -20,7 +20,7 @@
                         <th>Phone</th>
                         <th>Age</th>
                         <th>Gender</th>
-                        <th>Last Visit</th>
+                        <th>Recent Tests</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -45,8 +45,10 @@
                                 </span>
                             </td>
                             <td>
-                                @if ($patient->last_visit_date)
-                                    {{ \Carbon\Carbon::parse($patient->last_visit_date)->format('d M Y') }}
+                                @if ($patient->recent_test_name)
+                                    <span style="background:var(--gray-800);padding:2px 6px;border-radius:4px;font-size:12px;color:var(--gray-300)">
+                                        {{ $patient->recent_test_name }}
+                                    </span>
                                 @else
                                     <span style="color:var(--gray-500)">—</span>
                                 @endif

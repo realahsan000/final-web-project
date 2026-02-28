@@ -10,6 +10,12 @@
             <p>MR Number: <strong>{{ $patient->mr_number }}</strong></p>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
+            <a href="{{ route('lab-reports.index', ['search' => $patient->mr_number]) }}" class="btn btn-outline" style="border-color:var(--primary);color:var(--primary);background:rgba(var(--primary-rgb, 99,102,241), 0.05)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                Lab Reports
+            </a>
             @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
                 <a href="{{ route('patients.edit', $patient) }}" class="btn btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -16,7 +16,7 @@
         <div class="card-body">
             <form id="searchForm" method="GET" action="{{ route('patient.search.results') }}" autocomplete="off">
                 <div style="display:flex;gap:12px;align-items:flex-end">
-                    <div style="flex:1">
+                    <div style="flex:1; position:relative;">
                         <label class="form-label" style="margin-bottom:6px;display:block;font-weight:600;color:var(--gray-300)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:text-bottom;margin-right:4px">
                                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -30,7 +30,12 @@
                                placeholder="Enter MR Number, Patient Name, or Phone Number…"
                                value="{{ $term ?? '' }}"
                                style="width:100%;height:46px;font-size:15px"
+                               autocomplete="off"
                                autofocus>
+                        
+                        {{-- Autocomplete Dropdown --}}
+                        <ul id="autocompleteResults" class="autocomplete-dropdown" style="display:none; position:absolute; top:100%; left:0; width:100%; background:#fff; border:1px solid var(--gray-200); border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:0; margin:4px 0 0 0; list-style:none; z-index:1000; max-height:300px; overflow-y:auto;">
+                        </ul>
                     </div>
                     <button type="submit" class="btn btn-primary" style="height:46px;padding:0 28px;font-size:15px">
                         Search
@@ -45,13 +50,13 @@
 
             {{-- Search Hints --}}
             <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
-                <span style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px">
+                <span onclick="document.getElementById('searchInput').value='LAB-2026-00012'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
                     MR# — <code style="color:var(--primary-400)">LAB-2026-00012</code>
                 </span>
-                <span style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px">
+                <span onclick="document.getElementById('searchInput').value='Ahmad'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
                     Name — <code style="color:var(--primary-400)">Ahmad</code>
                 </span>
-                <span style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px">
+                <span onclick="document.getElementById('searchInput').value='0301'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
                     Phone — <code style="color:var(--primary-400)">0301</code>
                 </span>
             </div>
@@ -83,12 +88,21 @@
 @endsection
 
 @section('scripts')
+<style>
+    .autocomplete-item { padding: 10px 16px; cursor: pointer; border-bottom: 1px solid var(--gray-100); display: flex; flex-direction: column; }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background-color: var(--gray-50); }
+    .ac-name { font-weight: 600; color: var(--gray-800); font-size: 14px; }
+    .ac-details { display: flex; gap: 12px; font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+    .ac-badge { background: var(--primary-50); color: var(--primary-700); padding: 2px 6px; border-radius: 4px; font-weight: 500; }
+</style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const input     = document.getElementById('searchInput');
-    const results   = document.getElementById('searchResults');
-    const paginDiv  = document.getElementById('searchPagination');
-    let debounce    = null;
+    const input       = document.getElementById('searchInput');
+    const autoResults = document.getElementById('autocompleteResults');
+    const results     = document.getElementById('searchResults');
+    const paginDiv    = document.getElementById('searchPagination');
+    let debounce      = null;
 
     if (!input) return;
 
@@ -97,6 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const q = this.value.trim();
 
         if (q.length < 2) {
+            autoResults.style.display = 'none';
             // Reset to empty state
             results.innerHTML = `
                 <div class="card">
@@ -112,6 +127,37 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         debounce = setTimeout(function () {
+            // Fetch Autocomplete Dropdown
+            fetch(`{{ route('patient.search.autocomplete') }}?q=${encodeURIComponent(q)}`)
+                .then(r => r.json())
+                .then(patients => {
+                    if (patients.length > 0) {
+                        autoResults.innerHTML = '';
+                        patients.forEach(p => {
+                            const li = document.createElement('li');
+                            li.className = 'autocomplete-item';
+                            li.innerHTML = `
+                                <div class="ac-name">${p.name}</div>
+                                <div class="ac-details">
+                                    <span class="ac-badge">${p.mr_number}</span>
+                                    <span>📞 ${p.phone || 'N/A'}</span>
+                                </div>
+                            `;
+                            // On click, autofill the input and submit the main search
+                            li.addEventListener('click', function() {
+                                input.value = p.mr_number;
+                                autoResults.style.display = 'none';
+                                document.getElementById('searchForm').submit();
+                            });
+                            autoResults.appendChild(li);
+                        });
+                        autoResults.style.display = 'block';
+                    } else {
+                        autoResults.style.display = 'none';
+                    }
+                });
+
+            // Fetch Main Table Results (Simultaneously)
             // Show loading state
             results.innerHTML = `
                 <div class="card">
@@ -140,6 +186,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>`;
             });
         }, 350);
+    });
+
+    // Hide autocomplete when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!input.contains(e.target) && !autoResults.contains(e.target)) {
+            autoResults.style.display = 'none';
+        }
     });
 });
 </script>

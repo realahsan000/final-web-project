@@ -113,8 +113,25 @@
 @endsection
 
 @section('scripts')
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // Initialize Select2 on Patient Dropdown
+        $('#patient_id').select2({
+            placeholder: "— Search Patient by Name, MR or Phone —",
+            allowClear: true,
+            width: '100%'
+        });
+
+        // Trigger native change event when Select2 changes
+        $('#patient_id').on('change', function() {
+            this.dispatchEvent(new Event('change'));
+        });
+
         const patientSelect = document.getElementById('patient_id');
         const visitSelect   = document.getElementById('visit_id');
         const visitLoading  = document.getElementById('visitLoading');

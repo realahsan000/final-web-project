@@ -35,9 +35,7 @@ Route::middleware('auth')->group(function () {
         ->name('password.update');
 
     // Dashboard — accessible by all authenticated users
-    Route::get('/', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
     // ─── Routes accessible by Admin (full access) ──────────
     // Admin user management
@@ -67,9 +65,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/patients/{patient}', [PatientController::class, 'update'])->name('patients.update');
         Route::post('/patients/{patient}/visits', [PatientController::class, 'storeVisit'])->name('patients.visits.store');
 
-        Route::get('/billing', function () {
-            return view('billing');
-        })->name('billing');
+        Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing');
+        Route::put('/billing/{report}', [\App\Http\Controllers\BillingController::class, 'update'])->name('billing.update');
 
         // Receptionist: read-only report access
         Route::get('/reports-view', [ReportController::class, 'index'])->name('reports.readonly');
@@ -116,6 +113,7 @@ Route::middleware('auth')->group(function () {
 
         // AJAX: get visits for a patient (used by R9 create form)
         Route::get('/api/patients/{patient}/visits', [LabReportController::class, 'visitsByPatient'])->name('api.patient.visits');
+        Route::get('/api/tests/{test}/components', [LabReportController::class, 'testComponents'])->name('api.tests.components');
     });
 
     // ─── PDF Routes (Admin + Receptionist) ───
@@ -179,6 +177,7 @@ Route::middleware('auth')->group(function () {
 
     // ─── Patient Smart Search (all authenticated roles) ─────
     Route::get('/patient-search', [PatientSearchController::class, 'index'])->name('patient.search');
+    Route::get('/patient-search/autocomplete', [PatientSearchController::class, 'autocomplete'])->name('patient.search.autocomplete');
     Route::get('/patient-search/results', [PatientSearchController::class, 'search'])->name('patient.search.results');
 
     // ─── Shared Routes (all authenticated users) ───────────

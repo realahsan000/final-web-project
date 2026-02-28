@@ -4,48 +4,71 @@
 @section('breadcrumb', 'Home / Dashboard')
 
 @section('content')
+    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <div>
+            <h2>Dashboard</h2>
+            <p>Overview of lab operations for <strong>{{ $filter === 'today' ? 'Today' : ucwords(str_replace('_', ' ', $filter)) }}</strong></p>
+        </div>
+        <form id="filterForm" method="GET" action="{{ route('dashboard') }}">
+            <select name="filter" class="form-control" onchange="document.getElementById('filterForm').submit();" style="min-width: 180px; height: 42px; padding: 0 12px;">
+                <option value="today" {{ $filter == 'today' ? 'selected' : '' }}>Today</option>
+                <option value="yesterday" {{ $filter == 'yesterday' ? 'selected' : '' }}>Yesterday</option>
+                <option value="this_week" {{ $filter == 'this_week' ? 'selected' : '' }}>This Week</option>
+                <option value="last_week" {{ $filter == 'last_week' ? 'selected' : '' }}>Last Week</option>
+                <option value="this_month" {{ $filter == 'this_month' ? 'selected' : '' }}>This Month</option>
+                <option value="last_month" {{ $filter == 'last_month' ? 'selected' : '' }}>Last Month</option>
+                <option value="this_year" {{ $filter == 'this_year' ? 'selected' : '' }}>Annual (This Year)</option>
+            </select>
+        </form>
+    </div>
+
     {{-- Stat Cards --}}
-    <div class="stats-grid">
-        <div class="stat-card">
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <a href="{{ route('patients.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon blue">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">1,248</span>
+                <span class="stat-value">{{ number_format($totalPatients) }}</span>
                 <span class="stat-label">Total Patients</span>
-                <span class="stat-trend up">↑ 12% this month</span>
             </div>
-        </div>
-        <div class="stat-card">
+        </a>
+        <a href="{{ route('lab-reports.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon green">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/><path d="M6 21l3-6"/><path d="M18 21l-3-6"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">384</span>
-                <span class="stat-label">Tests Today</span>
-                <span class="stat-trend up">↑ 8% vs yesterday</span>
+                <span class="stat-value">{{ number_format($testsInPeriod) }}</span>
+                <span class="stat-label">Tests {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
             </div>
-        </div>
-        <div class="stat-card">
+        </a>
+        <a href="{{ route('lab-reports.index', ['status' => 'Pending']) }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon orange">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">56</span>
+                <span class="stat-value">{{ number_format($pendingReports) }}</span>
                 <span class="stat-label">Pending Reports</span>
-                <span class="stat-trend down">↓ 3% from last week</span>
             </div>
-        </div>
-        <div class="stat-card">
+        </a>
+        <a href="{{ route('billing') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon red">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">₨ 82,450</span>
-                <span class="stat-label">Revenue Today</span>
-                <span class="stat-trend up">↑ 15% vs yesterday</span>
+                <span class="stat-value">₨ {{ number_format($revenueInPeriod) }}</span>
+                <span class="stat-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
             </div>
-        </div>
+        </a>
+        <a href="{{ route('billing') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
+            <div class="stat-icon" style="color:#eab308; background:rgba(234, 179, 8, 0.1);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="stat-body">
+                <span class="stat-value" style="color:#eab308">₨ {{ number_format($dueAmount) }}</span>
+                <span class="stat-label">Due Amount</span>
+            </div>
+        </a>
     </div>
 
     {{-- Recent Tests & Upcoming Appointments --}}
@@ -53,7 +76,7 @@
         <div class="card">
             <div class="card-header">
                 <h3>Recent Tests</h3>
-                <a href="{{ url('/tests') }}" class="btn btn-outline">View All</a>
+                <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">View All</a>
             </div>
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">
@@ -66,11 +89,26 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Ahmed Khan</td><td>CBC</td><td><span class="status completed">Completed</span></td></tr>
-                            <tr><td>Sara Ali</td><td>Blood Sugar</td><td><span class="status processing">Processing</span></td></tr>
-                            <tr><td>Usman Raza</td><td>Lipid Profile</td><td><span class="status pending">Pending</span></td></tr>
-                            <tr><td>Fatima Noor</td><td>Thyroid Panel</td><td><span class="status completed">Completed</span></td></tr>
-                            <tr><td>Bilal Hussain</td><td>Urine R/E</td><td><span class="status processing">Processing</span></td></tr>
+                            @forelse($recentReports as $report)
+                                <tr>
+                                    <td>{{ $report->patient->name ?? 'Unknown' }}</td>
+                                    <td>
+                                        @php
+                                            $uniqueTests = $report->uniqueTestIds();
+                                            $testNames = \App\Models\Test::whereIn('id', $uniqueTests)->pluck('short_name')->take(2)->implode(', ');
+                                            if (count($uniqueTests) > 2) $testNames .= '...';
+                                        @endphp
+                                        <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none; color:var(--primary)">{{ $testNames ?: 'Tests' }}</a>
+                                    </td>
+                                    <td>
+                                        <span class="status {{ $report->isCompleted() ? 'completed' : 'pending' }}">
+                                            {{ $report->status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="3" style="text-align:center; color:var(--gray-400)">No recent tests found.</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

@@ -106,7 +106,7 @@ class LabTestSeeder extends Seeder
         $this->command->info('  → CBC: 6 components seeded with demographic min/max ranges');
 
         // 2. Lipid Profile
-        Test::firstOrCreate(
+        $lipidProfile = Test::firstOrCreate(
             ['name' => 'Lipid Profile'],
             [
                 'category_id' => $biochemistry->id,
@@ -117,8 +117,52 @@ class LabTestSeeder extends Seeder
             ]
         );
 
+        $lipidProfile->components()->delete();
+        $lipidComponents = [
+            [
+                'component_name' => 'Total Cholesterol', 'unit' => 'mg/dL',
+                'normal_range' => '< 200',
+                'normal_range_min' => 0, 'normal_range_max' => 199.9,
+                'male_min' => 0, 'male_max' => 199.9,
+                'female_min' => 0, 'female_max' => 199.9,
+                'child_min' => 0, 'child_max' => 169.9,
+                'sort_order' => 1
+            ],
+            [
+                'component_name' => 'HDL Cholesterol', 'unit' => 'mg/dL',
+                'normal_range' => '> 40 (M) | > 50 (F)',
+                'normal_range_min' => 40, 'normal_range_max' => 999, // default male
+                'male_min' => 40, 'male_max' => 999,
+                'female_min' => 50, 'female_max' => 999,
+                'child_min' => 45, 'child_max' => 999,
+                'sort_order' => 2
+            ],
+            [
+                'component_name' => 'LDL Cholesterol', 'unit' => 'mg/dL',
+                'normal_range' => '< 100',
+                'normal_range_min' => 0, 'normal_range_max' => 99.9,
+                'male_min' => 0, 'male_max' => 99.9,
+                'female_min' => 0, 'female_max' => 99.9,
+                'child_min' => 0, 'child_max' => 109.9,
+                'sort_order' => 3
+            ],
+            [
+                'component_name' => 'Triglycerides', 'unit' => 'mg/dL',
+                'normal_range' => '< 150',
+                'normal_range_min' => 0, 'normal_range_max' => 149.9,
+                'male_min' => 0, 'male_max' => 149.9,
+                'female_min' => 0, 'female_max' => 149.9,
+                'child_min' => 0, 'child_max' => 99.9,
+                'sort_order' => 4
+            ]
+        ];
+
+        foreach ($lipidComponents as $comp) {
+            TestComponent::create(array_merge($comp, ['test_id' => $lipidProfile->id]));
+        }
+
         // 3. Fasting Blood Sugar
-        Test::firstOrCreate(
+        $fbs = Test::firstOrCreate(
             ['name' => 'Fasting Blood Sugar'],
             [
                 'category_id' => $biochemistry->id,
@@ -129,6 +173,18 @@ class LabTestSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✅ 3 medical tests seeded (CBC with 6 components + min/max, Lipid Profile, FBS).');
+        $fbs->components()->delete();
+        TestComponent::create([
+            'test_id' => $fbs->id,
+            'component_name' => 'Glucose Fasting', 'unit' => 'mg/dL',
+            'normal_range' => '70 - 100',
+            'normal_range_min' => 70, 'normal_range_max' => 100,
+            'male_min' => 70, 'male_max' => 100,
+            'female_min' => 70, 'female_max' => 100,
+            'child_min' => 60, 'child_max' => 100,
+            'sort_order' => 1
+        ]);
+
+        $this->command->info('✅ 3 medical tests seeded (CBC, Lipid Profile, FBS with matching min/max component ranges).');
     }
 }

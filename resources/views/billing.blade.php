@@ -4,13 +4,36 @@
 @section('breadcrumb', 'Home / Billing')
 
 @section('content')
-    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
+    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
         <div>
-            <h2>Billing</h2>
-            <p>Manage invoices and payment records</p>
+            <h2>Billing & Ledger</h2>
+            <p>Manage invoices and patient reports for <strong>{{ $filter == 'this_month' ? 'This Month' : ucwords(str_replace('_', ' ', $filter)) }}</strong></p>
         </div>
-        <button class="btn btn-primary">+ Create Invoice</button>
+        <form id="filterForm" method="GET" action="{{ route('billing') }}">
+            <select name="filter" class="form-control" onchange="document.getElementById('filterForm').submit();" style="min-width: 180px; height: 42px; padding: 0 12px;">
+                <option value="today" {{ $filter == 'today' ? 'selected' : '' }}>Today</option>
+                <option value="yesterday" {{ $filter == 'yesterday' ? 'selected' : '' }}>Yesterday</option>
+                <option value="this_week" {{ $filter == 'this_week' ? 'selected' : '' }}>This Week</option>
+                <option value="last_week" {{ $filter == 'last_week' ? 'selected' : '' }}>Last Week</option>
+                <option value="this_month" {{ $filter == 'this_month' ? 'selected' : '' }}>This Month</option>
+                <option value="last_month" {{ $filter == 'last_month' ? 'selected' : '' }}>Last Month</option>
+                <option value="this_year" {{ $filter == 'this_year' ? 'selected' : '' }}>Annual (This Year)</option>
+            </select>
+        </form>
     </div>
+
+    @if(session('success'))
+        <div class="alert alert-success" style="margin-bottom:16px;">{{ session('success') }}</div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger" style="margin-bottom:16px;">
+            <ul>
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <div class="stats-grid">
         <div class="stat-card">
@@ -18,8 +41,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">₨ 3,24,500</span>
-                <span class="stat-label">Total Revenue (This Month)</span>
+                <span class="stat-value">₨ {{ number_format($totalRevenue) }}</span>
+                <span class="stat-label">Collected Revenue</span>
             </div>
         </div>
         <div class="stat-card">
@@ -27,8 +50,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">₨ 45,200</span>
-                <span class="stat-label">Pending Payments</span>
+                <span class="stat-value" style="color:#eab308">₨ {{ number_format($dueAmount) }}</span>
+                <span class="stat-label">Total Outbound Due</span>
             </div>
         </div>
         <div class="stat-card">
@@ -36,41 +59,123 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value">128</span>
-                <span class="stat-label">Invoices This Month</span>
+                <span class="stat-value">{{ number_format($totalInvoicesCount) }}</span>
+                <span class="stat-label">Invoices Created</span>
             </div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-header">
-            <h3>Recent Invoices</h3>
-            <div style="display:flex;gap:8px">
-                <button class="btn btn-outline">Export</button>
-                <button class="btn btn-outline">Filter</button>
+    <div class="grid-3" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; margin-top: 24px;">
+        
+        <!-- Table 1: Tests Pending -->
+        <div class="card">
+            <div class="card-header" style="background:#fff3cd; color:#856404;">
+                <h3 style="margin:0">⏳ Tests Pending</h3>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report #</th>
+                                <th>Patient</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($testsPending as $report)
+                                <tr>
+                                    <td><a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a></td>
+                                    <td>{{ $report->patient->name }}</td>
+                                    <td><span class="status pending" style="background:#fef3c7;color:#d97706;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:600">Awaiting Results</span></td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="3" style="text-align:center;color:var(--gray-400)">No pending tests.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-        <div class="card-body" style="padding:0">
-            <div class="table-wrapper">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Invoice #</th>
-                            <th>Patient</th>
-                            <th>Amount</th>
-                            <th>Date</th>
-                            <th>Payment</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>INV-3001</td><td>Ahmed Khan</td><td>₨ 2,500</td><td>21 Feb 2026</td><td>Cash</td><td><span class="status completed">Paid</span></td></tr>
-                        <tr><td>INV-3002</td><td>Sara Ali</td><td>₨ 1,800</td><td>21 Feb 2026</td><td>Card</td><td><span class="status completed">Paid</span></td></tr>
-                        <tr><td>INV-3003</td><td>Usman Raza</td><td>₨ 3,200</td><td>21 Feb 2026</td><td>—</td><td><span class="status pending">Unpaid</span></td></tr>
-                        <tr><td>INV-3004</td><td>Fatima Noor</td><td>₨ 950</td><td>20 Feb 2026</td><td>Cash</td><td><span class="status completed">Paid</span></td></tr>
-                        <tr><td>INV-3005</td><td>Bilal Hussain</td><td>₨ 4,100</td><td>20 Feb 2026</td><td>—</td><td><span class="status pending">Unpaid</span></td></tr>
-                    </tbody>
-                </table>
+
+        <!-- Table 2: Payment Due (Interactive) -->
+        <div class="card">
+            <div class="card-header" style="background:#f8d7da; color:#721c24;">
+                <h3 style="margin:0">💰 Payment Due</h3>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report #</th>
+                                <th>Due / Total</th>
+                                <th style="width: 35%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($paymentDue as $report)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a><br>
+                                        <small style="color:var(--gray-500)">{{ $report->patient->name }}</small>
+                                    </td>
+                                    <td>
+                                        <div style="font-size:12px; color:var(--gray-500)">Total: ₨ {{ $report->total_amount }}</div>
+                                        <div style="font-weight:600; color:#eab308">Due: ₨ {{ $report->total_amount - $report->paid_amount }}</div>
+                                    </td>
+                                    <td>
+                                        <form method="POST" action="{{ route('billing.update', $report) }}" style="display:flex;gap:4px;flex-direction:column">
+                                            @csrf
+                                            @method('PUT')
+                                            <div style="display:flex; gap:4px;">
+                                                <input type="number" name="total_amount" value="{{ floatval($report->total_amount) }}" placeholder="Total" required style="width:100%;font-size:12px;padding:4px;">
+                                                <input type="number" name="paid_amount" value="{{ floatval($report->paid_amount) }}" placeholder="Paid" required style="width:100%;font-size:12px;padding:4px;">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary" style="padding:4px 8px;font-size:11px;">Update Bill</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="3" style="text-align:center;color:var(--gray-400)">No pending payments matching filter.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table 3: Recent Paid Invoices -->
+        <div class="card">
+            <div class="card-header" style="background:#d4edda; color:#155724;">
+                <h3 style="margin:0">✅ Recent Invoices (Paid)</h3>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient / Report</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($recentPaid as $report)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a><br>
+                                        <small style="color:var(--gray-500)">{{ $report->patient->name }}</small>
+                                    </td>
+                                    <td style="font-weight:600; color:#155724">₨ {{ number_format($report->paid_amount) }}</td>
+                                    <td><span class="status completed" style="background:#dcfce7;color:#15803d;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:600">Paid</span></td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="3" style="text-align:center;color:var(--gray-400)">No paid invoices found matching filter.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

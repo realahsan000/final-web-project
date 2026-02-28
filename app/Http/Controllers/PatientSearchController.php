@@ -35,13 +35,15 @@ class PatientSearchController extends Controller
         $query = Patient::query()
             ->select('patients.*')
             ->addSelect([
-                'last_visit_date' => DB::table('patient_visits')
-                    ->selectRaw('MAX(visit_date)')
-                    ->whereColumn('patient_visits.patient_id', 'patients.id')
+                'recent_test_name' => DB::table('report_results')
+                    ->join('lab_reports', 'report_results.lab_report_id', '=', 'lab_reports.id')
+                    ->join('tests', 'report_results.test_id', '=', 'tests.id')
+                    ->select('tests.short_name')
+                    ->whereColumn('lab_reports.patient_id', 'patients.id')
+                    ->orderByDesc('lab_reports.created_at')
                     ->limit(1),
             ])
             ->smartSearch($term)
-            ->orderByDesc('last_visit_date')
             ->orderByDesc('patients.created_at');
 
         $patients = $query->paginate(10)->withQueryString();
@@ -57,5 +59,26 @@ class PatientSearchController extends Controller
         }
 
         return view('patients.search', compact('patients', 'term'));
+    }
+
+    /**
+     * Autocomplete endpoint for the search input dropdown.
+     * Returns a lightweight JSON array of matched patients.
+     */
+    public function autocomplete(Request $request): JsonResponse
+    {
+        $term = trim($request->input('q', ''));
+
+        if (strlen($term) < 2) {
+            return response()->json([]);
+        }
+
+        $patients = Patient::query()
+            ->smartSearch($term)
+            ->select('id', 'mr_number', 'name', 'phone')
+            ->limit(8)
+            ->get();
+
+        return response()->json($patients);
     }
 }

@@ -96,18 +96,16 @@ class LabReportController extends Controller
             $patient = Patient::find($request->patient_id);
 
             // Create result rows — use pre-defined components if available
-            foreach ($request->test_ids as $testId) {
+            foreach ($request->input('tests') as $testId) {
                 $test = Test::with('components')->find($testId);
-                if (! $test) {
-                    continue;
-                }
+                if (! $test) continue;
 
                 if ($test->components->isNotEmpty()) {
                     foreach ($test->components as $component) {
                         $range = $component->getRangeForPatient($patient);
                         $rangeStr = $range['type'] !== 'Default' 
-                                      ? "{$range['min']} - {$range['max']}" 
-                                      : $component->normal_range;
+                            ? "{$range['min']} - {$range['max']}" 
+                            : $component->normal_range;
 
                         ReportResult::create([
                             'lab_report_id'       => $labReport->id,
@@ -120,6 +118,7 @@ class LabReportController extends Controller
                         ]);
                     }
                 } else {
+                    // Fallback for tests with no components configured
                     ReportResult::create([
                         'lab_report_id'       => $labReport->id,
                         'test_id'             => $testId,
@@ -173,13 +172,7 @@ class LabReportController extends Controller
             'results.test.category',
         ]);
 
-        // Get all tests for adding new components
-        $availableTests = Test::where('is_active', true)
-            ->with('category')
-            ->orderBy('name')
-            ->get();
-
-        return view('lab-reports.enter-results', compact('labReport', 'availableTests'));
+        return view('lab-reports.enter-results', compact('labReport'));
     }
 
     /**
@@ -286,5 +279,19 @@ class LabReportController extends Controller
             ]);
 
         return response()->json(['visits' => $visits]);
+    }
+
+    /**
+     * API: Get all test components for a given test.
+     * Used by the dynamic Result Entry frontend to construct rows.
+     */
+    public function testComponents(Test $test): JsonResponse
+    {
+        // Add the test's components, ordered
+        $test->load(['components' => function ($query) {
+            $query->orderBy('sort_order');
+        }]);
+
+        return response()->json($test);
     }
 }

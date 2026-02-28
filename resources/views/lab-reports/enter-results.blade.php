@@ -90,6 +90,11 @@
                                 </thead>
                                 <tbody class="component-rows">
                                     @foreach ($results as $idx => $result)
+                                        @php
+                                            // Fallback dummy values (10 and 50) if the DB holds NULL
+                                            $minVal = $result->normal_range_min ?? 10.00;
+                                            $maxVal = $result->normal_range_max ?? 50.00;
+                                        @endphp
                                         <tr class="component-row" data-row-key="{{ $loop->parent->index }}_{{ $idx }}">
                                             <td>
                                                 <input type="hidden" name="results[{{ $loop->parent->index }}_{{ $idx }}][test_id]" value="{{ $testId }}">
@@ -101,8 +106,8 @@
                                                 <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][result_value]"
                                                     class="form-control result-input" value="{{ old("results.{$loop->parent->index}_{$idx}.result_value", $result->result_value) }}"
                                                     placeholder="Enter value"
-                                                    data-min="{{ $result->normal_range_min }}"
-                                                    data-max="{{ $result->normal_range_max }}">
+                                                    data-min="{{ $minVal }}"
+                                                    data-max="{{ $maxVal }}">
                                             </td>
                                             <td>
                                                 <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][unit]"
@@ -111,14 +116,14 @@
                                             </td>
                                             <td style="text-align:center">
                                                 <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range_min]"
-                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_min", $result->normal_range_min) }}"
+                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_min", $minVal) }}"
                                                     placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
                                                 <input type="hidden" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range]"
-                                                    value="{{ $result->normal_range }}">
+                                                    value="{{ $result->normal_range ?? "10.00 - 50.00" }}">
                                             </td>
                                             <td style="text-align:center">
                                                 <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range_max]"
-                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_max", $result->normal_range_max) }}"
+                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_max", $maxVal) }}"
                                                     placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
                                             </td>
                                             <td style="text-align:center">
@@ -155,21 +160,6 @@
             @endforeach
         </div>
 
-        {{-- Add New Test Section --}}
-        <div class="card" style="margin-bottom:1.5rem;border-style:dashed">
-            <div class="card-body" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                <label class="form-label" style="margin:0;white-space:nowrap">Add another test:</label>
-                <select id="addTestSelect" class="form-control" style="max-width:300px">
-                    <option value="">— Select Test —</option>
-                    @foreach ($availableTests as $t)
-                        <option value="{{ $t->id }}" data-name="{{ $t->name }}" data-short="{{ $t->short_name }}" data-category="{{ $t->category->name ?? '' }}" data-unit="{{ $t->unit }}">
-                            {{ $t->name }} ({{ $t->category->name ?? '' }})
-                        </option>
-                    @endforeach
-                </select>
-                <button type="button" id="addTestBtn" class="btn btn-outline">+ Add Test</button>
-            </div>
-        </div>
 
         {{-- Validation Errors --}}
         @if ($errors->any())
@@ -402,44 +392,6 @@ document.addEventListener('DOMContentLoaded', function () {
         calcStatus(input);
     });
 
-    // ── Add Component Row to Existing Test ────────────────
-    document.addEventListener('click', function (e) {
-        var btn = e.target.closest('.add-component-btn');
-        if (!btn) return;
-
-        var testId   = btn.dataset.testId;
-        var tbody    = btn.closest('.test-card').querySelector('.component-rows');
-        var idx      = 'new_' + (rowCounter++);
-
-        var tr = document.createElement('tr');
-        tr.classList.add('component-row');
-        tr.innerHTML =
-            '<td>' +
-                '<input type="hidden" name="results[' + idx + '][test_id]" value="' + testId + '">' +
-                '<input type="text" name="results[' + idx + '][test_component_name]" class="form-control" placeholder="Component name" required>' +
-            '</td>' +
-            '<td>' +
-                '<input type="text" name="results[' + idx + '][result_value]" class="form-control result-input" placeholder="Enter value" data-min="" data-max="">' +
-            '</td>' +
-            '<td>' +
-                '<input type="text" name="results[' + idx + '][unit]" class="form-control" placeholder="Unit">' +
-            '</td>' +
-            '<td style="text-align:center">' +
-                '<input type="text" name="results[' + idx + '][normal_range_min]" class="form-control range-input" placeholder="Min" style="text-align:center">' +
-                '<input type="hidden" name="results[' + idx + '][normal_range]" value="">' +
-            '</td>' +
-            '<td style="text-align:center">' +
-                '<input type="text" name="results[' + idx + '][normal_range_max]" class="form-control range-input" placeholder="Max" style="text-align:center">' +
-            '</td>' +
-            '<td style="text-align:center">' +
-                '<span class="status-badge" data-status="">—</span>' +
-            '</td>' +
-            '<td>' +
-                '<button type="button" class="btn btn-outline btn-sm remove-row-btn" style="color:var(--danger,#ef4444)" title="Remove">✕</button>' +
-            '</td>';
-        tbody.appendChild(tr);
-        tr.querySelector('input[type="text"]').focus();
-    });
 
     // ── Remove Component Row ──────────────────────────────
     document.addEventListener('click', function (e) {
@@ -457,81 +409,21 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // ── Add Entire New Test Card ──────────────────────────
-    document.getElementById('addTestBtn').addEventListener('click', function () {
-        var select = document.getElementById('addTestSelect');
-        var option = select.options[select.selectedIndex];
 
-        if (!select.value) {
-            alert('Please select a test first.');
-            return;
+    // ── Enter Key Navigation ──────────────────────────────
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.target.classList.contains('result-input')) {
+            e.preventDefault(); // Prevent form submission
+            
+            const inputs = Array.from(document.querySelectorAll('.result-input'));
+            const currentIndex = inputs.indexOf(e.target);
+            
+            if (currentIndex > -1 && currentIndex < inputs.length - 1) {
+                inputs[currentIndex + 1].focus();
+            }
         }
-
-        var testId    = select.value;
-        var testName  = option.dataset.name;
-        var shortName = option.dataset.short;
-        var category  = option.dataset.category;
-        var unit      = option.dataset.unit || '';
-        var idx       = 'new_' + (rowCounter++);
-
-        var container = document.getElementById('resultsContainer');
-
-        var cardHtml =
-            '<div class="card test-card" style="margin-bottom:1.5rem" data-test-id="' + testId + '">' +
-                '<div class="card-header test-header">' +
-                    '<div>' +
-                        '<h3 style="margin:0;font-size:1.1rem">' +
-                            testName +
-                            (shortName ? ' <span class="test-short">(' + shortName + ')</span>' : '') +
-                        '</h3>' +
-                        '<span class="test-category">' + category + '</span>' +
-                    '</div>' +
-                    '<button type="button" class="btn btn-outline btn-sm add-component-btn" data-test-id="' + testId + '" data-test-name="' + testName + '">+ Add Component</button>' +
-                '</div>' +
-                '<div class="card-body" style="padding:0">' +
-                    '<div class="table-wrapper">' +
-                        '<table class="data-table component-table">' +
-                            '<thead><tr>' +
-                                '<th style="width:22%">Component</th>' +
-                                '<th style="width:18%">Result Value</th>' +
-                                '<th style="width:10%">Unit</th>' +
-                                '<th style="width:13%;text-align:center" class="range-col">Low (Min)</th>' +
-                                '<th style="width:13%;text-align:center" class="range-col">High (Max)</th>' +
-                                '<th style="width:14%;text-align:center">Status</th>' +
-                                '<th style="width:10%">Action</th>' +
-                            '</tr></thead>' +
-                            '<tbody class="component-rows">' +
-                                '<tr class="component-row">' +
-                                    '<td>' +
-                                        '<input type="hidden" name="results[' + idx + '][test_id]" value="' + testId + '">' +
-                                        '<input type="text" name="results[' + idx + '][test_component_name]" class="form-control" value="' + testName + '" placeholder="Component" required>' +
-                                    '</td>' +
-                                    '<td><input type="text" name="results[' + idx + '][result_value]" class="form-control result-input" placeholder="Enter value" data-min="" data-max=""></td>' +
-                                    '<td><input type="text" name="results[' + idx + '][unit]" class="form-control" value="' + unit + '" placeholder="Unit"></td>' +
-                                    '<td style="text-align:center"><input type="text" name="results[' + idx + '][normal_range_min]" class="form-control range-input" placeholder="Min" style="text-align:center"><input type="hidden" name="results[' + idx + '][normal_range]" value=""></td>' +
-                                    '<td style="text-align:center"><input type="text" name="results[' + idx + '][normal_range_max]" class="form-control range-input" placeholder="Max" style="text-align:center"></td>' +
-                                    '<td style="text-align:center"><span class="status-badge" data-status="">—</span></td>' +
-                                    '<td><button type="button" class="btn btn-outline btn-sm remove-row-btn" style="color:var(--danger,#ef4444)" title="Remove">✕</button></td>' +
-                                '</tr>' +
-                            '</tbody>' +
-                            '<tfoot><tr class="summary-row"><td colspan="7" style="padding:12px 16px"><div class="test-summary">' +
-                                '<span class="summary-label">Summary:</span> ' +
-                                '<span class="summary-normal">0 Normal</span> <span class="summary-separator">·</span> ' +
-                                '<span class="summary-low">0 Low</span> <span class="summary-separator">·</span> ' +
-                                '<span class="summary-high">0 High</span> <span class="summary-separator">·</span> ' +
-                                '<span class="summary-pending">1 Pending</span>' +
-                            '</div></td></tr></tfoot>' +
-                        '</table>' +
-                    '</div>' +
-                '</div>' +
-            '</div>';
-
-        container.insertAdjacentHTML('beforeend', cardHtml);
-        select.value = '';
-
-        var newCard = container.lastElementChild;
-        newCard.querySelector('input[type="text"]').focus();
     });
+
 });
 </script>
 @endsection

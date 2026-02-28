@@ -17,6 +17,15 @@ return new class extends Migration
             $table->string('component_name');
             $table->string('unit', 50)->nullable();
             $table->string('normal_range', 100)->nullable();
+            
+            // Demographic Reference Bounds
+            $table->decimal('child_min', 8, 2)->nullable();
+            $table->decimal('child_max', 8, 2)->nullable();
+            $table->decimal('male_min', 8, 2)->nullable();
+            $table->decimal('male_max', 8, 2)->nullable();
+            $table->decimal('female_min', 8, 2)->nullable();
+            $table->decimal('female_max', 8, 2)->nullable();
+
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamps();
 

@@ -212,24 +212,44 @@ class PatientSearchTest extends TestCase
 
     // ─── Last Visit Date ──────────────────────────────────────
 
-    public function test_last_visit_date_is_displayed(): void
+    public function test_recent_test_name_is_displayed(): void
     {
         $this->createRoles();
         $admin = $this->makeUser('Admin');
         $patient = $this->createPatient(['name' => 'Visit Patient'], $admin);
-
-        PatientVisit::create([
+        
+        $visit = PatientVisit::create([
             'patient_id' => $patient->id,
-            'visit_date' => '2026-02-20',
+            'visit_date' => now()->toDateString(),
             'notes'      => 'Test visit',
             'created_by' => $admin->id,
+        ]);
+        
+        $testCat = \App\Models\TestCategory::create(['name' => 'Hematology']);
+        $test = \App\Models\Test::create(['name' => 'Complete Blood Count', 'short_name' => 'Complete Blood Count', 'category_id' => $testCat->id, 'price' => 500, 'cost' => 100, 'is_active' => true]);
+        
+        $labReport = \App\Models\LabReport::create([
+            'patient_id'         => $patient->id,
+            'visit_id'           => $visit->id,
+            'test_id'            => $test->id,
+            'report_number'      => (new \App\Services\ReportNumberGenerator())->generate(),
+            'report_date'        => now()->toDateString(),
+            'time_of_collection' => now()->toTimeString(),
+            'status'             => 'Completed',
+            'created_by'         => $admin->id,
+        ]);
+
+        \App\Models\ReportResult::create([
+            'lab_report_id'       => $labReport->id,
+            'test_id'             => $test->id,
+            'test_component_name' => 'Complete Blood Count',
         ]);
 
         $response = $this->actingAs($admin)
             ->get(route('patient.search.results', ['q' => 'Visit Patient']));
 
         $response->assertStatus(200);
-        $response->assertSee('20 Feb 2026');
+        $response->assertSee('Complete Blood Count');
     }
 
     // ─── AJAX Response ────────────────────────────────────────
