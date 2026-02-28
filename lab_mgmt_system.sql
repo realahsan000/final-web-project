@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 27, 2026 at 11:26 PM
+-- Generation Time: Feb 28, 2026 at 05:44 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -109,6 +109,9 @@ CREATE TABLE `lab_reports` (
   `report_number` varchar(20) NOT NULL,
   `report_date` date NOT NULL,
   `status` enum('Pending','Completed') NOT NULL DEFAULT 'Pending',
+  `total_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `paid_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `payment_status` varchar(20) NOT NULL DEFAULT 'Unpaid',
   `created_by` bigint(20) UNSIGNED NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -121,13 +124,14 @@ CREATE TABLE `lab_reports` (
 -- Dumping data for table `lab_reports`
 --
 
-INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
-(1, 7, 4, 'REP-2026-00001', '2026-02-26', 'Pending', 1, '2026-02-26 13:50:07', '2026-02-26 13:50:07', NULL, NULL, NULL),
-(2, 8, 5, 'REP-2026-00002', '2026-02-27', 'Pending', 1, '2026-02-27 10:29:57', '2026-02-27 10:29:57', NULL, NULL, NULL),
-(3, 9, 6, 'REP-2026-00003', '2026-02-27', 'Pending', 1, '2026-02-27 10:52:22', '2026-02-27 10:52:22', NULL, NULL, NULL),
-(4, 10, 7, 'REP-2026-00004', '2026-02-27', 'Completed', 1, '2026-02-27 11:11:03', '2026-02-27 13:02:29', 1, '2026-02-27 13:02:29', 'lab-reports/2026/02/Report_REP-2026-00004_20260227_180227.pdf'),
-(5, 11, 8, 'REP-2026-00005', '2026-02-27', 'Pending', 1, '2026-02-27 11:51:16', '2026-02-27 11:51:16', NULL, NULL, NULL),
-(6, 12, 9, 'REP-2026-00006', '2026-02-27', 'Pending', 1, '2026-02-27 11:51:24', '2026-02-27 11:51:24', NULL, NULL, NULL);
+INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `total_amount`, `paid_amount`, `payment_status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
+(1, 7, 4, 'REP-2026-00001', '2026-02-26', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-26 13:50:07', '2026-02-26 13:50:07', NULL, NULL, NULL),
+(2, 8, 5, 'REP-2026-00002', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 10:29:57', '2026-02-27 10:29:57', NULL, NULL, NULL),
+(3, 9, 6, 'REP-2026-00003', '2026-02-27', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 10:52:22', '2026-02-28 07:25:49', NULL, NULL, NULL),
+(4, 10, 7, 'REP-2026-00004', '2026-02-27', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:11:03', '2026-02-28 07:33:33', 1, '2026-02-28 07:33:33', 'lab-reports/2026/02/Report_REP-2026-00004_20260228_123246.pdf'),
+(5, 11, 8, 'REP-2026-00005', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:51:16', '2026-02-27 11:51:16', NULL, NULL, NULL),
+(6, 12, 9, 'REP-2026-00006', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:51:24', '2026-02-27 11:51:24', NULL, NULL, NULL),
+(7, 13, 10, 'REP-2026-00007', '2026-02-28', 'Pending', 1000.00, 1000.00, 'Paid', 1, '2026-02-28 04:02:24', '2026-02-28 05:48:51', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -160,7 +164,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (12, '2026_02_27_200000_create_test_components_table', 7),
 (13, '2026_02_27_210000_add_range_fields_to_components_and_results', 8),
 (14, '2026_02_27_172418_add_pdf_fields_to_lab_reports_table', 9),
-(15, '2026_02_27_180810_add_demographic_ranges_to_test_components_table', 10);
+(15, '2026_02_27_180810_add_demographic_ranges_to_test_components_table', 10),
+(16, '2026_02_28_103536_add_billing_columns_to_lab_reports_table', 11);
 
 -- --------------------------------------------------------
 
@@ -277,7 +282,8 @@ INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `phone`, `ad
 (9, 'LAB-2026-00009', 'Test Patient CBC', 30, 'Male', '0300-1234567', NULL, '2026-02-27', 'Dr. Ahmed', 1, '2026-02-27 10:52:20', '2026-02-27 10:52:20', NULL),
 (10, 'LAB-2026-00010', 'Adeel', 21, 'Male', '03192146542', 'Multan Rd', '2026-02-27', 'Dr Salman Majeed', 1, '2026-02-27 11:11:03', '2026-02-27 11:11:03', NULL),
 (11, 'LAB-2026-00011', 'Result Test Patient', 35, 'Male', '0300-9999999', NULL, '2026-02-27', 'Dr. Khan', 1, '2026-02-27 11:51:15', '2026-02-27 11:51:15', NULL),
-(12, 'LAB-2026-00012', 'Result Test Patient', 35, 'Male', '0300-9999999', NULL, '2026-02-27', 'Dr. Khan', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23', NULL);
+(12, 'LAB-2026-00012', 'Result Test Patient', 35, 'Male', '0300-9999999', NULL, '2026-02-27', 'Dr. Khan', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23', NULL),
+(13, 'LAB-2026-00013', 'Reheela', 17, 'Female', '0300-4578972', 'House 155 Town Rasool Pura Mailsi District Vehari Pakistan', '2026-02-28', 'Dr Ahmad Naeem', 1, '2026-02-28 04:02:24', '2026-02-28 04:02:24', NULL);
 
 -- --------------------------------------------------------
 
@@ -308,7 +314,8 @@ INSERT INTO `patient_visits` (`id`, `patient_id`, `visit_date`, `notes`, `create
 (6, 9, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 10:52:20', '2026-02-27 10:52:20'),
 (7, 10, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:11:03', '2026-02-27 11:11:03'),
 (8, 11, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:51:16', '2026-02-27 11:51:16'),
-(9, 12, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23');
+(9, 12, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23'),
+(10, 13, '2026-02-28', 'Initial registration visit.', 1, '2026-02-28 04:02:24', '2026-02-28 04:02:24');
 
 -- --------------------------------------------------------
 
@@ -366,13 +373,7 @@ CREATE TABLE `report_results` (
 --
 
 INSERT INTO `report_results` (`id`, `lab_report_id`, `test_id`, `test_component_name`, `result_value`, `unit`, `normal_range`, `normal_range_min`, `normal_range_max`, `created_at`, `updated_at`) VALUES
-(1, 1, 3, 'blood count', NULL, 'mg', NULL, NULL, NULL, '2026-02-26 13:50:07', '2026-02-26 13:50:07'),
-(2, 1, 4, 'blood count complete', NULL, 'mg', NULL, NULL, NULL, '2026-02-26 13:50:07', '2026-02-26 13:50:07'),
 (3, 2, 3, 'blood count', NULL, 'mg', NULL, NULL, NULL, '2026-02-27 10:29:58', '2026-02-27 10:29:58'),
-(4, 3, 8, 'Hemoglobin', NULL, 'g/dL', '13.5 - 17.5', NULL, NULL, '2026-02-27 10:52:23', '2026-02-27 10:52:23'),
-(5, 3, 8, 'WBC', NULL, '/µL', '4,500 - 11,000', NULL, NULL, '2026-02-27 10:52:23', '2026-02-27 10:52:23'),
-(6, 3, 8, 'RBC', NULL, 'million/µL', '4.7 - 6.1', NULL, NULL, '2026-02-27 10:52:25', '2026-02-27 10:52:25'),
-(7, 3, 8, 'Platelets', NULL, '/µL', '150,000 - 400,000', NULL, NULL, '2026-02-27 10:52:26', '2026-02-27 10:52:26'),
 (12, 4, 7, 'FAsting', '21', NULL, NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
 (13, 4, 8, 'Complete Blood Count', '11', NULL, NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
 (14, 4, 10, 'Fasting Blood Sugar', '140', 'mg/dL', NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
@@ -387,7 +388,14 @@ INSERT INTO `report_results` (`id`, `lab_report_id`, `test_id`, `test_component_
 (23, 6, 8, 'RBC (Red Blood Cells)', NULL, '×10⁶/µL', '4.7 - 6.1', 4.70, 6.10, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
 (24, 6, 8, 'Platelets', NULL, '×10³/µL', '150 - 400', 150.00, 400.00, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
 (25, 6, 8, 'Hematocrit (HCT)', NULL, '%', '38.3 - 48.6', 38.30, 48.60, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(26, 6, 8, 'MCV (Mean Corpuscular Volume)', NULL, 'fL', '80 - 100', 80.00, 100.00, '2026-02-27 11:51:25', '2026-02-27 11:51:25');
+(26, 6, 8, 'MCV (Mean Corpuscular Volume)', NULL, 'fL', '80 - 100', 80.00, 100.00, '2026-02-27 11:51:25', '2026-02-27 11:51:25'),
+(27, 7, 9, 'Lipid Profile', NULL, 'mg/dL', NULL, NULL, NULL, '2026-02-28 04:02:24', '2026-02-28 04:02:24'),
+(32, 1, 3, 'blood count', '20', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-02-28 07:14:38', '2026-02-28 07:14:38'),
+(33, 1, 4, 'blood count complete', '5', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-02-28 07:14:38', '2026-02-28 07:14:38'),
+(38, 3, 8, 'Hemoglobin', '21', 'g/dL', '13.50 - 17.50', 13.50, 17.50, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
+(39, 3, 8, 'Platelets', '213', '/µL', '150.00 - 400.00', 150.00, 400.00, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
+(40, 3, 8, 'RBC', '21', 'million/µL', '4.7 - 6.1', NULL, NULL, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
+(41, 3, 8, 'WBC', '31', '/µL', '4,500 - 11,000', NULL, NULL, '2026-02-28 07:25:38', '2026-02-28 07:25:38');
 
 -- --------------------------------------------------------
 
@@ -493,9 +501,9 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('FrFMZehAYbDGnn3BE1oNckvh9T1dLaAtrN8yEDiD', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiSGt3anNRUmQ2T0gwNlRPamlxaGVnMFQ5NG5DTXhWUlFhMU1OaExXcCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9wYXRpZW50LXNlYXJjaCI7czo1OiJyb3V0ZSI7czoxNDoicGF0aWVudC5zZWFyY2giO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1772216374),
-('GlenwdjTSDdzCvDXDu59rW0s37qR6nb6XzzjOyBx', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiM3BaQTBBdHhXZEpNendqQUg2WHQ2dmUzTGJQd1dPc1IwcEVYWGt1aiI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjMwOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvcGF0aWVudHMiO3M6NToicm91dGUiO3M6MTQ6InBhdGllbnRzLmluZGV4Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772216788),
-('GPiAlg6kNfjSFuPH4ootylXcvCY9rc1Z3xtP8kig', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiVDFZZ05hSjBlQnF1OFNSTHNvaHc5Ylc1S1BMS0pOSjVlaElXZjBLbCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjQzOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbGFiLXJlcG9ydHMvMy9yZXN1bHRzIjtzOjU6InJvdXRlIjtzOjI1OiJsYWItcmVwb3J0cy5yZXN1bHRzLmVudGVyIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772212584);
+('0kXOJcwYOQthDwUS8EcUzHRwQ6rptilM5gEVxMIJ', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiZmRJSHBXQ2Jpd1lPeXN5MHNndTd0ZUl4VExQdWF2eGJiTEk2bUFuSyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wYXRpZW50cy9jcmVhdGUiO3M6NToicm91dGUiO3M6MTU6InBhdGllbnRzLmNyZWF0ZSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1772279025),
+('9Vv1lxUmPXExhlaqcjpw3NAWPY87sc8GC3iDPZWi', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiSXNlOENBc1ZjYzB1YUtnSjhubmFtblpwam42R2V5RnJkajNMM1g5MiI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjQzOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbGFiLXJlcG9ydHMvMy9wcmV2aWV3IjtzOjU6InJvdXRlIjtzOjE5OiJsYWItcmVwb3J0cy5wcmV2aWV3Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772281567),
+('CDkRn3WydyHdk0OOXxD8kyugOxeJRsPBB9ccKEI8', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZ3Z2eUJCYUZZaU53QXdkb0JSOE9tb2NwbFhiUWQ2SXFhWnBWOVpabCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjI5OiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYmlsbGluZyI7czo1OiJyb3V0ZSI7czo3OiJiaWxsaW5nIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772282455);
 
 -- --------------------------------------------------------
 
@@ -584,12 +592,17 @@ CREATE TABLE `test_components` (
 --
 
 INSERT INTO `test_components` (`id`, `test_id`, `component_name`, `unit`, `normal_range`, `normal_range_min`, `normal_range_max`, `child_min`, `child_max`, `male_min`, `male_max`, `female_min`, `female_max`, `sort_order`, `created_at`, `updated_at`) VALUES
-(11, 8, 'Hemoglobin', 'g/dL', 'M: 13.5-17.5 | F: 12.0-15.5 | C: 11.0-16.0', 13.50, 17.50, 11.00, 16.00, 13.50, 17.50, 12.00, 15.50, 1, '2026-02-27 13:11:17', '2026-02-27 13:11:17'),
-(12, 8, 'WBC (White Blood Cells)', '×10³/µL', 'A: 4.5-11.0 | C: 5.0-14.5', 4.50, 11.00, 5.00, 14.50, 4.50, 11.00, 4.50, 11.00, 2, '2026-02-27 13:11:17', '2026-02-27 13:11:17'),
-(13, 8, 'RBC (Red Blood Cells)', '×10⁶/µL', 'M: 4.7-6.1 | F: 4.2-5.4 | C: 4.0-5.5', 4.70, 6.10, 4.00, 5.50, 4.70, 6.10, 4.20, 5.40, 3, '2026-02-27 13:11:17', '2026-02-27 13:11:17'),
-(14, 8, 'Platelets', '×10³/µL', '150 - 400', 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 4, '2026-02-27 13:11:17', '2026-02-27 13:11:17'),
-(15, 8, 'Hematocrit (HCT)', '%', 'M: 41-50 | F: 36-48 | C: 35-45', 41.00, 50.00, 35.00, 45.00, 41.00, 50.00, 36.00, 48.00, 5, '2026-02-27 13:11:17', '2026-02-27 13:11:17'),
-(16, 8, 'MCV (Mean Corpuscular Volume)', 'fL', '80 - 100', 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 6, '2026-02-27 13:11:18', '2026-02-27 13:11:18');
+(17, 8, 'Hemoglobin', 'g/dL', 'M: 13.5-17.5 | F: 12.0-15.5 | C: 11.0-16.0', 13.50, 17.50, 11.00, 16.00, 13.50, 17.50, 12.00, 15.50, 1, '2026-02-28 05:29:24', '2026-02-28 05:29:24'),
+(18, 8, 'WBC (White Blood Cells)', '×10³/µL', 'A: 4.5-11.0 | C: 5.0-14.5', 4.50, 11.00, 5.00, 14.50, 4.50, 11.00, 4.50, 11.00, 2, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(19, 8, 'RBC (Red Blood Cells)', '×10⁶/µL', 'M: 4.7-6.1 | F: 4.2-5.4 | C: 4.0-5.5', 4.70, 6.10, 4.00, 5.50, 4.70, 6.10, 4.20, 5.40, 3, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(20, 8, 'Platelets', '×10³/µL', '150 - 400', 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 4, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(21, 8, 'Hematocrit (HCT)', '%', 'M: 41-50 | F: 36-48 | C: 35-45', 41.00, 50.00, 35.00, 45.00, 41.00, 50.00, 36.00, 48.00, 5, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(22, 8, 'MCV (Mean Corpuscular Volume)', 'fL', '80 - 100', 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 6, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(23, 9, 'Total Cholesterol', 'mg/dL', '< 200', 0.00, 199.90, 0.00, 169.90, 0.00, 199.90, 0.00, 199.90, 1, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(24, 9, 'HDL Cholesterol', 'mg/dL', '> 40 (M) | > 50 (F)', 40.00, 999.00, 45.00, 999.00, 40.00, 999.00, 50.00, 999.00, 2, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(25, 9, 'LDL Cholesterol', 'mg/dL', '< 100', 0.00, 99.90, 0.00, 109.90, 0.00, 99.90, 0.00, 99.90, 3, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(26, 9, 'Triglycerides', 'mg/dL', '< 150', 0.00, 149.90, 0.00, 99.90, 0.00, 149.90, 0.00, 149.90, 4, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
+(27, 10, 'Glucose Fasting', 'mg/dL', '70 - 100', 70.00, 100.00, 60.00, 100.00, 70.00, 100.00, 70.00, 100.00, 1, '2026-02-28 05:29:26', '2026-02-28 05:29:26');
 
 -- --------------------------------------------------------
 
@@ -839,13 +852,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `lab_reports`
 --
 ALTER TABLE `lab_reports`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `packages`
@@ -863,13 +876,13 @@ ALTER TABLE `package_test`
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `patient_visits`
 --
 ALTER TABLE `patient_visits`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `reports`
@@ -881,7 +894,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `report_results`
 --
 ALTER TABLE `report_results`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `report_tests`
@@ -917,7 +930,7 @@ ALTER TABLE `test_categories`
 -- AUTO_INCREMENT for table `test_components`
 --
 ALTER TABLE `test_components`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `users`
