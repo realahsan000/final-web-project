@@ -199,6 +199,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/patient-search/results', [PatientSearchController::class , 'search'])->name('patient.search.results');
 
             // ─── Shared Routes (all authenticated users) ───────────
+            Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing');
+            Route::put('/billing/{report}', [\App\Http\Controllers\BillingController::class, 'update'])->name('billing.update');
+
             Route::get('/accounts', function () {
             return view('accounts');
         }
