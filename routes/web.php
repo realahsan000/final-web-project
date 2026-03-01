@@ -10,6 +10,8 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientSearchController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\CashEntryController;
+use App\Http\Controllers\FinancialReportController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -69,6 +71,12 @@ Route::middleware('auth')->group(function () {
 
             Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)->except(['edit', 'update', 'destroy']);
             Route::post('invoices/{invoice}/payments', [\App\Http\Controllers\PaymentController::class , 'store'])->name('invoices.payments.store');
+
+            // ─── Financial Reports & Cash Entries (R13) ────────
+            Route::get('/financial-reports', [FinancialReportController::class , 'dashboard'])->name('financial-reports.dashboard');
+            Route::get('/financial-reports/daily', [FinancialReportController::class , 'dailyReport'])->name('financial-reports.daily');
+
+            Route::resource('cash-entries', CashEntryController::class)->only(['index', 'create', 'store']);
 
             // Receptionist: read-only report access
             Route::get('/reports-view', [ReportController::class , 'index'])->name('reports.readonly');
@@ -204,4 +212,5 @@ Route::middleware('auth')->group(function () {
         Route::get('/settings', function () {
             return view('settings');
         }
-        )->name('settings');    });
+        )->name('settings');
+    });

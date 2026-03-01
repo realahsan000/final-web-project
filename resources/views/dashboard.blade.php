@@ -51,7 +51,7 @@
                 <span class="stat-label">Pending Reports</span>
             </div>
         </a>
-        <a href="{{ route('billing') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
+        <a href="{{ route('invoices.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon red">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             </div>
@@ -60,7 +60,7 @@
                 <span class="stat-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
             </div>
         </a>
-        <a href="{{ route('billing') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
+        <a href="{{ route('invoices.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
             <div class="stat-icon" style="color:#eab308; background:rgba(234, 179, 8, 0.1);">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>

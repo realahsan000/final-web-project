@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Patient extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -37,7 +38,7 @@ class Patient extends Model
     protected function casts(): array
     {
         return [
-            'age'               => 'integer',
+            'age' => 'integer',
             'registration_date' => 'date',
         ];
     }
@@ -49,7 +50,7 @@ class Patient extends Model
      */
     public function creator(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class , 'created_by');
     }
 
     /**
@@ -89,8 +90,8 @@ class Patient extends Model
 
         return $query->where(function (Builder $q) use ($term) {
             $q->where('mr_number', 'like', "%{$term}%")
-              ->orWhere('name', 'like', "%{$term}%")
-              ->orWhere('phone', 'like', "%{$term}%");
+                ->orWhere('name', 'like', "%{$term}%")
+                ->orWhere('phone', 'like', "%{$term}%");
         });
     }
 
@@ -110,13 +111,13 @@ class Patient extends Model
         $term = trim($term);
 
         return $query->where(function (Builder $q) use ($term) {
-            $q->where('mr_number', '=', $term)               // exact MR match (fastest)
-              ->orWhere('mr_number', 'like', "{$term}%")      // MR prefix
-              ->orWhere('name', 'like', "%{$term}%")          // partial name
-              ->orWhere('phone', 'like', "{$term}%");         // phone prefix
+            $q->where('mr_number', '=', $term) // exact MR match (fastest)
+                ->orWhere('mr_number', 'like', "{$term}%") // MR prefix
+                ->orWhere('name', 'like', "%{$term}%") // partial name
+                ->orWhere('phone', 'like', "{$term}%"); // phone prefix
         })
-        // Bring exact MR matches to the top
-        ->orderByRaw('CASE WHEN mr_number = ? THEN 0 WHEN mr_number LIKE ? THEN 1 ELSE 2 END', [$term, "{$term}%"]);
+            // Bring exact MR matches to the top
+            ->orderByRaw('CASE WHEN mr_number = ? THEN 0 WHEN mr_number LIKE ? THEN 1 ELSE 2 END', [$term, "{$term}%"]);
     }
 
     // ─── Helpers ───────────────────────────────────────────
