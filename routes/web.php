@@ -206,6 +206,7 @@ Route::middleware('auth')->group(function () {
             Route::put('/billing/{report}', [\App\Http\Controllers\BillingController::class , 'update'])->name('billing.update');
 
             // ─── R14: Expense Management (Shared) ───────────
+            Route::resource('expense-categories', ExpenseCategoryController::class);
             Route::resource('expenses', ExpenseController::class);
             Route::post('expenses/{expense}/approve', [ExpenseController::class , 'approve'])->name('expenses.approve')
                 ->middleware('admin'); // Only admins can approve
