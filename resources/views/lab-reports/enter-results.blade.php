@@ -18,8 +18,8 @@
             <div>
                 <h2 style="margin:0">{{ $labReport->report_number }}</h2>
                 <span style="color:var(--text-secondary)">
-                    {{ $labReport->patient->name }} ({{ $labReport->patient->mr_number }})
-                    · Visit: {{ $labReport->visit->visit_date->format('d M Y') }}
+                    {{ $labReport->patient?->name }} ({{ $labReport->patient?->mr_number }})
+                    · Visit: {{ $labReport->visit?->visit_date?->format('d M Y') }}
                 </span>
             </div>
             <span class="status {{ $labReport->isCompleted() ? 'completed' : 'pending' }}">
@@ -34,10 +34,10 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <strong>Reference Bounds Configured For:</strong> 
-        @if($labReport->patient->age < 18)
+        @if($labReport->patient?->age < 18)
             Child (&lt; 18 yrs)
         @else
-            Adult {{ ucfirst($labReport->patient->gender) }} ({{ $labReport->patient->age }} yrs)
+            Adult {{ ucfirst($labReport->patient?->gender) }} ({{ $labReport->patient?->age }} yrs)
         @endif
     </div>
 
@@ -48,7 +48,7 @@
 
         <div id="resultsContainer">
             @php
-                $groupedResults = $labReport->results->groupBy('test_id');
+                $groupedResults = $labReport->results?->groupBy('test_id');
                 $testIndex = 0;
             @endphp
 
@@ -67,7 +67,7 @@
                                     <span class="test-short">({{ $test->short_name }})</span>
                                 @endif
                             </h3>
-                            <span class="test-category">{{ $test->category->name ?? '' }}</span>
+                            <span class="test-category">{{ $test->category?->name ?? '' }}</span>
                         </div>
                         <button type="button" class="btn btn-outline btn-sm add-component-btn" data-test-id="{{ $testId }}" data-test-name="{{ $test->name }}">
                             + Add Component

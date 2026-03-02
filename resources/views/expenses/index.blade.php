@@ -73,9 +73,9 @@
                                 <strong>{{ $exp->title }}</strong><br>
                                 <span style="font-size:12px; color:var(--gray-500);">{{ \Illuminate\Support\Str::limit($exp->description, 30) }}</span>
                             </td>
-                            <td>{{ $exp->category->name ?? 'Unknown' }}</td>
+                            <td>{{ $exp->category?->name ?? 'Unknown' }}</td>
                             <td>{{ $exp->payment_method }}</td>
-                            <td>{{ $exp->creator->name ?? 'System' }}</td>
+                            <td>{{ $exp->creator?->name ?? 'System' }}</td>
                             <td style="font-weight:bold;">₨ {{ number_format($exp->amount, 2) }}</td>
                             <td>
                                 @if($exp->status === 'Approved')

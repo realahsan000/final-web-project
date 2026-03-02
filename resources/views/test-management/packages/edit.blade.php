@@ -54,7 +54,7 @@
                 </div>
 
                 @php
-                    $selectedTestIds = old('tests', $package->tests->pluck('id')->toArray());
+                    $selectedTestIds = old('tests', $package->tests?->pluck('id')->toArray());
                 @endphp
 
                 {{-- Test Selection --}}

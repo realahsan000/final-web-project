@@ -52,10 +52,10 @@
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Tests Included</span>
-                    <span class="detail-value">{{ $package->tests->count() }} tests</span>
+                    <span class="detail-value">{{ $package->tests?->count() }} tests</span>
                 </div>
                 @php
-                    $sumPrices = $package->tests->sum('price');
+                    $sumPrices = $package->tests?->sum('price');
                     $discount = $sumPrices - $package->total_price;
                 @endphp
                 <div class="detail-item">
@@ -74,7 +74,7 @@
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Created</span>
-                    <span class="detail-value">{{ $package->created_at->format('d M Y') }}</span>
+                    <span class="detail-value">{{ $package->created_at?->format('d M Y') }}</span>
                 </div>
             </div>
         </div>
@@ -106,7 +106,7 @@
                                     <a href="{{ route('test-management.tests.show', $test) }}" style="color:var(--primary-700)">{{ $test->name }}</a>
                                 </td>
                                 <td>
-                                    <span class="role-badge role-technician">{{ $test->category->name }}</span>
+                                    <span class="role-badge role-technician">{{ $test->category?->name }}</span>
                                 </td>
                                 <td>{{ number_format($test->price, 2) }}</td>
                                 <td>{{ $test->unit ?? '—' }}</td>

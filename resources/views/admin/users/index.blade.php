@@ -67,7 +67,7 @@
                                 <span class="status pending">Inactive</span>
                             @endif
                         </td>
-                        <td>{{ $user->created_at->format('M d, Y') }}</td>
+                        <td>{{ $user->created_at?->format('M d, Y') }}</td>
                         <td>
                             <div class="action-btns">
                                 <a href="{{ route('admin.users.edit', $user) }}" class="action-btn edit" title="Edit">

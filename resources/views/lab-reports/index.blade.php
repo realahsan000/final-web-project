@@ -99,10 +99,10 @@
                         @forelse ($reports as $report)
                             <tr>
                                 <td><strong>{{ $report->report_number }}</strong></td>
-                                <td>{{ $report->patient->name }}</td>
-                                <td>{{ $report->patient->mr_number }}</td>
-                                <td>{{ $report->visit->visit_date->format('d M Y') }}</td>
-                                <td>{{ $report->report_date->format('d M Y') }}</td>
+                                <td>{{ $report->patient?->name }}</td>
+                                <td>{{ $report->patient?->mr_number }}</td>
+                                <td>{{ $report->visit?->visit_date?->format('d M Y') }}</td>
+                                <td>{{ $report->report_date?->format('d M Y') }}</td>
                                 <td>{{ $report->results_count }} component(s)</td>
                                 <td>
                                     <span class="status {{ $report->isCompleted() ? 'completed' : 'pending' }}">

@@ -86,12 +86,20 @@
                     <span class="detail-value">{{ $patient->referring_doctor }}</span>
                 </div>
                 <div class="detail-item">
+                    <span class="detail-label">CNIC</span>
+                    <span class="detail-value">{{ $patient->cnic ?? '—' }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Marital Status</span>
+                    <span class="detail-value">{{ $patient->marital_status ?? '—' }}</span>
+                </div>
+                <div class="detail-item">
                     <span class="detail-label">Registered By</span>
-                    <span class="detail-value">{{ $patient->creator->name ?? 'N/A' }}</span>
+                    <span class="detail-value">{{ $patient->creator?->name ?? 'N/A' }}</span>
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Registration Date</span>
-                    <span class="detail-value">{{ $patient->registration_date ? $patient->registration_date->format('d M Y') : $patient->created_at->format('d M Y') }}</span>
+                    <span class="detail-value">{{ $patient->registration_date ? $patient->registration_date?->format('d M Y') : $patient->created_at?->format('d M Y') }}</span>
                 </div>
             </div>
         </div>
@@ -159,10 +167,10 @@
                         @forelse ($visits as $index => $visit)
                             <tr>
                                 <td>{{ $visits->firstItem() + $index }}</td>
-                                <td><strong>{{ $visit->visit_date->format('d M Y') }}</strong></td>
+                                <td><strong>{{ $visit->visit_date?->format('d M Y') }}</strong></td>
                                 <td>{{ $visit->notes ?? '—' }}</td>
-                                <td>{{ $visit->creator->name ?? 'N/A' }}</td>
-                                <td>{{ $visit->created_at->format('d M Y — h:i A') }}</td>
+                                <td>{{ $visit->creator?->name ?? 'N/A' }}</td>
+                                <td>{{ $visit->created_at?->format('d M Y — h:i A') }}</td>
                             </tr>
                         @empty
                             <tr>

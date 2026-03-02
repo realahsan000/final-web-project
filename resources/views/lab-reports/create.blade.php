@@ -45,7 +45,7 @@
                         <option value="">— Select a patient first —</option>
                         @foreach ($visits as $visit)
                             <option value="{{ $visit->id }}" {{ old('visit_id') == $visit->id ? 'selected' : '' }}>
-                                {{ $visit->visit_date->format('d M Y') }} — {{ $visit->notes ?? 'No notes' }}
+                                {{ $visit->visit_date?->format('d M Y') }} — {{ $visit->notes ?? 'No notes' }}
                             </option>
                         @endforeach
                     </select>
@@ -70,7 +70,7 @@
                                 <div>
                                     <strong style="display:block">{{ $test->name }}</strong>
                                     <small style="color:var(--text-secondary)">
-                                        {{ $test->category->name ?? '—' }}
+                                        {{ $test->category?->name ?? '—' }}
                                         @if ($test->short_name) · {{ $test->short_name }} @endif
                                         @if ($test->unit) · {{ $test->unit }} @endif
                                     </small>

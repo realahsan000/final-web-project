@@ -86,7 +86,7 @@
                             @forelse($testsPending as $report)
                                 <tr>
                                     <td><a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a></td>
-                                    <td>{{ $report->patient->name }}</td>
+                                    <td>{{ $report->patient?->name }}</td>
                                     <td><span class="status pending" style="background:#fef3c7;color:#d97706;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:600">Awaiting Results</span></td>
                                 </tr>
                             @empty
@@ -118,7 +118,7 @@
                                 <tr>
                                     <td>
                                         <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a><br>
-                                        <small style="color:var(--gray-500)">{{ $report->patient->name }}</small>
+                                        <small style="color:var(--gray-500)">{{ $report->patient?->name }}</small>
                                     </td>
                                     <td>
                                         <div style="font-size:12px; color:var(--gray-500)">Total: ₨ {{ $report->total_amount }}</div>
@@ -165,7 +165,7 @@
                                 <tr>
                                     <td>
                                         <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none;">{{ $report->report_number }}</a><br>
-                                        <small style="color:var(--gray-500)">{{ $report->patient->name }}</small>
+                                        <small style="color:var(--gray-500)">{{ $report->patient?->name }}</small>
                                     </td>
                                     <td style="font-weight:600; color:#155724">₨ {{ number_format($report->paid_amount) }}</td>
                                     <td><span class="status completed" style="background:#dcfce7;color:#15803d;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:600">Paid</span></td>

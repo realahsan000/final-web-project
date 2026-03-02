@@ -74,7 +74,7 @@
                                         <span class="status pending">Inactive</span>
                                     @endif
                                 </td>
-                                <td>{{ $package->created_at->format('d M Y') }}</td>
+                                <td>{{ $package->created_at?->format('d M Y') }}</td>
                                 <td>
                                     <div class="action-btns">
                                         <a href="{{ route('test-management.packages.show', $package) }}" class="action-btn edit" title="View Details">

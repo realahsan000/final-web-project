@@ -92,7 +92,7 @@
                                 <td style="font-weight:600">{{ $test->name }}</td>
                                 <td>{{ $test->short_name ?? '—' }}</td>
                                 <td>
-                                    <span class="role-badge role-technician">{{ $test->category->name }}</span>
+                                    <span class="role-badge role-technician">{{ $test->category?->name }}</span>
                                 </td>
                                 <td>{{ number_format($test->price, 2) }}</td>
                                 <td>{{ $test->unit ?? '—' }}</td>

@@ -7,7 +7,7 @@
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
         <div>
             <h2>Report {{ $report->report_number }}</h2>
-            <p>Created on {{ $report->created_at->format('d M Y, h:i A') }} by {{ $report->creator->name ?? '—' }}</p>
+            <p>Created on {{ $report->created_at?->format('d M Y, h:i A') }} by {{ $report->creator?->name ?? '—' }}</p>
         </div>
         <div style="display:flex;gap:8px">
             @if ((auth()->user()->isAdmin() || auth()->user()->isTechnician()) && $report->isEditableBy(auth()->user()))
@@ -46,8 +46,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value" style="font-size:16px">{{ $report->patient->name }}</span>
-                <span class="stat-label">{{ $report->patient->mr_number }} · {{ ucfirst($report->patient->gender) }} · {{ $report->patient->age }}y</span>
+                <span class="stat-value" style="font-size:16px">{{ $report->patient?->name }}</span>
+                <span class="stat-label">{{ $report->patient?->mr_number }} · {{ ucfirst($report->patient?->gender) }} · {{ $report->patient?->age }}y</span>
             </div>
         </div>
         <div class="stat-card">
@@ -55,7 +55,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value" style="font-size:16px">{{ $report->report_date->format('d M Y') }}</span>
+                <span class="stat-value" style="font-size:16px">{{ $report->report_date?->format('d M Y') }}</span>
                 <span class="stat-label">Report Date</span>
             </div>
         </div>
@@ -64,7 +64,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/></svg>
             </div>
             <div class="stat-body">
-                <span class="stat-value" style="font-size:16px">{{ $report->reportTests->count() }}</span>
+                <span class="stat-value" style="font-size:16px">{{ $report->reportTests?->count() }}</span>
                 <span class="stat-label">Tests Ordered</span>
             </div>
         </div>
@@ -88,7 +88,7 @@
     @if ($report->doctor)
         <div class="card" style="margin-bottom:20px">
             <div class="card-body" style="padding:14px 24px;font-size:13px">
-                <strong>Referring Doctor:</strong> {{ $report->doctor->name }}
+                <strong>Referring Doctor:</strong> {{ $report->doctor?->name }}
             </div>
         </div>
     @endif
@@ -126,9 +126,9 @@
                         @foreach ($report->reportTests as $rt)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td style="font-weight:600">{{ $rt->test->name }}</td>
+                                <td style="font-weight:600">{{ $rt->test?->name }}</td>
                                 <td>
-                                    <span class="role-badge role-technician">{{ $rt->test->category->name ?? '—' }}</span>
+                                    <span class="role-badge role-technician">{{ $rt->test?->category?->name ?? '—' }}</span>
                                 </td>
                                 <td>
                                     @if ($rt->hasResult())
@@ -139,7 +139,7 @@
                                         <span style="color:var(--gray-400);font-style:italic">Not entered</span>
                                     @endif
                                 </td>
-                                <td>{{ $rt->unit_snapshot ?? $rt->test->unit ?? '—' }}</td>
+                                <td>{{ $rt->unit_snapshot ?? $rt->test?->unit ?? '—' }}</td>
                                 <td>
                                     @if ($rt->normal_min !== null && $rt->normal_max !== null)
                                         {{ number_format($rt->normal_min, 2) }} – {{ number_format($rt->normal_max, 2) }}

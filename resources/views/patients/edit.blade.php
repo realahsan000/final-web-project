@@ -97,6 +97,30 @@
                             <span class="form-error">{{ $message }}</span>
                         @enderror
                     </div>
+
+                    {{-- CNIC --}}
+                    <div class="form-group">
+                        <label class="form-label">CNIC <span class="optional">(optional)</span></label>
+                        <input type="text" name="cnic" class="form-input @error('cnic') is-invalid @enderror"
+                               placeholder="e.g. 35202-1234567-1" value="{{ old('cnic', $patient->cnic) }}">
+                        @error('cnic')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Marital Status --}}
+                    <div class="form-group">
+                        <label class="form-label">Marital Status <span class="optional">(optional)</span></label>
+                        <select name="marital_status" class="form-input form-select @error('marital_status') is-invalid @enderror">
+                            <option value="">Select Status</option>
+                            @foreach(['Single', 'Married', 'Divorced', 'Widowed'] as $ms)
+                                <option value="{{ $ms }}" {{ old('marital_status', $patient->marital_status) === $ms ? 'selected' : '' }}>{{ $ms }}</option>
+                            @endforeach
+                        </select>
+                        @error('marital_status')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="form-actions">

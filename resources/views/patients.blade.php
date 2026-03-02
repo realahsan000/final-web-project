@@ -74,7 +74,7 @@
                                 </td>
                                 <td>{{ $patient->phone }}</td>
                                 <td>{{ $patient->referring_doctor }}</td>
-                                <td>{{ $patient->created_at->format('d M Y') }}</td>
+                                <td>{{ $patient->created_at?->format('d M Y') }}</td>
                                 <td>
                                     <div class="action-btns">
                                         {{-- View button — all roles --}}

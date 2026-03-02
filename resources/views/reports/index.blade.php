@@ -82,11 +82,11 @@
                             <tr>
                                 <td>{{ $loop->iteration + ($reports->currentPage() - 1) * $reports->perPage() }}</td>
                                 <td style="font-weight:600">{{ $report->report_number }}</td>
-                                <td>{{ $report->patient->name }}</td>
+                                <td>{{ $report->patient?->name }}</td>
                                 <td>
-                                    <span class="role-badge role-technician">{{ $report->patient->mr_number }}</span>
+                                    <span class="role-badge role-technician">{{ $report->patient?->mr_number }}</span>
                                 </td>
-                                <td>{{ $report->report_date->format('d M Y') }}</td>
+                                <td>{{ $report->report_date?->format('d M Y') }}</td>
                                 <td>{{ $report->report_tests_count }}</td>
                                 <td>
                                     @if ($report->isCompleted())
@@ -95,7 +95,7 @@
                                         <span class="status pending">Pending</span>
                                     @endif
                                 </td>
-                                <td>{{ $report->creator->name ?? '—' }}</td>
+                                <td>{{ $report->creator?->name ?? '—' }}</td>
                                 <td>
                                     <div class="action-btns">
                                         <a href="{{ route('reports.show', $report) }}" class="action-btn edit" title="View Report">

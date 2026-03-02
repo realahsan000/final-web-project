@@ -68,7 +68,7 @@
                                 <td>
                                     <span class="status processing">{{ $category->tests_count }}</span>
                                 </td>
-                                <td>{{ $category->created_at->format('d M Y') }}</td>
+                                <td>{{ $category->created_at?->format('d M Y') }}</td>
                                 @if (auth()->user()->isAdmin())
                                     <td>
                                         <div class="action-btns">

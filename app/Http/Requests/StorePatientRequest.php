@@ -33,6 +33,8 @@ class StorePatientRequest extends FormRequest
             'consultant_doctor'=> ['nullable', 'string', 'max:255'],
             'email'            => ['nullable', 'email', 'max:255'],
             'blood_group'      => ['nullable', 'string', 'max:10'],
+            'cnic'             => ['nullable', 'string', 'regex:/^\d{5}-?\d{7}-?\d$/'],
+            'marital_status'   => ['nullable', 'string', Rule::in(['Single', 'Married', 'Divorced', 'Widowed'])],
             'test_ids'         => ['nullable', 'array'],
             'test_ids.*'       => ['exists:tests,id'],
         ];

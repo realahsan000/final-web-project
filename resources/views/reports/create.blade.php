@@ -78,7 +78,7 @@
                             <option value="">No Package</option>
                             @foreach ($packages as $package)
                                 <option value="{{ $package->id }}" {{ old('package_id') == $package->id ? 'selected' : '' }}>
-                                    {{ $package->name }} ({{ $package->tests->count() }} tests)
+                                    {{ $package->name }} ({{ $package->tests?->count() }} tests)
                                 </option>
                             @endforeach
                         </select>
@@ -112,7 +112,7 @@
 
                     <div class="tests-selection-grid">
                         @php
-                            $groupedTests = $tests->groupBy(fn($t) => $t->category->name);
+                            $groupedTests = $tests->groupBy(fn($t) => $t->category?->name);
                         @endphp
                         @foreach ($groupedTests as $categoryName => $categoryTests)
                             <div class="test-category-group">

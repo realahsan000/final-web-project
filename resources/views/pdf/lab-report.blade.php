@@ -209,15 +209,15 @@
         <tr>
             <td style="width: 33%;">
                 <span class="label">Patient Name</span>
-                <span class="value">{{ $labReport->patient->name }}</span>
+                <span class="value">{{ $labReport->patient?->name }}</span>
             </td>
             <td style="width: 33%;">
                 <span class="label">Age / Gender</span>
-                <span class="value">{{ $labReport->patient->age }} Y / {{ $labReport->patient->gender }}</span>
+                <span class="value">{{ $labReport->patient?->age }} Y / {{ $labReport->patient?->gender }}</span>
             </td>
             <td style="width: 34%;">
                 <span class="label">MR Number</span>
-                <span class="value">{{ $labReport->patient->mr_number }}</span>
+                <span class="value">{{ $labReport->patient?->mr_number }}</span>
             </td>
         </tr>
         <tr>
@@ -227,18 +227,18 @@
             </td>
             <td>
                 <span class="label">Referring Doctor</span>
-                <span class="value">{{ $labReport->patient->referring_doctor ?? 'Self' }}</span>
+                <span class="value">{{ $labReport->patient?->referring_doctor ?? 'Self' }}</span>
             </td>
             <td>
                 <span class="label">Report Date</span>
-                <span class="value">{{ $labReport->report_date->format('d M Y') }}</span>
+                <span class="value">{{ $labReport->report_date?->format('d M Y') }}</span>
             </td>
         </tr>
     </table>
 
     <!-- Results Section Grouped by Test -->
     @php
-        $groupedResults = $labReport->results->groupBy('test_id');
+        $groupedResults = $labReport->results?->groupBy('test_id');
     @endphp
 
     @foreach($groupedResults as $testId => $results)
@@ -320,7 +320,7 @@
                 <td style="width: 40%; text-align: center; vertical-align: bottom;">
                     <div class="system-note">
                         *** End of Report ***<br>
-                        Generated electronically by {{ $labReport->creator->name ?? 'System' }}.
+                        Generated electronically by {{ $labReport->creator?->name ?? 'System' }}.
                     </div>
                 </td>
                 <td style="width: 30%; text-align: right; vertical-align: bottom;">

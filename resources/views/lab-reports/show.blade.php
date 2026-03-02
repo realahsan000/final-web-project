@@ -27,28 +27,28 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem">
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Patient</small>
-                    <strong>{{ $labReport->patient->name }}</strong>
-                    <div style="color:var(--text-secondary);font-size:0.85rem">{{ $labReport->patient->mr_number }}</div>
+                    <strong>{{ $labReport->patient?->name }}</strong>
+                    <div style="color:var(--text-secondary);font-size:0.85rem">{{ $labReport->patient?->mr_number }}</div>
                 </div>
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Gender / Age</small>
-                    <strong>{{ $labReport->patient->gender }}, {{ $labReport->patient->age }} yrs</strong>
+                    <strong>{{ $labReport->patient?->gender }}, {{ $labReport->patient?->age }} yrs</strong>
                 </div>
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Visit Date</small>
-                    <strong>{{ $labReport->visit->visit_date->format('d M Y') }}</strong>
+                    <strong>{{ $labReport->visit?->visit_date?->format('d M Y') }}</strong>
                 </div>
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Report Date</small>
-                    <strong>{{ $labReport->report_date->format('d M Y') }}</strong>
+                    <strong>{{ $labReport->report_date?->format('d M Y') }}</strong>
                 </div>
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Created By</small>
-                    <strong>{{ $labReport->creator->name }}</strong>
+                    <strong>{{ $labReport->creator?->name }}</strong>
                 </div>
                 <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Referring Doctor</small>
-                    <strong>{{ $labReport->patient->referring_doctor }}</strong>
+                    <strong>{{ $labReport->patient?->referring_doctor }}</strong>
                 </div>
             </div>
         </div>
@@ -73,12 +73,12 @@
                     </thead>
                     <tbody>
                         @php $currentTestId = null; @endphp
-                        @forelse ($labReport->results->sortBy('test_id') as $result)
+                        @forelse ($labReport->results?->sortBy('test_id') as $result)
                             <tr>
                                 <td>
                                     @if ($result->test_id !== $currentTestId)
-                                        <strong>{{ $result->test->name }}</strong>
-                                        <div style="color:var(--text-secondary);font-size:0.8rem">{{ $result->test->category->name ?? '' }}</div>
+                                        <strong>{{ $result->test?->name }}</strong>
+                                        <div style="color:var(--text-secondary);font-size:0.8rem">{{ $result->test?->category?->name ?? '' }}</div>
                                         @php $currentTestId = $result->test_id; @endphp
                                     @endif
                                 </td>

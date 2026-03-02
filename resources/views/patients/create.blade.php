@@ -75,12 +75,36 @@
                         @enderror
                     </div>
 
+                    {{-- Marital Status --}}
+                    <div class="form-group">
+                        <label class="form-label">Marital Status <span class="optional">(optional)</span></label>
+                        <select name="marital_status" class="form-input form-select @error('marital_status') is-invalid @enderror">
+                            <option value="">Select Status</option>
+                            @foreach(['Single', 'Married', 'Divorced', 'Widowed'] as $ms)
+                                <option value="{{ $ms }}" {{ old('marital_status') === $ms ? 'selected' : '' }}>{{ $ms }}</option>
+                            @endforeach
+                        </select>
+                        @error('marital_status')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     {{-- Phone --}}
                     <div class="form-group">
                         <label class="form-label">Phone Number <span class="required">*</span></label>
                         <input type="text" name="phone" class="form-input @error('phone') is-invalid @enderror"
                                placeholder="e.g. 0300-1234567" value="{{ old('phone') }}" required>
                         @error('phone')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- CNIC --}}
+                    <div class="form-group">
+                        <label class="form-label">CNIC <span class="optional">(optional)</span></label>
+                        <input type="text" name="cnic" class="form-input @error('cnic') is-invalid @enderror"
+                               placeholder="e.g. 35202-1234567-1" value="{{ old('cnic') }}">
+                        @error('cnic')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
                     </div>
@@ -142,7 +166,7 @@
                         <input type="text" id="testSearchName" class="form-input" placeholder="Search by Test Name..." style="flex: 1; max-width:400px">
                     </div>
 
-                    <div class="table-wrapper">
+                    <div class="table-wrapper" id="testsTableWrapper" style="display:none">
                         <table class="data-table" id="testsTable">
                             <thead>
                                 <tr>
@@ -178,7 +202,7 @@
                                             </label>
                                         </td>
                                         <td>
-                                            <span style="color:var(--text-secondary)">{{ $test->category->name ?? '—' }}</span>
+                                            <span style="color:var(--text-secondary)">{{ $test->category?->name ?? '—' }}</span>
                                         </td>
                                         <td style="text-align:right;font-weight:600">
                                             ₨ {{ number_format($test->price, 0) }}
@@ -201,6 +225,10 @@
 
                     <div id="noResultsMsg" style="display:none;text-align:center;padding:1rem;color:var(--text-secondary)">
                         No tests match your search.
+                    </div>
+                    <div id="searchHintMsg" style="text-align:center;padding:2rem 1rem;color:var(--text-secondary);font-size:0.9rem">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;opacity:0.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Type a Test ID or Name above to search and select tests.
                     </div>
                 @else
                     <div style="text-align:center;padding:2rem;color:var(--text-secondary)">
@@ -229,7 +257,20 @@
                 </svg>
                 Save & Go to Result Entry
             </button>
+            <button type="submit" name="action" value="save_and_bill" class="btn btn-outline" style="border-color:#f59e0b;color:#f59e0b;flex:1;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                Save &amp; Generate Bill
+            </button>
             <a href="{{ route('patients.index') }}" class="btn btn-outline" style="background:#e5e7eb;color:#374151;border:none;">Cancel</a>
+            <a href="{{ route('patients.create') }}" class="btn btn-outline" style="border-color:#10b981;color:#10b981;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+                </svg>
+                New Patient
+            </a>
         </div>
     </form>
 
@@ -255,6 +296,19 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // ── Enter key moves to next field in the form ──
+    const formInputs = Array.from(document.querySelectorAll('.user-form input, .user-form select'));
+    formInputs.forEach(function(input, index) {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                var next = formInputs[index + 1];
+                if (next) {
+                    next.focus();
+                }
+            }
+        });
+    });
     const checkboxes   = document.querySelectorAll('.test-checkbox');
     const totalEl      = document.getElementById('totalPrice');
     const countEl      = document.getElementById('selectedCount');
@@ -283,15 +337,46 @@ document.addEventListener('DOMContentLoaded', function () {
     updateTotal(); // Initialize for old() values
 
     // ── Dual Live search/filter by ID and Name ──
+    var tableWrapper = document.getElementById('testsTableWrapper');
+    var searchHintMsg = document.getElementById('searchHintMsg');
+
     function filterTests() {
         var idQuery   = searchIdInput ? searchIdInput.value.trim().toLowerCase() : '';
         var nameQuery = searchNameInput ? searchNameInput.value.trim().toLowerCase() : '';
+        var hasQuery  = idQuery.length > 0 || nameQuery.length > 0;
         var visibleCount = 0;
+
+        // Show table only when there is a search query or checked tests exist
+        var hasChecked = Array.from(checkboxes).some(function(cb) { return cb.checked; });
+
+        if (hasQuery || hasChecked) {
+            tableWrapper.style.display = '';
+            if (searchHintMsg) searchHintMsg.style.display = 'none';
+        } else {
+            tableWrapper.style.display = 'none';
+            if (searchHintMsg) searchHintMsg.style.display = '';
+            if (noResultsMsg) noResultsMsg.style.display = 'none';
+            return;
+        }
 
         rows.forEach(function (row) {
             var testId   = row.dataset.testId;
             var testName = row.dataset.testName;
+            var cb = row.querySelector('.test-checkbox');
+            var isChecked = cb && cb.checked;
             
+            // Always show checked rows
+            if (isChecked) {
+                row.classList.remove('hidden-row');
+                visibleCount++;
+                return;
+            }
+
+            if (!hasQuery) {
+                row.classList.add('hidden-row');
+                return;
+            }
+
             var idMatches   = !idQuery || testId.indexOf(idQuery) !== -1 || ('#' + testId).indexOf(idQuery) !== -1;
             var nameMatches = !nameQuery || testName.indexOf(nameQuery) !== -1;
 
@@ -308,6 +393,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Re-filter when a checkbox changes (to keep checked rows visible)
+    checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', function() {
+            updateTotal();
+            filterTests();
+        });
+    });
+
     if (searchIdInput) {
         searchIdInput.addEventListener('input', filterTests);
         // Handle Enter key jump
@@ -323,13 +416,15 @@ document.addEventListener('DOMContentLoaded', function () {
     
     if (searchNameInput) {
         searchNameInput.addEventListener('input', filterTests);
-        // Also prevent form submission on Enter inside name input
         searchNameInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
             }
         });
     }
+
+    // Run initial filter (handles old() checked values)
+    filterTests();
 });
 </script>
 @endsection

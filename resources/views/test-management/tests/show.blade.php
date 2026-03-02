@@ -61,7 +61,7 @@
                 <div class="detail-item">
                     <span class="detail-label">Category</span>
                     <span class="detail-value">
-                        <span class="role-badge role-technician">{{ $test->category->name }}</span>
+                        <span class="role-badge role-technician">{{ $test->category?->name }}</span>
                     </span>
                 </div>
                 <div class="detail-item">
@@ -74,7 +74,7 @@
                 </div>
                 <div class="detail-item">
                     <span class="detail-label">Created</span>
-                    <span class="detail-value">{{ $test->created_at->format('d M Y') }}</span>
+                    <span class="detail-value">{{ $test->created_at?->format('d M Y') }}</span>
                 </div>
             </div>
         </div>

@@ -7,7 +7,7 @@
 <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
     <div>
         <h2>Expense Review: {{ $expense->title }}</h2>
-        <p>Logged by {{ $expense->creator->name ?? 'System' }} on {{ $expense->created_at->format('M d, Y') }}</p>
+        <p>Logged by {{ $expense->creator?->name ?? 'System' }} on {{ $expense->created_at?->format('M d, Y') }}</p>
     </div>
     
     <div style="display:flex; gap:12px;">
@@ -34,7 +34,7 @@
             <table style="width:100%; text-align:left; border-collapse:collapse;">
                 <tr style="border-bottom:1px solid #eee;">
                     <th style="padding:12px 0; color:var(--gray-600);">Category</th>
-                    <td style="padding:12px 0; text-align:right;"><strong>{{ $expense->category->name ?? 'N/A' }}</strong></td>
+                    <td style="padding:12px 0; text-align:right;"><strong>{{ $expense->category?->name ?? 'N/A' }}</strong></td>
                 </tr>
                 <tr style="border-bottom:1px solid #eee;">
                     <th style="padding:12px 0; color:var(--gray-600);">Payment Method</th>
@@ -100,7 +100,7 @@
                         </p>
                     @else
                         <p style="margin-top:8px; font-size:14px; color:var(--gray-600);">
-                            Auto-approved by system threshold at {{ $expense->created_at->format('h:i A') }}
+                            Auto-approved by system threshold at {{ $expense->created_at?->format('h:i A') }}
                         </p>
                     @endif
                 </div>

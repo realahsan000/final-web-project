@@ -91,7 +91,7 @@
                         <tbody>
                             @forelse($recentReports as $report)
                                 <tr>
-                                    <td>{{ $report->patient->name ?? 'Unknown' }}</td>
+                                    <td>{{ $report->patient?->name ?? 'Unknown' }}</td>
                                     <td>
                                         @php
                                             $uniqueTests = $report->uniqueTestIds();

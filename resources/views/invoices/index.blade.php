@@ -55,8 +55,8 @@
                         @forelse ($invoices as $invoice)
                             <tr>
                                 <td style="font-weight:600">{{ $invoice->invoice_number }}</td>
-                                <td>{{ $invoice->patient->name }}</td>
-                                <td>{{ $invoice->created_at->format('d M Y') }}</td>
+                                <td>{{ $invoice->patient?->name }}</td>
+                                <td>{{ $invoice->created_at?->format('d M Y') }}</td>
                                 <td>Rs. {{ number_format($invoice->total_amount, 2) }}</td>
                                 <td style="color:var(--gray-600)">Rs. {{ number_format($invoice->paid_amount, 2) }}</td>
                                 <td style="font-weight:bold; color: {{ ($invoice->total_amount - $invoice->paid_amount) > 0 ? 'var(--danger-color)' : 'var(--success-color)' }}">
@@ -71,7 +71,7 @@
                                         <span class="status pending">Unpaid</span>
                                     @endif
                                 </td>
-                                <td>{{ $invoice->creator->name ?? '—' }}</td>
+                                <td>{{ $invoice->creator?->name ?? '—' }}</td>
                                 <td>
                                     <div class="action-btns">
                                         <a href="{{ route('invoices.show', $invoice) }}" class="action-btn edit" title="View Invoice">

@@ -10,6 +10,7 @@ use App\Models\Patient;
 use App\Models\PatientVisit;
 use App\Models\ReportResult;
 use App\Models\Test;
+use App\Services\BillingService;
 use App\Services\LabReportNumberGenerator;
 use App\Services\MrNumberGenerator;
 use Illuminate\Http\RedirectResponse;
@@ -64,6 +65,8 @@ class PatientController extends Controller
                 'consultant_doctor' => $request->consultant_doctor,
                 'email'             => $request->email,
                 'blood_group'       => $request->blood_group,
+                'cnic'              => $request->cnic,
+                'marital_status'    => $request->marital_status,
                 'registration_date' => now()->toDateString(),
                 'created_by'        => auth()->id(),
             ]);
@@ -118,7 +121,27 @@ class PatientController extends Controller
                 }
             }
 
-            return compact('patient', 'labReport');
+            // If action is save_and_bill, auto-create an invoice from the selected tests
+            $invoice = null;
+            if (request()->input('action') === 'save_and_bill' && !empty($testIds)) {
+                $billingService = app(BillingService::class);
+                $itemsData = collect($testIds)->map(fn($id) => [
+                    'type' => 'test',
+                    'id' => $id,
+                    'quantity' => 1,
+                ])->toArray();
+
+                $invoice = $billingService->createInvoice(
+                    $patient,
+                    $itemsData,
+                    auth()->id(),
+                    null,
+                    null,
+                    $labReport?->id
+                );
+            }
+
+            return compact('patient', 'labReport', 'invoice');
         });
 
         $msg = "Patient registered successfully. MR Number: {$result['patient']->mr_number}";
@@ -129,6 +152,13 @@ class PatientController extends Controller
                 return redirect()->route('lab-reports.results.enter', $result['labReport']->id)
                     ->with('success', $msg);
             }
+        }
+
+        // Redirect to invoice/receipt page if bill was generated
+        if (!empty($result['invoice'])) {
+            $msg .= " | Invoice {$result['invoice']->invoice_number} generated.";
+            return redirect()->route('invoices.show', $result['invoice']->id)
+                ->with('success', $msg);
         }
 
         return redirect()->route('patients.index')->with('success', $msg);
@@ -170,6 +200,8 @@ class PatientController extends Controller
             'phone'            => $request->phone,
             'address'          => $request->address,
             'referring_doctor' => $request->referring_doctor,
+            'cnic'             => $request->cnic,
+            'marital_status'   => $request->marital_status,
         ]);
 
         return redirect()->route('patients.show', $patient)

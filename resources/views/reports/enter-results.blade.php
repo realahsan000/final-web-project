@@ -7,7 +7,7 @@
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
         <div>
             <h2>Enter Results — {{ $report->report_number }}</h2>
-            <p>Patient: <strong>{{ $report->patient->name }}</strong> ({{ $report->patient->mr_number }}) · {{ ucfirst($report->patient->gender) }} · {{ $report->patient->age }} years</p>
+            <p>Patient: <strong>{{ $report->patient?->name }}</strong> ({{ $report->patient?->mr_number }}) · {{ ucfirst($report->patient?->gender) }} · {{ $report->patient?->age }} years</p>
         </div>
         <a href="{{ route('reports.show', $report) }}" class="btn btn-outline">← Back to Report</a>
     </div>
@@ -64,11 +64,11 @@
                             @foreach ($report->reportTests as $rt)
                                 <tr class="result-entry-row" data-min="{{ $rt->normal_min }}" data-max="{{ $rt->normal_max }}">
                                     <td>{{ $loop->iteration }}</td>
-                                    <td style="font-weight:600">{{ $rt->test->name }}</td>
+                                    <td style="font-weight:600">{{ $rt->test?->name }}</td>
                                     <td>
-                                        <span class="role-badge role-technician">{{ $rt->test->category->name ?? '—' }}</span>
+                                        <span class="role-badge role-technician">{{ $rt->test?->category?->name ?? '—' }}</span>
                                     </td>
-                                    <td>{{ $rt->test->unit ?? '—' }}</td>
+                                    <td>{{ $rt->test?->unit ?? '—' }}</td>
                                     <td>
                                         @if ($rt->normal_min !== null)
                                             <span style="color:var(--primary-600);font-weight:500">{{ number_format($rt->normal_min, 2) }}</span>
