@@ -61,6 +61,9 @@ class PatientController extends Controller
                 'phone'             => $request->phone,
                 'address'           => $request->address,
                 'referring_doctor'  => $request->referring_doctor,
+                'consultant_doctor' => $request->consultant_doctor,
+                'email'             => $request->email,
+                'blood_group'       => $request->blood_group,
                 'registration_date' => now()->toDateString(),
                 'created_by'        => auth()->id(),
             ]);
@@ -121,6 +124,11 @@ class PatientController extends Controller
         $msg = "Patient registered successfully. MR Number: {$result['patient']->mr_number}";
         if ($result['labReport']) {
             $msg .= " | Lab Report {$result['labReport']->report_number} created (Pending).";
+
+            if ($request->input('action') === 'save_and_result') {
+                return redirect()->route('lab-reports.results.enter', $result['labReport']->id)
+                    ->with('success', $msg);
+            }
         }
 
         return redirect()->route('patients.index')->with('success', $msg);

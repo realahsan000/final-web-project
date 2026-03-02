@@ -26,7 +26,7 @@
                 <h3>Patient Information</h3>
             </div>
             <div class="card-body">
-                <div class="form-grid">
+                <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
                     {{-- Patient Name --}}
                     <div class="form-group">
                         <label class="form-label">Patient Name <span class="required">*</span></label>
@@ -61,12 +61,36 @@
                         @enderror
                     </div>
 
+                    {{-- Blood Group --}}
+                    <div class="form-group">
+                        <label class="form-label">Blood Group <span class="optional">(optional)</span></label>
+                        <select name="blood_group" class="form-input form-select @error('blood_group') is-invalid @enderror">
+                            <option value="">Select Blood Group</option>
+                            @foreach(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $bg)
+                                <option value="{{ $bg }}" {{ old('blood_group') === $bg ? 'selected' : '' }}>{{ $bg }}</option>
+                            @endforeach
+                        </select>
+                        @error('blood_group')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     {{-- Phone --}}
                     <div class="form-group">
                         <label class="form-label">Phone Number <span class="required">*</span></label>
                         <input type="text" name="phone" class="form-input @error('phone') is-invalid @enderror"
                                placeholder="e.g. 0300-1234567" value="{{ old('phone') }}" required>
                         @error('phone')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    
+                    {{-- Email --}}
+                    <div class="form-group">
+                        <label class="form-label">Email <span class="optional">(optional)</span></label>
+                        <input type="email" name="email" class="form-input @error('email') is-invalid @enderror"
+                               placeholder="patient@example.com" value="{{ old('email') }}">
+                        @error('email')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
                     </div>
@@ -80,9 +104,19 @@
                             <span class="form-error">{{ $message }}</span>
                         @enderror
                     </div>
+                    
+                    {{-- Consultant Doctor --}}
+                    <div class="form-group">
+                        <label class="form-label">Consultant Doctor <span class="optional">(optional)</span></label>
+                        <input type="text" name="consultant_doctor" class="form-input @error('consultant_doctor') is-invalid @enderror"
+                               placeholder="Enter consultant doctor" value="{{ old('consultant_doctor') }}">
+                        @error('consultant_doctor')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
 
                     {{-- Address --}}
-                    <div class="form-group">
+                    <div class="form-group" style="grid-column: 1 / -1;">
                         <label class="form-label">Address <span class="optional">(optional)</span></label>
                         <input type="text" name="address" class="form-input @error('address') is-invalid @enderror"
                                placeholder="Enter address" value="{{ old('address') }}">
@@ -102,9 +136,10 @@
             </div>
             <div class="card-body">
                 @if($tests->count() > 0)
-                    {{-- Search Box --}}
-                    <div style="margin-bottom:1rem">
-                        <input type="text" id="testSearchInput" class="form-input" placeholder="Search by Test ID or Name…" style="max-width:400px">
+                    {{-- Split Search Box --}}
+                    <div style="margin-bottom:1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <input type="text" id="testSearchId" class="form-input" placeholder="Search by Test ID (Press Enter to jump)..." style="max-width:250px">
+                        <input type="text" id="testSearchName" class="form-input" placeholder="Search by Test Name..." style="flex: 1; max-width:400px">
                     </div>
 
                     <div class="table-wrapper">
@@ -179,15 +214,22 @@
             <div class="alert alert-danger" style="margin-bottom:1rem">{{ $message }}</div>
         @enderror
 
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">
+        <div class="form-actions" style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <button type="submit" name="action" value="save" class="btn btn-outline" style="border-color:var(--primary,#6366f1); color:var(--primary,#6366f1)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
                     <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
                 </svg>
-                Register Patient
+                Register Patient Only
             </button>
-            <a href="{{ route('patients.index') }}" class="btn btn-outline">Cancel</a>
+            
+            <button type="submit" name="action" value="save_and_result" class="btn btn-primary" style="flex:1; justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Save & Go to Result Entry
+            </button>
+            <a href="{{ route('patients.index') }}" class="btn btn-outline" style="background:#e5e7eb;color:#374151;border:none;">Cancel</a>
         </div>
     </form>
 
@@ -216,9 +258,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const checkboxes   = document.querySelectorAll('.test-checkbox');
     const totalEl      = document.getElementById('totalPrice');
     const countEl      = document.getElementById('selectedCount');
-    const searchInput  = document.getElementById('testSearchInput');
-    const rows         = document.querySelectorAll('.test-row');
-    const noResultsMsg = document.getElementById('noResultsMsg');
+    const searchIdInput  = document.getElementById('testSearchId');
+    const searchNameInput= document.getElementById('testSearchName');
+    const rows           = document.querySelectorAll('.test-row');
+    const noResultsMsg   = document.getElementById('noResultsMsg');
 
     // ── Total price calculation ──
     function updateTotal() {
@@ -239,30 +282,51 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     updateTotal(); // Initialize for old() values
 
-    // ── Live search/filter by ID or Name ──
-    if (searchInput) {
-        searchInput.addEventListener('input', function () {
-            var query = this.value.trim().toLowerCase();
-            var visibleCount = 0;
+    // ── Dual Live search/filter by ID and Name ──
+    function filterTests() {
+        var idQuery   = searchIdInput ? searchIdInput.value.trim().toLowerCase() : '';
+        var nameQuery = searchNameInput ? searchNameInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
 
-            rows.forEach(function (row) {
-                var testId   = row.dataset.testId;
-                var testName = row.dataset.testName;
-                var matches  = !query
-                    || testId.indexOf(query) !== -1
-                    || ('#' + testId).indexOf(query) !== -1
-                    || testName.indexOf(query) !== -1;
+        rows.forEach(function (row) {
+            var testId   = row.dataset.testId;
+            var testName = row.dataset.testName;
+            
+            var idMatches   = !idQuery || testId.indexOf(idQuery) !== -1 || ('#' + testId).indexOf(idQuery) !== -1;
+            var nameMatches = !nameQuery || testName.indexOf(nameQuery) !== -1;
 
-                if (matches) {
-                    row.classList.remove('hidden-row');
-                    visibleCount++;
-                } else {
-                    row.classList.add('hidden-row');
+            if (idMatches && nameMatches) {
+                row.classList.remove('hidden-row');
+                visibleCount++;
+            } else {
+                row.classList.add('hidden-row');
+            }
+        });
+
+        if (noResultsMsg) {
+            noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    if (searchIdInput) {
+        searchIdInput.addEventListener('input', filterTests);
+        // Handle Enter key jump
+        searchIdInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent form submission
+                if (searchNameInput) {
+                    searchNameInput.focus();
                 }
-            });
-
-            if (noResultsMsg) {
-                noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        });
+    }
+    
+    if (searchNameInput) {
+        searchNameInput.addEventListener('input', filterTests);
+        // Also prevent form submission on Enter inside name input
+        searchNameInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
             }
         });
     }

@@ -26,6 +26,9 @@ class Patient extends Model
         'phone',
         'address',
         'referring_doctor',
+        'consultant_doctor',
+        'email',
+        'blood_group',
         'registration_date',
         'created_by',
     ];

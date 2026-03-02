@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('patients', function (Blueprint $table) {
+            $table->string('consultant_doctor', 255)->nullable()->after('referring_doctor');
+            $table->string('email', 255)->nullable()->after('phone');
+            $table->string('blood_group', 10)->nullable()->after('gender');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('patients', function (Blueprint $table) {
+            $table->dropColumn(['consultant_doctor', 'email', 'blood_group']);
+        });
+    }
+};
