@@ -1,0 +1,72 @@
+=== R15 PROFIT & LOSS MODULE - MANUAL TEST INSTRUCTIONS ===
+Login using: admin2@labsys.com / password222
+
+Test 1: Access the P&L Dashboard
+-----------------------------
+1. Log in as Admin.
+2. Navigate to sidebar -> "P&L Report" link.
+3. Verify the Income Statement page loads showing:
+   - Top KPI cards (Net Revenue, Total Expenses, Gross Profit, Profit Margin)
+   - Income Statement table (Revenue, Expenses, Profit sections)
+   - Collections Breakdown panel
+   - Period Comparison panel (vs Previous Period)
+
+Test 2: Period Presets
+-----------------------------
+1. Use the Period dropdown to switch between:
+   - Today
+   - This Week
+   - This Month (default)
+   - Last Month
+   - This Year
+   - Custom Range
+2. For each, verify the date range subtitle updates.
+3. Verify the comparison panel shows correct "Previous Period" dates.
+
+Test 3: Custom Date Range
+-----------------------------
+1. Select "Custom Range" from the dropdown.
+2. Enter a custom From and To date.
+3. Click "Apply".
+4. Verify the income statement reflects data from that date range only.
+
+Test 4: Verify Revenue Figures
+-----------------------------
+1. Navigate to the P&L for "This Month".
+2. Verify:
+   - Gross Revenue matches total of all invoice subtotals.
+   - Net Revenue matches total of all invoice total_amounts.
+   - Discounts = Gross Revenue - Net Revenue.
+
+Test 5: Verify Expense Figures
+-----------------------------
+1. Check the Expenses section of the Income Statement.
+2. Verify only "Approved" expenses are counted (not Pending or Rejected).
+3. Verify the category-wise breakdown matches individual expense entries.
+4. Verify the Expense Distribution bar chart renders proportionally.
+
+Test 6: Verify Profit Calculation
+-----------------------------
+1. Gross Profit = Net Revenue - Total Expenses
+2. Net Cash Profit = Total Collected - Total Expenses
+3. Profit Margin = (Gross Profit / Net Revenue) * 100
+4. Verify all three are consistent with the displayed data.
+
+Test 7: Collections Breakdown
+-----------------------------
+1. Verify Cash, Card, and Online collections sum to Total Collected.
+2. Verify Pending Receivables = Net Revenue - Total Collected.
+
+Test 8: Period Comparison
+-----------------------------
+1. Check the "vs Previous Period" panel.
+2. Verify the percentage change arrows (up/down) are colored correctly.
+3. Verify the "Previous" values match the prior period's actuals.
+
+Test 9: Print / Export Report
+-----------------------------
+1. Click the "Print Report" button in the top-right corner.
+2. Verify a print-optimized version opens in a new tab.
+3. Verify the print dialog appears automatically.
+4. Verify all sections (Revenue, Expenses, Profit, Collections) are present.
+5. Verify the footer shows the generation date/time.

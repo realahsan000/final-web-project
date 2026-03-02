@@ -135,6 +135,25 @@
                 </svg>
                 <span>Financials</span>
             </a>
+
+            {{-- Expenses — Admin + Receptionist --}}
+            <a href="{{ route('expenses.index') }}" class="nav-item {{ request()->is('expenses*') || request()->is('expense-categories*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>Expenses</span>
+            </a>
+
+            {{-- Profit & Loss — Admin + Receptionist --}}
+            <a href="{{ route('profit-loss.index') }}" class="nav-item {{ request()->is('profit-loss*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                <span>P&L Report</span>
+            </a>
             @endif
 
             {{-- Accounts — all roles --}}

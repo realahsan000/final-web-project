@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LabReportController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PatientController;
@@ -12,6 +14,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\CashEntryController;
 use App\Http\Controllers\FinancialReportController;
+use App\Http\Controllers\ProfitLossController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -199,8 +202,19 @@ Route::middleware('auth')->group(function () {
             Route::get('/patient-search/results', [PatientSearchController::class , 'search'])->name('patient.search.results');
 
             // ─── Shared Routes (all authenticated users) ───────────
-            Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing');
-            Route::put('/billing/{report}', [\App\Http\Controllers\BillingController::class, 'update'])->name('billing.update');
+            Route::get('/billing', [\App\Http\Controllers\BillingController::class , 'index'])->name('billing');
+            Route::put('/billing/{report}', [\App\Http\Controllers\BillingController::class , 'update'])->name('billing.update');
+
+            // ─── R14: Expense Management (Shared) ───────────
+            Route::resource('expenses', ExpenseController::class);
+            Route::post('expenses/{expense}/approve', [ExpenseController::class , 'approve'])->name('expenses.approve')
+                ->middleware('admin'); // Only admins can approve
+            Route::post('expenses/{expense}/reject', [ExpenseController::class , 'reject'])->name('expenses.reject')
+                ->middleware('admin'); // Only admins can reject
+        
+            // ─── R15: Profit & Loss Report ───────────
+            Route::get('/profit-loss', [ProfitLossController::class , 'index'])->name('profit-loss.index');
+            Route::get('/profit-loss/export', [ProfitLossController::class , 'export'])->name('profit-loss.export');
 
             Route::get('/accounts', function () {
             return view('accounts');
