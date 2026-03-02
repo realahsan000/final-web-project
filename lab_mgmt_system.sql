@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 28, 2026 at 09:49 PM
+-- Generation Time: Mar 02, 2026 at 09:35 PM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -33,6 +33,23 @@ CREATE TABLE `cache` (
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-adeel@labsys.com|127.0.0.1', 'i:1;', 1772450800),
+('laravel-cache-adeel@labsys.com|127.0.0.1:timer', 'i:1772450800;', 1772450800),
+('laravel-cache-admin@admin.com|127.0.0.1', 'i:1;', 1772450715),
+('laravel-cache-admin@admin.com|127.0.0.1:timer', 'i:1772450715;', 1772450715),
+('laravel-cache-admin@labsys.com|127.0.0.1', 'i:1;', 1772451085),
+('laravel-cache-admin@labsys.com|127.0.0.1:timer', 'i:1772451085;', 1772451085),
+('laravel-cache-admin2@labsys.com|127.0.0.1', 'i:2;', 1772460150),
+('laravel-cache-admin2@labsys.com|127.0.0.1:timer', 'i:1772460150;', 1772460150),
+('laravel-cache-adminadmin|127.0.0.1', 'i:1;', 1772451167),
+('laravel-cache-adminadmin|127.0.0.1:timer', 'i:1772451167;', 1772451167),
+('laravel-cache-illuminate:queue:restart', 'i:1772466622;', 2087826682);
+
 -- --------------------------------------------------------
 
 --
@@ -43,6 +60,120 @@ CREATE TABLE `cache_locks` (
   `key` varchar(255) NOT NULL,
   `owner` varchar(255) NOT NULL,
   `expiration` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cash_entries`
+--
+
+CREATE TABLE `cash_entries` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `type` enum('in','out') NOT NULL,
+  `category` varchar(255) NOT NULL,
+  `reason` text DEFAULT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `entry_date` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cash_entries`
+--
+
+INSERT INTO `cash_entries` (`id`, `amount`, `type`, `category`, `reason`, `user_id`, `entry_date`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 5000.00, 'in', 'opening_balance', 'Morning Till Open', 1, '2026-03-02 11:33:28', '2026-03-02 06:33:28', '2026-03-02 06:33:28', NULL),
+(2, 200.00, 'out', 'expense', 'Coffee runs', 1, '2026-03-02 11:34:34', '2026-03-02 06:34:34', '2026-03-02 06:34:34', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `daily_sales_reports`
+--
+
+CREATE TABLE `daily_sales_reports` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `report_date` date NOT NULL,
+  `total_invoices` int(11) NOT NULL DEFAULT 0,
+  `total_revenue` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `total_discounts` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `net_receivable` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `invoice_cash_received` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `invoice_card_received` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `invoice_online_received` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `total_received` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `total_pending` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `opening_cash` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `closing_cash` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `cash_in` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `cash_out` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `calculated_cash_in_drawer` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `status` enum('Draft','Finalized') NOT NULL DEFAULT 'Draft',
+  `finalized_by` bigint(20) UNSIGNED DEFAULT NULL,
+  `finalized_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `expenses`
+--
+
+CREATE TABLE `expenses` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `expense_category_id` bigint(20) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `amount` decimal(12,2) UNSIGNED NOT NULL,
+  `payment_method` varchar(255) NOT NULL,
+  `expense_date` datetime NOT NULL,
+  `vendor` varchar(255) DEFAULT NULL,
+  `reference_number` varchar(255) DEFAULT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `status` varchar(255) NOT NULL DEFAULT 'Approved',
+  `approved_by` bigint(20) UNSIGNED DEFAULT NULL,
+  `approved_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `expense_attachments`
+--
+
+CREATE TABLE `expense_attachments` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `expense_id` bigint(20) UNSIGNED NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `file_name` varchar(255) NOT NULL,
+  `file_type` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `expense_categories`
+--
+
+CREATE TABLE `expense_categories` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -59,6 +190,26 @@ CREATE TABLE `failed_jobs` (
   `payload` longtext NOT NULL,
   `exception` longtext NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `financial_summaries`
+--
+
+CREATE TABLE `financial_summaries` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `period_type` enum('Weekly','Monthly','Yearly') NOT NULL,
+  `start_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `total_revenue` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_collected` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_discounts` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_pending` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_invoices_generated` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -90,6 +241,10 @@ CREATE TABLE `invoices` (
 
 INSERT INTO `invoices` (`id`, `invoice_number`, `patient_id`, `lab_report_id`, `subtotal`, `discount_type`, `discount_value`, `total_amount`, `paid_amount`, `status`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
 (1, 'INV-2026-00001', 1, NULL, 5000.00, 'percentage', 10.00, 4500.00, 500.00, 'Partial', 1, '2026-02-28 20:33:53', '2026-02-28 20:34:35', NULL),
+(2, 'INV-2026-00002', 1, NULL, 10000.00, 'percentage', 10.00, 9000.00, 500.00, 'Partial', 1, '2026-02-28 20:39:10', '2026-02-28 20:39:39', NULL),
+(1, 'INV-2026-00001', 1, NULL, 5000.00, 'percentage', 10.00, 4500.00, 500.00, 'Partial', 1, '2026-02-28 20:33:53', '2026-02-28 20:34:35', NULL),
+(2, 'INV-2026-00002', 1, NULL, 10000.00, 'percentage', 10.00, 9000.00, 500.00, 'Partial', 1, '2026-02-28 20:39:10', '2026-02-28 20:39:39', NULL),
+(1, 'INV-2026-00001', 1, NULL, 5000.00, 'percentage', 10.00, 4500.00, 500.00, 'Partial', 1, '2026-02-28 20:33:53', '2026-02-28 20:34:35', NULL),
 (2, 'INV-2026-00002', 1, NULL, 10000.00, 'percentage', 10.00, 9000.00, 500.00, 'Partial', 1, '2026-02-28 20:39:10', '2026-02-28 20:39:39', NULL);
 
 -- --------------------------------------------------------
@@ -116,6 +271,12 @@ CREATE TABLE `invoice_items` (
 --
 
 INSERT INTO `invoice_items` (`id`, `invoice_id`, `item_type`, `item_id`, `description`, `unit_price`, `quantity`, `total`, `created_at`, `updated_at`) VALUES
+(1, 1, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:33:53', '2026-02-28 20:33:53'),
+(2, 2, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10'),
+(3, 2, 'App\\Models\\Test', 4, 'blood count complete', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10'),
+(1, 1, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:33:53', '2026-02-28 20:33:53'),
+(2, 2, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10'),
+(3, 2, 'App\\Models\\Test', 4, 'blood count complete', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10'),
 (1, 1, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:33:53', '2026-02-28 20:33:53'),
 (2, 2, 'App\\Models\\Test', 3, 'blood count', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10'),
 (3, 2, 'App\\Models\\Test', 4, 'blood count complete', 5000.00, 1, 5000.00, '2026-02-28 20:39:10', '2026-02-28 20:39:10');
@@ -184,14 +345,7 @@ CREATE TABLE `lab_reports` (
 --
 
 INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `total_amount`, `paid_amount`, `payment_status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
-(1, 7, 4, 'REP-2026-00001', '2026-02-26', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-26 13:50:07', '2026-02-26 13:50:07', NULL, NULL, NULL),
-(2, 8, 5, 'REP-2026-00002', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 10:29:57', '2026-02-27 10:29:57', NULL, NULL, NULL),
-(3, 9, 6, 'REP-2026-00003', '2026-02-27', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 10:52:22', '2026-02-28 07:25:49', NULL, NULL, NULL),
-(4, 10, 7, 'REP-2026-00004', '2026-02-27', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:11:03', '2026-02-28 07:33:33', 1, '2026-02-28 07:33:33', 'lab-reports/2026/02/Report_REP-2026-00004_20260228_123246.pdf'),
-(5, 11, 8, 'REP-2026-00005', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:51:16', '2026-02-27 11:51:16', NULL, NULL, NULL),
-(6, 12, 9, 'REP-2026-00006', '2026-02-27', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-02-27 11:51:24', '2026-02-27 11:51:24', NULL, NULL, NULL),
-(7, 13, 10, 'REP-2026-00007', '2026-02-28', 'Pending', 1000.00, 1000.00, 'Paid', 1, '2026-02-28 04:02:24', '2026-02-28 05:48:51', NULL, NULL, NULL),
-(8, 14, 11, 'REP-2026-00008', '2026-02-28', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-02-28 20:14:06', '2026-02-28 20:16:13', 1, '2026-02-28 20:16:13', 'lab-reports/2026/02/Report_REP-2026-00008_20260228_201612.pdf');
+(3, 4, 4, 'REP-2026-00001', '2026-03-02', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-03-02 11:32:34', '2026-03-02 11:32:34', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -210,25 +364,22 @@ CREATE TABLE `migrations` (
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
-(1, '0001_01_00_000000_create_roles_table', 1),
-(2, '0001_01_01_000000_create_users_table', 1),
-(3, '0001_01_01_000001_create_cache_table', 1),
-(4, '0001_01_01_000002_create_jobs_table', 1),
-(5, '2026_02_22_220000_add_password_security_fields', 2),
-(6, '2026_02_22_220001_create_security_logs_table', 2),
-(7, '2026_02_23_000000_create_patients_table', 3),
-(8, '2026_02_24_000001_add_soft_deletes_and_registration_date_to_patients_table', 4),
-(9, '2026_02_24_000002_create_patient_visits_table', 4),
-(10, '2026_02_27_000000_create_lab_reports_table', 5),
-(11, '2026_02_27_000001_create_report_results_table', 6),
-(12, '2026_02_27_200000_create_test_components_table', 7),
-(13, '2026_02_27_210000_add_range_fields_to_components_and_results', 8),
-(14, '2026_02_27_172418_add_pdf_fields_to_lab_reports_table', 9),
 (15, '2026_02_27_180810_add_demographic_ranges_to_test_components_table', 10),
-(16, '2026_02_28_103536_add_billing_columns_to_lab_reports_table', 11),
-(17, '2026_02_28_202716_create_invoices_table', 12),
-(18, '2026_02_28_202717_create_invoice_items_table', 12),
-(19, '2026_02_28_202718_create_payments_table', 12);
+(17, '0001_01_00_000000_create_roles_table', 11),
+(18, '0001_01_01_000000_create_users_table', 11),
+(19, '0001_01_01_000001_create_cache_table', 11),
+(20, '0001_01_01_000002_create_jobs_table', 11),
+(21, '2026_02_22_220000_add_password_security_fields', 11),
+(22, '2026_02_22_220001_create_security_logs_table', 11),
+(23, '2026_02_23_000000_create_patients_table', 11),
+(24, '2026_02_24_000001_add_soft_deletes_and_registration_date_to_patients_table', 11),
+(25, '2026_02_24_000002_create_patient_visits_table', 11),
+(26, '2026_02_27_000000_create_lab_reports_table', 12),
+(27, '2026_02_28_103536_add_billing_columns_to_lab_reports_table', 13),
+(28, '2026_02_27_172418_add_pdf_fields_to_lab_reports_table', 13),
+(29, '2026_02_27_000001_create_report_results_table', 14),
+(30, '2026_02_27_200000_create_test_components_table', 14),
+(31, '2026_02_27_210000_add_range_fields_to_components_and_results', 15);
 
 -- --------------------------------------------------------
 
@@ -319,10 +470,13 @@ CREATE TABLE `patients` (
   `name` varchar(255) NOT NULL,
   `age` tinyint(3) UNSIGNED NOT NULL,
   `gender` enum('Male','Female','Other') NOT NULL,
+  `blood_group` varchar(10) DEFAULT NULL,
   `phone` varchar(20) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
   `address` varchar(500) DEFAULT NULL,
-  `registration_date` date NOT NULL DEFAULT '2026-02-24',
+  `registration_date` date NOT NULL DEFAULT '2026-03-02',
   `referring_doctor` varchar(255) NOT NULL,
+  `consultant_doctor` varchar(255) DEFAULT NULL,
   `created_by` bigint(20) UNSIGNED NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -333,21 +487,8 @@ CREATE TABLE `patients` (
 -- Dumping data for table `patients`
 --
 
-INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `phone`, `address`, `registration_date`, `referring_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 'LAB-2026-00001', 'Ahmed Khan', 34, 'Male', '0300-1234567', '123 Main Street, Lahore', '2026-02-24', 'Dr. Ali Raza', 1, '2026-02-22 14:27:08', '2026-02-22 14:27:08', NULL),
-(2, 'LAB-2026-00002', 'Sara Ali', 28, 'Female', '0321-9876543', NULL, '2026-02-24', 'Dr. Fatima Noor', 1, '2026-02-22 14:27:08', '2026-02-22 14:27:08', NULL),
-(3, 'LAB-2026-00003', 'Hamza', 21, 'Male', '03007787168', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-22 14:30:35', '2026-02-22 14:30:35', NULL),
-(4, 'LAB-2026-00004', 'Maaz Ali Mudassar', 22, 'Male', '03007729424', 'House 155 Town Rasool Pura Mailsi District Vehari Pakistan', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 09:48:31', '2026-02-24 09:48:31', NULL),
-(5, 'LAB-2026-00005', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 2, '2026-02-24 09:52:06', '2026-02-24 09:52:06', NULL),
-(6, 'LAB-2026-00006', 'Hamza majeed', 22, 'Male', '03294587549', 'Multan Rd', '2026-02-24', 'Dr Zafar Gujjar', 1, '2026-02-24 10:00:06', '2026-02-24 10:00:06', NULL),
-(7, 'LAB-2026-00007', 'Ahtisham', 25, 'Male', '03254578950', 'Mailsi', '2026-02-26', 'Dr Salman Majeed', 1, '2026-02-26 13:46:19', '2026-02-26 13:46:19', NULL),
-(8, 'LAB-2026-00008', 'Umair', 25, 'Male', '03001777168', 'Mailsi', '2026-02-27', 'Salman Majeed', 1, '2026-02-27 10:29:55', '2026-02-27 10:29:55', NULL),
-(9, 'LAB-2026-00009', 'Test Patient CBC', 30, 'Male', '0300-1234567', NULL, '2026-02-27', 'Dr. Ahmed', 1, '2026-02-27 10:52:20', '2026-02-27 10:52:20', NULL),
-(10, 'LAB-2026-00010', 'Adeel', 21, 'Male', '03192146542', 'Multan Rd', '2026-02-27', 'Dr Salman Majeed', 1, '2026-02-27 11:11:03', '2026-02-27 11:11:03', NULL),
-(11, 'LAB-2026-00011', 'Result Test Patient', 35, 'Male', '0300-9999999', NULL, '2026-02-27', 'Dr. Khan', 1, '2026-02-27 11:51:15', '2026-02-27 11:51:15', NULL),
-(12, 'LAB-2026-00012', 'Result Test Patient', 35, 'Male', '0300-9999999', NULL, '2026-02-27', 'Dr. Khan', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23', NULL),
-(13, 'LAB-2026-00013', 'Reheela', 17, 'Female', '0300-4578972', 'House 155 Town Rasool Pura Mailsi District Vehari Pakistan', '2026-02-28', 'Dr Ahmad Naeem', 1, '2026-02-28 04:02:24', '2026-02-28 04:02:24', NULL),
-(14, 'LAB-2026-00014', 'Taha', 21, 'Male', '03097976765', 'Mailsi', '2026-02-28', 'dr naveed', 1, '2026-02-28 20:14:06', '2026-02-28 20:14:06', NULL);
+INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `blood_group`, `phone`, `email`, `address`, `registration_date`, `referring_doctor`, `consultant_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(4, 'LAB-2026-00001', 'Reeha', 22, 'Female', 'A-', '03017945456', 'reeha@gmail.com', 'Mailsi', '2026-03-02', 'Dr M Salman', NULL, 1, '2026-03-02 11:32:34', '2026-03-02 11:32:34', NULL);
 
 -- --------------------------------------------------------
 
@@ -370,17 +511,7 @@ CREATE TABLE `patient_visits` (
 --
 
 INSERT INTO `patient_visits` (`id`, `patient_id`, `visit_date`, `notes`, `created_by`, `created_at`, `updated_at`) VALUES
-(1, 4, '2026-02-24', 'Initial registration visit.', 1, '2026-02-24 09:48:31', '2026-02-24 09:48:31'),
-(2, 5, '2026-02-24', 'Initial registration visit.', 2, '2026-02-24 09:52:07', '2026-02-24 09:52:07'),
-(3, 6, '2026-02-24', 'Initial registration visit.', 1, '2026-02-24 10:00:06', '2026-02-24 10:00:06'),
-(4, 7, '2026-02-26', 'Initial registration visit.', 1, '2026-02-26 13:46:20', '2026-02-26 13:46:20'),
-(5, 8, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 10:29:56', '2026-02-27 10:29:56'),
-(6, 9, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 10:52:20', '2026-02-27 10:52:20'),
-(7, 10, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:11:03', '2026-02-27 11:11:03'),
-(8, 11, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:51:16', '2026-02-27 11:51:16'),
-(9, 12, '2026-02-27', 'Initial registration visit.', 1, '2026-02-27 11:51:23', '2026-02-27 11:51:23'),
-(10, 13, '2026-02-28', 'Initial registration visit.', 1, '2026-02-28 04:02:24', '2026-02-28 04:02:24'),
-(11, 14, '2026-02-28', 'Initial registration visit.', 1, '2026-02-28 20:14:06', '2026-02-28 20:14:06');
+(4, 4, '2026-03-02', 'Initial registration visit.', 1, '2026-03-02 11:32:34', '2026-03-02 11:32:34');
 
 -- --------------------------------------------------------
 
@@ -407,6 +538,10 @@ CREATE TABLE `payments` (
 --
 
 INSERT INTO `payments` (`id`, `invoice_id`, `patient_id`, `amount`, `payment_method`, `payment_date`, `received_by`, `notes`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 1, 1, 500.00, 'Cash', '2026-02-28 20:34:35', 1, 'Test initial deposit', '2026-02-28 20:34:35', '2026-02-28 20:34:35', NULL),
+(2, 2, 1, 500.00, 'Cash', '2026-02-28 20:39:39', 1, NULL, '2026-02-28 20:39:39', '2026-02-28 20:39:39', NULL),
+(1, 1, 1, 500.00, 'Cash', '2026-02-28 20:34:35', 1, 'Test initial deposit', '2026-02-28 20:34:35', '2026-02-28 20:34:35', NULL),
+(2, 2, 1, 500.00, 'Cash', '2026-02-28 20:39:39', 1, NULL, '2026-02-28 20:39:39', '2026-02-28 20:39:39', NULL),
 (1, 1, 1, 500.00, 'Cash', '2026-02-28 20:34:35', 1, 'Test initial deposit', '2026-02-28 20:34:35', '2026-02-28 20:34:35', NULL),
 (2, 2, 1, 500.00, 'Cash', '2026-02-28 20:39:39', 1, NULL, '2026-02-28 20:39:39', '2026-02-28 20:39:39', NULL);
 
@@ -466,30 +601,7 @@ CREATE TABLE `report_results` (
 --
 
 INSERT INTO `report_results` (`id`, `lab_report_id`, `test_id`, `test_component_name`, `result_value`, `unit`, `normal_range`, `normal_range_min`, `normal_range_max`, `created_at`, `updated_at`) VALUES
-(3, 2, 3, 'blood count', NULL, 'mg', NULL, NULL, NULL, '2026-02-27 10:29:58', '2026-02-27 10:29:58'),
-(12, 4, 7, 'FAsting', '21', NULL, NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
-(13, 4, 8, 'Complete Blood Count', '11', NULL, NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
-(14, 4, 10, 'Fasting Blood Sugar', '140', 'mg/dL', NULL, NULL, NULL, '2026-02-27 11:14:34', '2026-02-27 11:14:34'),
-(15, 5, 8, 'Hemoglobin', NULL, 'g/dL', '13.5 - 17.5', 13.50, 17.50, '2026-02-27 11:51:17', '2026-02-27 11:51:17'),
-(16, 5, 8, 'WBC (White Blood Cells)', NULL, '×10³/µL', '4.5 - 11.0', 4.50, 11.00, '2026-02-27 11:51:17', '2026-02-27 11:51:17'),
-(17, 5, 8, 'RBC (Red Blood Cells)', NULL, '×10⁶/µL', '4.7 - 6.1', 4.70, 6.10, '2026-02-27 11:51:18', '2026-02-27 11:51:18'),
-(18, 5, 8, 'Platelets', NULL, '×10³/µL', '150 - 400', 150.00, 400.00, '2026-02-27 11:51:18', '2026-02-27 11:51:18'),
-(19, 5, 8, 'Hematocrit (HCT)', NULL, '%', '38.3 - 48.6', 38.30, 48.60, '2026-02-27 11:51:18', '2026-02-27 11:51:18'),
-(20, 5, 8, 'MCV (Mean Corpuscular Volume)', NULL, 'fL', '80 - 100', 80.00, 100.00, '2026-02-27 11:51:18', '2026-02-27 11:51:18'),
-(21, 6, 8, 'Hemoglobin', NULL, 'g/dL', '13.5 - 17.5', 13.50, 17.50, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(22, 6, 8, 'WBC (White Blood Cells)', NULL, '×10³/µL', '4.5 - 11.0', 4.50, 11.00, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(23, 6, 8, 'RBC (Red Blood Cells)', NULL, '×10⁶/µL', '4.7 - 6.1', 4.70, 6.10, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(24, 6, 8, 'Platelets', NULL, '×10³/µL', '150 - 400', 150.00, 400.00, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(25, 6, 8, 'Hematocrit (HCT)', NULL, '%', '38.3 - 48.6', 38.30, 48.60, '2026-02-27 11:51:24', '2026-02-27 11:51:24'),
-(26, 6, 8, 'MCV (Mean Corpuscular Volume)', NULL, 'fL', '80 - 100', 80.00, 100.00, '2026-02-27 11:51:25', '2026-02-27 11:51:25'),
-(27, 7, 9, 'Lipid Profile', NULL, 'mg/dL', NULL, NULL, NULL, '2026-02-28 04:02:24', '2026-02-28 04:02:24'),
-(32, 1, 3, 'blood count', '20', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-02-28 07:14:38', '2026-02-28 07:14:38'),
-(33, 1, 4, 'blood count complete', '5', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-02-28 07:14:38', '2026-02-28 07:14:38'),
-(38, 3, 8, 'Hemoglobin', '21', 'g/dL', '13.50 - 17.50', 13.50, 17.50, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
-(39, 3, 8, 'Platelets', '213', '/µL', '150.00 - 400.00', 150.00, 400.00, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
-(40, 3, 8, 'RBC', '21', 'million/µL', '4.7 - 6.1', NULL, NULL, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
-(41, 3, 8, 'WBC', '31', '/µL', '4,500 - 11,000', NULL, NULL, '2026-02-28 07:25:38', '2026-02-28 07:25:38'),
-(43, 8, 3, 'blood count', '11', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-02-28 20:15:33', '2026-02-28 20:15:33');
+(1, 3, 8, 'Complete Blood Count', NULL, NULL, NULL, NULL, NULL, '2026-03-02 11:32:35', '2026-03-02 11:32:35');
 
 -- --------------------------------------------------------
 
@@ -546,9 +658,9 @@ CREATE TABLE `roles` (
 --
 
 INSERT INTO `roles` (`id`, `name`, `created_at`, `updated_at`) VALUES
-(1, 'Admin', '2026-02-22 11:53:43', '2026-02-22 11:53:43'),
-(2, 'Receptionist', '2026-02-22 11:53:43', '2026-02-22 11:53:43'),
-(3, 'Technician', '2026-02-22 11:53:43', '2026-02-22 11:53:43');
+(1, 'Admin', '2026-03-02 06:28:17', '2026-03-02 06:28:17'),
+(2, 'Receptionist', '2026-03-02 06:28:17', '2026-03-02 06:28:17'),
+(3, 'Technician', '2026-03-02 06:28:17', '2026-03-02 06:28:17');
 
 -- --------------------------------------------------------
 
@@ -563,17 +675,6 @@ CREATE TABLE `security_logs` (
   `ip_address` varchar(45) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `security_logs`
---
-
-INSERT INTO `security_logs` (`id`, `user_id`, `action`, `ip_address`, `created_at`) VALUES
-(1, 1, 'password_change', '127.0.0.1', '2026-02-22 17:37:15'),
-(2, 3, 'password_reset', '127.0.0.1', '2026-02-22 17:37:38'),
-(3, 3, 'password_change', '127.0.0.1', '2026-02-22 17:38:29'),
-(4, 3, 'account_locked', '127.0.0.1', '2026-02-22 17:40:00'),
-(5, 3, 'account_unlocked', '127.0.0.1', '2026-02-24 14:53:32');
 
 -- --------------------------------------------------------
 
@@ -595,11 +696,9 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('0kXOJcwYOQthDwUS8EcUzHRwQ6rptilM5gEVxMIJ', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiZmRJSHBXQ2Jpd1lPeXN5MHNndTd0ZUl4VExQdWF2eGJiTEk2bUFuSyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wYXRpZW50cy9jcmVhdGUiO3M6NToicm91dGUiO3M6MTU6InBhdGllbnRzLmNyZWF0ZSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1772279025),
-('9Vv1lxUmPXExhlaqcjpw3NAWPY87sc8GC3iDPZWi', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiSXNlOENBc1ZjYzB1YUtnSjhubmFtblpwam42R2V5RnJkajNMM1g5MiI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjQzOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbGFiLXJlcG9ydHMvMy9wcmV2aWV3IjtzOjU6InJvdXRlIjtzOjE5OiJsYWItcmVwb3J0cy5wcmV2aWV3Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772281567),
-('CDkRn3WydyHdk0OOXxD8kyugOxeJRsPBB9ccKEI8', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZ3Z2eUJCYUZZaU53QXdkb0JSOE9tb2NwbFhiUWQ2SXFhWnBWOVpabCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjI5OiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYmlsbGluZyI7czo1OiJyb3V0ZSI7czo3OiJiaWxsaW5nIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772282455),
-('JWnUsywscSa62R5SdnaY9bqMB8v8B67HS40u1Fxg', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoidnNzNU5VSXNNOGRsc2E0V0dHZzVoaTBpRlRwVWF0WVNXUHhCMEpYNCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjIxOiJodHRwOi8vbG9jYWxob3N0OjgwMDAiO3M6NToicm91dGUiO3M6OToiZGFzaGJvYXJkIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772309857),
-('QsnVk6aex9fTAHw3H8dBEjgQwtSOZBE1sh796PUl', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoib3VMM2pVRHBHVUpJYW01NkZLOHp4TlJEbzU5UnNXYTk1eUtmUWt0WiI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjMyOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvaW52b2ljZXMvMiI7czo1OiJyb3V0ZSI7czoxMzoiaW52b2ljZXMuc2hvdyI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1772311180);
+('1MDYjB8R7bPdtqyDgiqqk2iv24yhjDYF1l5AeJTK', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiY0hJNzNlRnFzQkxJY1V2NGZPT3o4TThkdGgxZ29xQlpieDBOcXV6UCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjMwOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvZXhwZW5zZXMiO3M6NToicm91dGUiO3M6MTQ6ImV4cGVuc2VzLmluZGV4Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772469227),
+('dSN2sipf2OsZGLmjKiVhYk442hWRJ5Q3Z2wURdJg', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiYlIxRERMWW10TXJiazNCUkdScVBGN3FKQTlvUTFqQms2YVV4cDFjOCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wYXRpZW50cy9jcmVhdGUiO3M6NToicm91dGUiO3M6MTU6InBhdGllbnRzLmNyZWF0ZSI7fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1772466011),
+('OfB3KV2djEG2OlFcrQAamaAtZ4dWwiOnoBdj1fzi', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiVW1KVnh6ZTUzcG1ZUXhxaTNyQ3RObW9nU1Q3NDhSeFZUWkVBcGN4USI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyMToiaHR0cDovLzEyNy4wLjAuMTo4MDAwIjt9czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sb2dpbiI7czo1OiJyb3V0ZSI7czo1OiJsb2dpbiI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1772459927);
 
 -- --------------------------------------------------------
 
@@ -683,23 +782,6 @@ CREATE TABLE `test_components` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `test_components`
---
-
-INSERT INTO `test_components` (`id`, `test_id`, `component_name`, `unit`, `normal_range`, `normal_range_min`, `normal_range_max`, `child_min`, `child_max`, `male_min`, `male_max`, `female_min`, `female_max`, `sort_order`, `created_at`, `updated_at`) VALUES
-(17, 8, 'Hemoglobin', 'g/dL', 'M: 13.5-17.5 | F: 12.0-15.5 | C: 11.0-16.0', 13.50, 17.50, 11.00, 16.00, 13.50, 17.50, 12.00, 15.50, 1, '2026-02-28 05:29:24', '2026-02-28 05:29:24'),
-(18, 8, 'WBC (White Blood Cells)', '×10³/µL', 'A: 4.5-11.0 | C: 5.0-14.5', 4.50, 11.00, 5.00, 14.50, 4.50, 11.00, 4.50, 11.00, 2, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(19, 8, 'RBC (Red Blood Cells)', '×10⁶/µL', 'M: 4.7-6.1 | F: 4.2-5.4 | C: 4.0-5.5', 4.70, 6.10, 4.00, 5.50, 4.70, 6.10, 4.20, 5.40, 3, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(20, 8, 'Platelets', '×10³/µL', '150 - 400', 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 150.00, 400.00, 4, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(21, 8, 'Hematocrit (HCT)', '%', 'M: 41-50 | F: 36-48 | C: 35-45', 41.00, 50.00, 35.00, 45.00, 41.00, 50.00, 36.00, 48.00, 5, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(22, 8, 'MCV (Mean Corpuscular Volume)', 'fL', '80 - 100', 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 80.00, 100.00, 6, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(23, 9, 'Total Cholesterol', 'mg/dL', '< 200', 0.00, 199.90, 0.00, 169.90, 0.00, 199.90, 0.00, 199.90, 1, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(24, 9, 'HDL Cholesterol', 'mg/dL', '> 40 (M) | > 50 (F)', 40.00, 999.00, 45.00, 999.00, 40.00, 999.00, 50.00, 999.00, 2, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(25, 9, 'LDL Cholesterol', 'mg/dL', '< 100', 0.00, 99.90, 0.00, 109.90, 0.00, 99.90, 0.00, 99.90, 3, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(26, 9, 'Triglycerides', 'mg/dL', '< 150', 0.00, 149.90, 0.00, 99.90, 0.00, 149.90, 0.00, 149.90, 4, '2026-02-28 05:29:25', '2026-02-28 05:29:25'),
-(27, 10, 'Glucose Fasting', 'mg/dL', '70 - 100', 70.00, 100.00, 60.00, 100.00, 70.00, 100.00, 70.00, 100.00, 1, '2026-02-28 05:29:26', '2026-02-28 05:29:26');
-
 -- --------------------------------------------------------
 
 --
@@ -721,6 +803,26 @@ CREATE TABLE `test_normal_ranges` (
 --
 
 INSERT INTO `test_normal_ranges` (`id`, `test_id`, `gender`, `min_value`, `max_value`, `created_at`, `updated_at`) VALUES
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
+(2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
+(3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
 (2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
 (3, 5, 'female', 4.50, 11.00, '2026-02-26 01:57:45', '2026-02-26 01:57:45'),
 (2, 3, 'male', 11.00, 16.00, '2026-02-26 01:38:12', '2026-02-26 01:38:12'),
@@ -758,9 +860,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role_id`, `is_active`, `must_change_password`, `failed_attempts`, `locked_until`, `email_verified_at`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$BDx3KU8Y5cJNkle46w.IL.x79eNGwlRpvrzRpy2xXl/xbu7USkk/K', 1, 1, 0, 0, NULL, NULL, 'Kf0mLLpAATY7qbtE6VBKd29XK9T0UnC8khwehTcvG5W3MVPDnIAIHFQ9VFMd', '2026-02-22 11:53:44', '2026-02-28 20:11:48'),
-(2, 'Muhammad adeel', 'Adeel16', 'adeel@labsys.com', '$2y$12$zfxgEYtP.Kj3NjTC.I7.Ru.XjxbGSGIjRTJCD04pDfSHI313LtFjC', 2, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:20', '2026-02-22 12:00:20'),
-(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$W7ptn2cfy03J2IkVYQya6e/hseGxgtLdDX9U93sMR7RZQUXX3tKWO', 3, 1, 0, 0, NULL, NULL, NULL, '2026-02-22 12:00:56', '2026-02-24 09:56:18');
+(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$6mxlQRkjlEQ6rw5cNrq3lu2iS97.Kqg1/cPFhOMYzOYGzVU8oKUWe', 1, 1, 0, 0, NULL, NULL, NULL, '2026-03-02 06:28:18', '2026-03-02 06:32:16'),
+(2, 'Muhammad adeel', 'Adeel16', 'adeel@labsys.com', '$2y$12$S4x8u5OZaf3WBczjQbnq6.y613/poDA8cHLo9S6AhCrI3WR5XPsEW', 2, 1, 0, 0, NULL, NULL, NULL, '2026-03-02 06:28:19', '2026-03-02 06:28:19'),
+(3, 'Arfat Muzammil', 'Arfat17', 'arfat@labsys.com', '$2y$12$JjcAnSNnayezapY7z10jgeS1dagUsvHRLokegFEJS1qRht0rLeL8a', 3, 1, 0, 0, NULL, NULL, NULL, '2026-03-02 06:28:19', '2026-03-02 06:28:19');
 
 --
 -- Indexes for dumped tables
@@ -781,6 +883,45 @@ ALTER TABLE `cache_locks`
   ADD KEY `cache_locks_expiration_index` (`expiration`);
 
 --
+-- Indexes for table `cash_entries`
+--
+ALTER TABLE `cash_entries`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `cash_entries_user_id_foreign` (`user_id`),
+  ADD KEY `cash_entries_entry_date_index` (`entry_date`);
+
+--
+-- Indexes for table `daily_sales_reports`
+--
+ALTER TABLE `daily_sales_reports`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `daily_sales_reports_report_date_unique` (`report_date`),
+  ADD KEY `daily_sales_reports_finalized_by_foreign` (`finalized_by`);
+
+--
+-- Indexes for table `expenses`
+--
+ALTER TABLE `expenses`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `expenses_expense_category_id_foreign` (`expense_category_id`),
+  ADD KEY `expenses_user_id_foreign` (`user_id`),
+  ADD KEY `expenses_approved_by_foreign` (`approved_by`);
+
+--
+-- Indexes for table `expense_attachments`
+--
+ALTER TABLE `expense_attachments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `expense_attachments_expense_id_foreign` (`expense_id`);
+
+--
+-- Indexes for table `expense_categories`
+--
+ALTER TABLE `expense_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `expense_categories_name_unique` (`name`);
+
+--
 -- Indexes for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
@@ -788,21 +929,11 @@ ALTER TABLE `failed_jobs`
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
 
 --
--- Indexes for table `invoices`
+-- Indexes for table `financial_summaries`
 --
-ALTER TABLE `invoices`
+ALTER TABLE `financial_summaries`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `invoices_invoice_number_unique` (`invoice_number`),
-  ADD KEY `invoices_patient_id_foreign` (`patient_id`),
-  ADD KEY `invoices_lab_report_id_foreign` (`lab_report_id`),
-  ADD KEY `invoices_created_by_foreign` (`created_by`);
-
---
--- Indexes for table `invoice_items`
---
-ALTER TABLE `invoice_items`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `invoice_items_invoice_id_foreign` (`invoice_id`);
+  ADD UNIQUE KEY `fs_period_unique` (`period_type`,`start_date`,`end_date`);
 
 --
 -- Indexes for table `jobs`
@@ -875,15 +1006,6 @@ ALTER TABLE `patient_visits`
   ADD KEY `patient_visits_created_by_foreign` (`created_by`),
   ADD KEY `patient_visits_patient_id_index` (`patient_id`),
   ADD KEY `patient_visits_visit_date_index` (`visit_date`);
-
---
--- Indexes for table `payments`
---
-ALTER TABLE `payments`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `payments_invoice_id_foreign` (`invoice_id`),
-  ADD KEY `payments_patient_id_foreign` (`patient_id`),
-  ADD KEY `payments_received_by_foreign` (`received_by`);
 
 --
 -- Indexes for table `reports`
@@ -963,22 +1085,46 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `cash_entries`
+--
+ALTER TABLE `cash_entries`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `daily_sales_reports`
+--
+ALTER TABLE `daily_sales_reports`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `expenses`
+--
+ALTER TABLE `expenses`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `expense_attachments`
+--
+ALTER TABLE `expense_attachments`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `expense_categories`
+--
+ALTER TABLE `expense_categories`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `invoices`
+-- AUTO_INCREMENT for table `financial_summaries`
 --
-ALTER TABLE `invoices`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT for table `invoice_items`
---
-ALTER TABLE `invoice_items`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+ALTER TABLE `financial_summaries`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -990,13 +1136,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `lab_reports`
 --
 ALTER TABLE `lab_reports`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `packages`
@@ -1014,19 +1160,13 @@ ALTER TABLE `package_test`
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `patient_visits`
 --
 ALTER TABLE `patient_visits`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `payments`
---
-ALTER TABLE `payments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `reports`
@@ -1038,7 +1178,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `report_results`
 --
 ALTER TABLE `report_results`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `report_tests`
@@ -1056,7 +1196,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `security_logs`
 --
 ALTER TABLE `security_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tests`
@@ -1074,7 +1214,7 @@ ALTER TABLE `test_categories`
 -- AUTO_INCREMENT for table `test_components`
 --
 ALTER TABLE `test_components`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -1087,18 +1227,30 @@ ALTER TABLE `users`
 --
 
 --
--- Constraints for table `invoices`
+-- Constraints for table `cash_entries`
 --
-ALTER TABLE `invoices`
-  ADD CONSTRAINT `invoices_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
-  ADD CONSTRAINT `invoices_lab_report_id_foreign` FOREIGN KEY (`lab_report_id`) REFERENCES `lab_reports` (`id`) ON DELETE SET NULL,
-  ADD CONSTRAINT `invoices_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`);
+ALTER TABLE `cash_entries`
+  ADD CONSTRAINT `cash_entries_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `invoice_items`
+-- Constraints for table `daily_sales_reports`
 --
-ALTER TABLE `invoice_items`
-  ADD CONSTRAINT `invoice_items_invoice_id_foreign` FOREIGN KEY (`invoice_id`) REFERENCES `invoices` (`id`) ON DELETE CASCADE;
+ALTER TABLE `daily_sales_reports`
+  ADD CONSTRAINT `daily_sales_reports_finalized_by_foreign` FOREIGN KEY (`finalized_by`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `expenses`
+--
+ALTER TABLE `expenses`
+  ADD CONSTRAINT `expenses_approved_by_foreign` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `expenses_expense_category_id_foreign` FOREIGN KEY (`expense_category_id`) REFERENCES `expense_categories` (`id`),
+  ADD CONSTRAINT `expenses_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `expense_attachments`
+--
+ALTER TABLE `expense_attachments`
+  ADD CONSTRAINT `expense_attachments_expense_id_foreign` FOREIGN KEY (`expense_id`) REFERENCES `expenses` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `lab_reports`
@@ -1121,14 +1273,6 @@ ALTER TABLE `patients`
 ALTER TABLE `patient_visits`
   ADD CONSTRAINT `patient_visits_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `patient_visits_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE;
-
---
--- Constraints for table `payments`
---
-ALTER TABLE `payments`
-  ADD CONSTRAINT `payments_invoice_id_foreign` FOREIGN KEY (`invoice_id`) REFERENCES `invoices` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `payments_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`),
-  ADD CONSTRAINT `payments_received_by_foreign` FOREIGN KEY (`received_by`) REFERENCES `users` (`id`);
 
 --
 -- Constraints for table `report_results`
