@@ -91,6 +91,15 @@ class BillingService
                 $invoice->items()->create($insertItem);
             }
 
+            // 5. Auto-generate doctor commission (R16)
+            try {
+                $commissionService = app(CommissionService::class);
+                $commissionService->generateCommission($invoice);
+            } catch (\Exception $e) {
+                // Log but don't fail invoice creation if commission fails
+                \Illuminate\Support\Facades\Log::warning('Commission generation failed for invoice #' . $invoice->id . ': ' . $e->getMessage());
+            }
+
             return $invoice;
         });
     }

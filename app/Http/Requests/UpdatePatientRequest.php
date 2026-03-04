@@ -29,7 +29,8 @@ class UpdatePatientRequest extends FormRequest
             'gender'           => ['required', Rule::in(['Male', 'Female', 'Other'])],
             'phone'            => ['required', 'string', 'regex:/^03\d{2}-?\d{7}$/'],
             'address'          => ['nullable', 'string', 'max:500'],
-            'referring_doctor' => ['required', 'string', 'max:255'],
+            'referring_doctor' => ['nullable', 'string', 'max:255'],
+            'doctor_id'        => ['nullable', 'exists:doctors,id'],
             'cnic'             => ['nullable', 'string', 'regex:/^\d{5}-?\d{7}-?\d$/'],
             'marital_status'   => ['nullable', 'string', Rule::in(['Single', 'Married', 'Divorced', 'Widowed'])],
         ];

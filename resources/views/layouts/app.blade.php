@@ -186,6 +186,26 @@
                 </svg>
                 <span>User Management</span>
             </a>
+            
+            {{-- Doctors & Commissions (R16) --}}
+            <a href="{{ route('doctors.index') }}" class="nav-item {{ request()->is('doctors*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"></path><circle cx="10" cy="7" r="4"></circle><line x1="21" y1="8" x2="17" y2="12"></line><line x1="21" y1="12" x2="17" y2="8"></line>
+                </svg>
+                <span>Doctors</span>
+            </a>
+            <a href="{{ route('commissions.index') }}" class="nav-item {{ request()->routeIs('commissions*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span>Commissions</span>
+            </a>
+            <a href="{{ route('referral-report.index') }}" class="nav-item {{ request()->routeIs('referral-report*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Referral Report</span>
+            </a>
             @endif
 
             {{-- Change Password — all roles --}}

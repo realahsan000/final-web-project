@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ExpenseCategoryController;
+use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\DoctorCommissionController;
+use App\Http\Controllers\ReferralReportController;
 use App\Http\Controllers\LabReportController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PatientController;
@@ -56,11 +59,20 @@ Route::middleware('auth')->group(function () {
         }
         );
 
-        // ─── Patient: Admin-only actions ───────────────────────
+        // ─── Patient & Doctor: Admin-only actions ───────────────────────
         Route::middleware('admin')->group(function () {
             Route::delete('/patients/{patient}', [PatientController::class , 'destroy'])->name('patients.destroy');
-        }
-        );
+            
+            // Doctors and Commissions (R16)
+            Route::resource('doctors', DoctorController::class)->except(['show']);
+            Route::get('commissions', [DoctorCommissionController::class, 'index'])->name('commissions.index');
+            Route::patch('commissions/{commission}/pay', [DoctorCommissionController::class, 'markAsPaid'])->name('commissions.pay');
+            
+            // Referral Report (R17)
+            Route::get('referral-report', [ReferralReportController::class, 'index'])->name('referral-report.index');
+            Route::get('referral-report/export', [ReferralReportController::class, 'exportPdf'])->name('referral-report.export');
+            Route::get('referral-report/{doctor}', [ReferralReportController::class, 'show'])->name('referral-report.show');
+        });
 
         // ─── Receptionist Routes (Admin + Receptionist) ────────
         Route::middleware('receptionist')->group(function () {
@@ -71,6 +83,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/patients/{patient}/edit', [PatientController::class , 'edit'])->name('patients.edit');
             Route::put('/patients/{patient}', [PatientController::class , 'update'])->name('patients.update');
             Route::post('/patients/{patient}/visits', [PatientController::class , 'storeVisit'])->name('patients.visits.store');
+            
+            // API route for active doctors
+            Route::get('/api/doctors/active', [DoctorController::class, 'activeList'])->name('api.doctors.active');
 
             Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)->except(['edit', 'update', 'destroy']);
             Route::post('invoices/{invoice}/payments', [\App\Http\Controllers\PaymentController::class , 'store'])->name('invoices.payments.store');

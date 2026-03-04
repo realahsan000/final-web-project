@@ -28,6 +28,7 @@ class Patient extends Model
         'cnic',
         'address',
         'referring_doctor',
+        'doctor_id',
         'consultant_doctor',
         'email',
         'blood_group',
@@ -49,6 +50,14 @@ class Patient extends Model
     }
 
     // ─── Relationships ─────────────────────────────────────
+
+    /**
+     * Get the referring doctor for this patient.
+     */
+    public function doctor(): BelongsTo
+    {
+        return $this->belongsTo(Doctor::class);
+    }
 
     /**
      * Get the user who registered this patient.

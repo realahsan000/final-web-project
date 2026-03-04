@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\StorePatientVisitRequest;
 use App\Http\Requests\UpdatePatientRequest;
+use App\Models\Doctor;
 use App\Models\LabReport;
 use App\Models\Patient;
 use App\Models\PatientVisit;
@@ -44,7 +45,9 @@ class PatientController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('patients.create', compact('tests'));
+        $doctors = Doctor::active()->orderBy('doctor_name')->get();
+
+        return view('patients.create', compact('tests', 'doctors'));
     }
 
     /**
@@ -61,7 +64,8 @@ class PatientController extends Controller
                 'gender'            => $request->gender,
                 'phone'             => $request->phone,
                 'address'           => $request->address,
-                'referring_doctor'  => $request->referring_doctor,
+                'referring_doctor'  => $request->referring_doctor ?? '',
+                'doctor_id'         => $request->doctor_id,
                 'consultant_doctor' => $request->consultant_doctor,
                 'email'             => $request->email,
                 'blood_group'       => $request->blood_group,
@@ -185,7 +189,8 @@ class PatientController extends Controller
      */
     public function edit(Patient $patient): View
     {
-        return view('patients.edit', compact('patient'));
+        $doctors = Doctor::active()->orderBy('doctor_name')->get();
+        return view('patients.edit', compact('patient', 'doctors'));
     }
 
     /**
@@ -199,7 +204,8 @@ class PatientController extends Controller
             'gender'           => $request->gender,
             'phone'            => $request->phone,
             'address'          => $request->address,
-            'referring_doctor' => $request->referring_doctor,
+            'referring_doctor' => $request->referring_doctor ?? '',
+            'doctor_id'        => $request->doctor_id,
             'cnic'             => $request->cnic,
             'marital_status'   => $request->marital_status,
         ]);

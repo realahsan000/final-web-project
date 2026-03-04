@@ -121,9 +121,24 @@
 
                     {{-- Referring Doctor --}}
                     <div class="form-group">
-                        <label class="form-label">Referring Doctor <span class="required">*</span></label>
-                        <input type="text" name="referring_doctor" class="form-input @error('referring_doctor') is-invalid @enderror"
-                               placeholder="Enter doctor name" value="{{ old('referring_doctor') }}" required>
+                        <label class="form-label">Referring Doctor <span class="optional">(optional)</span></label>
+                        <select name="doctor_id" id="doctorSelect" class="form-input form-select @error('doctor_id') is-invalid @enderror">
+                            <option value="">Select Doctor</option>
+                            @foreach($doctors as $doc)
+                                <option value="{{ $doc->id }}" {{ old('doctor_id') == $doc->id ? 'selected' : '' }}>
+                                    {{ $doc->doctor_name }}
+                                </option>
+                            @endforeach
+                            <option value="other" {{ old('doctor_id') === 'other' ? 'selected' : '' }}>— Not Listed (type manually) —</option>
+                        </select>
+                        @error('doctor_id')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                        <input type="text" name="referring_doctor" id="referringDoctorManual"
+                               class="form-input @error('referring_doctor') is-invalid @enderror"
+                               placeholder="Enter doctor name manually"
+                               value="{{ old('referring_doctor') }}"
+                               style="margin-top:0.5rem;display:none">
                         @error('referring_doctor')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
@@ -296,6 +311,26 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // ── Doctor select toggle ──
+    const doctorSelect = document.getElementById('doctorSelect');
+    const manualInput = document.getElementById('referringDoctorManual');
+    if (doctorSelect && manualInput) {
+        function toggleManualDoctor() {
+            if (doctorSelect.value === 'other') {
+                manualInput.style.display = '';
+                manualInput.focus();
+                // Clear doctor_id so it doesn't send 'other' as an ID
+                doctorSelect.name = '';
+            } else {
+                manualInput.style.display = 'none';
+                manualInput.value = '';
+                doctorSelect.name = 'doctor_id';
+            }
+        }
+        doctorSelect.addEventListener('change', toggleManualDoctor);
+        toggleManualDoctor(); // Init on page load for old() values
+    }
+
     // ── Enter key moves to next field in the form ──
     const formInputs = Array.from(document.querySelectorAll('.user-form input, .user-form select'));
     formInputs.forEach(function(input, index) {
