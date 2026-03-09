@@ -158,9 +158,13 @@
                         <tr>
                             <th>#</th>
                             <th>Visit Date</th>
+                            <th>Tests Performed</th>
                             <th>Notes</th>
                             <th>Recorded By</th>
                             <th>Created At</th>
+                            @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
+                            <th style="text-align:right">Actions</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -168,13 +172,54 @@
                             <tr>
                                 <td>{{ $visits->firstItem() + $index }}</td>
                                 <td><strong>{{ $visit->visit_date?->format('d M Y') }}</strong></td>
+                                <td>
+                                    @php
+                                        // Pluck all unique test names from the visit's lab reports
+                                        $testNames = collect();
+                                        foreach ($visit->labReports as $report) {
+                                            foreach ($report->results as $result) {
+                                                if ($result->test) {
+                                                    $testNames->push($result->test->name);
+                                                }
+                                            }
+                                        }
+                                        $uniqueTests = $testNames->unique()->sort();
+                                    @endphp
+                                    
+                                    @if($uniqueTests->isNotEmpty())
+                                        <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                        @foreach($uniqueTests as $testName)
+                                            <span style="background:var(--gray-100);color:var(--gray-700);font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap">{{ $testName }}</span>
+                                        @endforeach
+                                        </div>
+                                    @else
+                                        <span style="color:var(--gray-400)">No tests</span>
+                                    @endif
+                                </td>
                                 <td>{{ $visit->notes ?? '—' }}</td>
                                 <td>{{ $visit->creator?->name ?? 'N/A' }}</td>
-                                <td>{{ $visit->created_at?->format('d M Y — h:i A') }}</td>
+                                <td style="color:var(--gray-500);font-size:13px">{{ $visit->created_at?->format('d M Y — h:i A') }}</td>
+                                
+                                @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
+                                <td style="text-align:right">
+                                    @if($visit->labReports->isNotEmpty())
+                                        @foreach($visit->labReports as $report)
+                                            <a href="{{ route('lab-reports.print', $report->id) }}" target="_blank" class="btn btn-sm btn-outline" style="border-color:var(--primary);color:var(--primary);background:rgba(var(--primary-rgb, 99,102,241), 0.05);padding:4px 10px;font-size:12px">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px">
+                                                    <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
+                                                </svg>
+                                                Print Report {{ $report->report_number }}
+                                            </a>
+                                        @endforeach
+                                    @else
+                                        <span style="font-size:12px;color:var(--gray-400)">No Report to Print</span>
+                                    @endif
+                                </td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align:center;padding:40px;color:var(--gray-400)">
+                                <td colspan="7" style="text-align:center;padding:40px;color:var(--gray-400)">
                                     No visits recorded yet.
                                 </td>
                             </tr>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 04, 2026 at 08:52 PM
+-- Generation Time: Mar 09, 2026 at 08:32 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -311,7 +311,9 @@ INSERT INTO `invoices` (`id`, `invoice_number`, `patient_id`, `lab_report_id`, `
 (18, 'INV-2026-00006', 12, 11, 800.00, NULL, NULL, 800.00, 800.00, 'Paid', 1, '2026-03-02 13:33:13', '2026-03-02 13:33:26', NULL),
 (19, 'INV-2026-00007', 13, 12, 3000.00, NULL, NULL, 3000.00, 0.00, 'Unpaid', 1, '2026-03-02 13:38:27', '2026-03-02 13:38:27', NULL),
 (20, 'INV-2026-00008', 14, 13, 3000.00, NULL, NULL, 3000.00, 0.00, 'Unpaid', 1, '2026-03-02 13:39:29', '2026-03-02 13:39:29', NULL),
-(21, 'INV-2026-00009', 16, 15, 500.00, NULL, NULL, 500.00, 500.00, 'Paid', 1, '2026-03-04 09:56:43', '2026-03-04 09:57:20', NULL);
+(21, 'INV-2026-00009', 16, 15, 500.00, NULL, NULL, 500.00, 500.00, 'Paid', 1, '2026-03-04 09:56:43', '2026-03-04 09:57:20', NULL),
+(22, 'INV-2026-00010', 4, NULL, 600.00, 'percentage', 21.00, 474.00, 0.00, 'Unpaid', 1, '2026-03-09 05:27:25', '2026-03-09 05:27:25', NULL),
+(23, 'INV-2026-00011', 9, NULL, 580.00, 'percentage', 10.00, 522.00, 0.00, 'Unpaid', 1, '2026-03-09 09:42:53', '2026-03-09 09:42:53', NULL);
 
 -- --------------------------------------------------------
 
@@ -361,7 +363,9 @@ INSERT INTO `invoice_items` (`id`, `invoice_id`, `item_type`, `item_id`, `descri
 (22, 18, 'App\\Models\\Test', 8, 'Complete Blood Count', 800.00, 1, 800.00, '2026-03-02 13:33:13', '2026-03-02 13:33:13'),
 (23, 19, 'App\\Models\\Test', 5, 'GPU', 3000.00, 1, 3000.00, '2026-03-02 13:38:27', '2026-03-02 13:38:27'),
 (24, 20, 'App\\Models\\Test', 5, 'GPU', 3000.00, 1, 3000.00, '2026-03-02 13:39:29', '2026-03-02 13:39:29'),
-(25, 21, 'App\\Models\\Test', 6, 'Verify Test 1', 500.00, 1, 500.00, '2026-03-04 09:56:43', '2026-03-04 09:56:43');
+(25, 21, 'App\\Models\\Test', 6, 'Verify Test 1', 500.00, 1, 500.00, '2026-03-04 09:56:43', '2026-03-04 09:56:43'),
+(26, 22, 'App\\Models\\Package', 3, 'Verification Package 1772123410', 600.00, 1, 600.00, '2026-03-09 05:27:25', '2026-03-09 05:27:25'),
+(27, 23, 'App\\Models\\Package', 4, 'Verification Package 1772124041', 580.00, 1, 580.00, '2026-03-09 09:42:54', '2026-03-09 09:42:54');
 
 -- --------------------------------------------------------
 
@@ -435,7 +439,7 @@ INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `rep
 (11, 12, 12, 'REP-2026-00006', '2026-03-02', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-02 13:33:13', '2026-03-02 13:34:41', NULL, NULL, NULL),
 (12, 13, 13, 'REP-2026-00007', '2026-03-02', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-03-02 13:38:27', '2026-03-02 13:38:27', NULL, NULL, NULL),
 (13, 14, 14, 'REP-2026-00008', '2026-03-02', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-02 13:39:29', '2026-03-02 13:41:26', 1, '2026-03-02 13:41:26', 'lab-reports/2026/03/Report_REP-2026-00008_20260302_184123.pdf'),
-(14, 15, 15, 'REP-2026-00009', '2026-03-04', 'Pending', 0.00, 0.00, 'Unpaid', 1, '2026-03-04 09:56:33', '2026-03-04 09:56:33', NULL, NULL, NULL),
+(14, 15, 15, 'REP-2026-00009', '2026-03-04', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-04 09:56:33', '2026-03-09 10:21:44', NULL, NULL, NULL),
 (15, 16, 16, 'REP-2026-00010', '2026-03-04', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-04 09:56:42', '2026-03-04 09:57:44', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
@@ -733,8 +737,8 @@ INSERT INTO `report_results` (`id`, `lab_report_id`, `test_id`, `test_component_
 (10, 11, 8, 'Complete Blood Count', '25', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-02 13:34:33', '2026-03-02 13:34:33'),
 (11, 12, 5, 'GPU', NULL, 'mg', NULL, NULL, NULL, '2026-03-02 13:38:27', '2026-03-02 13:38:27'),
 (13, 13, 5, 'GPU', '12', 'mg', '10.00 - 50.00', 10.00, 50.00, '2026-03-02 13:41:03', '2026-03-02 13:41:03'),
-(14, 14, 6, 'Verify Test 1', NULL, NULL, NULL, NULL, NULL, '2026-03-04 09:56:33', '2026-03-04 09:56:33'),
-(16, 15, 6, 'Verify Test 1', '51', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-04 09:57:40', '2026-03-04 09:57:40');
+(16, 15, 6, 'Verify Test 1', '51', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-04 09:57:40', '2026-03-04 09:57:40'),
+(17, 14, 6, 'Verify Test 1', '12', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-09 10:20:47', '2026-03-09 10:20:47');
 
 -- --------------------------------------------------------
 
@@ -829,8 +833,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('1MDYjB8R7bPdtqyDgiqqk2iv24yhjDYF1l5AeJTK', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiY0hJNzNlRnFzQkxJY1V2NGZPT3o4TThkdGgxZ29xQlpieDBOcXV6UCI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjMzOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvbGFiLXJlcG9ydHMiO3M6NToicm91dGUiO3M6MTc6ImxhYi1yZXBvcnRzLmluZGV4Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1772478621),
-('hKAhXT7vja1BkQ28x868RYWX7dMVeFzzdgpulG4D', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiYjE4bloyQTVYRE90MjNkMnZZclpIMFdsSjlZMVF4NDVWR0dYVERoQyI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjI5OiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvZG9jdG9ycyI7czo1OiJyb3V0ZSI7czoxMzoiZG9jdG9ycy5pbmRleCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7fQ==', 1772639505);
+('f2GljH14f7eSeYxVmZMbOdEqRbFaih8PEmTD4oU4', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoickFudjVSeU9tTG5oSTBzRkVUemgyeFU1N0diMWVaMjNLZFRlM2N4RiI7czozOiJ1cmwiO2E6MDp7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjIxOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAiO3M6NToicm91dGUiO3M6OToiZGFzaGJvYXJkIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1773070296);
 
 -- --------------------------------------------------------
 
@@ -1312,13 +1315,13 @@ ALTER TABLE `financial_summaries`
 -- AUTO_INCREMENT for table `invoices`
 --
 ALTER TABLE `invoices`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `invoice_items`
 --
 ALTER TABLE `invoice_items`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -1378,7 +1381,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `report_results`
 --
 ALTER TABLE `report_results`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `report_tests`

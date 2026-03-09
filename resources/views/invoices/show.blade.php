@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Invoice Preview')
+@section('title', 'Invoice ' . $invoice->invoice_number)
 @section('breadcrumb', 'Home / Billing / Invoice #' . $invoice->invoice_number)
 
 @section('content')
@@ -34,97 +34,116 @@
 <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
     
     {{-- Invoice Paper Details --}}
-    <div class="card invoice-paper" style="flex:1;min-width:600px;padding:40px;background:#fff">
-        <div style="display:flex;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:24px;margin-bottom:24px">
-            <div>
-                <h1 style="margin:0;color:var(--primary-color)">INVOICE</h1>
-                <p style="margin:4px 0 0 0;color:#64748b;font-weight:500">{{ $invoice->invoice_number }}</p>
-            </div>
-            <div style="text-align:right">
-                <h3 style="margin:0">{{ config('app.name', 'Laboratory Management System') }}</h3>
-                <p style="margin:4px 0 0 0;color:#64748b">123 Lab Street, Medical City<br>Phone: (123) 456-7890</p>
-            </div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;margin-bottom:32px">
-            <div>
-                <p style="margin:0;color:#64748b;font-size:13px;text-transform:uppercase;font-weight:600">Billed To:</p>
-                <p style="margin:8px 0 0 0;font-weight:bold;font-size:16px">{{ $invoice->patient?->name }}</p>
-                <p style="margin:4px 0 0 0;color:#475569">MR Number: {{ $invoice->patient?->mr_number }}</p>
-                <p style="margin:4px 0 0 0;color:#475569">Phone: {{ $invoice->patient?->phone ?? 'N/A' }}</p>
-            </div>
-            <div style="text-align:right">
-                <div style="margin-bottom:12px">
-                    <p style="margin:0;color:#64748b;font-size:13px;text-transform:uppercase;font-weight:600">Status:</p>
-                    <div style="margin-top:4px">
-                        @if ($invoice->status === 'Paid')
-                            <span class="status completed" style="font-size:14px;padding:4px 12px">PAID</span>
-                        @elseif ($invoice->status === 'Partial')
-                            <span class="status" style="background:#fef3c7;color:#b45309;font-size:14px;padding:4px 12px">PARTIAL</span>
-                        @else
-                            <span class="status pending" style="font-size:14px;padding:4px 12px">UNPAID</span>
-                        @endif
-                    </div>
+    <div class="card invoice-paper" style="flex:1;min-width:600px;padding:0;background:#fff;overflow:hidden;border:none;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08)">
+        
+        {{-- Gradient Header --}}
+        <div class="invoice-header" style="background:linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);padding:32px 40px;color:#fff;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.1)"></div>
+            <div style="position:absolute;bottom:-20px;right:60px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.08)"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
+                <div>
+                    <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 4px rgba(0,0,0,0.1)">INVOICE</h1>
+                    <p style="margin:6px 0 0 0;opacity:0.85;font-weight:500;font-size:15px">{{ $invoice->invoice_number }}</p>
+                    <p style="margin:4px 0 0 0;opacity:0.7;font-size:13px">Date: {{ $invoice->created_at?->format('d M Y') }}</p>
+                </div>
+                <div style="text-align:right">
+                    <h3 style="margin:0;font-size:20px;font-weight:700">{{ config('app.name', 'Laboratory Management System') }}</h3>
+                    <p style="margin:6px 0 0 0;opacity:0.8;font-size:13px;line-height:1.6">123 Lab Street, Medical City<br>Phone: (123) 456-7890</p>
                 </div>
             </div>
         </div>
 
-        <table style="width:100%;border-collapse:collapse;margin-bottom:32px">
-            <thead>
-                <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;border-top:1px solid #e2e8f0;text-align:left">
-                    <th style="padding:12px">Item Description</th>
-                    <th style="padding:12px;text-align:right">Qty</th>
-                    <th style="padding:12px;text-align:right">Unit Price</th>
-                    <th style="padding:12px;text-align:right">Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($invoice->items as $item)
-                    <tr style="border-bottom:1px solid #f1f5f9">
-                        <td style="padding:12px">
-                            <span style="font-weight:500">{{ $item->description }}</span>
-                            <br><span style="font-size:12px;color:#64748b">{{ class_basename($item->item_type) }}</span>
-                        </td>
-                        <td style="padding:12px;text-align:right">{{ $item->quantity }}</td>
-                        <td style="padding:12px;text-align:right">Rs. {{ number_format($item->unit_price, 2) }}</td>
-                        <td style="padding:12px;text-align:right;font-weight:500">Rs. {{ number_format($item->total, 2) }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+        {{-- Billed-To & Status Section --}}
+        <div style="padding:28px 40px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #f1f5f9">
+            <div>
+                <p style="margin:0;color:#8b5cf6;font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px">Billed To</p>
+                <p style="margin:10px 0 0 0;font-weight:700;font-size:18px;color:#1e293b">{{ $invoice->patient?->name }}</p>
+                <div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap">
+                    <span style="display:inline-flex;align-items:center;gap:4px;color:#64748b;font-size:13px">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        MR: {{ $invoice->patient?->mr_number }}
+                    </span>
+                    <span style="display:inline-flex;align-items:center;gap:4px;color:#64748b;font-size:13px">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+                        {{ $invoice->patient?->phone ?? 'N/A' }}
+                    </span>
+                </div>
+            </div>
+            <div style="text-align:right">
+                <p style="margin:0;color:#8b5cf6;font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px">Status</p>
+                <div style="margin-top:10px">
+                    @if ($invoice->status === 'Paid')
+                        <span style="display:inline-block;background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.5px">✓ PAID</span>
+                    @elseif ($invoice->status === 'Partial')
+                        <span style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.5px">◐ PARTIAL</span>
+                    @else
+                        <span style="display:inline-block;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.5px">✗ UNPAID</span>
+                    @endif
+                </div>
+            </div>
+        </div>
 
-        <div style="display:flex;justify-content:flex-end;margin-bottom:32px">
-            <div style="width:300px">
-                <div style="display:flex;justify-content:space-between;padding:8px 12px">
-                    <span style="color:#64748b">Subtotal</span>
-                    <span style="font-weight:600">Rs. {{ number_format($invoice->subtotal, 2) }}</span>
+        {{-- Items Table --}}
+        <div style="padding:0 40px;margin-top:24px">
+            <table style="width:100%;border-collapse:separate;border-spacing:0;margin-bottom:28px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0">
+                <thead>
+                    <tr style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;text-align:left">
+                        <th style="padding:14px 16px;font-weight:600;font-size:13px;letter-spacing:0.5px">ITEM DESCRIPTION</th>
+                        <th style="padding:14px 16px;text-align:center;font-weight:600;font-size:13px;letter-spacing:0.5px">QTY</th>
+                        <th style="padding:14px 16px;text-align:right;font-weight:600;font-size:13px;letter-spacing:0.5px">UNIT PRICE</th>
+                        <th style="padding:14px 16px;text-align:right;font-weight:600;font-size:13px;letter-spacing:0.5px">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($invoice->items as $index => $item)
+                        <tr style="background:{{ $index % 2 === 0 ? '#fff' : '#f8fafc' }};border-bottom:1px solid #f1f5f9;transition:background 0.2s">
+                            <td style="padding:14px 16px">
+                                <span style="font-weight:600;color:#1e293b">{{ $item->description }}</span>
+                                <br><span style="font-size:12px;color:#8b5cf6;font-weight:500">{{ class_basename($item->item_type) }}</span>
+                            </td>
+                            <td style="padding:14px 16px;text-align:center;font-weight:500;color:#475569">{{ $item->quantity }}</td>
+                            <td style="padding:14px 16px;text-align:right;color:#475569">Rs. {{ number_format($item->unit_price, 2) }}</td>
+                            <td style="padding:14px 16px;text-align:right;font-weight:600;color:#1e293b">Rs. {{ number_format($item->total, 2) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        {{-- Financial Summary --}}
+        <div style="padding:0 40px 32px 40px;display:flex;justify-content:flex-end">
+            <div style="width:340px;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0">
+                <div style="display:flex;justify-content:space-between;padding:12px 16px;background:#f8fafc">
+                    <span style="color:#64748b;font-weight:500">Subtotal</span>
+                    <span style="font-weight:600;color:#1e293b">Rs. {{ number_format($invoice->subtotal, 2) }}</span>
                 </div>
                 @if($invoice->discount_value > 0)
-                    <div style="display:flex;justify-content:space-between;padding:8px 12px;color:var(--danger-color)">
-                        <span>Discount ({{ $invoice->discount_type === 'percentage' ? $invoice->discount_value . '%' : 'Fixed' }})</span>
-                        <span style="font-weight:600">- Rs. {{ number_format($invoice->subtotal - $invoice->total_amount, 2) }}</span>
+                    <div style="display:flex;justify-content:space-between;padding:12px 16px;background:#fef2f2">
+                        <span style="color:#dc2626;font-weight:500">Discount ({{ $invoice->discount_type === 'percentage' ? $invoice->discount_value . '%' : 'Fixed' }})</span>
+                        <span style="font-weight:600;color:#dc2626">- Rs. {{ number_format($invoice->subtotal - $invoice->total_amount, 2) }}</span>
                     </div>
                 @endif
-                <div style="display:flex;justify-content:space-between;padding:12px;background:#f8fafc;border-radius:4px;margin-top:8px">
-                    <span style="font-weight:bold;font-size:16px">Total Payables</span>
-                    <span style="font-weight:bold;font-size:16px;color:var(--primary-color)">Rs. {{ number_format($invoice->total_amount, 2) }}</span>
+                <div style="display:flex;justify-content:space-between;padding:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff">
+                    <span style="font-weight:700;font-size:16px">Total Payable</span>
+                    <span style="font-weight:800;font-size:16px">Rs. {{ number_format($invoice->total_amount, 2) }}</span>
                 </div>
-                <div style="display:flex;justify-content:space-between;padding:8px 12px;margin-top:8px">
-                    <span style="color:#64748b">Amount Paid</span>
-                    <span style="font-weight:600;color:var(--success-color)">Rs. {{ number_format($invoice->paid_amount, 2) }}</span>
+                <div style="display:flex;justify-content:space-between;padding:12px 16px;background:#f0fdf4">
+                    <span style="color:#15803d;font-weight:500">Amount Paid</span>
+                    <span style="font-weight:700;color:#15803d">Rs. {{ number_format($invoice->paid_amount, 2) }}</span>
                 </div>
-                <div style="display:flex;justify-content:space-between;padding:8px 12px;border-top:2px solid #cbd5e1;margin-top:4px">
-                    <span style="font-weight:bold;font-size:16px">Remaining Balance</span>
-                    <span style="font-weight:bold;font-size:16px;color:{{ ($invoice->total_amount - $invoice->paid_amount) > 0 ? 'var(--danger-color)' : 'var(--success-color)' }}">
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;background:#f8fafc;border-top:2px solid #e2e8f0">
+                    <span style="font-weight:700;font-size:15px;color:#1e293b">Balance Due</span>
+                    <span style="font-weight:800;font-size:15px;color:{{ ($invoice->total_amount - $invoice->paid_amount) > 0 ? '#dc2626' : '#15803d' }}">
                         Rs. {{ number_format($invoice->total_amount - $invoice->paid_amount, 2) }}
                     </span>
                 </div>
             </div>
         </div>
 
-        <div style="border-top:1px solid #e2e8f0;padding-top:24px;color:#64748b;font-size:13px;text-align:center">
-            <p style="margin:0">Thank you for trusting {{ config('app.name') }}.</p>
-            <p style="margin:4px 0 0 0">Generated by {{ $invoice->creator?->name }} on {{ $invoice->created_at?->format('d M Y, h:i A') }}</p>
+        {{-- Footer --}}
+        <div style="background:linear-gradient(135deg,#f8fafc,#eef2ff);padding:20px 40px;border-top:2px solid #e2e8f0;text-align:center">
+            <p style="margin:0;color:#6366f1;font-weight:600;font-size:14px">Thank you for trusting {{ config('app.name') }}!</p>
+            <p style="margin:6px 0 0 0;color:#94a3b8;font-size:12px">Generated by {{ $invoice->creator?->name }} on {{ $invoice->created_at?->format('d M Y, h:i A') }}</p>
         </div>
     </div>
 
@@ -201,10 +220,52 @@
 
 <style>
 @media print {
+    /* Hide all non-invoice elements */
     .hide-on-print { display: none !important; }
-    body { background: white; margin: 0; padding: 0; }
-    .page-header { margin: 0; padding: 0; border: none; }
-    .invoice-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    .sidebar { display: none !important; }
+    .topbar { display: none !important; }
+    .page-header { display: none !important; }
+
+    /* Make content full-width */
+    .main-wrapper {
+        margin: 0 !important;
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    .content {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Clean up invoice paper */
+    body { background: white !important; margin: 0; padding: 0; }
+    .invoice-paper {
+        box-shadow: none !important;
+        border: none !important;
+        min-width: 100% !important;
+        border-radius: 0 !important;
+    }
+
+    /* Ensure gradient prints */
+    .invoice-header {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* Force color printing for styled elements */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* Hover effect for table rows (screen only) */
+@media screen {
+    .invoice-paper table tbody tr:hover {
+        background: #eef2ff !important;
+    }
 }
 </style>
 @endsection

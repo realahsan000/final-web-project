@@ -69,9 +69,6 @@
                             </h3>
                             <span class="test-category">{{ $test->category?->name ?? '' }}</span>
                         </div>
-                        <button type="button" class="btn btn-outline btn-sm add-component-btn" data-test-id="{{ $testId }}" data-test-name="{{ $test->name }}">
-                            + Add Component
-                        </button>
                     </div>
 
                     <div class="card-body" style="padding:0">
@@ -174,9 +171,14 @@
         @endif
 
         {{-- Submit --}}
-        <div style="display:flex;gap:12px">
-            <button type="submit" class="btn btn-primary">💾 Save Results</button>
-            <a href="{{ route('lab-reports.show', $labReport) }}" class="btn btn-outline">Cancel</a>
+        <div style="display:flex;gap:16px;margin-top:24px;margin-bottom:48px;">
+            <button type="submit" class="btn btn-primary" style="height:56px;padding:0 40px;font-size:1.1rem;background:linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);box-shadow:0 10px 25px -5px rgba(139,92,246,0.4);border:none;border-radius:12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                Save Results
+            </button>
+            <a href="{{ route('lab-reports.show', $labReport) }}" class="btn btn-outline" style="height:56px;padding:0 32px;font-size:1.1rem;border-radius:12px;display:inline-flex;align-items:center;">
+                Cancel
+            </a>
         </div>
     </form>
 
@@ -198,29 +200,55 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%); /* Vibrant purple/indigo gradient */
             color: #fff;
-            padding: 14px 20px;
+            padding: 16px 24px;
+            border-bottom: none;
         }
         .test-header h3 {
             color: #fff;
+            font-size: 1.25rem;
+            font-weight: 700;
         }
         .test-short {
-            color: rgba(255,255,255,0.7);
+            color: rgba(255,255,255,0.8);
             font-weight: normal;
         }
         .test-category {
-            color: rgba(255,255,255,0.6);
-            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
             display: block;
-            margin-top: 2px;
+            margin-top: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .test-header .btn-outline {
-            color: #fff;
-            border-color: rgba(255,255,255,0.4);
+
+        /* Input Fields */
+        .component-table .form-control {
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            transition: all 0.2s;
+            height: 48px;
         }
-        .test-header .btn-outline:hover {
-            background: rgba(255,255,255,0.15);
+        .component-table .form-control:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+        .component-table .form-control[readonly] {
+            background-color: var(--gray-50);
+            border-color: var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        /* Alternating Rows */
+        .component-row:nth-child(even) {
+            background-color: rgba(249, 250, 251, 0.5);
+        }
+        .component-row:hover {
+            background-color: var(--gray-50);
         }
 
         /* Range columns */
@@ -237,28 +265,34 @@
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 4px 12px;
+            gap: 6px;
+            padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             white-space: nowrap;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
         .status-badge[data-status="normal"] {
-            background: rgba(34, 197, 94, 0.12);
-            color: #16a34a;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.1);
         }
         .status-badge[data-status="low"] {
-            background: rgba(59, 130, 246, 0.12);
-            color: #2563eb;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.1);
         }
         .status-badge[data-status="high"] {
-            background: rgba(239, 68, 68, 0.12);
-            color: #ef4444;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.1);
         }
         .status-badge[data-status=""] {
-            background: rgba(0,0,0,0.04);
-            color: #9ca3af;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            box-shadow: none;
         }
 
         /* Summary row */
