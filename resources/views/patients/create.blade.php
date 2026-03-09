@@ -286,7 +286,7 @@
                 @else
                     <div style="text-align:center;padding:50px;color:#64748b">
                         <span style="font-size:16px;font-weight:500">No tests available in the system.</span><br><br>
-                        <a href="{{ route('tests.create') }}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 4px 10px rgba(99,102,241,0.3)">Add Tests Now</a>
+                        <a href="{{ route('test-management.tests.create') }}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 4px 10px rgba(99,102,241,0.3)">Add Tests Now</a>
                     </div>
                 @endif
             </div>

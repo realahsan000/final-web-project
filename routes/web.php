@@ -20,6 +20,9 @@ use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ReagentBatchController;
 use App\Http\Controllers\ExpiryAlertController;
 use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\TestController;
+use App\Http\Controllers\FinancialReportController;
+use App\Http\Controllers\CashEntryController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
