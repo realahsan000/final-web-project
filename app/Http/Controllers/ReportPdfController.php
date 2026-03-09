@@ -97,16 +97,11 @@ class ReportPdfController extends Controller
         $this->blockTechnicians();
         $this->ensureReportIsCompleted($labReport);
         
-        // If a PDF is already generated recently, we could serve it directly.
-        // Or we can just build it on the fly for printing. Building on the fly 
-        // ensures it's always up to date.
         $labReport->load(['patient', 'visit', 'results.test', 'creator']);
 
-        $pdf = Pdf::loadView('pdf.lab-report', ['labReport' => $labReport]);
-        $pdf->setPaper('A4', 'portrait');
-
-        // Stream to browser inline rather than forcing download
-        return $pdf->stream($labReport->report_number . '.pdf');
+        // Return the HTML view directly for browser printing to prevent 
+        // download managers from intercepting PDF streams.
+        return view('pdf.lab-report', ['labReport' => $labReport, 'forPrint' => true]);
     }
 
     /**

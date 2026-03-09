@@ -179,6 +179,15 @@
             text-align: center;
             margin-top: 15px;
         }
+        
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            @page { margin: 15mm; }
+        }
     </style>
 </head>
 <body>
@@ -332,6 +341,14 @@
     </div>
 
 </div>
+
+@if(isset($forPrint) && $forPrint)
+<script>
+    window.onload = function() {
+        window.print();
+    }
+</script>
+@endif
 
 </body>
 </html>

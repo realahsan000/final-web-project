@@ -4,125 +4,147 @@
 @section('breadcrumb', 'Home / Patients / Register')
 
 @section('content')
-    <div class="page-header">
-        <h2>Register New Patient</h2>
-        <p>Fill in the patient details below. MR Number will be generated automatically.</p>
+    {{-- Page Header with Gradient --}}
+    <div style="background:linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);border-radius:16px;padding:32px 40px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 10px 25px -5px rgba(124,58,237,0.3)">
+        <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.08)"></div>
+        <div style="position:absolute;bottom:-20px;right:120px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+        <h2 style="margin:0;color:#fff;font-size:28px;font-weight:800;position:relative;z-index:1;letter-spacing:-0.5px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:12px;transform:translateY(-2px)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            Register New Patient
+        </h2>
+        <p style="margin:8px 0 0 0;color:rgba(255,255,255,0.9);font-size:15px;position:relative;z-index:1;font-weight:500">Fill in the patient details to generate an MR Number. Complete the form to proceed.</p>
     </div>
+
+
 
     {{-- Validation Errors --}}
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-            Please fix the errors below and try again.
+        <div class="alert alert-danger" style="margin-bottom:24px;border-left:5px solid #ef4444;background:#fef2f2;border-radius:10px;padding:18px 24px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;vertical-align:middle;margin-right:10px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <strong style="color:#b91c1c;font-size:15px">Please fix the errors below and try again.</strong>
         </div>
     @endif
 
-    <form method="POST" action="{{ route('patients.store') }}" class="user-form">
+    <form method="POST" action="{{ route('patients.store') }}" class="user-form" style="width:100%;max-width:100%;display:block">
         @csrf
 
         {{-- Patient Information Card --}}
-        <div class="card" style="margin-bottom:1.5rem">
-            <div class="card-header">
-                <h3>Patient Information</h3>
+        <div style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 6px 20px rgba(0,0,0,0.05);margin-bottom:32px;overflow:hidden;width:100%">
+            <div style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);padding:24px 36px;border-bottom:2px solid #c7d2fe;display:flex;align-items:center;gap:14px">
+                <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(99,102,241,0.3)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h3 style="margin:0;font-size:18px;font-weight:800;color:#312e81;letter-spacing:-0.2px">Patient Information</h3>
             </div>
-            <div class="card-body">
-                <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            
+            {{-- Form Fields Full-Screen Grid --}}
+            <div style="padding:40px 36px">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));gap:32px;width:100%">
                     {{-- Patient Name --}}
                     <div class="form-group">
-                        <label class="form-label">Patient Name <span class="required">*</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Patient Name <span style="color:#ef4444">*</span></label>
                         <input type="text" name="name" class="form-input @error('name') is-invalid @enderror"
-                               placeholder="Enter patient full name" value="{{ old('name') }}" required>
+                               placeholder="Enter patient full name" value="{{ old('name') }}" required
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('name')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Age --}}
                     <div class="form-group">
-                        <label class="form-label">Age <span class="required">*</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Age <span style="color:#ef4444">*</span></label>
                         <input type="number" name="age" class="form-input @error('age') is-invalid @enderror"
-                               placeholder="e.g. 34" value="{{ old('age') }}" min="0" max="150" required>
+                               placeholder="e.g. 34" value="{{ old('age') }}" min="0" max="150" required
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('age')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Gender --}}
                     <div class="form-group">
-                        <label class="form-label">Gender <span class="required">*</span></label>
-                        <select name="gender" class="form-input form-select @error('gender') is-invalid @enderror" required>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Gender <span style="color:#ef4444">*</span></label>
+                        <select name="gender" class="form-input form-select @error('gender') is-invalid @enderror" required
+                                style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc;cursor:pointer">
                             <option value="">Select Gender</option>
                             <option value="Male" {{ old('gender') === 'Male' ? 'selected' : '' }}>Male</option>
                             <option value="Female" {{ old('gender') === 'Female' ? 'selected' : '' }}>Female</option>
                             <option value="Other" {{ old('gender') === 'Other' ? 'selected' : '' }}>Other</option>
                         </select>
                         @error('gender')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Blood Group --}}
                     <div class="form-group">
-                        <label class="form-label">Blood Group <span class="optional">(optional)</span></label>
-                        <select name="blood_group" class="form-input form-select @error('blood_group') is-invalid @enderror">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Blood Group <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
+                        <select name="blood_group" class="form-input form-select @error('blood_group') is-invalid @enderror"
+                                style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc;cursor:pointer">
                             <option value="">Select Blood Group</option>
                             @foreach(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $bg)
                                 <option value="{{ $bg }}" {{ old('blood_group') === $bg ? 'selected' : '' }}>{{ $bg }}</option>
                             @endforeach
                         </select>
                         @error('blood_group')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Marital Status --}}
                     <div class="form-group">
-                        <label class="form-label">Marital Status <span class="optional">(optional)</span></label>
-                        <select name="marital_status" class="form-input form-select @error('marital_status') is-invalid @enderror">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Marital Status <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
+                        <select name="marital_status" class="form-input form-select @error('marital_status') is-invalid @enderror"
+                                style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc;cursor:pointer">
                             <option value="">Select Status</option>
                             @foreach(['Single', 'Married', 'Divorced', 'Widowed'] as $ms)
                                 <option value="{{ $ms }}" {{ old('marital_status') === $ms ? 'selected' : '' }}>{{ $ms }}</option>
                             @endforeach
                         </select>
                         @error('marital_status')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Phone --}}
                     <div class="form-group">
-                        <label class="form-label">Phone Number <span class="required">*</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Phone Number <span style="color:#ef4444">*</span></label>
                         <input type="text" name="phone" class="form-input @error('phone') is-invalid @enderror"
-                               placeholder="e.g. 0300-1234567" value="{{ old('phone') }}" required>
+                               placeholder="e.g. 0300-1234567" value="{{ old('phone') }}" required
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('phone')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- CNIC --}}
                     <div class="form-group">
-                        <label class="form-label">CNIC <span class="optional">(optional)</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">CNIC <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
                         <input type="text" name="cnic" class="form-input @error('cnic') is-invalid @enderror"
-                               placeholder="e.g. 35202-1234567-1" value="{{ old('cnic') }}">
+                               placeholder="e.g. 35202-1234567-1" value="{{ old('cnic') }}"
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('cnic')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
                     
                     {{-- Email --}}
                     <div class="form-group">
-                        <label class="form-label">Email <span class="optional">(optional)</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Email <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
                         <input type="email" name="email" class="form-input @error('email') is-invalid @enderror"
-                               placeholder="patient@example.com" value="{{ old('email') }}">
+                               placeholder="patient@example.com" value="{{ old('email') }}"
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('email')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
                     {{-- Referring Doctor --}}
                     <div class="form-group">
-                        <label class="form-label">Referring Doctor <span class="optional">(optional)</span></label>
-                        <select name="doctor_id" id="doctorSelect" class="form-input form-select @error('doctor_id') is-invalid @enderror">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Referring Doctor <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
+                        <select name="doctor_id" id="doctorSelect" class="form-input form-select @error('doctor_id') is-invalid @enderror"
+                                style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc;cursor:pointer">
                             <option value="">Select Doctor</option>
                             @foreach($doctors as $doc)
                                 <option value="{{ $doc->id }}" {{ old('doctor_id') == $doc->id ? 'selected' : '' }}>
@@ -132,35 +154,37 @@
                             <option value="other" {{ old('doctor_id') === 'other' ? 'selected' : '' }}>— Not Listed (type manually) —</option>
                         </select>
                         @error('doctor_id')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                         <input type="text" name="referring_doctor" id="referringDoctorManual"
                                class="form-input @error('referring_doctor') is-invalid @enderror"
                                placeholder="Enter doctor name manually"
                                value="{{ old('referring_doctor') }}"
-                               style="margin-top:0.5rem;display:none">
+                               style="margin-top:12px;display:none;width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;outline:none;background:#f8fafc">
                         @error('referring_doctor')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
                     
                     {{-- Consultant Doctor --}}
                     <div class="form-group">
-                        <label class="form-label">Consultant Doctor <span class="optional">(optional)</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Consultant Doctor <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
                         <input type="text" name="consultant_doctor" class="form-input @error('consultant_doctor') is-invalid @enderror"
-                               placeholder="Enter consultant doctor" value="{{ old('consultant_doctor') }}">
+                               placeholder="Enter consultant doctor" value="{{ old('consultant_doctor') }}"
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('consultant_doctor')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    {{-- Address --}}
+                    {{-- Address (full width) --}}
                     <div class="form-group" style="grid-column: 1 / -1;">
-                        <label class="form-label">Address <span class="optional">(optional)</span></label>
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block">Full Address <span style="color:#94a3b8;font-weight:500;font-size:13px">(optional)</span></label>
                         <input type="text" name="address" class="form-input @error('address') is-invalid @enderror"
-                               placeholder="Enter address" value="{{ old('address') }}">
+                               placeholder="Enter complete address" value="{{ old('address') }}"
+                               style="width:100%;height:52px;padding:0 18px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('address')
-                            <span class="form-error">{{ $message }}</span>
+                            <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -168,69 +192,83 @@
         </div>
 
         {{-- Tests to Perform Card --}}
-        <div class="card" style="margin-bottom:1.5rem">
-            <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-                <h3>Tests to Perform</h3>
-                <span style="color:var(--text-secondary);font-size:0.85rem">Select the lab tests for this patient</span>
+        <div style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 6px 20px rgba(0,0,0,0.05);margin-bottom:36px;overflow:hidden;width:100%">
+            <div style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);padding:24px 36px;border-bottom:2px solid #a7f3d0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+                <div style="display:flex;align-items:center;gap:14px">
+                    <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(16,185,129,0.3)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/></svg>
+                    </div>
+                    <h3 style="margin:0;font-size:18px;font-weight:800;color:#065f46;letter-spacing:-0.2px">Tests to Perform</h3>
+                </div>
+                <span style="color:#047857;font-size:14px;font-weight:600">Select the lab tests for this patient</span>
             </div>
-            <div class="card-body">
+            <div style="padding:40px 36px">
                 @if($tests->count() > 0)
-                    {{-- Split Search Box --}}
-                    <div style="margin-bottom:1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <input type="text" id="testSearchId" class="form-input" placeholder="Search by Test ID (Press Enter to jump)..." style="max-width:250px">
-                        <input type="text" id="testSearchName" class="form-input" placeholder="Search by Test Name..." style="flex: 1; max-width:400px">
+                    {{-- Search Box --}}
+                    <div style="margin-bottom:28px;display:flex;gap:20px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:300px;position:relative">
+                            <svg viewBox="0 0 24 24" fill="none" class="search-icon-custom" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="testSearchId" class="form-input" placeholder="Search by Test ID (Press Enter to jump)..."
+                                   style="width:100%;height:52px;padding:0 20px 0 52px;border:2px solid #a7f3d0;border-radius:12px;font-size:15px;outline:none;background:#f0fdf4;transition:all 0.2s">
+                        </div>
+                        <div style="flex:2;min-width:300px;position:relative">
+                            <svg viewBox="0 0 24 24" fill="none" class="search-icon-custom" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            <input type="text" id="testSearchName" class="form-input" placeholder="Search by Test Name or Category..."
+                                   style="width:100%;height:52px;padding:0 20px 0 52px;border:2px solid #a7f3d0;border-radius:12px;font-size:15px;outline:none;background:#f0fdf4;transition:all 0.2s">
+                        </div>
                     </div>
 
-                    <div class="table-wrapper" id="testsTableWrapper" style="display:none">
-                        <table class="data-table" id="testsTable">
+                    <div class="table-wrapper" id="testsTableWrapper" style="display:none;border-radius:12px;overflow:hidden;border:2px solid #e2e8f0">
+                        <table class="data-table" id="testsTable" style="width:100%;border-collapse:collapse">
                             <thead>
-                                <tr>
-                                    <th style="width:50px">Select</th>
-                                    <th style="width:70px">ID</th>
-                                    <th>Test Name</th>
-                                    <th>Category</th>
-                                    <th style="text-align:right">Price (₨)</th>
+                                <tr style="background:linear-gradient(135deg,#10b981,#059669)">
+                                    <th style="width:60px;padding:16px;color:#fff;font-weight:700;letter-spacing:0.5px;text-align:center">Select</th>
+                                    <th style="width:90px;padding:16px;color:#fff;font-weight:700;letter-spacing:0.5px;text-align:left">Test ID</th>
+                                    <th style="padding:16px;color:#fff;font-weight:700;letter-spacing:0.5px;text-align:left">Test Name</th>
+                                    <th style="padding:16px;color:#fff;font-weight:700;letter-spacing:0.5px;text-align:left">Category</th>
+                                    <th style="padding:16px;text-align:right;color:#fff;font-weight:700;letter-spacing:0.5px">Price (₨)</th>
                                 </tr>
                             </thead>
                             <tbody id="testsTableBody">
                                 @foreach($tests as $test)
-                                    <tr class="test-row" data-price="{{ $test->price }}" data-test-id="{{ $test->id }}" data-test-name="{{ strtolower($test->name) }}">
-                                        <td style="text-align:center">
+                                    <tr class="test-row" data-price="{{ $test->price }}" data-test-id="{{ $test->id }}" data-test-name="{{ strtolower($test->name) }}" style="border-bottom:1px solid #f1f5f9;transition:background 0.2s">
+                                        <td style="padding:16px;text-align:center">
                                             <input type="checkbox"
                                                    name="test_ids[]"
                                                    value="{{ $test->id }}"
                                                    class="test-checkbox"
                                                    id="test_{{ $test->id }}"
-                                                   {{ in_array($test->id, old('test_ids', [])) ? 'checked' : '' }}>
+                                                   {{ in_array($test->id, old('test_ids', [])) ? 'checked' : '' }}
+                                                   style="width:22px;height:22px;cursor:pointer;accent-color:#10b981">
                                         </td>
-                                        <td>
-                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:600;color:var(--primary,#6366f1)">
+                                        <td style="padding:16px">
+                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:700;color:#6366f1;font-size:15px">
                                                 #{{ $test->id }}
                                             </label>
                                         </td>
-                                        <td>
-                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:500">
+                                        <td style="padding:16px">
+                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:600;color:#1e293b;font-size:15px">
                                                 {{ $test->name }}
                                                 @if($test->short_name)
-                                                    <span style="color:var(--text-secondary);font-weight:normal">({{ $test->short_name }})</span>
+                                                    <span style="color:#64748b;font-weight:500;margin-left:6px">({{ $test->short_name }})</span>
                                                 @endif
                                             </label>
                                         </td>
-                                        <td>
-                                            <span style="color:var(--text-secondary)">{{ $test->category?->name ?? '—' }}</span>
+                                        <td style="padding:16px">
+                                            <span style="color:#64748b;font-size:14px;background:#f1f5f9;padding:6px 12px;border-radius:20px;font-weight:500">{{ $test->category?->name ?? '—' }}</span>
                                         </td>
-                                        <td style="text-align:right;font-weight:600">
+                                        <td style="padding:16px;text-align:right;font-weight:700;color:#0f172a;font-size:15px">
                                             ₨ {{ number_format($test->price, 0) }}
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                             <tfoot>
-                                <tr style="background:var(--bg-hover,#f9fafb)">
-                                    <td colspan="4" style="text-align:right;font-weight:600;padding:12px 16px">
-                                        Total (<span id="selectedCount">0</span> tests):
+                                <tr style="background:linear-gradient(135deg,#eef2ff,#e0e7ff)">
+                                    <td colspan="4" style="text-align:right;font-weight:800;padding:20px 24px;color:#312e81;font-size:16px">
+                                        Total (<span id="selectedCount">0</span> selected):
                                     </td>
-                                    <td style="text-align:right;font-weight:700;font-size:1.1rem;color:var(--primary,#6366f1);padding:12px 16px">
+                                    <td style="text-align:right;font-weight:800;font-size:22px;color:#6366f1;padding:20px 24px">
                                         ₨ <span id="totalPrice">0</span>
                                     </td>
                                 </tr>
@@ -238,72 +276,96 @@
                         </table>
                     </div>
 
-                    <div id="noResultsMsg" style="display:none;text-align:center;padding:1rem;color:var(--text-secondary)">
-                        No tests match your search.
+                    <div id="noResultsMsg" style="display:none;text-align:center;padding:32px;color:#64748b;font-size:15px;font-weight:500">
+                        No tests match your search criteria.
                     </div>
-                    <div id="searchHintMsg" style="text-align:center;padding:2rem 1rem;color:var(--text-secondary);font-size:0.9rem">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;opacity:0.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        Type a Test ID or Name above to search and select tests.
+                    <div id="searchHintMsg" style="text-align:center;padding:50px 20px;color:#64748b;font-size:15px;font-weight:500">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:10px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Type a Test ID or Name above to instantly search and select tests.
                     </div>
                 @else
-                    <div style="text-align:center;padding:2rem;color:var(--text-secondary)">
-                        No tests available. <a href="{{ route('tests.create') }}">Add tests first</a>.
+                    <div style="text-align:center;padding:50px;color:#64748b">
+                        <span style="font-size:16px;font-weight:500">No tests available in the system.</span><br><br>
+                        <a href="{{ route('tests.create') }}" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 4px 10px rgba(99,102,241,0.3)">Add Tests Now</a>
                     </div>
                 @endif
             </div>
         </div>
 
         @error('test_ids')
-            <div class="alert alert-danger" style="margin-bottom:1rem">{{ $message }}</div>
+            <div class="alert alert-danger" style="margin-bottom:24px;border-left:5px solid #ef4444;background:#fef2f2;border-radius:10px;padding:18px 24px">
+                <strong style="color:#b91c1c;font-size:15px">{{ $message }}</strong>
+            </div>
         @enderror
 
-        <div class="form-actions" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <button type="submit" name="action" value="save" class="btn btn-outline" style="border-color:var(--primary,#6366f1); color:var(--primary,#6366f1)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                    <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
-                </svg>
-                Register Patient Only
-            </button>
-            
-            <button type="submit" name="action" value="save_and_result" class="btn btn-primary" style="flex:1; justify-content:center;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        {{-- Huge Action Buttons Stack --}}
+        <div style="display:flex;gap:16px;flex-wrap:wrap;padding-bottom:40px;width:100%">
+            {{-- Big Primary Button --}}
+            <button type="submit" name="action" value="save_and_result" style="display:inline-flex;align-items:center;gap:12px;padding:20px 32px;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);flex:2;min-width:300px;justify-content:center;transition:all 0.2s;box-shadow:0 6px 20px rgba(99,102,241,0.4)" class="action-btn-main">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
-                Save & Go to Result Entry
+                Register & Go to Result Entry
             </button>
-            <button type="submit" name="action" value="save_and_bill" class="btn btn-outline" style="border-color:#f59e0b;color:#f59e0b;flex:1;justify-content:center;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            
+            {{-- Secondary Buttons --}}
+            <button type="submit" name="action" value="save_and_bill" style="display:inline-flex;align-items:center;gap:10px;padding:20px 32px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid #f59e0b;color:#d97706;background:#fff;flex:1;min-width:260px;justify-content:center;transition:all 0.2s" class="action-btn-sec">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
                 </svg>
-                Save &amp; Generate Bill
+                Register &amp; Generate Bill
             </button>
-            <a href="{{ route('patients.index') }}" class="btn btn-outline" style="background:#e5e7eb;color:#374151;border:none;">Cancel</a>
-            <a href="{{ route('patients.create') }}" class="btn btn-outline" style="border-color:#10b981;color:#10b981;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                    <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+
+            <button type="submit" name="action" value="save" style="display:inline-flex;align-items:center;gap:10px;padding:20px 32px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid #10b981;color:#059669;background:#fff;flex:1;min-width:250px;justify-content:center;transition:all 0.2s" class="action-btn-sec">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
                 </svg>
-                New Patient
-            </a>
+                Register Only
+            </button>
+
+            <a href="{{ route('patients.index') }}" style="display:inline-flex;align-items:center;gap:10px;padding:20px 32px;border-radius:14px;font-size:16px;font-weight:700;background:#f1f5f9;color:#475569;text-decoration:none;transition:all 0.2s;flex:0.5;min-width:150px;justify-content:center" class="action-btn-sec">Cancel</a>
         </div>
     </form>
 
     <style>
-        .test-row {
-            transition: background 0.15s;
+        .test-row:hover {
+            background: #f8fafc !important;
         }
         .test-row:has(input:checked) {
-            background: rgba(99, 102, 241, 0.06);
+            background: rgba(16, 185, 129, 0.08) !important;
+            border-left: 3px solid #10b981;
         }
         .test-row.hidden-row {
             display: none;
         }
-        .test-checkbox {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: var(--primary, #6366f1);
+        /* Custom glowing inputs */
+        .user-form input:focus,
+        .user-form select:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15) !important;
+            background: #fff !important;
+        }
+        .search-icon-custom {
+            transition: all 0.2s;
+        }
+        /* Input focus animates search icon */
+        .user-form input:focus + .search-icon-custom {
+            stroke: #6366f1 !important;
+        }
+        /* Button Hover Effects */
+        .action-btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99,102,241,0.5) !important;
+        }
+        .action-btn-sec:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            background: #f8fafc !important;
+        }
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08) !important;
+            border-color: #cbd5e1 !important;
         }
     </style>
 @endsection
@@ -319,7 +381,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (doctorSelect.value === 'other') {
                 manualInput.style.display = '';
                 manualInput.focus();
-                // Clear doctor_id so it doesn't send 'other' as an ID
                 doctorSelect.name = '';
             } else {
                 manualInput.style.display = 'none';
@@ -328,11 +389,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
         doctorSelect.addEventListener('change', toggleManualDoctor);
-        toggleManualDoctor(); // Init on page load for old() values
+        toggleManualDoctor();
     }
 
     // ── Enter key moves to next field in the form ──
-    const formInputs = Array.from(document.querySelectorAll('.user-form input, .user-form select'));
+    const formInputs = Array.from(document.querySelectorAll('.user-form input:not([type="hidden"]):not(.test-checkbox), .user-form select'));
     formInputs.forEach(function(input, index) {
         input.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
@@ -344,6 +405,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
     const checkboxes   = document.querySelectorAll('.test-checkbox');
     const totalEl      = document.getElementById('totalPrice');
     const countEl      = document.getElementById('selectedCount');
@@ -369,7 +431,7 @@ document.addEventListener('DOMContentLoaded', function () {
     checkboxes.forEach(function (cb) {
         cb.addEventListener('change', updateTotal);
     });
-    updateTotal(); // Initialize for old() values
+    updateTotal();
 
     // ── Dual Live search/filter by ID and Name ──
     var tableWrapper = document.getElementById('testsTableWrapper');
@@ -381,7 +443,6 @@ document.addEventListener('DOMContentLoaded', function () {
         var hasQuery  = idQuery.length > 0 || nameQuery.length > 0;
         var visibleCount = 0;
 
-        // Show table only when there is a search query or checked tests exist
         var hasChecked = Array.from(checkboxes).some(function(cb) { return cb.checked; });
 
         if (hasQuery || hasChecked) {
@@ -400,7 +461,6 @@ document.addEventListener('DOMContentLoaded', function () {
             var cb = row.querySelector('.test-checkbox');
             var isChecked = cb && cb.checked;
             
-            // Always show checked rows
             if (isChecked) {
                 row.classList.remove('hidden-row');
                 visibleCount++;
@@ -428,7 +488,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Re-filter when a checkbox changes (to keep checked rows visible)
     checkboxes.forEach(function (cb) {
         cb.addEventListener('change', function() {
             updateTotal();
@@ -437,11 +496,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (searchIdInput) {
+        // Change border color on focus
+        searchIdInput.addEventListener('focus', function() {
+            this.style.borderColor = '#6366f1';
+        });
+        searchIdInput.addEventListener('blur', function() {
+            this.style.borderColor = '#a7f3d0';
+        });
+        
         searchIdInput.addEventListener('input', filterTests);
-        // Handle Enter key jump
         searchIdInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
-                e.preventDefault(); // Prevent form submission
+                e.preventDefault();
                 if (searchNameInput) {
                     searchNameInput.focus();
                 }
@@ -450,6 +516,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     
     if (searchNameInput) {
+        searchNameInput.addEventListener('focus', function() {
+            this.style.borderColor = '#6366f1';
+        });
+        searchNameInput.addEventListener('blur', function() {
+            this.style.borderColor = '#a7f3d0';
+        });
+        
         searchNameInput.addEventListener('input', filterTests);
         searchNameInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
@@ -458,7 +531,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Run initial filter (handles old() checked values)
     filterTests();
 });
 </script>

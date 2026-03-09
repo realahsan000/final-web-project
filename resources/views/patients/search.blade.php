@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
         clearTimeout(debounce);
         const q = this.value.trim();
 
-        if (q.length < 2) {
+        if (q.length < 1) {
             autoResults.style.display = 'none';
             // Reset to empty state
             results.innerHTML = `
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px;opacity:0.4">
                             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                         </svg>
-                        <p style="font-size:15px;margin:0">Type at least 2 characters to search</p>
+                        <p style="font-size:15px;margin:0">Type at least 1 character to search</p>
                     </div>
                 </div>`;
             paginDiv.innerHTML = '';

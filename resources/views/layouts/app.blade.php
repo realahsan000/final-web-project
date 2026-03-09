@@ -60,6 +60,15 @@
             </a>
             @endif
 
+            {{-- + Register Patient Sidebar Button --}}
+            @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
+            <div style="padding: 4px 14px 10px 14px;">
+                <a href="{{ route('patients.create') }}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:#3b82f6;color:#ffffff;font-weight:600;font-size:13px;padding:10px 16px;border-radius:6px;text-decoration:none;transition:all 0.2s;">
+                    + Register Patient
+                </a>
+            </div>
+            @endif
+
             {{-- Patient Search — all roles --}}
             <a href="{{ route('patient.search') }}" class="nav-item {{ request()->is('patient-search*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

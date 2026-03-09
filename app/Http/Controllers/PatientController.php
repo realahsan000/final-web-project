@@ -176,7 +176,7 @@ class PatientController extends Controller
         $patient->load('creator');
 
         $visits = $patient->visits()
-            ->with('creator')
+            ->with(['creator', 'labReports.results.test'])
             ->orderByDesc('visit_date')
             ->paginate(10, ['*'], 'visits_page')
             ->withQueryString();

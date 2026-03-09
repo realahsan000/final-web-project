@@ -10,7 +10,7 @@
             <p>Overview of lab operations for <strong>{{ $filter === 'today' ? 'Today' : ucwords(str_replace('_', ' ', $filter)) }}</strong></p>
         </div>
         <form id="filterForm" method="GET" action="{{ route('dashboard') }}">
-            <select name="filter" class="form-control" onchange="document.getElementById('filterForm').submit();" style="min-width: 180px; height: 42px; padding: 0 12px;">
+            <select name="filter" class="filter-select" onchange="document.getElementById('filterForm').submit();">
                 <option value="today" {{ $filter == 'today' ? 'selected' : '' }}>Today</option>
                 <option value="yesterday" {{ $filter == 'yesterday' ? 'selected' : '' }}>Yesterday</option>
                 <option value="this_week" {{ $filter == 'this_week' ? 'selected' : '' }}>This Week</option>
@@ -22,51 +22,65 @@
         </form>
     </div>
 
-    {{-- Stat Cards --}}
-    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-        <a href="{{ route('patients.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
-            <div class="stat-icon blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    {{-- Vibrant Stat Cards --}}
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:24px; margin-bottom: 32px;">
+        <a href="{{ route('patients.index') }}" class="vibrant-card card-indigo">
+            <div class="vc-top">
+                <div class="vc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
             </div>
-            <div class="stat-body">
-                <span class="stat-value">{{ number_format($totalPatients) }}</span>
-                <span class="stat-label">Total Patients</span>
-            </div>
-        </a>
-        <a href="{{ route('lab-reports.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
-            <div class="stat-icon green">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/><path d="M6 21l3-6"/><path d="M18 21l-3-6"/></svg>
-            </div>
-            <div class="stat-body">
-                <span class="stat-value">{{ number_format($testsInPeriod) }}</span>
-                <span class="stat-label">Tests {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
+            <div class="vc-bottom">
+                <h3 class="vc-value">{{ number_format($totalPatients) }}</h3>
+                <span class="vc-label">Total Patients</span>
             </div>
         </a>
-        <a href="{{ route('lab-reports.index', ['status' => 'Pending']) }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
-            <div class="stat-icon orange">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+
+        <a href="{{ route('lab-reports.index') }}" class="vibrant-card card-emerald">
+            <div class="vc-top">
+                <div class="vc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/><path d="M6 21l3-6"/><path d="M18 21l-3-6"/></svg>
+                </div>
             </div>
-            <div class="stat-body">
-                <span class="stat-value">{{ number_format($pendingReports) }}</span>
-                <span class="stat-label">Pending Reports</span>
-            </div>
-        </a>
-        <a href="{{ route('invoices.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
-            <div class="stat-icon red">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            </div>
-            <div class="stat-body">
-                <span class="stat-value">₨ {{ number_format($revenueInPeriod) }}</span>
-                <span class="stat-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
+            <div class="vc-bottom">
+                <h3 class="vc-value">{{ number_format($testsInPeriod) }}</h3>
+                <span class="vc-label">Tests {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
             </div>
         </a>
-        <a href="{{ route('invoices.index') }}" class="stat-card" style="text-decoration:none; color:inherit; display:flex">
-            <div class="stat-icon" style="color:#eab308; background:rgba(234, 179, 8, 0.1);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+
+        <a href="{{ route('lab-reports.index', ['status' => 'Pending']) }}" class="vibrant-card card-amber">
+            <div class="vc-top">
+                <div class="vc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
             </div>
-            <div class="stat-body">
-                <span class="stat-value" style="color:#eab308">₨ {{ number_format($dueAmount) }}</span>
-                <span class="stat-label">Due Amount</span>
+            <div class="vc-bottom">
+                <h3 class="vc-value">{{ number_format($pendingReports) }}</h3>
+                <span class="vc-label">Pending Reports</span>
+            </div>
+        </a>
+
+        <a href="{{ route('invoices.index') }}" class="vibrant-card card-rose">
+            <div class="vc-top">
+                <div class="vc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
+            </div>
+            <div class="vc-bottom">
+                <h3 class="vc-value" style="font-size:1.75rem">₨ {{ number_format($revenueInPeriod) }}</h3>
+                <span class="vc-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
+            </div>
+        </a>
+
+        <a href="{{ route('invoices.index') }}" class="vibrant-card card-violet">
+            <div class="vc-top">
+                <div class="vc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+            </div>
+            <div class="vc-bottom">
+                <h3 class="vc-value" style="font-size:1.75rem">₨ {{ number_format($dueAmount) }}</h3>
+                <span class="vc-label">Due Amount</span>
             </div>
         </a>
     </div>
@@ -81,14 +95,14 @@
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">
                     <table class="data-table">
-                        <thead>
+                        <thead class="dashboard-table-header">
                             <tr>
                                 <th>Patient</th>
                                 <th>Test</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="dashboard-table">
                             @forelse($recentReports as $report)
                                 <tr>
                                     <td>{{ $report->patient?->name ?? 'Unknown' }}</td>
@@ -123,14 +137,14 @@
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">
                     <table class="data-table">
-                        <thead>
+                        <thead class="dashboard-table-header">
                             <tr>
                                 <th>Patient</th>
                                 <th>Time</th>
                                 <th>Test</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="dashboard-table">
                             <tr><td>Ali Hassan</td><td>10:00 AM</td><td>CBC</td></tr>
                             <tr><td>Ayesha Malik</td><td>10:30 AM</td><td>X-Ray</td></tr>
                             <tr><td>Zain Abbas</td><td>11:00 AM</td><td>Urine Culture</td></tr>
@@ -142,4 +156,144 @@
             </div>
         </div>
     </div>
+
+<style>
+/* Modern Select Dropdown */
+.filter-select {
+    min-width: 180px;
+    height: 42px;
+    padding: 0 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+.filter-select:hover, .filter-select:focus {
+    border-color: #8b5cf6;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+/* Vibrant Stat Cards */
+.vibrant-card {
+    text-decoration: none;
+    color: #fff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+}
+.vibrant-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.vibrant-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+.vibrant-card::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Card Themes */
+.card-indigo { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+.card-emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.card-amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+.card-rose { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
+.card-violet { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+
+.vc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 10;
+}
+.vc-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    backdrop-filter: blur(4px);
+}
+.vc-bottom {
+    position: relative;
+    z-index: 10;
+    margin-top: auto;
+}
+.vc-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.vc-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+}
+
+/* Enhanced Tables */
+.dashboard-table-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 2px solid #e2e8f0;
+}
+.dashboard-table-header th {
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    padding: 14px 16px;
+}
+.dashboard-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+.dashboard-table tbody tr:hover {
+    background-color: #eef2ff;
+}
+.dashboard-table td {
+    padding: 14px 16px;
+    font-weight: 500;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+</style>
 @endsection
