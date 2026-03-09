@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\LabReport;
 use App\Models\Patient;
+use App\Services\LowStockService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -50,27 +51,34 @@ class DashboardController extends Controller
         }
 
         // --- Calculate Stats ---
-        
+
         $totalPatients = Patient::count();
-        
+
         $testsInPeriod = LabReport::whereBetween('created_at', [$startDate, $endDate])->count();
-        
+
         $pendingReports = LabReport::where('status', LabReport::STATUS_PENDING)->count();
-        
-        // Billing calculation (mocked here, but requires total_amount/paid_amount in DB Phase 5)
-        // Since Phase 5 introduces total_amount & paid_amount, we gracefully handle if columns aren't there yet.
+
+        // Billing calculation
         $revenueInPeriod = 0;
         $dueAmount = 0;
-        
+
         if (\Illuminate\Support\Facades\Schema::hasColumn('lab_reports', 'paid_amount')) {
             $revenueInPeriod = LabReport::whereBetween('created_at', [$startDate, $endDate])->sum('paid_amount');
             $dueAmount = LabReport::where('payment_status', '!=', 'Paid')->sum(\Illuminate\Support\Facades\DB::raw('total_amount - paid_amount'));
         }
 
+        // --- Low Stock Alert (R19) ---
+        $lowStockService = new LowStockService();
+        $lowStockCount = $lowStockService->getLowStockCount();
+        $criticalStockCount = \App\Models\Reagent::critical()->count();
+
+        // --- Expiry Alert (R20) ---
+        $expiryService = new \App\Services\ExpiryAlertService();
+        $expiryAlertCount = $expiryService->getAlertCount();
+
         // --- Fetch Lists ---
         $recentReports = LabReport::with('patient')->orderByDesc('created_at')->limit(5)->get();
-        // Since appointments aren't fully featured in this DB iteration, we pass empty tests or mock
-        $upcomingAppointments = []; 
+        $upcomingAppointments = [];
 
         return view('dashboard', compact(
             'filter',
@@ -82,7 +90,10 @@ class DashboardController extends Controller
             'revenueInPeriod',
             'dueAmount',
             'recentReports',
-            'upcomingAppointments'
+            'upcomingAppointments',
+            'lowStockCount',
+            'criticalStockCount',
+            'expiryAlertCount'
         ));
     }
 }

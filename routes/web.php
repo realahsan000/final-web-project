@@ -14,10 +14,12 @@ use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientSearchController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\TestController;
-use App\Http\Controllers\CashEntryController;
-use App\Http\Controllers\FinancialReportController;
 use App\Http\Controllers\ProfitLossController;
+use App\Http\Controllers\ReagentController;
+use App\Http\Controllers\LowStockController;
+use App\Http\Controllers\ReagentBatchController;
+use App\Http\Controllers\ExpiryAlertController;
+use App\Http\Controllers\StockMovementController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Guest Routes ──────────────────────────────────────────
@@ -62,17 +64,18 @@ Route::middleware('auth')->group(function () {
         // ─── Patient & Doctor: Admin-only actions ───────────────────────
         Route::middleware('admin')->group(function () {
             Route::delete('/patients/{patient}', [PatientController::class , 'destroy'])->name('patients.destroy');
-            
+
             // Doctors and Commissions (R16)
             Route::resource('doctors', DoctorController::class)->except(['show']);
-            Route::get('commissions', [DoctorCommissionController::class, 'index'])->name('commissions.index');
-            Route::patch('commissions/{commission}/pay', [DoctorCommissionController::class, 'markAsPaid'])->name('commissions.pay');
-            
+            Route::get('commissions', [DoctorCommissionController::class , 'index'])->name('commissions.index');
+            Route::patch('commissions/{commission}/pay', [DoctorCommissionController::class , 'markAsPaid'])->name('commissions.pay');
+
             // Referral Report (R17)
-            Route::get('referral-report', [ReferralReportController::class, 'index'])->name('referral-report.index');
-            Route::get('referral-report/export', [ReferralReportController::class, 'exportPdf'])->name('referral-report.export');
-            Route::get('referral-report/{doctor}', [ReferralReportController::class, 'show'])->name('referral-report.show');
-        });
+            Route::get('referral-report', [ReferralReportController::class , 'index'])->name('referral-report.index');
+            Route::get('referral-report/export', [ReferralReportController::class , 'exportPdf'])->name('referral-report.export');
+            Route::get('referral-report/{doctor}', [ReferralReportController::class , 'show'])->name('referral-report.show');
+        }
+        );
 
         // ─── Receptionist Routes (Admin + Receptionist) ────────
         Route::middleware('receptionist')->group(function () {
@@ -83,9 +86,9 @@ Route::middleware('auth')->group(function () {
             Route::get('/patients/{patient}/edit', [PatientController::class , 'edit'])->name('patients.edit');
             Route::put('/patients/{patient}', [PatientController::class , 'update'])->name('patients.update');
             Route::post('/patients/{patient}/visits', [PatientController::class , 'storeVisit'])->name('patients.visits.store');
-            
+
             // API route for active doctors
-            Route::get('/api/doctors/active', [DoctorController::class, 'activeList'])->name('api.doctors.active');
+            Route::get('/api/doctors/active', [DoctorController::class , 'activeList'])->name('api.doctors.active');
 
             Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)->except(['edit', 'update', 'destroy']);
             Route::post('invoices/{invoice}/payments', [\App\Http\Controllers\PaymentController::class , 'store'])->name('invoices.payments.store');
@@ -111,7 +114,7 @@ Route::middleware('auth')->group(function () {
             // ═══════════════════════════════════════════════════════
             //  REPORT MODULE (R7)
             // ═══════════════════════════════════════════════════════
-            Route::prefix('reports')->name('reports.')->group(function () {
+            Route::name('reports.')->prefix('reports')->group(function () {
                     Route::get('/', [ReportController::class , 'index'])->name('index');
                     Route::get('/create', [ReportController::class , 'create'])->name('create');
                     Route::post('/', [ReportController::class , 'store'])->name('store');
@@ -128,7 +131,7 @@ Route::middleware('auth')->group(function () {
                 // ═══════════════════════════════════════════════════════
                 //  RESULT ENTRY MODULE (R9)
                 // ═══════════════════════════════════════════════════════
-                Route::prefix('lab-reports')->name('lab-reports.')->group(function () {
+                Route::name('lab-reports.')->prefix('lab-reports')->group(function () {
                     Route::get('/', [LabReportController::class , 'index'])->name('index');
                     Route::get('/create', [LabReportController::class , 'create'])->name('create');
                     Route::post('/', [LabReportController::class , 'store'])->name('store');
@@ -161,7 +164,7 @@ Route::middleware('auth')->group(function () {
         // ═══════════════════════════════════════════════════════
         //  TEST MANAGEMENT MODULE (R6)
         // ═══════════════════════════════════════════════════════
-        Route::prefix('test-management')->name('test-management.')->group(function () {
+        Route::name('test-management.')->prefix('test-management')->group(function () {
 
             // ─── Admin CUD routes (must be BEFORE wildcard routes) ─────
             Route::middleware('admin')->group(function () {
@@ -237,8 +240,27 @@ Route::middleware('auth')->group(function () {
         }
         )->name('accounts');
 
+        // ─── R19: Inventory & Low Stock Alerts ───────────
+        Route::resource('reagents', ReagentController::class);
+        Route::patch('reagents/{reagent}/update-stock', [ReagentController::class , 'updateStock'])->name('reagents.update-stock');
+        Route::patch('reagents/{reagent}/toggle-status', [ReagentController::class , 'toggleStatus'])->name('reagents.toggle-status');
+
+        Route::get('low-stock', [LowStockController::class , 'dashboard'])->name('low-stock.dashboard');
+        Route::get('low-stock/report', [LowStockController::class , 'report'])->name('low-stock.report');
+
+        // ─── R20: Expiry Alert System ───────────
+        Route::resource('reagents.batches', ReagentBatchController::class)->except(['index', 'show']);
+        Route::get('expiry-alerts', [ExpiryAlertController::class , 'dashboard'])->name('expiry-alerts.dashboard');
+        Route::get('expiry-alerts/report', [ExpiryAlertController::class , 'report'])->name('expiry-alerts.report');
+
+        // ─── R18: Stock Movements (Usage & Adjustments) ───────────
+        Route::get('stock-movements', [StockMovementController::class , 'index'])->name('stock-movements.index');
+        Route::post('reagents/{reagent}/batches/{batch}/usage', [StockMovementController::class , 'storeUsage'])->name('reagents.batches.usage');
+        Route::post('reagents/{reagent}/batches/{batch}/adjust', [StockMovementController::class , 'storeAdjustment'])->name('reagents.batches.adjust');
+
+        // Legacy inventory route redirect
         Route::get('/inventory', function () {
-            return view('inventory');
+            return redirect()->route('reagents.index');
         }
         )->name('inventory');
 

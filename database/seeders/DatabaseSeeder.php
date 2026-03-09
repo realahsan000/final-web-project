@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class ,
             AdminUserSeeder::class ,
             ExpenseCategorySeeder::class , // Seed expense categories
+            ReagentSeeder::class , // R19: Seed sample reagents
+            ReagentBatchSeeder::class ,
         ]);
     }
 }

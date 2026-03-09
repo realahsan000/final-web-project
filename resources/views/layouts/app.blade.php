@@ -165,14 +165,27 @@
                 <span>Accounts</span>
             </a>
 
-            {{-- Inventory — all roles --}}
-            <a href="{{ route('inventory') }}" class="nav-item {{ request()->is('inventory') ? 'active' : '' }}">
+            {{-- Inventory (R19) — all roles --}}
+            <a href="{{ route('reagents.index') }}" class="nav-item {{ request()->is('reagents*') || request()->is('low-stock*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
                     <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
                     <line x1="12" y1="22.08" x2="12" y2="12"/>
                 </svg>
                 <span>Inventory</span>
+                @php 
+                    $lowStockBadge = \App\Models\Reagent::lowStock()->count(); 
+                    $expiryBadge = \App\Models\ReagentBatch::whereIn('expiry_status', ['Expiring Soon', 'Critical', 'Expired'])->count();
+                @endphp
+                @if($lowStockBadge > 0)
+                    <span style="background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Low Stock">{{ $lowStockBadge }}</span>
+                @endif
+                @if($expiryBadge > 0)
+                    <span style="background:#f97316;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px" title="Expiry Alerts">⚠ {{ $expiryBadge }}</span>
+                @endif
+            </a>
+            <a href="{{ route('stock-movements.index') }}" class="nav-item {{ request()->is('stock-movements*') ? 'active' : '' }}" style="padding-left:44px;font-size:14px;min-height:36px;opacity:0.9">
+                <span>Stock History</span>
             </a>
 
             {{-- User Management — Admin only --}}
@@ -264,12 +277,15 @@
                     </svg>
                     <input type="text" placeholder="Search…" class="search-input">
                 </div>
-                <button class="icon-btn" title="Notifications">
+                <button class="icon-btn" title="Alerts" onclick="window.location='{{ route('low-stock.dashboard') }}'">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                     </svg>
-                    <span class="badge">3</span>
+                    @php $totalAlerts = ($lowStockBadge ?? 0) + ($expiryBadge ?? 0); @endphp
+                    @if($totalAlerts > 0)
+                        <span class="badge">{{ $totalAlerts }}</span>
+                    @endif
                 </button>
                 <div class="topbar-divider"></div>
                 <div class="topbar-profile">

@@ -142,4 +142,64 @@
             </div>
         </div>
     </div>
+    {{-- Low Stock Alert Widget (R19) --}}
+    @if(($lowStockCount ?? 0) > 0)
+        <div class="card" style="margin-top:20px;border-left:4px solid {{ ($criticalStockCount ?? 0) > 0 ? '#ef4444' : '#f59e0b' }}">
+            <div class="card-header">
+                <h3 style="display:flex;align-items:center;gap:8px">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ ($criticalStockCount ?? 0) > 0 ? '#ef4444' : '#f59e0b' }}" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Inventory Alerts
+                </h3>
+                <a href="{{ route('low-stock.dashboard') }}" class="btn btn-outline">View All Alerts</a>
+            </div>
+            <div class="card-body">
+                <div style="display:flex;gap:24px;align-items:center">
+                    <div style="text-align:center;padding:8px 20px;background:rgba(245,158,11,0.1);border-radius:8px">
+                        <div style="font-size:28px;font-weight:700;color:#f59e0b">{{ $lowStockCount }}</div>
+                        <div style="font-size:12px;color:var(--gray-500)">Low Stock Items</div>
+                    </div>
+                    @if(($criticalStockCount ?? 0) > 0)
+                        <div style="text-align:center;padding:8px 20px;background:rgba(239,68,68,0.1);border-radius:8px">
+                            <div style="font-size:28px;font-weight:700;color:#ef4444">{{ $criticalStockCount }}</div>
+                            <div style="font-size:12px;color:var(--gray-500)">Critical Items</div>
+                        </div>
+                    @endif
+                    <div style="flex:1;padding-left:16px;border-left:1px solid var(--gray-200)">
+                        <p style="margin:0;color:var(--gray-600);font-size:14px">
+                            @if(($criticalStockCount ?? 0) > 0)
+                                ⚠ <strong style="color:#ef4444">{{ $criticalStockCount }} critical item(s)</strong> need immediate attention.
+                            @endif
+                            There {{ $lowStockCount === 1 ? 'is' : 'are' }} <strong>{{ $lowStockCount }}</strong> inventory item(s) below minimum stock levels.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    {{-- Expiry Alert Widget (R20) --}}
+    @if(($expiryAlertCount ?? 0) > 0)
+        <div class="card" style="margin-top:20px;border-left:4px solid #ef4444">
+            <div class="card-header">
+                <h3 style="display:flex;align-items:center;gap:8px;color:#ef4444">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Expiry Alerts
+                </h3>
+                <a href="{{ route('expiry-alerts.dashboard') }}" class="btn btn-outline" style="border-color:#fca5a5;color:#ef4444">View Expiry Alerts</a>
+            </div>
+            <div class="card-body">
+                <div style="display:flex;gap:24px;align-items:center">
+                    <div style="text-align:center;padding:8px 20px;background:rgba(239,68,68,0.1);border-radius:8px">
+                        <div style="font-size:28px;font-weight:700;color:#ef4444">{{ $expiryAlertCount }}</div>
+                        <div style="font-size:12px;color:var(--gray-500)">Expiring / Expired Items</div>
+                    </div>
+                    <div style="flex:1;padding-left:16px;border-left:1px solid var(--gray-200)">
+                        <p style="margin:0;color:var(--gray-600);font-size:14px">
+                            ⚠ There are <strong style="color:#ef4444">{{ $expiryAlertCount }}</strong> reagent batches that are expired or expiring soon. Check the expiry dashboard to rotate stock or dispose of expired items.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
