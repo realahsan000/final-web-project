@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\ReportCompleted;
 use App\Http\Requests\SaveReportResultsRequest;
 use App\Http\Requests\StoreLabReportRequest;
 use App\Models\LabReport;
@@ -96,7 +97,7 @@ class LabReportController extends Controller
             $patient = Patient::find($request->patient_id);
 
             // Create result rows — use pre-defined components if available
-            foreach ($request->input('tests') as $testId) {
+            foreach ($request->input('test_ids', []) as $testId) {
                 $test = Test::with('components')->find($testId);
                 if (! $test) continue;
 
@@ -256,6 +257,17 @@ class LabReportController extends Controller
         }
 
         $labReport->update(['status' => LabReport::STATUS_COMPLETED]);
+
+        // R22: Dispatch SMS notification event
+        $labReport->load('patient');
+        if ($labReport->patient) {
+            ReportCompleted::dispatch(
+                $labReport->patient->name,
+                $labReport->patient->phone,
+                $labReport->report_number,
+                $labReport->patient->id,
+            );
+        }
 
         return redirect()
             ->route('lab-reports.show', $labReport)

@@ -20,6 +20,7 @@ use App\Http\Controllers\ReagentController;
 use App\Http\Controllers\LowStockController;
 use App\Http\Controllers\ReagentBatchController;
 use App\Http\Controllers\ExpiryAlertController;
+use App\Http\Controllers\SmsNotificationController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\FinancialReportController;
@@ -69,6 +70,12 @@ Route::middleware('auth')->group(function () {
             Route::get('backups/{backup}/download', [BackupController::class, 'download'])->name('backups.download');
             Route::post('backups/{backup}/restore', [BackupController::class, 'restore'])->name('backups.restore');
             Route::delete('backups/{backup}', [BackupController::class, 'destroy'])->name('backups.destroy');
+
+            // ─── R22: SMS Notification Management ────────────
+            Route::get('sms-notifications', [SmsNotificationController::class, 'index'])->name('sms-notifications.index');
+            Route::get('sms-notifications/{smsNotification}', [SmsNotificationController::class, 'show'])->name('sms-notifications.show');
+            Route::post('sms-notifications/{smsNotification}/resend', [SmsNotificationController::class, 'resend'])->name('sms-notifications.resend');
+            Route::delete('sms-notifications/{smsNotification}', [SmsNotificationController::class, 'destroy'])->name('sms-notifications.destroy');
         }
         );
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\ReportCompleted;
 use App\Http\Requests\StoreReportRequest;
 use App\Http\Requests\UpdateReportResultsRequest;
 use App\Models\Package;
@@ -207,6 +208,17 @@ class ReportController extends Controller
 
         $report->status = Report::STATUS_COMPLETED;
         $report->save();
+
+        // R22: Dispatch SMS notification event
+        $report->load('patient');
+        if ($report->patient) {
+            ReportCompleted::dispatch(
+                $report->patient->name,
+                $report->patient->phone,
+                $report->report_number,
+                $report->patient->id,
+            );
+        }
 
         return redirect()
             ->route('reports.show', $report)

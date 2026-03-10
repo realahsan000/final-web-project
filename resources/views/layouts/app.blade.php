@@ -236,6 +236,18 @@
                 </svg>
                 <span>Backups</span>
             </a>
+
+            {{-- SMS Notifications (R22) — Admin only --}}
+            <a href="{{ route('admin.sms-notifications.index') }}" class="nav-item {{ request()->is('admin/sms-notifications*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>SMS Notifications</span>
+                @php $failedSmsBadge = \App\Models\SmsNotification::where('status', 'failed')->count(); @endphp
+                @if($failedSmsBadge > 0)
+                    <span style="background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Failed SMS">{{ $failedSmsBadge }}</span>
+                @endif
+            </a>
             @endif
 
             {{-- Change Password — all roles --}}
