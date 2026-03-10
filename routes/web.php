@@ -29,7 +29,15 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AppointmentBookingController;
 use App\Http\Controllers\Patient\PatientAuthController;
 use App\Http\Controllers\Patient\PatientPortalController;
+use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
+
+// ═══════════════════════════════════════════════════════════
+//  R25: PUBLIC REPORT VERIFICATION (no auth required)
+// ═══════════════════════════════════════════════════════════
+Route::get('/verify-report/{token}', [VerificationController::class, 'verify'])
+    ->middleware('throttle:30,1')
+    ->name('report.verify');
 
 // ═══════════════════════════════════════════════════════════
 //  R24: PATIENT PORTAL ROUTES

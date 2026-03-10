@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 10, 2026 at 08:46 PM
+-- Generation Time: Mar 10, 2026 at 11:51 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -20,6 +20,31 @@ SET time_zone = "+00:00";
 --
 -- Database: `lab_mgmt_system1`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `appointments`
+--
+
+CREATE TABLE `appointments` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `patient_id` bigint(20) UNSIGNED NOT NULL,
+  `appointment_date` date NOT NULL,
+  `appointment_time` time NOT NULL,
+  `status` enum('pending','confirmed','completed','cancelled') NOT NULL DEFAULT 'pending',
+  `notes` text DEFAULT NULL,
+  `created_by` bigint(20) UNSIGNED DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `appointments`
+--
+
+INSERT INTO `appointments` (`id`, `patient_id`, `appointment_date`, `appointment_time`, `status`, `notes`, `created_by`, `created_at`, `updated_at`) VALUES
+(1, 1, '2026-03-11', '14:00:00', 'confirmed', NULL, NULL, '2026-03-10 15:57:00', '2026-03-10 15:57:56');
 
 -- --------------------------------------------------------
 
@@ -379,6 +404,9 @@ CREATE TABLE `lab_reports` (
   `report_number` varchar(20) NOT NULL,
   `report_date` date NOT NULL,
   `status` enum('Pending','Completed') NOT NULL DEFAULT 'Pending',
+  `verification_token` varchar(64) DEFAULT NULL,
+  `qr_code_path` varchar(255) DEFAULT NULL,
+  `verified_at` timestamp NULL DEFAULT NULL,
   `total_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
   `paid_amount` decimal(10,2) NOT NULL DEFAULT 0.00,
   `payment_status` varchar(20) NOT NULL DEFAULT 'Unpaid',
@@ -394,9 +422,9 @@ CREATE TABLE `lab_reports` (
 -- Dumping data for table `lab_reports`
 --
 
-INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `total_amount`, `paid_amount`, `payment_status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
-(2, 1, 1, 'REP-2026-00001', '2026-03-10', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:35:01', '2026-03-10 14:35:28', NULL, NULL, NULL),
-(3, 1, 3, 'REP-2026-00002', '2026-03-10', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:43:15', '2026-03-10 14:43:22', NULL, NULL, NULL);
+INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `verification_token`, `qr_code_path`, `verified_at`, `total_amount`, `paid_amount`, `payment_status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
+(2, 1, 1, 'REP-2026-00001', '2026-03-10', 'Completed', NULL, NULL, NULL, 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:35:01', '2026-03-10 14:35:28', NULL, NULL, NULL),
+(3, 1, 3, 'REP-2026-00002', '2026-03-10', 'Completed', '65soXVOsC8IPYivKvijl4zvCojxGK79Pl7PZETsO2BXICORXubfbzd4uedxX3yEH', 'lab_report_3.svg', NULL, 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:43:15', '2026-03-10 17:49:58', 1, '2026-03-10 17:49:58', 'lab-reports/2026/03/Report_REP-2026-00002_20260310_224958.pdf');
 
 -- --------------------------------------------------------
 
@@ -460,7 +488,12 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (43, '2026_03_09_150643_add_purchase_and_invoice_to_reagent_batches_table', 4),
 (44, '2026_03_09_150651_create_stock_movements_table', 4),
 (45, '2026_03_10_230000_create_backups_table', 5),
-(46, '2026_03_11_000000_create_sms_notifications_table', 6);
+(46, '2026_03_11_000000_create_sms_notifications_table', 6),
+(47, '2026_03_11_010000_create_appointments_table', 7),
+(48, '2026_03_11_020000_add_portal_fields_to_patients_table', 8),
+(49, '2026_03_11_020001_create_patient_password_reset_tokens_table', 8),
+(50, '2026_03_11_020002_create_patient_notifications_table', 8),
+(51, '2026_03_11_020000_add_qr_verification_to_reports_table', 9);
 
 -- --------------------------------------------------------
 
@@ -535,6 +568,10 @@ CREATE TABLE `patients` (
   `marital_status` varchar(20) DEFAULT NULL,
   `phone` varchar(20) NOT NULL,
   `email` varchar(255) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `phone_verified_at` timestamp NULL DEFAULT NULL,
+  `portal_enabled` tinyint(1) NOT NULL DEFAULT 0,
+  `remember_token` varchar(100) DEFAULT NULL,
   `cnic` varchar(15) DEFAULT NULL,
   `address` varchar(500) DEFAULT NULL,
   `registration_date` date NOT NULL DEFAULT '2026-03-01',
@@ -551,9 +588,39 @@ CREATE TABLE `patients` (
 -- Dumping data for table `patients`
 --
 
-INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `blood_group`, `marital_status`, `phone`, `email`, `cnic`, `address`, `registration_date`, `referring_doctor`, `doctor_id`, `consultant_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 'LAB-2026-00001', 'Muhammad adeel', 22, 'Male', 'B+', 'Single', '03198509625', 'auniversity577@gmail.com', NULL, 'garha more vehari', '2026-03-10', '', NULL, NULL, 1, '2026-03-10 14:22:42', '2026-03-10 14:27:33', NULL),
-(2, 'LAB-2026-00002', 'muhammad asim', 20, 'Male', 'B+', 'Single', '03051517166', NULL, NULL, '166 E/B vehari', '2026-03-10', '', 1, NULL, 1, '2026-03-10 14:28:29', '2026-03-10 14:28:29', NULL);
+INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `blood_group`, `marital_status`, `phone`, `email`, `password`, `phone_verified_at`, `portal_enabled`, `remember_token`, `cnic`, `address`, `registration_date`, `referring_doctor`, `doctor_id`, `consultant_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'LAB-2026-00001', 'Muhammad adeel', 22, 'Male', 'B+', 'Single', '03198509625', 'adeel@gmail.com', '$2y$12$AebtV7o.k7ugCu6fwvQwJ.oPQpOYFfqtDbz07AJ6FRi.3dSJIiBEe', NULL, 1, NULL, NULL, 'garha more vehari', '2026-03-10', '', NULL, NULL, 1, '2026-03-10 14:22:42', '2026-03-10 17:26:35', NULL),
+(2, 'LAB-2026-00002', 'muhammad asim', 20, 'Male', 'B+', 'Single', '03051517166', NULL, NULL, NULL, 0, NULL, NULL, '166 E/B vehari', '2026-03-10', '', 1, NULL, 1, '2026-03-10 14:28:29', '2026-03-10 14:28:29', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patient_notifications`
+--
+
+CREATE TABLE `patient_notifications` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `patient_id` bigint(20) UNSIGNED NOT NULL,
+  `type` varchar(50) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`data`)),
+  `read_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patient_password_reset_tokens`
+--
+
+CREATE TABLE `patient_password_reset_tokens` (
+  `email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -720,6 +787,9 @@ CREATE TABLE `reports` (
   `report_number` varchar(20) NOT NULL,
   `report_date` date NOT NULL,
   `status` enum('pending','completed') NOT NULL DEFAULT 'pending',
+  `verification_token` varchar(64) DEFAULT NULL,
+  `qr_code_path` varchar(255) DEFAULT NULL,
+  `verified_at` timestamp NULL DEFAULT NULL,
   `created_by` bigint(20) UNSIGNED NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
@@ -861,7 +931,8 @@ INSERT INTO `sms_notifications` (`id`, `patient_id`, `phone_number`, `message`, 
 (4, 1, '03198509625', 'Test: LabSys SMS working!', 'failed', '[HTTP 400] Unable to create record: The \'To\' number 03198509625 is not a valid phone number.', NULL, '2026-03-10 14:40:56', '2026-03-10 14:40:58'),
 (5, 1, '03198509625', 'Test: LabSys SMS working!', 'sent', 'SID: SM99d74ca32bf275c13246ce0d8592fe03 | Status: accepted', '2026-03-10 14:41:53', '2026-03-10 14:41:52', '2026-03-10 14:41:53'),
 (6, 1, '03198509625', 'Dear Muhammad adeel, your lab report #REP-2026-00002 is ready. Please collect it from the lab or check online.', 'sent', 'SID: SM46c8ad78621048a8ff87eaed4413d430 | Status: accepted', '2026-03-10 14:43:23', '2026-03-10 14:43:22', '2026-03-10 14:43:23'),
-(7, 1, '03198509625', 'Dear Muhammad adeel, your lab report #REP-2026-00002 is ready. Please collect it from the lab or check online.', 'sent', 'SID: SMd05bc6207a34a1d5287b9a61df6c8ac3 | Status: accepted', '2026-03-10 14:43:24', '2026-03-10 14:43:23', '2026-03-10 14:43:24');
+(7, 1, '03198509625', 'Dear Muhammad adeel, your lab report #REP-2026-00002 is ready. Please collect it from the lab or check online.', 'sent', 'SID: SMd05bc6207a34a1d5287b9a61df6c8ac3 | Status: accepted', '2026-03-10 14:43:24', '2026-03-10 14:43:23', '2026-03-10 14:43:24'),
+(8, 1, '03198509625', 'Dear Muhammad adeel, your appointment on Mar 11, 2026 at 02:00 PM has been confirmed. Please arrive 10 minutes early.', 'failed', '[HTTP 429] Unable to create record: Account ACe7f6e74f8d6c3f4288fea4d03aec602a exceeded the 5 daily messages limit', NULL, '2026-03-10 15:57:56', '2026-03-10 15:57:57');
 
 -- --------------------------------------------------------
 
@@ -1014,6 +1085,17 @@ INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role_id`, `
 --
 
 --
+-- Indexes for table `appointments`
+--
+ALTER TABLE `appointments`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `appointments_date_time_unique` (`appointment_date`,`appointment_time`),
+  ADD KEY `appointments_created_by_foreign` (`created_by`),
+  ADD KEY `appointments_patient_id_index` (`patient_id`),
+  ADD KEY `appointments_appointment_date_index` (`appointment_date`),
+  ADD KEY `appointments_status_index` (`status`);
+
+--
 -- Indexes for table `backups`
 --
 ALTER TABLE `backups`
@@ -1144,6 +1226,7 @@ ALTER TABLE `job_batches`
 ALTER TABLE `lab_reports`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `lab_reports_report_number_unique` (`report_number`),
+  ADD UNIQUE KEY `lab_reports_verification_token_unique` (`verification_token`),
   ADD KEY `lab_reports_visit_id_foreign` (`visit_id`),
   ADD KEY `lab_reports_created_by_foreign` (`created_by`),
   ADD KEY `lab_reports_patient_id_index` (`patient_id`),
@@ -1190,6 +1273,19 @@ ALTER TABLE `patients`
   ADD KEY `patients_doctor_id_foreign` (`doctor_id`);
 
 --
+-- Indexes for table `patient_notifications`
+--
+ALTER TABLE `patient_notifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `patient_notifications_patient_id_read_at_index` (`patient_id`,`read_at`);
+
+--
+-- Indexes for table `patient_password_reset_tokens`
+--
+ALTER TABLE `patient_password_reset_tokens`
+  ADD KEY `patient_password_reset_tokens_email_index` (`email`);
+
+--
 -- Indexes for table `patient_visits`
 --
 ALTER TABLE `patient_visits`
@@ -1231,6 +1327,7 @@ ALTER TABLE `reagent_batches`
 ALTER TABLE `reports`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `reports_report_number_unique` (`report_number`),
+  ADD UNIQUE KEY `reports_verification_token_unique` (`verification_token`),
   ADD KEY `reports_doctor_id_foreign` (`doctor_id`),
   ADD KEY `reports_created_by_foreign` (`created_by`),
   ADD KEY `reports_patient_id_report_date_index` (`patient_id`,`report_date`),
@@ -1340,6 +1437,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `appointments`
+--
+ALTER TABLE `appointments`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `backups`
 --
 ALTER TABLE `backups`
@@ -1427,7 +1530,7 @@ ALTER TABLE `lab_reports`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT for table `packages`
@@ -1446,6 +1549,12 @@ ALTER TABLE `package_test`
 --
 ALTER TABLE `patients`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `patient_notifications`
+--
+ALTER TABLE `patient_notifications`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `patient_visits`
@@ -1505,7 +1614,7 @@ ALTER TABLE `security_logs`
 -- AUTO_INCREMENT for table `sms_notifications`
 --
 ALTER TABLE `sms_notifications`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `stock_movements`
@@ -1546,6 +1655,13 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `appointments`
+--
+ALTER TABLE `appointments`
+  ADD CONSTRAINT `appointments_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `appointments_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `backups`
@@ -1623,6 +1739,12 @@ ALTER TABLE `package_test`
 ALTER TABLE `patients`
   ADD CONSTRAINT `patients_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `patients_doctor_id_foreign` FOREIGN KEY (`doctor_id`) REFERENCES `doctors` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `patient_notifications`
+--
+ALTER TABLE `patient_notifications`
+  ADD CONSTRAINT `patient_notifications_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `patient_visits`

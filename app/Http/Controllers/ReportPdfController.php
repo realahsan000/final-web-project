@@ -50,6 +50,26 @@ class ReportPdfController extends Controller
         
         $labReport->load(['patient', 'visit', 'results.test', 'creator']);
 
+        // R25: Generate verification token & QR code if not already set
+        if (empty($labReport->verification_token)) {
+            $token = $labReport->generateVerificationToken();
+            $verificationUrl = url('/verify-report/' . $token);
+
+            $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+                ->size(300)
+                ->errorCorrection('H')
+                ->generate($verificationUrl);
+
+            $qrFileName = 'lab_report_' . $labReport->id . '.svg';
+            Storage::disk('public')->makeDirectory('qrcodes');
+            Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+
+            $labReport->update([
+                'verification_token' => $token,
+                'qr_code_path'       => $qrFileName,
+            ]);
+        }
+
         $pdf = Pdf::loadView('pdf.lab-report', ['labReport' => $labReport]);
         
         // Set paper size and orientation

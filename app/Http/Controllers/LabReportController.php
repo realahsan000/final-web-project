@@ -256,7 +256,26 @@ class LabReportController extends Controller
                 ->with('error', "Cannot complete: {$emptyResults} result(s) still have no value entered.");
         }
 
-        $labReport->update(['status' => LabReport::STATUS_COMPLETED]);
+        // R25: Generate QR verification token and code
+        $token = $labReport->generateVerificationToken();
+        $verificationUrl = url('/verify-report/' . $token);
+
+        // Generate QR code image (SVG — no imagick required)
+        $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+            ->size(300)
+            ->errorCorrection('H')
+            ->generate($verificationUrl);
+
+        // Save QR image to public storage
+        $qrFileName = 'lab_report_' . $labReport->id . '.svg';
+        \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+
+        $labReport->update([
+            'status'             => LabReport::STATUS_COMPLETED,
+            'verification_token' => $token,
+            'qr_code_path'       => $qrFileName,
+        ]);
 
         // R22: Dispatch SMS notification event
         $labReport->load('patient');

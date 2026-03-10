@@ -171,4 +171,24 @@
             </div>
         </div>
     </div>
+
+    {{-- R25: QR Code Verification Section --}}
+    @if ($report->isCompleted() && $report->qr_code_path)
+        <div class="card" style="margin-top:20px">
+            <div class="card-header">
+                <h3>QR Code Verification</h3>
+            </div>
+            <div class="card-body" style="text-align:center;padding:24px">
+                <img src="{{ asset('storage/qrcodes/' . $report->qr_code_path) }}"
+                     alt="QR Code for report verification"
+                     style="width:200px;height:200px;border:1px solid var(--gray-200);border-radius:8px;padding:8px">
+                <p style="margin-top:12px;font-size:13px;color:var(--gray-500)">
+                    Scan QR Code to verify report authenticity
+                </p>
+                <p style="margin-top:6px;font-size:11px;color:var(--gray-400);word-break:break-all">
+                    {{ url('/verify-report/' . $report->verification_token) }}
+                </p>
+            </div>
+        </div>
+    @endif
 @endsection

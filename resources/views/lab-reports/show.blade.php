@@ -132,6 +132,26 @@
         <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">← Back to Reports</a>
     </div>
 
+    {{-- R25: QR Code Verification Section --}}
+    @if ($labReport->isCompleted() && $labReport->qr_code_path)
+        <div class="card" style="margin-top:1.5rem">
+            <div class="card-header">
+                <h3>QR Code Verification</h3>
+            </div>
+            <div class="card-body" style="text-align:center;padding:24px">
+                <img src="{{ asset('storage/qrcodes/' . $labReport->qr_code_path) }}"
+                     alt="QR Code for report verification"
+                     style="width:200px;height:200px;border:1px solid var(--gray-200,#e2e8f0);border-radius:8px;padding:8px">
+                <p style="margin-top:12px;font-size:13px;color:var(--text-secondary,#64748b)">
+                    Scan QR Code to verify report authenticity
+                </p>
+                <p style="margin-top:6px;font-size:11px;color:var(--text-secondary,#94a3b8);word-break:break-all">
+                    {{ url('/verify-report/' . $labReport->verification_token) }}
+                </p>
+            </div>
+        </div>
+    @endif
+
     {{-- PDF Export & Print Actions (R11) --}}
     @if ($labReport->isCompleted() && auth()->user()->role->name !== 'Technician')
         <div class="card" style="margin-top: 1.5rem; background-color: #f8fafc; border-left: 4px solid #2563eb;">

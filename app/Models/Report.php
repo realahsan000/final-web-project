@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class Report extends Model
 {
@@ -21,6 +22,9 @@ class Report extends Model
         'report_number',
         'report_date',
         'created_by',
+        'verification_token',
+        'qr_code_path',
+        'verified_at',
     ];
 
     /**
@@ -31,7 +35,8 @@ class Report extends Model
     protected function casts(): array
     {
         return [
-            'report_date' => 'date',
+            'report_date'  => 'date',
+            'verified_at'  => 'datetime',
         ];
     }
 
@@ -133,5 +138,17 @@ class Report extends Model
 
         // Completed reports can only be edited by Admin
         return $user->isAdmin();
+    }
+
+    /**
+     * Generate a unique 64-character verification token.
+     */
+    public function generateVerificationToken(): string
+    {
+        do {
+            $token = Str::random(64);
+        } while (static::where('verification_token', $token)->exists());
+
+        return $token;
     }
 }

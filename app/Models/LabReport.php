@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class LabReport extends Model
 {
@@ -31,6 +32,9 @@ class LabReport extends Model
         'generated_by',
         'generated_at',
         'pdf_file_path',
+        'verification_token',
+        'qr_code_path',
+        'verified_at',
     ];
 
     /**
@@ -41,8 +45,9 @@ class LabReport extends Model
     protected function casts(): array
     {
         return [
-            'report_date' => 'date',
-            'generated_at' => 'datetime',
+            'report_date'   => 'date',
+            'generated_at'  => 'datetime',
+            'verified_at'   => 'datetime',
         ];
     }
 
@@ -144,5 +149,17 @@ class LabReport extends Model
     public function uniqueTestIds(): array
     {
         return $this->results()->distinct()->pluck('test_id')->toArray();
+    }
+
+    /**
+     * Generate a unique 64-character verification token.
+     */
+    public function generateVerificationToken(): string
+    {
+        do {
+            $token = Str::random(64);
+        } while (static::where('verification_token', $token)->exists());
+
+        return $token;
     }
 }

@@ -207,6 +207,24 @@ class ReportController extends Controller
         }
 
         $report->status = Report::STATUS_COMPLETED;
+
+        // R25: Generate QR verification token and code
+        $token = $report->generateVerificationToken();
+        $verificationUrl = url('/verify-report/' . $token);
+
+        // Generate QR code image (SVG — no imagick required)
+        $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+            ->size(300)
+            ->errorCorrection('H')
+            ->generate($verificationUrl);
+
+        // Save QR image to public storage
+        $qrFileName = 'report_' . $report->id . '.svg';
+        \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+
+        $report->verification_token = $token;
+        $report->qr_code_path = $qrFileName;
         $report->save();
 
         // R22: Dispatch SMS notification event
