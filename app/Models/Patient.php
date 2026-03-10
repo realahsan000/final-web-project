@@ -91,6 +91,14 @@ class Patient extends Model
         return $this->hasMany(LabReport::class);
     }
 
+    /**
+     * Get all appointments (R23) for this patient.
+     */
+    public function appointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
     // ─── Scopes ────────────────────────────────────────────
 
     /**

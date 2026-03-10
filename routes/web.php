@@ -25,7 +25,15 @@ use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\FinancialReportController;
 use App\Http\Controllers\CashEntryController;
+use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AppointmentBookingController;
 use Illuminate\Support\Facades\Route;
+
+// ─── Public Appointment Booking (R23) ──────────────────────
+Route::get('appointments/book', [AppointmentBookingController::class, 'showForm'])->name('appointments.book');
+Route::get('appointments/book/slots', [AppointmentBookingController::class, 'getSlots'])->name('appointments.book.slots');
+Route::post('appointments/book', [AppointmentBookingController::class, 'book'])->name('appointments.book.store');
+Route::get('appointments/book/success', [AppointmentBookingController::class, 'success'])->name('appointments.book.success');
 
 // ─── Guest Routes ──────────────────────────────────────────
 Route::middleware('guest')->group(function () {
@@ -120,6 +128,16 @@ Route::middleware('auth')->group(function () {
             // Receptionist: read-only report access
             Route::get('/reports-view', [ReportController::class , 'index'])->name('reports.readonly');
             Route::get('/reports-view/{report}', [ReportController::class , 'show'])->name('reports.readonly.show');
+
+            // ─── R23: Appointment Management (Admin + Receptionist) ────────
+            Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
+            Route::get('/appointments/available-slots', [AppointmentController::class, 'availableSlots'])->name('appointments.available-slots');
+            Route::get('/appointments/create', [AppointmentController::class, 'create'])->name('appointments.create');
+            Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
+            Route::get('/appointments/{appointment}', [AppointmentController::class, 'show'])->name('appointments.show');
+            Route::get('/appointments/{appointment}/edit', [AppointmentController::class, 'edit'])->name('appointments.edit');
+            Route::put('/appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
+            Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy'])->name('appointments.destroy');
         }
         );
 
@@ -128,6 +146,10 @@ Route::middleware('auth')->group(function () {
             // Technician read-only patient access
             Route::get('/patients-view', [PatientController::class , 'index'])->name('patients.readonly');
             Route::get('/patients-view/{patient}', [PatientController::class , 'show'])->name('patients.readonly.show');
+
+            // R23: Technician read-only appointment access
+            Route::get('/appointments-view', [AppointmentController::class, 'index'])->name('appointments.readonly');
+            Route::get('/appointments-view/{appointment}', [AppointmentController::class, 'show'])->name('appointments.readonly.show');
 
             // ═══════════════════════════════════════════════════════
             //  REPORT MODULE (R7)
