@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Patient extends Model
+class Patient extends Authenticatable
 {
     use HasFactory, SoftDeletes;
 
@@ -31,9 +31,22 @@ class Patient extends Model
         'doctor_id',
         'consultant_doctor',
         'email',
+        'password',
         'blood_group',
         'registration_date',
         'created_by',
+        'phone_verified_at',
+        'portal_enabled',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
     ];
 
     /**
@@ -44,8 +57,11 @@ class Patient extends Model
     protected function casts(): array
     {
         return [
-            'age' => 'integer',
+            'age'               => 'integer',
             'registration_date' => 'date',
+            'portal_enabled'    => 'boolean',
+            'phone_verified_at' => 'datetime',
+            'password'          => 'hashed',
         ];
     }
 
@@ -97,6 +113,14 @@ class Patient extends Model
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);
+    }
+
+    /**
+     * Get all portal notifications for this patient.
+     */
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(PatientNotification::class);
     }
 
     // ─── Scopes ────────────────────────────────────────────
@@ -151,5 +175,13 @@ class Patient extends Model
     public function isDeletable(): bool
     {
         return $this->visits()->count() === 0;
+    }
+
+    /**
+     * Check if the patient has portal access enabled.
+     */
+    public function hasPortalAccess(): bool
+    {
+        return $this->portal_enabled && $this->password !== null;
     }
 }

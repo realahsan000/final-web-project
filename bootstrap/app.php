@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'technician'      => \App\Http\Middleware\TechnicianMiddleware::class,
             'staff'           => \App\Http\Middleware\StaffMiddleware::class,
             'password.change' => \App\Http\Middleware\ForcePasswordChangeMiddleware::class,
+            'patient.auth'    => \App\Http\Middleware\PatientAuthMiddleware::class,
+            'patient.guest'   => \App\Http\Middleware\PatientGuestMiddleware::class,
         ]);
 
         // Force password change check on every authenticated web request

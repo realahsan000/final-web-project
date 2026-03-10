@@ -1573,3 +1573,76 @@ input {
     box-shadow: 0 0 0 3px var(--primary-100);
     outline: none;
 }
+
+/* =============================================
+   R24: PATIENT PORTAL STYLES
+   ============================================= */
+
+/* ---- Portal Sidebar (distinct color from staff) ---- */
+.portal-sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #065f46 50%, #047857 100%);
+}
+
+.portal-logo-icon {
+    background: rgba(255, 255, 255, .15);
+}
+
+.portal-avatar {
+    background: #10b981;
+}
+
+.portal-profile-avatar {
+    background: linear-gradient(135deg, #10b981, #047857);
+}
+
+/* ---- Portal Login Branding ---- */
+.portal-login-brand {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #10b981 100%);
+}
+
+/* ---- Portal Topbar ---- */
+.portal-topbar .profile-avatar {
+    background: linear-gradient(135deg, #10b981, #047857);
+}
+
+/* ---- Status: confirmed ---- */
+.status.confirmed {
+    background: var(--primary-100);
+    color: var(--primary-800);
+}
+
+.status.confirmed::before {
+    background: var(--primary-500);
+}
+
+/* ---- Status: cancelled ---- */
+.status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status.cancelled::before {
+    background: #ef4444;
+}
+
+/* ---- Logout button ---- */
+.logout-form {
+    margin-top: 12px;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    color: rgba(255, 255, 255, .6);
+    transition: background var(--transition), color var(--transition);
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+}

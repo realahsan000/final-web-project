@@ -27,7 +27,42 @@ use App\Http\Controllers\FinancialReportController;
 use App\Http\Controllers\CashEntryController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AppointmentBookingController;
+use App\Http\Controllers\Patient\PatientAuthController;
+use App\Http\Controllers\Patient\PatientPortalController;
 use Illuminate\Support\Facades\Route;
+
+// ═══════════════════════════════════════════════════════════
+//  R24: PATIENT PORTAL ROUTES
+// ═══════════════════════════════════════════════════════════
+
+// Patient Portal — Guest (login/register)
+Route::prefix('patient')->name('patient.')->middleware('patient.guest')->group(function () {
+    Route::get('login',  [PatientAuthController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [PatientAuthController::class, 'login'])->name('login.submit');
+
+    Route::get('register',  [PatientAuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('register', [PatientAuthController::class, 'register'])->name('register.submit');
+
+    Route::get('forgot-password',  [PatientAuthController::class, 'showForgotForm'])->name('password.request');
+    Route::post('forgot-password', [PatientAuthController::class, 'sendResetLink'])->name('password.email');
+
+    Route::get('reset-password/{token}',  [PatientAuthController::class, 'showResetForm'])->name('password.reset');
+    Route::post('reset-password',         [PatientAuthController::class, 'resetPassword'])->name('password.update');
+});
+
+// Patient Portal — Authenticated
+Route::prefix('patient')->name('patient.')->middleware('patient.auth')->group(function () {
+    Route::post('logout', [PatientAuthController::class, 'logout'])->name('logout');
+
+    Route::get('dashboard',    [PatientPortalController::class, 'dashboard'])->name('dashboard');
+    Route::get('reports',      [PatientPortalController::class, 'reports'])->name('reports');
+    Route::get('reports/{id}/download', [PatientPortalController::class, 'downloadReport'])->name('reports.download');
+    Route::get('appointments', [PatientPortalController::class, 'appointments'])->name('appointments');
+    Route::get('profile',      [PatientPortalController::class, 'profile'])->name('profile');
+    Route::put('profile',      [PatientPortalController::class, 'updateProfile'])->name('profile.update');
+
+    Route::patch('notifications/{id}/read', [PatientPortalController::class, 'markNotificationRead'])->name('notifications.read');
+});
 
 // ─── Public Appointment Booking (R23) ──────────────────────
 Route::get('appointments/book', [AppointmentBookingController::class, 'showForm'])->name('appointments.book');
