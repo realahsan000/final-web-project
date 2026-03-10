@@ -13,3 +13,6 @@ Schedule::command('inventory:check-low-stock')->daily();
 
 // R20: Check batch expiry dates daily
 Schedule::command('inventory:check-expiry-dates')->daily();
+
+// R21: Automated database backup daily at 2:00 AM
+Schedule::command('backup:run')->dailyAt('02:00');

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ExpenseCategoryController;
@@ -61,6 +62,13 @@ Route::middleware('auth')->group(function () {
             Route::patch('users/{user}/toggle-status', [UserManagementController::class , 'toggleStatus'])->name('users.toggle-status');
             Route::post('users/{user}/reset-password', [UserManagementController::class , 'resetPassword'])->name('users.reset-password');
             Route::delete('users/{user}', [UserManagementController::class , 'destroy'])->name('users.destroy');
+
+            // ─── R21: Backup Management ───────────────────────
+            Route::get('backups', [BackupController::class, 'index'])->name('backups.index');
+            Route::post('backups', [BackupController::class, 'createBackup'])->name('backups.create');
+            Route::get('backups/{backup}/download', [BackupController::class, 'download'])->name('backups.download');
+            Route::post('backups/{backup}/restore', [BackupController::class, 'restore'])->name('backups.restore');
+            Route::delete('backups/{backup}', [BackupController::class, 'destroy'])->name('backups.destroy');
         }
         );
 
