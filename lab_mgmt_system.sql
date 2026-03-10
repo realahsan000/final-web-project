@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 09, 2026 at 05:27 PM
+-- Generation Time: Mar 10, 2026 at 08:46 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -18,8 +18,33 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `lab_mgmt_system`
+-- Database: `lab_mgmt_system1`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `backups`
+--
+
+CREATE TABLE `backups` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `file_name` varchar(255) NOT NULL,
+  `file_path` varchar(255) NOT NULL,
+  `file_size` bigint(20) NOT NULL DEFAULT 0,
+  `created_by` bigint(20) UNSIGNED NOT NULL,
+  `status` enum('success','failed') NOT NULL DEFAULT 'success',
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `backups`
+--
+
+INSERT INTO `backups` (`id`, `file_name`, `file_path`, `file_size`, `created_by`, `status`, `notes`, `created_at`, `updated_at`) VALUES
+(5, 'backup-2026-03-10-194422.sql', 'backups/backup-2026-03-10-194422.sql', 68992, 1, 'success', 'Manual backup by Admin User', '2026-03-10 14:44:23', '2026-03-10 14:44:23');
 
 -- --------------------------------------------------------
 
@@ -121,6 +146,13 @@ CREATE TABLE `doctors` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `doctors`
+--
+
+INSERT INTO `doctors` (`id`, `doctor_name`, `phone`, `commission_type`, `commission_value`, `status`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'hamza', '03051517166', 'percentage', 10.00, 'active', '2026-03-10 14:27:20', '2026-03-10 14:27:20', NULL);
 
 -- --------------------------------------------------------
 
@@ -358,6 +390,14 @@ CREATE TABLE `lab_reports` (
   `pdf_file_path` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `lab_reports`
+--
+
+INSERT INTO `lab_reports` (`id`, `patient_id`, `visit_id`, `report_number`, `report_date`, `status`, `total_amount`, `paid_amount`, `payment_status`, `created_by`, `created_at`, `updated_at`, `generated_by`, `generated_at`, `pdf_file_path`) VALUES
+(2, 1, 1, 'REP-2026-00001', '2026-03-10', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:35:01', '2026-03-10 14:35:28', NULL, NULL, NULL),
+(3, 1, 3, 'REP-2026-00002', '2026-03-10', 'Completed', 0.00, 0.00, 'Unpaid', 1, '2026-03-10 14:43:15', '2026-03-10 14:43:22', NULL, NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -418,7 +458,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (41, '2026_03_09_143503_create_reagent_batches_table', 3),
 (42, '2026_03_09_150631_add_active_and_description_to_reagents_table', 4),
 (43, '2026_03_09_150643_add_purchase_and_invoice_to_reagent_batches_table', 4),
-(44, '2026_03_09_150651_create_stock_movements_table', 4);
+(44, '2026_03_09_150651_create_stock_movements_table', 4),
+(45, '2026_03_10_230000_create_backups_table', 5),
+(46, '2026_03_11_000000_create_sms_notifications_table', 6);
 
 -- --------------------------------------------------------
 
@@ -437,7 +479,14 @@ CREATE TABLE `packages` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `packages`
+--
+
+INSERT INTO `packages` (`id`, `name`, `description`, `total_price`, `discount_type`, `discount_value`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'complete health packages', NULL, 490.00, 'fixed', 10.00, 1, '2026-03-10 14:24:56', '2026-03-10 14:24:56', NULL);
 
 -- --------------------------------------------------------
 
@@ -450,6 +499,13 @@ CREATE TABLE `package_test` (
   `package_id` bigint(20) UNSIGNED NOT NULL,
   `test_id` bigint(20) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `package_test`
+--
+
+INSERT INTO `package_test` (`id`, `package_id`, `test_id`) VALUES
+(1, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -491,6 +547,14 @@ CREATE TABLE `patients` (
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `patients`
+--
+
+INSERT INTO `patients` (`id`, `mr_number`, `name`, `age`, `gender`, `blood_group`, `marital_status`, `phone`, `email`, `cnic`, `address`, `registration_date`, `referring_doctor`, `doctor_id`, `consultant_doctor`, `created_by`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'LAB-2026-00001', 'Muhammad adeel', 22, 'Male', 'B+', 'Single', '03198509625', 'auniversity577@gmail.com', NULL, 'garha more vehari', '2026-03-10', '', NULL, NULL, 1, '2026-03-10 14:22:42', '2026-03-10 14:27:33', NULL),
+(2, 'LAB-2026-00002', 'muhammad asim', 20, 'Male', 'B+', 'Single', '03051517166', NULL, NULL, '166 E/B vehari', '2026-03-10', '', 1, NULL, 1, '2026-03-10 14:28:29', '2026-03-10 14:28:29', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -506,6 +570,17 @@ CREATE TABLE `patient_visits` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `patient_visits`
+--
+
+INSERT INTO `patient_visits` (`id`, `patient_id`, `visit_date`, `notes`, `created_by`, `created_at`, `updated_at`) VALUES
+(1, 1, '2026-03-10', 'Initial registration visit.', 1, '2026-03-10 14:22:42', '2026-03-10 14:22:42'),
+(2, 2, '2026-03-10', 'Initial registration visit.', 1, '2026-03-10 14:28:29', '2026-03-10 14:28:29'),
+(3, 1, '2026-03-10', NULL, 1, '2026-03-10 14:30:51', '2026-03-10 14:30:51'),
+(4, 1, '2026-03-10', NULL, 1, '2026-03-10 14:31:15', '2026-03-10 14:31:15'),
+(5, 1, '2026-03-09', NULL, 1, '2026-03-10 14:31:56', '2026-03-10 14:31:56');
 
 -- --------------------------------------------------------
 
@@ -571,7 +646,8 @@ INSERT INTO `reagents` (`id`, `name`, `item_code`, `category`, `quantity`, `unit
 (13, 'HbA1c Reagent', 'INV-113', 'Reagent', 285.00, 'Kits', 8.00, NULL, 'Normal', 1, 'BioLab Reagents', NULL, '2026-03-09 14:46:08', '2026-03-09 14:17:17', '2026-03-09 14:46:08'),
 (14, 'Thyroid Test Kit (TSH)', 'INV-114', 'Reagent', 544.00, 'Kits', 5.00, NULL, 'Normal', 1, 'DiagnostiChem', NULL, '2026-03-09 14:46:08', '2026-03-09 14:17:17', '2026-03-09 14:46:08'),
 (15, 'Blood Culture Bottles', 'INV-115', 'Consumable', 367.00, 'Bottles', 20.00, NULL, 'Normal', 1, 'MedSupply Pakistan', NULL, '2026-03-09 14:46:08', '2026-03-09 14:17:17', '2026-03-09 14:46:08'),
-(16, 'Auto Test Reagent', 'ATR-001', 'Chemical', 100100.00, 'ml', 10.00, 'Automated browser test reagent', 'Normal', 0, NULL, NULL, '2026-03-09 15:31:12', '2026-03-09 15:26:24', '2026-03-09 15:35:48');
+(16, 'Auto Test Reagent', 'ATR-001', 'Chemical', 100100.00, 'ml', 10.00, 'Automated browser test reagent', 'Normal', 0, NULL, NULL, '2026-03-09 15:31:12', '2026-03-09 15:26:24', '2026-03-09 15:35:48'),
+(17, 'tikaaaa', 'inv-01111', 'Reagent', 1234.00, 'Pieces', 100.00, 'e4rtfghkgfh  serjgmv gdrtfjgm btfjg bdrtfyghm', 'Normal', 1, 'muhammad adeel', '4ey5rthb de45rthb', '2026-03-10 00:11:00', '2026-03-10 00:11:00', '2026-03-10 00:11:46');
 
 -- --------------------------------------------------------
 
@@ -669,6 +745,14 @@ CREATE TABLE `report_results` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `report_results`
+--
+
+INSERT INTO `report_results` (`id`, `lab_report_id`, `test_id`, `test_component_name`, `result_value`, `unit`, `normal_range`, `normal_range_min`, `normal_range_max`, `created_at`, `updated_at`) VALUES
+(2, 2, 1, 'complete health packages', '20', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-10 14:35:21', '2026-03-10 14:35:21'),
+(4, 3, 1, 'complete health packages', '20', NULL, '10.00 - 50.00', 10.00, 50.00, '2026-03-10 14:43:19', '2026-03-10 14:43:19');
+
 -- --------------------------------------------------------
 
 --
@@ -687,7 +771,7 @@ CREATE TABLE `report_tests` (
   `flag` enum('normal','high','low') DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -751,6 +835,37 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `sms_notifications`
+--
+
+CREATE TABLE `sms_notifications` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `patient_id` bigint(20) UNSIGNED NOT NULL,
+  `phone_number` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `status` enum('pending','sent','failed') NOT NULL DEFAULT 'pending',
+  `provider_response` text DEFAULT NULL,
+  `sent_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sms_notifications`
+--
+
+INSERT INTO `sms_notifications` (`id`, `patient_id`, `phone_number`, `message`, `status`, `provider_response`, `sent_at`, `created_at`, `updated_at`) VALUES
+(1, 1, '03198509625', 'Test SMS from LabSys', 'failed', 'SSL peer certificate or SSH remote key was not OK', NULL, '2026-03-10 14:39:46', '2026-03-10 14:39:47'),
+(2, 1, '03198509625', 'Dear Muhammad adeel, your lab report #TEST-001 is ready. Please collect it from the lab or check online.', 'failed', 'SSL peer certificate or SSH remote key was not OK', NULL, '2026-03-10 14:39:47', '2026-03-10 14:39:48'),
+(3, 1, '03198509625', 'Dear Muhammad adeel, your lab report #TEST-001 is ready. Please collect it from the lab or check online.', 'failed', 'SSL peer certificate or SSH remote key was not OK', NULL, '2026-03-10 14:39:48', '2026-03-10 14:39:48'),
+(4, 1, '03198509625', 'Test: LabSys SMS working!', 'failed', '[HTTP 400] Unable to create record: The \'To\' number 03198509625 is not a valid phone number.', NULL, '2026-03-10 14:40:56', '2026-03-10 14:40:58'),
+(5, 1, '03198509625', 'Test: LabSys SMS working!', 'sent', 'SID: SM99d74ca32bf275c13246ce0d8592fe03 | Status: accepted', '2026-03-10 14:41:53', '2026-03-10 14:41:52', '2026-03-10 14:41:53'),
+(6, 1, '03198509625', 'Dear Muhammad adeel, your lab report #REP-2026-00002 is ready. Please collect it from the lab or check online.', 'sent', 'SID: SM46c8ad78621048a8ff87eaed4413d430 | Status: accepted', '2026-03-10 14:43:23', '2026-03-10 14:43:22', '2026-03-10 14:43:23'),
+(7, 1, '03198509625', 'Dear Muhammad adeel, your lab report #REP-2026-00002 is ready. Please collect it from the lab or check online.', 'sent', 'SID: SMd05bc6207a34a1d5287b9a61df6c8ac3 | Status: accepted', '2026-03-10 14:43:24', '2026-03-10 14:43:23', '2026-03-10 14:43:24');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `stock_movements`
 --
 
@@ -795,6 +910,13 @@ CREATE TABLE `tests` (
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `tests`
+--
+
+INSERT INTO `tests` (`id`, `category_id`, `name`, `short_name`, `price`, `unit`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 1, 'complete health packages', 'CBC', 500.00, NULL, 1, '2026-03-10 14:24:24', '2026-03-10 14:24:24', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -808,6 +930,13 @@ CREATE TABLE `test_categories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `test_categories`
+--
+
+INSERT INTO `test_categories` (`id`, `name`, `description`, `created_at`, `updated_at`) VALUES
+(1, 'hemato', NULL, '2026-03-10 14:24:05', '2026-03-10 14:24:05');
 
 -- --------------------------------------------------------
 
@@ -878,11 +1007,20 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role_id`, `is_active`, `must_change_password`, `failed_attempts`, `locked_until`, `email_verified_at`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$4TfAv2c50CrNqF3bN8HMyuUg5lbBbeQ9BztSCVWptzUZe9b/EEBlS', 1, 1, 0, 0, NULL, NULL, NULL, '2026-03-01 18:54:58', '2026-03-01 18:54:58');
+(1, 'Admin User', 'admin', 'admin@labsys.com', '$2y$12$4TfAv2c50CrNqF3bN8HMyuUg5lbBbeQ9BztSCVWptzUZe9b/EEBlS', 1, 1, 0, 0, NULL, NULL, NULL, '2026-03-01 18:54:58', '2026-03-10 00:07:50');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `backups`
+--
+ALTER TABLE `backups`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `backups_status_index` (`status`),
+  ADD KEY `backups_created_by_index` (`created_by`),
+  ADD KEY `backups_created_at_index` (`created_at`);
 
 --
 -- Indexes for table `cache`
@@ -1139,6 +1277,14 @@ ALTER TABLE `sessions`
   ADD KEY `sessions_last_activity_index` (`last_activity`);
 
 --
+-- Indexes for table `sms_notifications`
+--
+ALTER TABLE `sms_notifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sms_notifications_patient_id_index` (`patient_id`),
+  ADD KEY `sms_notifications_status_index` (`status`);
+
+--
 -- Indexes for table `stock_movements`
 --
 ALTER TABLE `stock_movements`
@@ -1194,6 +1340,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `backups`
+--
+ALTER TABLE `backups`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `cash_entries`
 --
 ALTER TABLE `cash_entries`
@@ -1209,7 +1361,7 @@ ALTER TABLE `daily_sales_reports`
 -- AUTO_INCREMENT for table `doctors`
 --
 ALTER TABLE `doctors`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `doctor_commissions`
@@ -1269,37 +1421,37 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `lab_reports`
 --
 ALTER TABLE `lab_reports`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
 
 --
 -- AUTO_INCREMENT for table `packages`
 --
 ALTER TABLE `packages`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `package_test`
 --
 ALTER TABLE `package_test`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `patient_visits`
 --
 ALTER TABLE `patient_visits`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `payments`
@@ -1311,7 +1463,7 @@ ALTER TABLE `payments`
 -- AUTO_INCREMENT for table `reagents`
 --
 ALTER TABLE `reagents`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `reagent_batches`
@@ -1329,7 +1481,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `report_results`
 --
 ALTER TABLE `report_results`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `report_tests`
@@ -1350,6 +1502,12 @@ ALTER TABLE `security_logs`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `sms_notifications`
+--
+ALTER TABLE `sms_notifications`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
 -- AUTO_INCREMENT for table `stock_movements`
 --
 ALTER TABLE `stock_movements`
@@ -1359,13 +1517,13 @@ ALTER TABLE `stock_movements`
 -- AUTO_INCREMENT for table `tests`
 --
 ALTER TABLE `tests`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `test_categories`
 --
 ALTER TABLE `test_categories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `test_components`
@@ -1388,6 +1546,12 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `backups`
+--
+ALTER TABLE `backups`
+  ADD CONSTRAINT `backups_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `cash_entries`
@@ -1509,6 +1673,12 @@ ALTER TABLE `report_tests`
 --
 ALTER TABLE `security_logs`
   ADD CONSTRAINT `security_logs_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `sms_notifications`
+--
+ALTER TABLE `sms_notifications`
+  ADD CONSTRAINT `sms_notifications_patient_id_foreign` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `stock_movements`
