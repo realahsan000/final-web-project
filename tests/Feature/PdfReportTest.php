@@ -76,6 +76,19 @@ class PdfReportTest extends TestCase
         $this->receptionist->load('role');
         $this->technician->load('role');
 
+        \App\Models\Invoice::create([
+            'invoice_number' => 'INV-001',
+            'patient_id' => $patient->id,
+            'lab_report_id' => $report->id,
+            'subtotal' => 1000,
+            'discount_type' => 'fixed',
+            'discount_value' => 0,
+            'total_amount' => 1000,
+            'paid_amount' => 1000,
+            'status' => 'Paid',
+            'created_by' => $this->admin->id
+        ]);
+
         return $report;
     }
 
@@ -136,5 +149,29 @@ class PdfReportTest extends TestCase
         $this->assertNotNull($report->pdf_file_path);
         
         \Illuminate\Support\Facades\Storage::disk('public')->assertExists($report->pdf_file_path);
+    }
+
+    public function test_pdf_generation_blocked_if_patient_has_any_unpaid_due()
+    {
+        $report = $this->createReport(); // This creates a paid invoice linked to the report
+        $patient = $report->patient;
+
+        // Create another UNPAID invoice for the SAME patient
+        \App\Models\Invoice::create([
+            'invoice_number' => 'INV-UNPAID-001',
+            'patient_id' => $patient->id,
+            'subtotal' => 500,
+            'total_amount' => 500,
+            'paid_amount' => 0,
+            'status' => 'Unpaid',
+            'created_by' => $this->admin->id
+        ]);
+
+        // Attempting to generate PDF for the report (even though its specific invoice is paid)
+        $response = $this->actingAs($this->admin)->post(route('lab-reports.generate-pdf', $report));
+
+        // It should be blocked (403) because the patient has total dues > 0
+        $response->assertStatus(403);
+        $response->assertSee('The patient has a total pending due amount');
     }
 }

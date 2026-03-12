@@ -105,6 +105,105 @@ class BillingService
     }
 
     /**
+     * Update an existing invoice (used when editing a lab report).
+     */
+    public function updateInvoice(Invoice $invoice, array $itemsData, ?string $discountType = null, ?float $discountValue = null, float $paidAmount = 0.00)
+    {
+        return DB::transaction(function () use ($invoice, $itemsData, $discountType, $discountValue, $paidAmount) {
+
+            // 1. Calculate new Subtotal
+            $subtotal = 0;
+            $itemsToInsert = [];
+
+            foreach ($itemsData as $item) {
+                $unitPrice = 0;
+                $description = '';
+
+                if ($item['type'] === 'test') {
+                    $test = Test::findOrFail($item['id']);
+                    $unitPrice = $test->price;
+                    $description = $test->name;
+                    $modelType = Test::class;
+                } elseif ($item['type'] === 'package') {
+                    $package = Package::findOrFail($item['id']);
+                    $unitPrice = $package->total_price;
+                    $description = $package->name;
+                    $modelType = Package::class;
+                } else {
+                    throw new Exception("Invalid item type");
+                }
+
+                $quantity = $item['quantity'] ?? 1;
+                $total = $unitPrice * $quantity;
+                $subtotal += $total;
+
+                $itemsToInsert[] = [
+                    'item_type' => $modelType,
+                    'item_id' => $item['id'],
+                    'description' => $description,
+                    'unit_price' => $unitPrice,
+                    'quantity' => $quantity,
+                    'total' => $total,
+                ];
+            }
+
+            // 2. Calculate Discount & Total
+            $discountAmount = 0;
+            if ($discountType && $discountValue) {
+                if ($discountType === 'percentage') {
+                    $discountAmount = ($subtotal * $discountValue) / 100;
+                } elseif ($discountType === 'fixed') {
+                    $discountAmount = $discountValue;
+                }
+            }
+
+            $totalAmount = max(0, $subtotal - $discountAmount);
+
+            // 3. Update Invoice Header
+            $invoice->subtotal = $subtotal;
+            $invoice->discount_type = $discountType;
+            $invoice->discount_value = $discountValue;
+            $invoice->total_amount = $totalAmount;
+            
+            // Advance payment update (if provided, it updates the initial paid amount)
+            if ($paidAmount > 0) {
+                $invoice->paid_amount = $paidAmount;
+            }
+
+            if ($invoice->total_amount == 0) {
+                $invoice->status = 'Paid';
+            } elseif ($invoice->paid_amount >= $invoice->total_amount) {
+                $invoice->status = 'Paid';
+            } elseif ($invoice->paid_amount > 0) {
+                $invoice->status = 'Partial';
+            } else {
+                $invoice->status = 'Unpaid';
+            }
+
+            $invoice->save();
+
+            // 4. Replace Items
+            $invoice->items()->delete();
+            foreach ($itemsToInsert as $insertItem) {
+                $invoice->items()->create($insertItem);
+            }
+
+            // 5. Update/Regenerate doctor commission (R16)
+            try {
+                if ($invoice->commission) {
+                    $invoice->commission()->delete();
+                }
+                $commissionService = app(CommissionService::class);
+                $commissionService->generateCommission($invoice);
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning('Commission regeneration failed for invoice #' . $invoice->id . ': ' . $e->getMessage());
+            }
+
+            return $invoice;
+        });
+    }
+
+    /**
      * Add a payment to an existing invoice
      */
     public function addPayment(Invoice $invoice, float $amount, string $paymentMethod, int $receivedBy, ?string $notes = null)

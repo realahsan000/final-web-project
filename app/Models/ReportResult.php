@@ -21,6 +21,7 @@ class ReportResult extends Model
         'normal_range',
         'normal_range_min',
         'normal_range_max',
+        'methodology',
     ];
 
     protected function casts(): array

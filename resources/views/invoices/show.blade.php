@@ -140,6 +140,14 @@
             </div>
         </div>
 
+        @if($invoice->status !== 'Paid')
+            <div style="padding:0 40px 20px 40px;display:flex;justify-content:flex-end" class="hide-on-print">
+                <button onclick="document.querySelector('input[name=amount]').focus(); window.scrollTo({top: document.getElementById('payment-form-section').offsetTop - 100, behavior: 'smooth'});" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; padding: 10px 20px; font-weight: 700; letter-spacing: 0.5px;">
+                    💰 Add Partial Payment
+                </button>
+            </div>
+        @endif
+
         {{-- Footer --}}
         <div style="background:linear-gradient(135deg,#f8fafc,#eef2ff);padding:20px 40px;border-top:2px solid #e2e8f0;text-align:center">
             <p style="margin:0;color:#6366f1;font-weight:600;font-size:14px">Thank you for trusting {{ config('app.name') }}!</p>
@@ -152,7 +160,7 @@
         
         {{-- Payment Add Form (if unpaid/partial) --}}
         @if($invoice->status !== 'Paid')
-            <div class="card" style="margin-bottom:24px">
+            <div class="card" style="margin-bottom:24px" id="payment-form-section">
                 <div class="card-header">
                     <h3>Add Payment</h3>
                 </div>

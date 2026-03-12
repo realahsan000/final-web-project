@@ -108,6 +108,14 @@ class Patient extends Authenticatable
     }
 
     /**
+     * Get all invoices for this patient.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
      * Get all appointments (R23) for this patient.
      */
     public function appointments(): HasMany

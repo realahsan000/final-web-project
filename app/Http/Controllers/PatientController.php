@@ -139,10 +139,20 @@ class PatientController extends Controller
                     $patient,
                     $itemsData,
                     auth()->id(),
-                    null,
-                    null,
+                    $request->discount_type,
+                    $request->discount_value,
                     $labReport?->id
                 );
+
+                if ($request->filled('paid_amount') && $request->paid_amount > 0) {
+                    $billingService->addPayment(
+                        $invoice,
+                        $request->paid_amount,
+                        'Cash',
+                        auth()->id(),
+                        'Advance payment during registration'
+                    );
+                }
             }
 
             return compact('patient', 'labReport', 'invoice');

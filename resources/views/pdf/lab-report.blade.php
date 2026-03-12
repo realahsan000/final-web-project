@@ -5,229 +5,222 @@
     <title>Lab Report - {{ $labReport->report_number }}</title>
     <style>
         /* ── Base Reset ─────────────────────────────────── */
-        * { margin: 0; padding: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-family: 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
             font-size: 10pt;
             color: #1a1a1a;
-            padding: 25px;
+            padding: 20px 25px;
+            line-height: 1.4;
         }
 
         /* ── Header ─────────────────────────────────────── */
-        .header-table {
+        .header-bar {
             width: 100%;
-            border-bottom: 3px solid #2d5bd1;
-            padding-bottom: 12px;
-            margin-bottom: 20px;
+            border-bottom: 3px solid #006064;
+            padding-bottom: 10px;
+            margin-bottom: 0;
         }
-        .header-left {
-            width: 60%;
-            vertical-align: top;
-        }
-        .header-right {
-            width: 40%;
-            text-align: right;
-            vertical-align: top;
+        .header-bar td {
+            vertical-align: middle;
         }
         .lab-name {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #1a2740;
-            margin: 0 0 4px 0;
-            letter-spacing: -0.5px;
+            font-size: 24pt;
+            font-weight: 800;
+            color: #004d40;
+            letter-spacing: 1px;
+            margin: 0;
         }
-        .lab-tagline {
-            font-size: 8pt;
-            color: #5a6a82;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 8px;
+        .lab-name-urdu {
+            font-size: 16pt;
+            font-weight: 700;
+            color: #004d40;
+            direction: rtl;
         }
-        .lab-contact {
-            font-size: 9pt;
-            color: #4a5568;
-            line-height: 1.7;
+        .lab-subtitle {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            margin: 2px 0 0 0;
         }
-        .report-badge {
+        .caduceus-icon {
+            width: 50px;
+            height: 50px;
+        }
+        .accreditation-box {
+            text-align: right;
+            font-size: 7.5pt;
+            color: #555;
+            line-height: 1.3;
+        }
+        .accreditation-box .badge {
             display: inline-block;
-            background-color: #2d5bd1;
-            color: #ffffff;
-            padding: 8px 20px;
-            font-weight: bold;
-            font-size: 11pt;
-            border-radius: 6px;
-            letter-spacing: 1px;
-        }
-        .print-date {
-            margin-top: 10px;
+            border: 2px solid #006064;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-weight: 700;
             font-size: 9pt;
-            color: #64748b;
-        }
-
-        /* ── Section Title ──────────────────────────────── */
-        .section-title {
-            background-color: #2d5bd1;
-            color: #ffffff;
-            padding: 6px 12px;
-            font-size: 9pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0;
+            color: #006064;
+            letter-spacing: 0.5px;
         }
 
         /* ── Patient Info ───────────────────────────────── */
-        .patient-table {
+        .patient-grid {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
-            border: 1px solid #cbd5e1;
+            margin-bottom: 8px;
+            border: 1px solid #888;
         }
-        .patient-table td {
-            padding: 8px 12px;
-            border: 1px solid #e2e8f0;
-            font-size: 9.5pt;
+        .patient-grid td {
+            padding: 3px 8px;
+            font-size: 9pt;
+            border-bottom: 1px solid #ccc;
             vertical-align: top;
         }
-        .patient-table .p-label {
-            width: 30%;
-            font-weight: bold;
-            color: #374151;
-            background-color: #f8fafc;
-            font-size: 8.5pt;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+        .patient-grid .lbl {
+            font-weight: 700;
+            color: #333;
+            white-space: nowrap;
+            width: 15%;
         }
-        .patient-table .p-value {
-            width: 70%;
-            color: #0f172a;
+        .patient-grid .val {
+            color: #000;
             font-weight: 600;
         }
+        .patient-grid .val-name {
+            color: #000;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .patient-grid .sep {
+            width: 5px;
+            padding: 0 3px;
+            color: #666;
+        }
 
-        /* ── Test Group Header ──────────────────────────── */
-        .test-group-header {
-            background-color: #eef2ff;
-            color: #1e3a5f;
-            padding: 7px 12px;
-            font-weight: bold;
+        /* ── Report Title ──────────────────────────────── */
+        .report-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: 800;
+            color: #1a1a1a;
+            padding: 10px 0 6px 0;
+            border-bottom: 2px solid #000;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ── Section Headers ───────────────────────────── */
+        .section-hdr {
+            font-weight: 800;
             font-size: 10.5pt;
-            border: 1px solid #c7d2fe;
-            border-bottom: 2px solid #6366f1;
-            margin-top: 18px;
+            color: #1a1a1a;
+            padding: 6px 8px 3px 8px;
+            border-bottom: 1px solid #999;
+            margin-top: 6px;
+        }
+        .sample-type {
+            font-size: 9pt;
+            color: #444;
+            padding: 2px 8px 4px 8px;
+            font-weight: 600;
         }
 
         /* ── Results Table ──────────────────────────────── */
         .results-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 8px;
         }
         .results-table th {
-            background-color: #f1f5f9;
-            color: #475569;
-            font-size: 8pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 7px 8px;
-            border-top: 1px solid #cbd5e1;
-            border-bottom: 2px solid #94a3b8;
+            background-color: #f0f0f0;
+            color: #333;
+            font-size: 8.5pt;
+            font-weight: 700;
+            text-transform: capitalize;
+            padding: 5px 8px;
+            border-bottom: 2px solid #666;
+            border-top: 1px solid #999;
         }
         .results-table td {
-            padding: 7px 8px;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 4px 8px;
+            border-bottom: 1px solid #ddd;
             font-size: 9.5pt;
+            vertical-align: top;
         }
         .results-table tr:last-child td {
-            border-bottom: 1px solid #cbd5e1;
+            border-bottom: 1px solid #999;
         }
 
         /* Column widths & alignment */
-        .col-desc { width: 35%; text-align: left; }
-        .col-result { width: 15%; text-align: right; font-weight: bold; }
-        .col-flag { width: 5%; text-align: center; }
-        .col-unit { width: 15%; text-align: center; }
-        .col-range { width: 30%; text-align: right; }
+        .col-test { width: 18%; text-align: left; }
+        .col-result { width: 10%; text-align: center; font-weight: 700; }
+        .col-flag { width: 4%; text-align: center; }
+        .col-unit { width: 10%; text-align: left; }
+        .col-ref { width: 22%; text-align: left; }
+        .col-method { width: 36%; text-align: left; }
 
         /* Result flags */
-        .flag-high { color: #dc2626; font-weight: bold; }
-        .flag-low  { color: #2563eb; font-weight: bold; }
-        .val-high  { color: #dc2626; }
-        .val-low   { color: #2563eb; }
-
-        /* ── Separator ──────────────────────────────────── */
-        .section-sep {
-            border: none;
-            border-top: 2px solid #2d5bd1;
-            margin: 25px 0 15px 0;
-        }
+        .flag-high { color: #cc0000; font-weight: 800; }
+        .flag-low  { color: #0033cc; font-weight: 800; }
+        .val-high  { color: #cc0000; font-weight: 800; }
+        .val-low   { color: #0033cc; font-weight: 800; }
 
         /* ── Footer ─────────────────────────────────────── */
+        .footer-note {
+            font-size: 8pt;
+            color: #333;
+            padding: 6px 0 4px 0;
+            border-top: 1px solid #000;
+            margin-top: 20px;
+        }
         .footer-table {
             width: 100%;
-            margin-top: 30px;
-            border-top: 2px solid #2d5bd1;
-            padding-top: 15px;
+            margin-top: 10px;
         }
-        .auth-section {
-            vertical-align: bottom;
-            text-align: right;
+        .footer-table td {
+            vertical-align: top;
+            padding: 4px;
         }
-        .signature-line {
-            width: 160px;
-            border-bottom: 1px solid #1a1a1a;
-            margin-bottom: 4px;
-            display: inline-block;
+        .sig-block {
+            font-size: 8.5pt;
+            color: #333;
+            text-align: center;
         }
-        .auth-name {
-            font-size: 10pt;
-            font-weight: bold;
-            color: #1a2740;
+        .sig-block .sig-title {
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 25px;
         }
-        .auth-role {
+        .sig-block .sig-name {
+            font-weight: 800;
+            color: #000;
+            font-size: 9pt;
+            text-transform: uppercase;
+        }
+        .sig-block .sig-role {
+            font-weight: 600;
+            color: #444;
             font-size: 8pt;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
-
-        /* ── QR Verification Box ────────────────────────── */
-        .qr-box {
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px;
-            text-align: center;
-            width: 140px;
-        }
-        .qr-box-title {
-            font-size: 7pt;
-            font-weight: bold;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-        .qr-image {
-            width: 90px;
-            height: 90px;
-            margin: 0 auto;
-            overflow: hidden;
-        }
-        .qr-label {
-            font-size: 6.5pt;
-            color: #64748b;
-            margin-top: 5px;
-            line-height: 1.4;
-        }
-
-        /* ── End Note ───────────────────────────────────── */
-        .end-note {
-            text-align: center;
+        .sig-block .sig-license {
             font-size: 7.5pt;
-            color: #94a3b8;
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 1px dotted #cbd5e1;
+            color: #666;
+        }
+        .sig-line {
+            width: 150px;
+            border-bottom: 1px solid #000;
+            margin: 0 auto 5px auto;
+        }
+        .stamp-box {
+            border: 1px solid #006064;
+            border-radius: 4px;
+            padding: 4px 10px;
+            display: inline-block;
+            font-size: 8pt;
+            font-weight: 700;
+            color: #006064;
         }
 
         /* ── Print-specific ─────────────────────────────── */
@@ -237,88 +230,148 @@
                 print-color-adjust: exact !important;
                 color-adjust: exact !important;
             }
-            @page { margin: 15mm; }
+            @page { margin: 10mm 12mm; }
+            body { padding: 0; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ═══════════ HEADER ═══════════ -->
-    <table class="header-table">
-        <tr>
-            <td class="header-left">
-                <h1 class="lab-name">Apex Diagnostic Laboratory</h1>
-                <div class="lab-tagline">Precision · Care · Excellence</div>
-                <div class="lab-contact">
-                    123 Health Avenue, Medical District<br>
-                    Phone: +1 800-555-0199<br>
-                    Email: results@apexlab.com
-                </div>
-            </td>
-            <td class="header-right">
-                <div class="report-badge">LABORATORY REPORT</div>
-                <div class="print-date">
-                    <strong>Printed On:</strong> {{ now()->format('d M Y, h:i A') }}
-                </div>
-            </td>
-        </tr>
-    </table>
-
-    <!-- ═══════════ PATIENT INFORMATION ═══════════ -->
-    <div class="section-title">Patient Information</div>
-    <table class="patient-table">
-        <tr>
-            <td class="p-label">Patient Name</td>
-            <td class="p-value">{{ $labReport->patient?->name ?? '—' }}</td>
-        </tr>
-        <tr>
-            <td class="p-label">Age / Gender</td>
-            <td class="p-value">{{ $labReport->patient?->age ?? '—' }} Y / {{ $labReport->patient?->gender ?? '—' }}</td>
-        </tr>
-        <tr>
-            <td class="p-label">MR Number</td>
-            <td class="p-value">{{ $labReport->patient?->mr_number ?? '—' }}</td>
-        </tr>
-        <tr>
-            <td class="p-label">Sample ID / Report No</td>
-            <td class="p-value">{{ $labReport->report_number }}</td>
-        </tr>
-        <tr>
-            <td class="p-label">Referring Doctor</td>
-            <td class="p-value">{{ $labReport->patient?->referring_doctor ?? 'Self' }}</td>
-        </tr>
-        <tr>
-            <td class="p-label">Report Date</td>
-            <td class="p-value">{{ $labReport->report_date?->format('d M Y') }}</td>
-        </tr>
-    </table>
-
-    <!-- ═══════════ TEST RESULTS ═══════════ -->
-    <div class="section-title">Test Results</div>
-
     @php
+        $patient = $labReport->patient;
+        $visit = $labReport->visit;
         $groupedResults = $labReport->results?->groupBy('test_id');
+        $regDate = $patient?->registration_date ?? $labReport->created_at;
+        $reportDate = $labReport->report_date ?? $labReport->created_at;
+        $refDoctor = $patient?->doctor?->doctor_name ?? $patient?->referring_doctor ?? '—';
     @endphp
 
+    <!-- ═══════════ HEADER ═══════════ -->
+    <table class="header-bar" style="width:100%">
+        <tr>
+            <td style="width:40%;vertical-align:middle">
+                <h1 class="lab-name">Lahore Lab</h1>
+            </td>
+            <td style="width:20%;text-align:center;vertical-align:middle">
+                <!-- Caduceus Icon -->
+                <svg class="caduceus-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="12" r="8" fill="#cc0000" opacity="0.15"/>
+                    <path d="M32 8 v48" stroke="#006064" stroke-width="2.5" fill="none"/>
+                    <path d="M26 14 c-6 4 -8 10 -2 14 c6 4 6 8 0 12 c-6 4 -4 10 2 14" stroke="#006064" stroke-width="2" fill="none"/>
+                    <path d="M38 14 c6 4 8 10 2 14 c-6 4 -6 8 0 12 c6 4 4 10 -2 14" stroke="#006064" stroke-width="2" fill="none"/>
+                    <circle cx="24" cy="10" r="3" fill="#cc0000"/>
+                    <circle cx="40" cy="10" r="3" fill="#cc0000"/>
+                    <line x1="22" y1="56" x2="42" y2="56" stroke="#006064" stroke-width="2.5"/>
+                </svg>
+            </td>
+            <td style="width:40%;text-align:right;vertical-align:middle">
+                <div class="accreditation-box">
+                    <div class="badge">ISO 15189</div>
+                    <div style="margin-top:3px;font-size:7pt;color:#777">Quality Assured Laboratory</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ═══════════ SUB-HEADER ═══════════ -->
+    <div class="lab-subtitle">Laboratory Report</div>
+
+    <!-- ═══════════ PATIENT INFORMATION GRID ═══════════ -->
+    <table class="patient-grid">
+        <tr>
+            <td class="lbl">Sample No</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $labReport->report_number }}</td>
+            <td class="lbl">Name</td>
+            <td class="sep">:</td>
+            <td class="val val-name" colspan="3">{{ $patient?->name ?? '—' }}</td>
+        </tr>
+        <tr>
+            <td class="lbl">MR No</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $patient?->mr_number ?? '—' }}</td>
+            <td class="lbl">Doctor</td>
+            <td class="sep">:</td>
+            <td class="val" colspan="3">{{ $refDoctor }}</td>
+        </tr>
+        <tr>
+            <td class="lbl">Visit No</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $visit?->id ?? '—' }}</td>
+            <td class="lbl">Registered Date</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $regDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+            <td class="lbl" style="width:12%">Reporting Time</td>
+            <td class="sep">:</td>
+        </tr>
+        <tr>
+            <td class="lbl">Gender</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $patient?->gender ?? '—' }}</td>
+            <td class="lbl">Collection Date</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $reportDate?->format('d-m-Y') ?? '—' }}</td>
+            <td class="val" colspan="2">{{ $reportDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+        </tr>
+        <tr>
+            <td class="lbl">Mobile</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $patient?->phone ?? '—' }}</td>
+            <td class="lbl">DOB & Age</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $patient?->age ?? '—' }} Years</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td class="lbl">Lab No</td>
+            <td class="sep">:</td>
+            <td class="val">{{ $labReport->id }}</td>
+            <td class="lbl">Member Id</td>
+            <td class="sep">:</td>
+            <td class="val">—</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td class="lbl">Ref.Doctor</td>
+            <td class="sep">:</td>
+            <td class="val" colspan="6">{{ $refDoctor }}</td>
+        </tr>
+    </table>
+
+    <!-- ═══════════ REPORT CATEGORY TITLE ═══════════ -->
+    @php
+        // Get the category name from the first test
+        $firstResult = $labReport->results?->first();
+        $categoryName = $firstResult?->test?->category?->name ?? 'LABORATORY';
+    @endphp
+    <div class="report-title">{{ strtoupper($categoryName) }}</div>
+
+    <!-- ═══════════ RESULTS TABLE HEADER ═══════════ -->
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th class="col-test" style="text-align:left">Test</th>
+                <th class="col-result">Result</th>
+                <th class="col-flag"></th>
+                <th class="col-unit" style="text-align:left">Unit</th>
+                <th class="col-ref" style="text-align:left">Biological Reference</th>
+                <th class="col-method" style="text-align:left">Methodology</th>
+            </tr>
+        </thead>
+    </table>
+
+    <!-- ═══════════ TEST RESULTS BY GROUP ═══════════ -->
     @foreach($groupedResults as $testId => $results)
         @php
             $test = $results->first()->test;
         @endphp
 
-        <div class="test-group-header">
+        <div class="section-hdr">
             {{ $test->name }} @if($test->short_name)({{ $test->short_name }})@endif
         </div>
+        <div class="sample-type">Sample Type : EDTA WHOLE BLOOD</div>
 
         <table class="results-table">
-            <thead>
-                <tr>
-                    <th class="col-desc">Test Description</th>
-                    <th class="col-result" style="text-align: right;">Result</th>
-                    <th class="col-flag">Flag</th>
-                    <th class="col-unit">Unit</th>
-                    <th class="col-range" style="text-align: right;">Reference Range</th>
-                </tr>
-            </thead>
             <tbody>
                 @foreach($results as $result)
                     @php
@@ -341,27 +394,28 @@
                                 $valClass = 'val-high';
                             }
                         }
+
+                        $rangeDisplay = $hasRange
+                            ? number_format($min, 1) . ' - ' . number_format($max, 1)
+                            : ($result->normal_range ?? '—');
                     @endphp
                     <tr>
-                        <td class="col-desc">{{ $result->test_component_name }}</td>
-                        <td class="col-result {{ $valClass }}" style="text-align: right;">
-                            {{ $result->result_value }}
+                        <td class="col-test">
+                            * {{ $result->test_component_name }}
+                        </td>
+                        <td class="col-result {{ $valClass }}">
+                            {{ $result->result_value ?? '—' }}
                         </td>
                         <td class="col-flag">
                             @if($flag === 'H')
-                                <span class="flag-high">H ↑</span>
+                                <span class="flag-high">H</span>
                             @elseif($flag === 'L')
-                                <span class="flag-low">L ↓</span>
+                                <span class="flag-low">L</span>
                             @endif
                         </td>
-                        <td class="col-unit">{{ $result->unit }}</td>
-                        <td class="col-range" style="text-align: right;">
-                            @if($hasRange)
-                                {{ $result->normal_range_min }} – {{ $result->normal_range_max }}
-                            @else
-                                {{ $result->normal_range ?? '—' }}
-                            @endif
-                        </td>
+                        <td class="col-unit">{{ $result->unit ?? '' }}</td>
+                        <td class="col-ref">{{ $rangeDisplay }}</td>
+                        <td class="col-method">{{ $result->methodology ?? '' }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -369,60 +423,64 @@
     @endforeach
 
     <!-- ═══════════ FOOTER ═══════════ -->
-    <hr class="section-sep">
+    <div class="footer-note">
+        * &nbsp;Tests marked with (*) are accredited by ISO 15189 certification
+    </div>
 
-    <table class="footer-table" style="border-top: none; margin-top: 0; padding-top: 0;">
+    <table class="footer-table">
         <tr>
-            <!-- Authorization Section (left) -->
-            <td style="width: 40%; vertical-align: bottom;">
-                <div class="signature-line"></div>
-                <div class="auth-name">Dr. Laboratory Director</div>
-                <div class="auth-role">Authorized Pathologist</div>
-                <div style="margin-top: 10px;">
-                    <div style="border: 1px solid #94a3b8; border-radius: 4px; padding: 4px 10px; display: inline-block; font-size: 7pt; color: #475569; text-transform: uppercase; letter-spacing: 1px;">
-                        Lab Stamp
-                    </div>
+            <td style="width:45%;text-align:center">
+                <div class="sig-block">
+                    <div class="sig-title">Verified by</div>
+                    <div class="sig-line"></div>
+                    <div class="sig-name">{{ $labReport->creator?->name ?? 'LAB TECHNICIAN' }}</div>
+                    <div class="sig-role">Lab Technician</div>
+                    <div class="sig-license">License No: —</div>
                 </div>
             </td>
-
-            <!-- Center: End note -->
-            <td style="width: 30%; text-align: center; vertical-align: bottom;">
-                <div style="font-size: 8pt; color: #475569; font-weight: bold; margin-bottom: 4px;">
-                    *** End of Report ***
-                </div>
-                <div style="font-size: 7pt; color: #94a3b8; line-height: 1.5;">
-                    Generated electronically.<br>
-                    Signature not required.
-                </div>
-            </td>
-
-            <!-- QR Verification (right) -->
-            <td style="width: 30%; text-align: right; vertical-align: bottom;">
-                @if($labReport->qr_code_path)
-                    <div class="qr-box" style="display: inline-block;">
-                        <div class="qr-box-title">Report Verification</div>
-                        <div class="qr-image">
-                            {!! file_get_contents(public_path('storage/qrcodes/' . $labReport->qr_code_path)) !!}
+            <td style="width:10%"></td>
+            <td style="width:45%;text-align:center">
+                <div class="sig-block">
+                    <div class="sig-title">Authorized by</div>
+                    <div class="sig-line"></div>
+                    <div class="sig-name">{{ $refDoctor }}</div>
+                    <div class="sig-role">Pathologist</div>
+                    <div class="sig-license">License No: —</div>
+                    @if($labReport->qr_code_path)
+                        <div style="margin-top:5px">
+                            <div class="stamp-box">
+                                Lahore Lab
+                            </div>
                         </div>
-                        <div class="qr-label">
-                            Scan to verify authenticity<br>
-                            <span style="font-size: 5.5pt; color: #94a3b8;">{{ url('/verify-report/' . $labReport->verification_token) }}</span>
+                    @else
+                        <div style="margin-top:5px">
+                            <div class="stamp-box">
+                                Lahore Lab
+                            </div>
                         </div>
-                    </div>
-                @else
-                    <div class="qr-box" style="display: inline-block;">
-                        <div class="qr-box-title">Report Verification</div>
-                        <div style="width: 90px; height: 90px; border: 1px dashed #94a3b8; margin: 0 auto; line-height: 90px; color: #94a3b8; font-size: 8pt;">QR Code</div>
-                    </div>
-                @endif
+                    @endif
+                </div>
             </td>
         </tr>
     </table>
 
-    <!-- End Note -->
-    <div class="end-note">
-        This report is the property of Apex Diagnostic Laboratory. Unauthorized reproduction is prohibited.<br>
-        For queries, contact: +1 800-555-0199 | results@apexlab.com
+    <!-- ═══════════ QR CODE ═══════════ -->
+    @if($labReport->qr_code_path && \Illuminate\Support\Facades\File::exists(public_path('storage/qrcodes/' . $labReport->qr_code_path)))
+    <div style="text-align:center;margin-top:10px">
+        <div style="display:inline-block;border:1px solid #ccc;border-radius:6px;padding:8px;text-align:center">
+            <div style="font-size:7pt;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px">Report Verification</div>
+            <div style="width:80px;height:80px;margin:0 auto;overflow:hidden">
+                {!! file_get_contents(public_path('storage/qrcodes/' . $labReport->qr_code_path)) !!}
+            </div>
+            <div style="font-size:6.5pt;color:#64748b;margin-top:4px">Scan to verify</div>
+        </div>
+    </div>
+    @endif
+
+    <!-- ═══════════ END NOTE ═══════════ -->
+    <div style="text-align:center;font-size:7.5pt;color:#999;margin-top:10px;padding-top:8px;border-top:1px dotted #ccc">
+        This report is the property of Lahore Lab. Unauthorized reproduction is prohibited.<br>
+        For queries, contact: +92-42-XXXXXXXX | info@lahorelab.com
     </div>
 
 @if(isset($forPrint) && $forPrint)

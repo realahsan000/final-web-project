@@ -20,6 +20,7 @@ class TestComponent extends Model
         'male_max',
         'female_min',
         'female_max',
+        'methodology',
         'sort_order',
     ];
 

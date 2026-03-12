@@ -143,6 +143,11 @@ Route::middleware('auth')->group(function () {
             Route::get('referral-report', [ReferralReportController::class , 'index'])->name('referral-report.index');
             Route::get('referral-report/export', [ReferralReportController::class , 'exportPdf'])->name('referral-report.export');
             Route::get('referral-report/{doctor}', [ReferralReportController::class , 'show'])->name('referral-report.show');
+
+            // Quick Edit Report (Admin only)
+            Route::get('api/search-reports', [LabReportController::class, 'apiSearch'])->name('api.search-reports');
+            Route::get('lab-reports/{labReport}/edit', [LabReportController::class, 'edit'])->name('lab-reports.edit');
+            Route::put('lab-reports/{labReport}', [LabReportController::class, 'update'])->name('lab-reports.update');
         }
         );
 

@@ -154,6 +154,13 @@
 
     {{-- PDF Export & Print Actions (R11) --}}
     @if ($labReport->isCompleted() && auth()->user()->role->name !== 'Technician')
+        @php
+            $totalDue = $labReport->patient ? 
+                $labReport->patient->invoices()
+                    ->where('status', '!=', 'Paid')
+                    ->get()
+                    ->sum(fn($i) => $i->total_amount - $i->paid_amount) : 0;
+        @endphp
         <div class="card" style="margin-top: 1.5rem; background-color: #f8fafc; border-left: 4px solid #2563eb;">
             <div class="card-header">
                 <h3>Report Actions (PDF)</h3>
@@ -165,22 +172,40 @@
                 </a>
                 
                 <!-- Print -->
-                <a href="{{ route('lab-reports.print', $labReport) }}" target="_blank" class="btn btn-primary" style="background-color: #4f46e5; border-color: #4338ca;">
-                    🖨️ Print
-                </a>
+                @if($totalDue > 0)
+                    <a href="#" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-primary" style="background-color: #ef4444; border-color: #dc2626;">
+                        🖨️ Print (Due: ₨ {{ number_format($totalDue, 2) }})
+                    </a>
+                @else
+                    <a href="{{ route('lab-reports.print', $labReport) }}" target="_blank" class="btn btn-primary" style="background-color: #4f46e5; border-color: #4338ca;">
+                        🖨️ Print
+                    </a>
+                @endif
 
                 <!-- Export/Generate & Download -->
                 <form method="POST" action="{{ route('lab-reports.generate-pdf', $labReport) }}" style="display:inline">
                     @csrf
-                    <button type="submit" class="btn btn-primary" style="background-color: #2563eb;">
-                        📄 Generate & Save PDF
-                    </button>
+                    @if($totalDue > 0)
+                        <button type="button" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-primary" style="background-color: #ef4444; border-color: #dc2626;">
+                            📄 Generate & Save PDF (Due: ₨ {{ number_format($totalDue, 2) }})
+                        </button>
+                    @else
+                        <button type="submit" class="btn btn-primary" style="background-color: #2563eb;">
+                            📄 Generate & Save PDF
+                        </button>
+                    @endif
                 </form>
 
                 @if($labReport->pdf_file_path)
-                    <a href="{{ route('lab-reports.download', $labReport) }}" class="btn btn-outline" style="color: #10b981; border-color: #10b981;">
-                        ⬇️ Download Latest PDF
-                    </a>
+                    @if($totalDue > 0)
+                        <a href="#" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-outline" style="color: #ef4444; border-color: #ef4444;">
+                            ⬇️ Download Latest PDF (Due: ₨ {{ number_format($totalDue, 2) }})
+                        </a>
+                    @else
+                        <a href="{{ route('lab-reports.download', $labReport) }}" class="btn btn-outline" style="color: #10b981; border-color: #10b981;">
+                            ⬇️ Download Latest PDF
+                        </a>
+                    @endif
                     <span style="font-size: 0.85rem; color: #64748b; margin-left: 10px;">
                         Last generated: {{ $labReport->generated_at->diffForHumans() }}
                     </span>

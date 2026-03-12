@@ -62,6 +62,14 @@ class LabReport extends Model
     }
 
     /**
+     * Get the invoice for this report.
+     */
+    public function invoice()
+    {
+        return $this->hasOne(Invoice::class);
+    }
+
+    /**
      * Get the visit this report is linked to.
      */
     public function visit(): BelongsTo

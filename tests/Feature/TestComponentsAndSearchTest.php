@@ -153,8 +153,8 @@ class TestComponentsAndSearchTest extends TestCase
         $response = $this->actingAs($admin)->get(route('patients.create'));
 
         $response->assertStatus(200);
-        $response->assertSee('testSearchInput', false); // ID for JS
-        $response->assertSee('Search by Test ID or Name', false);
+        $response->assertSee('testSearchId', false); // ID for JS
+        $response->assertSee('Search by Test ID', false);
     }
 
     public function test_registration_page_shows_all_tests_with_prices(): void

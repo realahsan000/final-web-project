@@ -60,29 +60,35 @@
             </div>
         </a>
 
-        <a href="{{ route('invoices.index') }}" class="vibrant-card card-rose">
+        <div onclick="toggleRevenue(event)" class="vibrant-card card-rose" style="cursor:pointer">
             <div class="vc-top">
                 <div class="vc-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                 </div>
             </div>
             <div class="vc-bottom">
-                <h3 class="vc-value" style="font-size:1.75rem">₨ {{ number_format($revenueInPeriod) }}</h3>
-                <span class="vc-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }}</span>
+                <h3 class="vc-value" style="font-size:1.75rem">
+                    <span id="revenueHidden">₨ ••••••</span>
+                    <span id="revenueVisible" style="display:none">₨ {{ number_format($revenueInPeriod) }}</span>
+                </h3>
+                <span class="vc-label">Revenue {{ ucwords(str_replace('_', ' ', $filter)) }} <span style="font-size:11px;opacity:0.7">(click to show)</span></span>
             </div>
-        </a>
+        </div>
 
-        <a href="{{ route('invoices.index') }}" class="vibrant-card card-violet">
+        <div onclick="toggleDue(event)" class="vibrant-card card-violet" style="cursor:pointer">
             <div class="vc-top">
                 <div class="vc-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 </div>
             </div>
             <div class="vc-bottom">
-                <h3 class="vc-value" style="font-size:1.75rem">₨ {{ number_format($dueAmount) }}</h3>
-                <span class="vc-label">Due Amount</span>
+                <h3 class="vc-value" style="font-size:1.75rem">
+                    <span id="dueHidden">₨ ••••••</span>
+                    <span id="dueVisible" style="display:none">₨ {{ number_format($dueAmount) }}</span>
+                </h3>
+                <span class="vc-label">Due Amount <span style="font-size:11px;opacity:0.7">(click to show)</span></span>
             </div>
-        </a>
+        </div>
     </div>
 
     {{-- Recent Tests & Upcoming Appointments --}}
@@ -356,4 +362,31 @@
     border-bottom: 1px solid #f1f5f9;
 }
 </style>
+
+<script>
+function toggleRevenue(e) {
+    e.preventDefault();
+    var h = document.getElementById('revenueHidden');
+    var v = document.getElementById('revenueVisible');
+    if (h.style.display === 'none') {
+        h.style.display = '';
+        v.style.display = 'none';
+    } else {
+        h.style.display = 'none';
+        v.style.display = '';
+    }
+}
+function toggleDue(e) {
+    e.preventDefault();
+    var h = document.getElementById('dueHidden');
+    var v = document.getElementById('dueVisible');
+    if (h.style.display === 'none') {
+        h.style.display = '';
+        v.style.display = 'none';
+    } else {
+        h.style.display = 'none';
+        v.style.display = '';
+    }
+}
+</script>
 @endsection

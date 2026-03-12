@@ -185,6 +185,140 @@ class LabTestSeeder extends Seeder
             'sort_order' => 1
         ]);
 
-        $this->command->info('✅ 3 medical tests seeded (CBC, Lipid Profile, FBS with matching min/max component ranges).');
+        // 4. Liver Function Test (LFT)
+        $lft = Test::firstOrCreate(
+            ['name' => 'Liver Function Test'],
+            [
+                'category_id' => $biochemistry->id,
+                'short_name'  => 'LFT',
+                'price'       => 1200.00,
+                'unit'        => null,
+                'is_active'   => true,
+            ]
+        );
+
+        $lft->components()->delete();
+        $lftComponents = [
+            [
+                'component_name' => 'Bilirubin Total', 'unit' => 'mg/dL', 'normal_range' => '0.1 - 1.2',
+                'normal_range_min' => 0.1, 'normal_range_max' => 1.2,
+                'male_min' => 0.1, 'male_max' => 1.2, 'female_min' => 0.1, 'female_max' => 1.2, 'child_min' => 0.0, 'child_max' => 1.0,
+                'sort_order' => 1
+            ],
+            [
+                'component_name' => 'Bilirubin Direct', 'unit' => 'mg/dL', 'normal_range' => '0.0 - 0.3',
+                'normal_range_min' => 0.0, 'normal_range_max' => 0.3,
+                'male_min' => 0.0, 'male_max' => 0.3, 'female_min' => 0.0, 'female_max' => 0.3, 'child_min' => 0.0, 'child_max' => 0.2,
+                'sort_order' => 2
+            ],
+            [
+                'component_name' => 'SGPT (ALT)', 'unit' => 'U/L', 'normal_range' => '7 - 56',
+                'normal_range_min' => 7, 'normal_range_max' => 56,
+                'male_min' => 7, 'male_max' => 56, 'female_min' => 7, 'female_max' => 56, 'child_min' => 5, 'child_max' => 45,
+                'sort_order' => 3
+            ],
+            [
+                'component_name' => 'SGOT (AST)', 'unit' => 'U/L', 'normal_range' => '8 - 48',
+                'normal_range_min' => 8, 'normal_range_max' => 48,
+                'male_min' => 8, 'male_max' => 48, 'female_min' => 8, 'female_max' => 48, 'child_min' => 10, 'child_max' => 50,
+                'sort_order' => 4
+            ],
+            [
+                'component_name' => 'Alkaline Phosphatase (ALP)', 'unit' => 'IU/L', 'normal_range' => '44 - 147',
+                'normal_range_min' => 44, 'normal_range_max' => 147,
+                'male_min' => 44, 'male_max' => 147, 'female_min' => 44, 'female_max' => 147, 'child_min' => 100, 'child_max' => 350,
+                'sort_order' => 5
+            ]
+        ];
+        foreach ($lftComponents as $comp) {
+            TestComponent::create(array_merge($comp, ['test_id' => $lft->id]));
+        }
+
+        // 5. Thyroid Profile
+        $immunology = TestCategory::firstOrCreate(
+            ['name' => 'Immunology'],
+            ['description' => 'Hormones and Immune system tests']
+        );
+
+        $thyroid = Test::firstOrCreate(
+            ['name' => 'Thyroid Profile'],
+            [
+                'category_id' => $immunology->id,
+                'short_name'  => 'TFT',
+                'price'       => 2000.00,
+                'unit'        => null,
+                'is_active'   => true,
+            ]
+        );
+
+        $thyroid->components()->delete();
+        $thyroidComponents = [
+            [
+                'component_name' => 'T3 (Triiodothyronine)', 'unit' => 'ng/mL', 'normal_range' => '0.8 - 2.0',
+                'normal_range_min' => 0.8, 'normal_range_max' => 2.0,
+                'male_min' => 0.8, 'male_max' => 2.0, 'female_min' => 0.8, 'female_max' => 2.0, 'child_min' => 1.0, 'child_max' => 2.5,
+                'sort_order' => 1
+            ],
+            [
+                'component_name' => 'T4 (Thyroxine)', 'unit' => 'mcg/dL', 'normal_range' => '4.5 - 11.2',
+                'normal_range_min' => 4.5, 'normal_range_max' => 11.2,
+                'male_min' => 4.5, 'male_max' => 11.2, 'female_min' => 4.5, 'female_max' => 11.2, 'child_min' => 5.0, 'child_max' => 12.0,
+                'sort_order' => 2
+            ],
+            [
+                'component_name' => 'TSH (Thyroid Stimulating Hormone)', 'unit' => 'mIU/L', 'normal_range' => '0.4 - 4.0',
+                'normal_range_min' => 0.4, 'normal_range_max' => 4.0,
+                'male_min' => 0.4, 'male_max' => 4.0, 'female_min' => 0.4, 'female_max' => 4.0, 'child_min' => 0.5, 'child_max' => 5.0,
+                'sort_order' => 3
+            ]
+        ];
+        foreach ($thyroidComponents as $comp) {
+            TestComponent::create(array_merge($comp, ['test_id' => $thyroid->id]));
+        }
+
+        // 6. Renal Function Test (RFT)
+        $rft = Test::firstOrCreate(
+            ['name' => 'Renal Function Test'],
+            [
+                'category_id' => $biochemistry->id,
+                'short_name'  => 'RFT',
+                'price'       => 1000.00,
+                'unit'        => null,
+                'is_active'   => true,
+            ]
+        );
+
+        $rft->components()->delete();
+        $rftComponents = [
+            [
+                'component_name' => 'Urea', 'unit' => 'mg/dL', 'normal_range' => '10 - 50',
+                'normal_range_min' => 10, 'normal_range_max' => 50,
+                'male_min' => 10, 'male_max' => 50, 'female_min' => 10, 'female_max' => 50, 'child_min' => 8, 'child_max' => 45,
+                'sort_order' => 1
+            ],
+            [
+                'component_name' => 'Creatinine', 'unit' => 'mg/dL', 'normal_range' => '0.6 - 1.2',
+                'normal_range_min' => 0.6, 'normal_range_max' => 1.2,
+                'male_min' => 0.6, 'male_max' => 1.2, 'female_min' => 0.5, 'female_max' => 1.1, 'child_min' => 0.3, 'child_max' => 0.7,
+                'sort_order' => 2
+            ],
+            [
+                'component_name' => 'Uric Acid', 'unit' => 'mg/dL', 'normal_range' => '3.5 - 7.2 (M) | 2.6 - 6.0 (F)',
+                'normal_range_min' => 3.5, 'normal_range_max' => 7.2,
+                'male_min' => 3.5, 'male_max' => 7.2, 'female_min' => 2.6, 'female_max' => 6.0, 'child_min' => 2.0, 'child_max' => 5.5,
+                'sort_order' => 3
+            ],
+            [
+                'component_name' => 'BUN (Blood Urea Nitrogen)', 'unit' => 'mg/dL', 'normal_range' => '7 - 20',
+                'normal_range_min' => 7, 'normal_range_max' => 20,
+                'male_min' => 7, 'male_max' => 20, 'female_min' => 7, 'female_max' => 20, 'child_min' => 5, 'child_max' => 18,
+                'sort_order' => 4
+            ]
+        ];
+        foreach ($rftComponents as $comp) {
+            TestComponent::create(array_merge($comp, ['test_id' => $rft->id]));
+        }
+
+        $this->command->info('✅ 6 medical tests seeded (CBC, Lipid Profile, FBS, LFT, Thyroid Profile, RFT with matching min/max component ranges).');
     }
 }
