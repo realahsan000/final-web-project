@@ -4,6 +4,14 @@
 @section('breadcrumb', 'Home / Result Entry / ' . $labReport->report_number)
 
 @section('content')
+    @php
+        $totalDue = $labReport->patient ?
+            $labReport->patient->invoices()
+                ->where('status', '!=', 'Paid')
+                ->get()
+                ->sum(fn($i) => $i->total_amount - $i->paid_amount) : 0;
+    @endphp
+
     {{-- Flash Messages --}}
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -13,6 +21,17 @@
     @endif
     @if (session('info'))
         <div class="alert alert-info">{{ session('info') }}</div>
+    @endif
+
+    {{-- Due Amount Caution Alert --}}
+    @if($totalDue > 0)
+        <div class="alert alert-danger" style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 1rem; margin-bottom: 1.5rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 1.5rem;">⚠️</div>
+            <div>
+                <strong style="font-size: 1.1rem;">CAUTION: Payment Pending</strong>
+                <p style="margin: 4px 0 0 0;">This patient has a total outstanding balance of <strong>₨ {{ number_format($totalDue, 2) }}</strong>. Please clear all dues before providing the report.</p>
+            </div>
+        </div>
     @endif
 
     {{-- Report Header --}}
@@ -154,13 +173,6 @@
 
     {{-- PDF Export & Print Actions (R11) --}}
     @if ($labReport->isCompleted() && auth()->user()->role->name !== 'Technician')
-        @php
-            $totalDue = $labReport->patient ? 
-                $labReport->patient->invoices()
-                    ->where('status', '!=', 'Paid')
-                    ->get()
-                    ->sum(fn($i) => $i->total_amount - $i->paid_amount) : 0;
-        @endphp
         <div class="card" style="margin-top: 1.5rem; background-color: #f8fafc; border-left: 4px solid #2563eb;">
             <div class="card-header">
                 <h3>Report Actions (PDF)</h3>

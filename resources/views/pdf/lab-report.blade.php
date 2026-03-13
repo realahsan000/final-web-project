@@ -244,6 +244,12 @@
         $regDate = $patient?->registration_date ?? $labReport->created_at;
         $reportDate = $labReport->report_date ?? $labReport->created_at;
         $refDoctor = $patient?->doctor?->doctor_name ?? $patient?->referring_doctor ?? '—';
+        
+        $totalDue = $patient ? 
+            $patient->invoices()
+                ->where('status', '!=', 'Paid')
+                ->get()
+                ->sum(fn($i) => $i->total_amount - $i->paid_amount) : 0;
     @endphp
 
     <!-- ═══════════ HEADER ═══════════ -->
@@ -275,6 +281,16 @@
 
     <!-- ═══════════ SUB-HEADER ═══════════ -->
     <div class="lab-subtitle">Laboratory Report</div>
+
+    <!-- ═══════════ DUE AMOUNT CAUTION ═══════════ -->
+    @if($totalDue > 0)
+    <div style="background-color: #fee2e2; border: 2px solid #ef4444; color: #b91c1c; padding: 10px; margin: 10px 0; text-align: center; border-radius: 4px;">
+        <h2 style="margin: 0; font-size: 14pt; font-weight: 800; text-transform: uppercase;">CAUTION: PAYMENT PENDING</h2>
+        <p style="margin: 5px 0 0 0; font-size: 10pt; font-weight: 700;">
+            Total Outstanding Balance: ₨ {{ number_format($totalDue, 2) }}
+        </p>
+    </div>
+    @endif
 
     <!-- ═══════════ PATIENT INFORMATION GRID ═══════════ -->
     <table class="patient-grid">
