@@ -292,65 +292,76 @@
     </div>
     @endif
 
-    <!-- ═══════════ PATIENT INFORMATION GRID ═══════════ -->
-    <table class="patient-grid">
+    <!-- ═══════════ NEW HEADER INFORMATION GRID ═══════════ -->
+    <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
         <tr>
-            <td class="lbl">Sample No</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $labReport->report_number }}</td>
-            <td class="lbl">Name</td>
-            <td class="sep">:</td>
-            <td class="val val-name" colspan="3">{{ $patient?->name ?? '—' }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">MR No</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $patient?->mr_number ?? '—' }}</td>
-            <td class="lbl">Doctor</td>
-            <td class="sep">:</td>
-            <td class="val" colspan="3">{{ $refDoctor }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Visit No</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $visit?->id ?? '—' }}</td>
-            <td class="lbl">Registered Date</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $regDate?->format('d-m-Y h:i A') ?? '—' }}</td>
-            <td class="lbl" style="width:12%">Reporting Time</td>
-            <td class="sep">:</td>
-        </tr>
-        <tr>
-            <td class="lbl">Gender</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $patient?->gender ?? '—' }}</td>
-            <td class="lbl">Collection Date</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $reportDate?->format('d-m-Y') ?? '—' }}</td>
-            <td class="val" colspan="2">{{ $reportDate?->format('d-m-Y h:i A') ?? '—' }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Mobile</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $patient?->phone ?? '—' }}</td>
-            <td class="lbl">DOB & Age</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $patient?->age ?? '—' }} Years</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td class="lbl">Lab No</td>
-            <td class="sep">:</td>
-            <td class="val">{{ $labReport->id }}</td>
-            <td class="lbl">Member Id</td>
-            <td class="sep">:</td>
-            <td class="val">—</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td class="lbl">Ref.Doctor</td>
-            <td class="sep">:</td>
-            <td class="val" colspan="6">{{ $refDoctor }}</td>
+            <!-- Left Column -->
+            <td style="width:50%; vertical-align: top; padding-right: 15px;">
+                <table style="width:100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="font-weight:700; width:130px; padding:2px 0; font-size:9pt;">Medical Record #</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $patient?->mr_number ?? '—' }} ({{ $labReport->report_number }})</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Patient Name</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:800; text-transform:uppercase; font-size:10pt;">{{ $patient?->name ?? '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Specimen ID</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $labReport->specimen_id ?? '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding-top:10px;">
+                            <div style="border:1.5px solid #444; border-radius:4px; min-height:60px; padding:8px; background:#fcfcfc;">
+                                <div style="font-weight:800; font-size:8pt; text-transform:uppercase; color:#444; border-bottom:1px solid #ddd; margin-bottom:5px; padding-bottom:2px;">Clinical Information</div>
+                                <div style="font-size:8.5pt; color:#222; font-style:italic; line-height:1.2;">
+                                    {{ $labReport->clinical_info ?? 'No abnormal findings noted. Please correlate clinically.' }}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+
+            <!-- Right Column -->
+            <td style="width:50%; vertical-align: top; padding-left: 15px; border-left: 1px solid #ccc;">
+                <table style="width:100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="font-weight:700; width:130px; padding:2px 0; font-size:9pt;">Age / Gender</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $patient?->age ?? '—' }}Y / {{ $patient?->gender ?? '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Location</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ strtoupper($labReport->location ?? 'LAHORE') }}</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Requesting Physician</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ strtoupper($refDoctor) }}</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Account #</td>
+                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $labReport->account_number ?? '—' }}</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding-top:5px;">
+                            <table style="width:100%; border-collapse: collapse; margin-top:5px; border-top:1px solid #eee; padding-top:5px;">
+                                <tr>
+                                    <td style="font-weight:700; font-size:8pt; width:100px;">Requested On</td>
+                                    <td style="font-size:8pt;">: {{ $labReport->requested_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:700; font-size:8pt;">Collected On</td>
+                                    <td style="font-size:8pt;">: {{ $labReport->collected_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:700; font-size:8pt;">Reported On</td>
+                                    <td style="font-size:8pt;">: {{ $labReport->reported_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
         </tr>
     </table>
 

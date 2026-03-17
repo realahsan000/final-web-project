@@ -678,16 +678,34 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         
         searchIdInput.addEventListener('input', filterTests);
+        
+        // Double Click to jump to Billing Summary
+        searchIdInput.addEventListener('dblclick', function() {
+            if (discountValEl) {
+                discountValEl.focus();
+                discountValEl.select();
+                discountValEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
         searchIdInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                if (this.value.trim() !== '') {
-                    selectFirstVisibleTest();
-                    this.value = '';
-                    filterTests();
-                    if (searchNameInput) searchNameInput.focus();
-                } else if (searchNameInput) {
-                    searchNameInput.focus();
+                const query = this.value.trim();
+                
+                if (query !== '') {
+                    // Try to select test
+                    if (selectFirstVisibleTest()) {
+                        this.value = '';
+                        filterTests();
+                    }
+                } else {
+                    // Empty Enter => Jump to Billing Summary (satisfies "Enter Press Twice" logic)
+                    if (discountValEl) {
+                        discountValEl.focus();
+                        discountValEl.select();
+                        discountValEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                 }
             }
         });

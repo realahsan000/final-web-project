@@ -93,6 +93,9 @@ class LabReportController extends Controller
                 'report_number' => $reportNumber,
                 'report_date'   => $request->report_date,
                 'status'        => LabReport::STATUS_PENDING,
+                'location'      => $request->location ?? 'Lahore', // Default location
+                'account_number'=> $request->account_number,
+                'clinical_info' => $request->clinical_info ?? "No abnormal findings noted. Please correlate clinically.", // Default template
                 'created_by'    => auth()->id(),
             ]);
 
@@ -403,6 +406,7 @@ class LabReportController extends Controller
             'status'             => LabReport::STATUS_COMPLETED,
             'verification_token' => $token,
             'qr_code_path'       => $qrFileName,
+            'reported_on'        => now(),
         ]);
 
         // R22: Dispatch SMS notification event

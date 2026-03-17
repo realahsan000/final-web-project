@@ -29,11 +29,13 @@ class LabReport extends Model
         'paid_amount',
         'payment_status',
         'created_by',
-        'generated_by',
-        'generated_at',
-        'pdf_file_path',
-        'verification_token',
-        'qr_code_path',
+        'specimen_id',
+        'location',
+        'account_number',
+        'clinical_info',
+        'requested_on',
+        'collected_on',
+        'reported_on',
         'verified_at',
     ];
 
@@ -48,7 +50,30 @@ class LabReport extends Model
             'report_date'   => 'date',
             'generated_at'  => 'datetime',
             'verified_at'   => 'datetime',
+            'requested_on'  => 'datetime',
+            'collected_on'  => 'datetime',
+            'reported_on'   => 'datetime',
         ];
+    }
+
+    /**
+     * Boot the model.
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (!$model->specimen_id) {
+                $model->specimen_id = app(\App\Services\SpecimenIdGenerator::class)->generate();
+            }
+            if (!$model->requested_on) {
+                $model->requested_on = now();
+            }
+            if (!$model->collected_on) {
+                $model->collected_on = now();
+            }
+        });
     }
 
     // ─── Relationships ─────────────────────────────────────

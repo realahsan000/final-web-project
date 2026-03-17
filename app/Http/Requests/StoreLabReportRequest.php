@@ -22,11 +22,14 @@ class StoreLabReportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'patient_id'  => ['required', 'exists:patients,id'],
-            'visit_id'    => ['required', 'exists:patient_visits,id'],
-            'test_ids'    => ['required', 'array', 'min:1'],
-            'test_ids.*'  => ['exists:tests,id'],
-            'report_date' => ['required', 'date', 'before_or_equal:today'],
+            'patient_id'    => ['required', 'exists:patients,id'],
+            'visit_id'      => ['required', 'exists:patient_visits,id'],
+            'test_ids'      => ['required', 'array', 'min:1'],
+            'test_ids.*'    => ['exists:tests,id'],
+            'report_date'   => ['required', 'date', 'before_or_equal:today'],
+            'clinical_info' => ['nullable', 'string'],
+            'location'      => ['nullable', 'string', 'max:100'],
+            'account_number'=> ['nullable', 'string', 'max:50'],
         ];
     }
 
