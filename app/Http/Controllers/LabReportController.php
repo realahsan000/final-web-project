@@ -32,9 +32,15 @@ class LabReportController extends Controller
      */
     public function index(Request $request): View
     {
-        $reports = LabReport::with(['patient', 'visit', 'creator'])
+        $queryBase = LabReport::search($request->input('search'))
+            ->when(empty($request->input('search')), function ($q) {
+                // By default show only today's reports unless searching
+                $q->whereDate('created_at', now()->toDateString());
+            });
+
+        $reports = (clone $queryBase)
+            ->with(['patient', 'visit', 'creator'])
             ->withCount('results')
-            ->search($request->input('search'))
             ->when($request->input('status'), function ($q, $status) {
                 $q->where('status', $status);
             })
@@ -42,9 +48,9 @@ class LabReportController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        // Counts for tab badges
-        $pendingCount   = LabReport::where('status', LabReport::STATUS_PENDING)->count();
-        $completedCount = LabReport::where('status', LabReport::STATUS_COMPLETED)->count();
+        // Counts for tab badges based on current filter
+        $pendingCount   = (clone $queryBase)->where('status', LabReport::STATUS_PENDING)->count();
+        $completedCount = (clone $queryBase)->where('status', LabReport::STATUS_COMPLETED)->count();
         $totalCount     = $pendingCount + $completedCount;
 
         return view('lab-reports.index', compact('reports', 'pendingCount', 'completedCount', 'totalCount'));
@@ -259,6 +265,27 @@ class LabReportController extends Controller
                 );
             }
 
+            // Process Outstanding Previous Dues
+            if ($request->filled('outstanding_payment') && floatval($request->outstanding_payment) > 0) {
+                $paymentAmount = floatval($request->outstanding_payment);
+                
+                $unpaidInvoices = \App\Models\Invoice::where('patient_id', $patient->id)
+                    ->whereIn('status', ['Unpaid', 'Partial'])
+                    ->orderBy('created_at')
+                    ->get();
+
+                foreach ($unpaidInvoices as $unpaidInvoice) {
+                    if ($paymentAmount <= 0) break;
+                    
+                    $due = max(0, $unpaidInvoice->total_amount - $unpaidInvoice->paid_amount);
+                    if ($due > 0) {
+                        $payForThis = min($due, $paymentAmount);
+                        $billingService->addPayment($unpaidInvoice, $payForThis, 'Cash', auth()->id(), 'Previous dues settled during report edit');
+                        $paymentAmount -= $payForThis;
+                    }
+                }
+            }
+
             return redirect()->route('lab-reports.show', $labReport->id)
                 ->with('success', "Report {$labReport->report_number} updated successfully.");
         });
@@ -321,6 +348,11 @@ class LabReportController extends Controller
             $labReport->results()->delete();
 
             foreach ($request->input('results') as $row) {
+                // Skip rows where result_value is empty (partial entry allowed)
+                if (empty($row['result_value']) && $row['result_value'] !== '0') {
+                    continue;
+                }
+
                 $min = $row['normal_range_min'] ?? null;
                 $max = $row['normal_range_max'] ?? null;
                 $rangeStr = $row['normal_range'] ?? null;
@@ -351,6 +383,50 @@ class LabReportController extends Controller
                 ]);
             }
         });
+
+        // Auto-complete if all results now have values
+        $labReport->refresh();
+        $emptyResults = $labReport->results()->whereNull('result_value')->count();
+
+        if ($emptyResults === 0) {
+            // Inline the mark-completed logic to skip intermediate page
+            $token = $labReport->generateVerificationToken();
+            $verificationUrl = url('/verify-report/' . $token);
+
+            $qrFileName = 'lab_report_' . $labReport->id . '.svg';
+
+            if (!app()->runningUnitTests() && class_exists(\SimpleSoftwareIO\QrCode\Facades\QrCode::class)) {
+                $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+                    ->size(300)
+                    ->errorCorrection('H')
+                    ->generate($verificationUrl);
+
+                \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
+                \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+            }
+
+            $labReport->update([
+                'status'             => LabReport::STATUS_COMPLETED,
+                'verification_token' => $token,
+                'qr_code_path'       => $qrFileName,
+                'reported_on'        => now(),
+            ]);
+
+            // Dispatch SMS notification
+            $labReport->load('patient');
+            if ($labReport->patient) {
+                ReportCompleted::dispatch(
+                    $labReport->patient->name,
+                    $labReport->patient->phone,
+                    $labReport->report_number,
+                    $labReport->patient->id,
+                );
+            }
+
+            return redirect()
+                ->route('lab-reports.show', $labReport)
+                ->with('success', 'Results saved and report marked as completed.');
+        }
 
         return redirect()
             ->route('lab-reports.show', $labReport)

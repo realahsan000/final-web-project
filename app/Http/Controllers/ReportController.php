@@ -29,17 +29,28 @@ class ReportController extends Controller
      */
     public function index(Request $request): View
     {
+        $period = $request->input('period', 'today');
+
         $reports = Report::with(['patient', 'creator', 'doctor'])
             ->withCount('reportTests')
             ->search($request->input('search'))
+            ->when(empty($request->input('search')), function ($q) use ($period) {
+                if ($period === 'today') {
+                    $q->whereDate('created_at', now()->toDateString());
+                } elseif ($period === 'weekly') {
+                    $q->where('created_at', '>=', now()->subDays(7));
+                } elseif ($period === 'monthly') {
+                    $q->where('created_at', '>=', now()->subDays(30));
+                }
+            })
             ->when($request->input('status'), function ($q, $status) {
                 $q->where('status', $status);
             })
             ->orderByDesc('created_at')
-            ->paginate(15)
+            ->paginate(25)
             ->withQueryString();
 
-        return view('reports.index', compact('reports'));
+        return view('reports.index', compact('reports', 'period'));
     }
 
     /**
@@ -174,6 +185,46 @@ class ReportController extends Controller
         DB::transaction(function () use ($request, $report) {
             $this->rangeService->processResults($report, $request->input('results'));
         });
+
+        // Auto-complete if all tests have results
+        $report->refresh();
+        $pendingTests = $report->reportTests()->whereNull('result_value')->count();
+
+        if ($pendingTests === 0) {
+            // Inline the mark-completed logic to skip intermediate page
+            $report->status = Report::STATUS_COMPLETED;
+
+            $token = $report->generateVerificationToken();
+            $verificationUrl = url('/verify-report/' . $token);
+
+            $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+                ->size(300)
+                ->errorCorrection('H')
+                ->generate($verificationUrl);
+
+            $qrFileName = 'report_' . $report->id . '.svg';
+            \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
+            \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+
+            $report->verification_token = $token;
+            $report->qr_code_path = $qrFileName;
+            $report->save();
+
+            // Dispatch SMS notification
+            $report->load('patient');
+            if ($report->patient) {
+                ReportCompleted::dispatch(
+                    $report->patient->name,
+                    $report->patient->phone,
+                    $report->report_number,
+                    $report->patient->id,
+                );
+            }
+
+            return redirect()
+                ->route('reports.show', $report)
+                ->with('success', 'Results saved and report marked as completed.');
+        }
 
         return redirect()
             ->route('reports.show', $report)

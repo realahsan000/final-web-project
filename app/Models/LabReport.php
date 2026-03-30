@@ -141,7 +141,8 @@ class LabReport extends Model
             $q->where('report_number', 'like', "%{$term}%")
               ->orWhereHas('patient', function (Builder $pq) use ($term) {
                   $pq->where('name', 'like', "%{$term}%")
-                     ->orWhere('mr_number', 'like', "%{$term}%");
+                     ->orWhere('mr_number', 'like', "%{$term}%")
+                     ->orWhere('phone', 'like', "%{$term}%");
               });
         });
     }

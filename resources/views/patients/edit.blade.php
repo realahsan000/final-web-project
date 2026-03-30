@@ -13,7 +13,14 @@
     @if ($errors->any())
         <div class="alert alert-danger">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-            Please fix the errors below and try again.
+            <div style="display:flex;flex-direction:column;margin-left:10px">
+                <strong style="color:#b91c1c;font-size:15px;margin-bottom:4px">Update Incomplete: Please check the following fields</strong>
+                <ul style="margin:0;padding-left:20px;color:#b91c1c;font-size:13px">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     @endif
 
@@ -135,6 +142,39 @@
                         @error('marital_status')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
+                    </div>
+
+                    {{-- Sample Source Radio Cards --}}
+                    @php
+                        $sampleSourceOptions = [
+                            ['value' => 'Collected at Lab',          'label' => 'Collected at Lab',    'icon' => '🏥', 'desc' => 'Collected at the lab'],
+                            ['value' => 'From Hospital',           'label' => 'From Hospital',       'icon' => '🏨', 'desc' => 'Hospital collection'],
+                            ['value' => 'Collected at Home',         'label' => 'Collected at Home',   'icon' => '🏠', 'desc' => 'Home sample pickup'],
+                            ['value' => 'Outside Referral Sample',   'label' => 'Outside Referral Sample', 'icon' => '📦', 'desc' => 'External source'],
+                        ];
+                        $currentSource = old('sample_source', $patient->sample_source ?? 'Collected at Lab');
+                    @endphp
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:14px;margin-bottom:10px;display:block;">
+                            📋 Sample Source
+                        </label>
+                        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;">
+                            @foreach($sampleSourceOptions as $i => $opt)
+                            <label for="edit_sample_source_{{ $i }}" style="cursor:pointer;display:block;">
+                                <input type="radio" name="sample_source" id="edit_sample_source_{{ $i }}"
+                                       value="{{ $opt['value'] }}"
+                                       {{ $currentSource === $opt['value'] ? 'checked' : '' }}
+                                       style="display:none;"
+                                       onchange="document.querySelectorAll('.ss-card').forEach(c=>{ c.style.borderColor='#e2e8f0'; c.style.background='#fff'; c.querySelector('.ss-dot').style.background='#cbd5e1'; }); let card=this.closest('label').querySelector('.ss-card'); card.style.borderColor='#6366f1'; card.style.background='#eef2ff'; card.querySelector('.ss-dot').style.background='#6366f1';">
+                                <div class="ss-card" style="border:2px solid {{ $currentSource === $opt['value'] ? '#6366f1' : '#e2e8f0' }}; border-radius:12px; padding:14px 10px; text-align:center; background:{{ $currentSource === $opt['value'] ? '#eef2ff' : '#fff' }}; transition:all .2s ease; position:relative;">
+                                    <div style="font-size:26px;margin-bottom:6px;">{{ $opt['icon'] }}</div>
+                                    <div style="font-weight:700;font-size:13px;color:#1e293b;margin-bottom:2px;">{{ $opt['label'] }}</div>
+                                    <div style="font-size:11px;color:#94a3b8;">{{ $opt['desc'] }}</div>
+                                    <div class="ss-dot" style="width:10px;height:10px;border-radius:50%;background:{{ $currentSource === $opt['value'] ? '#6366f1' : '#cbd5e1' }};position:absolute;top:8px;right:8px;transition:background .2s;"></div>
+                                </div>
+                            </label>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 

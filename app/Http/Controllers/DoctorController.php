@@ -42,7 +42,13 @@ class DoctorController extends Controller
      */
     public function store(StoreDoctorRequest $request): RedirectResponse
     {
-        Doctor::create($request->validated());
+        $data = $request->validated();
+        
+        if ($request->hasFile('photo')) {
+            $data['photo_path'] = $request->file('photo')->store('doctors', 'public');
+        }
+
+        Doctor::create($data);
 
         return redirect()->route('doctors.index')
             ->with('success', 'Doctor added successfully.');
@@ -61,7 +67,16 @@ class DoctorController extends Controller
      */
     public function update(UpdateDoctorRequest $request, Doctor $doctor): RedirectResponse
     {
-        $doctor->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('photo')) {
+            if ($doctor->photo_path) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($doctor->photo_path);
+            }
+            $data['photo_path'] = $request->file('photo')->store('doctors', 'public');
+        }
+
+        $doctor->update($data);
 
         return redirect()->route('doctors.index')
             ->with('success', 'Doctor updated successfully.');

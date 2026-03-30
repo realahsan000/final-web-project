@@ -300,4 +300,48 @@ class PatientSearchTest extends TestCase
         $response->assertSee('data-patient-id="' . $patient->id . '"', false);
         $response->assertSee('data-patient-mr="' . $patient->mr_number . '"', false);
     }
+
+    // ─── Date Filters ─────────────────────────────────────────
+
+    public function test_search_with_date_range_filters(): void
+    {
+        $this->createRoles();
+        $admin = $this->makeUser('Admin');
+        
+        $this->createPatient(['name' => 'Old Patient', 'registration_date' => '2023-01-01'], $admin);
+        $this->createPatient(['name' => 'New Patient', 'registration_date' => '2023-12-31'], $admin);
+
+        $response = $this->actingAs($admin)
+            ->get(route('patient.search.results', [
+                'date_from' => '2023-06-01',
+                'date_to'   => '2024-01-01'
+            ]));
+
+        $response->assertStatus(200);
+        $response->assertSee('New Patient');
+        $response->assertDontSee('Old Patient');
+    }
+
+    // ─── Reuse Feature ────────────────────────────────────────
+
+    public function test_reuse_button_is_displayed_for_admin_and_receptionist(): void
+    {
+        $this->createRoles();
+        $admin = $this->makeUser('Admin');
+        $tech  = $this->makeUser('Technician');
+        $patient = $this->createPatient(['name' => 'Reuse Patient'], $admin);
+
+        // Admin sees the button
+        $responseAdmin = $this->actingAs($admin)
+            ->get(route('patient.search.results', ['q' => 'Reuse']));
+        $responseAdmin->assertStatus(200);
+        $responseAdmin->assertSee('♻️ Reuse');
+        $responseAdmin->assertSee(route('patients.create', ['reuse_patient_id' => $patient->id]));
+
+        // Technician does not see the button
+        $responseTech = $this->actingAs($tech)
+            ->get(route('patient.search.results', ['q' => 'Reuse']));
+        $responseTech->assertStatus(200);
+        $responseTech->assertDontSee('♻️ Reuse');
+    }
 }

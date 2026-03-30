@@ -16,15 +16,7 @@
         <div class="login-brand">
             <div class="brand-content">
                 <div class="brand-logo">
-                    <div class="brand-logo-icon">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 3h6v11l-3 3-3-3V3z"/>
-                            <path d="M6 21h12"/>
-                            <path d="M6 21l3-6"/>
-                            <path d="M18 21l-3-6"/>
-                        </svg>
-                    </div>
-                    <span class="brand-logo-text">LabSys</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="Allied Clinical Lab" style="height: 60px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 10px;">
                 </div>
                 <h1 class="brand-title">Laboratory<br>Management System</h1>
                 <p class="brand-subtitle">Streamline your lab operations with precision and efficiency. Manage tests, patients, and reports — all in one place.</p>
@@ -126,7 +118,7 @@
                 </form>
 
                 <div class="login-footer">
-                    <p>&copy; {{ date('Y') }} LabSys — Laboratory Management System</p>
+                    <p>&copy; {{ date('Y') }} Allied Clinical Lab &mdash; Laboratory Management System</p>
                 </div>
             </div>
         </div>

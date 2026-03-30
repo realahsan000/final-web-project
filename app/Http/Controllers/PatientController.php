@@ -47,7 +47,12 @@ class PatientController extends Controller
 
         $doctors = Doctor::active()->orderBy('doctor_name')->get();
 
-        return view('patients.create', compact('tests', 'doctors'));
+        $reusePatient = null;
+        if (request()->has('reuse_patient_id')) {
+            $reusePatient = Patient::find(request()->input('reuse_patient_id'));
+        }
+
+        return view('patients.create', compact('tests', 'doctors', 'reusePatient'));
     }
 
     /**
@@ -72,6 +77,7 @@ class PatientController extends Controller
                 'cnic'              => $request->cnic,
                 'marital_status'    => $request->marital_status,
                 'registration_date' => now()->toDateString(),
+                'sample_source'     => $request->sample_source,
                 'created_by'        => auth()->id(),
             ]);
 
@@ -175,7 +181,7 @@ class PatientController extends Controller
                 ->with('success', $msg);
         }
 
-        return redirect()->route('patients.index')->with('success', $msg);
+        return redirect()->back()->with('success', $msg);
     }
 
     /**
@@ -218,6 +224,7 @@ class PatientController extends Controller
             'doctor_id'        => $request->doctor_id,
             'cnic'             => $request->cnic,
             'marital_status'   => $request->marital_status,
+            'sample_source'    => $request->sample_source,
         ]);
 
         return redirect()->route('patients.show', $patient)

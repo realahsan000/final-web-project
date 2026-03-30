@@ -135,7 +135,12 @@
                     @forelse ($commissions as $comm)
                         <tr>
                             <td>{{ $comm->id }}</td>
-                            <td style="font-weight:600">{{ $comm->doctor->doctor_name ?? '—' }}</td>
+                            <td style="font-weight:600">
+                                <a href="{{ route('commissions.doctor-detail', $comm->doctor_id) }}" style="color:inherit;text-decoration:none" title="View Doctor Ledger">
+                                    {{ $comm->doctor->doctor_name ?? '—' }}
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;opacity:0.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 22 3 22 10"/><line x1="10" y1="14" x2="22" y2="2"/></svg>
+                                </a>
+                            </td>
                             <td>{{ $comm->patient->name ?? '—' }} <br><small style="color:var(--text-secondary)">{{ $comm->patient->mr_number ?? '' }}</small></td>
                             <td>
                                 @if($comm->invoice)
@@ -158,16 +163,21 @@
                             </td>
                             <td>{{ $comm->created_at->format('d M Y') }}</td>
                             <td style="text-align:center">
-                                @if($comm->isPending())
-                                    <form method="POST" action="{{ route('commissions.pay', $comm) }}" onsubmit="return confirm('Mark this commission as paid?')">
-                                        @csrf @method('PATCH')
-                                        <button type="submit" class="btn btn-primary" style="padding:0.35rem 0.75rem;font-size:0.8rem">
-                                            Mark Paid
-                                        </button>
-                                    </form>
-                                @else
-                                    <span style="color:#10b981;font-weight:500;font-size:0.85rem">✓ Paid</span>
-                                @endif
+                                <div style="display:flex;gap:0.5rem;justify-content:center;align-items:center">
+                                    @if($comm->isPending())
+                                        <form method="POST" action="{{ route('commissions.pay', $comm) }}" onsubmit="return confirm('Mark this commission as paid?')">
+                                            @csrf @method('PATCH')
+                                            <button type="submit" class="btn btn-primary" style="padding:0.35rem 0.75rem;font-size:0.8rem">
+                                                Mark Paid
+                                            </button>
+                                        </form>
+                                    @else
+                                        <span style="color:#10b981;font-weight:500;font-size:0.85rem">✓ Paid</span>
+                                    @endif
+                                    <a href="{{ route('commissions.doctor-detail', $comm->doctor_id) }}" class="btn btn-outline" style="padding:0.35rem 0.75rem;font-size:0.8rem" title="View Full Ledger">
+                                        Details
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty

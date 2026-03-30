@@ -82,7 +82,7 @@
                 </form>
 
                 <div class="login-footer">
-                    <p>&copy; {{ date('Y') }} LabSys — Patient Portal</p>
+                    <p>&copy; {{ date('Y') }} Allied Lahore Lab &mdash; Patient Portal</p>
                 </div>
             </div>
         </div>

@@ -106,4 +106,61 @@ class DoctorCommissionController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
+
+    /**
+     * Display detailed commission report for a specific doctor.
+     */
+    public function doctorDetail(Doctor $doctor, Request $request)
+    {
+        $query = DoctorCommission::where('doctor_id', $doctor->id)
+            ->with(['patient', 'invoice']);
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $commissions = $query->latest()->paginate(20);
+
+        $summary = [
+            'total_patients' => $query->count(),
+            'total_invoice_amount' => $query->sum('invoice_amount'),
+            'total_commission' => $query->sum('commission_amount'),
+            'paid_commission' => (clone $query)->where('status', 'paid')->sum('commission_amount'),
+            'pending_commission' => (clone $query)->where('status', 'pending')->sum('commission_amount'),
+        ];
+
+        return view('commissions.doctor-detail', compact('doctor', 'commissions', 'summary'));
+    }
+
+    /**
+     * Generate a printable receipt for the doctor.
+     */
+    public function printReceipt(Doctor $doctor, Request $request)
+    {
+        $query = DoctorCommission::where('doctor_id', $doctor->id)
+            ->with(['patient', 'invoice']);
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+        
+        $commissions = $query->get();
+        $summary = [
+            'total_invoice_amount' => $commissions->sum('invoice_amount'),
+            'total_commission' => $commissions->sum('commission_amount'),
+            'date_range' => ($request->date_from ? $request->date_from : 'Start') . ' to ' . ($request->date_to ? $request->date_to : 'Now'),
+        ];
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.commission-receipt', compact('doctor', 'commissions', 'summary'));
+        return $pdf->stream("Commission-Receipt-{$doctor->doctor_name}.pdf");
+    }
 }

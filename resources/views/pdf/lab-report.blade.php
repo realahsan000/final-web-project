@@ -10,103 +10,118 @@
             font-family: 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
             font-size: 10pt;
             color: #1a1a1a;
-            padding: 20px 25px;
             line-height: 1.4;
+            position: relative;
+            min-height: 100%;
         }
 
-        /* ── Header ─────────────────────────────────────── */
-        .header-bar {
+        /* ── Page Wrapper ──────────────────────────────── */
+        .page-wrapper {
             width: 100%;
-            border-bottom: 3px solid #006064;
-            padding-bottom: 10px;
-            margin-bottom: 0;
+            min-height: 100%;
+            padding: 0 25px;
+            position: relative;
+            padding-bottom: 15px;
         }
-        .header-bar td {
-            vertical-align: middle;
-        }
-        .lab-name {
-            font-size: 24pt;
-            font-weight: 800;
-            color: #004d40;
-            letter-spacing: 1px;
-            margin: 0;
-        }
-        .lab-name-urdu {
-            font-size: 16pt;
-            font-weight: 700;
-            color: #004d40;
-            direction: rtl;
-        }
-        .lab-subtitle {
-            font-size: 13pt;
-            font-weight: 700;
-            color: #333;
-            text-align: center;
-            margin: 2px 0 0 0;
-        }
-        .caduceus-icon {
-            width: 50px;
-            height: 50px;
-        }
-        .accreditation-box {
-            text-align: right;
-            font-size: 7.5pt;
-            color: #555;
-            line-height: 1.3;
-        }
-        .accreditation-box .badge {
-            display: inline-block;
-            border: 2px solid #006064;
-            border-radius: 4px;
-            padding: 3px 8px;
-            font-weight: 700;
-            font-size: 9pt;
-            color: #006064;
-            letter-spacing: 0.5px;
+
+        /* ── Header space (pre-printed on pad) ──────────── */
+        .header-spacer {
+            height: 100px; /* space for pre-printed header on pad */
         }
 
         /* ── Patient Info ───────────────────────────────── */
-        .patient-grid {
+        .patient-info-section {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 8px;
-            border: 1px solid #888;
+            margin-top: 15px;
+            margin-bottom: 10px;
         }
-        .patient-grid td {
-            padding: 3px 8px;
-            font-size: 9pt;
-            border-bottom: 1px solid #ccc;
+        .patient-info-section td {
             vertical-align: top;
         }
-        .patient-grid .lbl {
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-table td {
+            padding: 3px 0;
+            font-size: 9pt;
+            vertical-align: top;
+        }
+        .info-label {
             font-weight: 700;
             color: #333;
             white-space: nowrap;
-            width: 15%;
+            width: 130px;
         }
-        .patient-grid .val {
-            color: #000;
+        .info-value {
             font-weight: 600;
-        }
-        .patient-grid .val-name {
             color: #000;
-            font-weight: 700;
+        }
+        .info-value-name {
+            font-weight: 800;
+            color: #000;
+            text-transform: uppercase;
+            font-size: 10pt;
+        }
+        .info-separator {
+            border-top: 1.5px solid #1a1a1a;
+            margin: 10px 0 8px 0;
+        }
+
+        /* ── QR Code Area ──────────────────────────────── */
+        .qr-area {
+            text-align: right;
+            vertical-align: top;
+        }
+        .qr-box {
+            width: 75px;
+            height: 75px;
+            border: 1.5px solid #333;
+            padding: 3px;
+            border-radius: 4px;
+            background: #fff;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .qr-label {
+            font-size: 6.5pt;
+            color: #666;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        /* ── Due Amount Caution ─────────────────────────── */
+        .due-caution {
+            background-color: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #b91c1c;
+            padding: 8px;
+            margin: 8px 0;
+            text-align: center;
+            border-radius: 3px;
+        }
+        .due-caution h2 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: 800;
             text-transform: uppercase;
         }
-        .patient-grid .sep {
-            width: 5px;
-            padding: 0 3px;
-            color: #666;
+        .due-caution p {
+            margin: 4px 0 0 0;
+            font-size: 10pt;
+            font-weight: 700;
         }
 
         /* ── Report Title ──────────────────────────────── */
         .report-title {
             text-align: center;
-            font-size: 16pt;
+            font-size: 14pt;
             font-weight: 800;
             color: #1a1a1a;
-            padding: 10px 0 6px 0;
-            border-bottom: 2px solid #000;
+            padding: 8px 0 5px 0;
+            border-bottom: 2px solid #1a1a1a;
+            border-top: 1px solid #ccc;
             margin-bottom: 4px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -154,12 +169,11 @@
         }
 
         /* Column widths & alignment */
-        .col-test { width: 18%; text-align: left; }
-        .col-result { width: 10%; text-align: center; font-weight: 700; }
+        .col-test { width: 25%; text-align: left; }
+        .col-result { width: 12%; text-align: center; font-weight: 700; }
         .col-flag { width: 4%; text-align: center; }
         .col-unit { width: 10%; text-align: left; }
-        .col-ref { width: 22%; text-align: left; }
-        .col-method { width: 36%; text-align: left; }
+        .col-ref { width: 49%; text-align: left; }
 
         /* Result flags */
         .flag-high { color: #cc0000; font-weight: 800; }
@@ -167,60 +181,9 @@
         .val-high  { color: #cc0000; font-weight: 800; }
         .val-low   { color: #0033cc; font-weight: 800; }
 
-        /* ── Footer ─────────────────────────────────────── */
-        .footer-note {
-            font-size: 8pt;
-            color: #333;
-            padding: 6px 0 4px 0;
-            border-top: 1px solid #000;
-            margin-top: 20px;
-        }
-        .footer-table {
-            width: 100%;
-            margin-top: 10px;
-        }
-        .footer-table td {
-            vertical-align: top;
-            padding: 4px;
-        }
-        .sig-block {
-            font-size: 8.5pt;
-            color: #333;
-            text-align: center;
-        }
-        .sig-block .sig-title {
-            font-weight: 700;
-            color: #555;
-            margin-bottom: 25px;
-        }
-        .sig-block .sig-name {
-            font-weight: 800;
-            color: #000;
-            font-size: 9pt;
-            text-transform: uppercase;
-        }
-        .sig-block .sig-role {
-            font-weight: 600;
-            color: #444;
-            font-size: 8pt;
-        }
-        .sig-block .sig-license {
-            font-size: 7.5pt;
-            color: #666;
-        }
-        .sig-line {
-            width: 150px;
-            border-bottom: 1px solid #000;
-            margin: 0 auto 5px auto;
-        }
-        .stamp-box {
-            border: 1px solid #006064;
-            border-radius: 4px;
-            padding: 4px 10px;
-            display: inline-block;
-            font-size: 8pt;
-            font-weight: 700;
-            color: #006064;
+        /* ── Footer space (pre-printed on pad) ──────────── */
+        .footer-spacer {
+            height: 60px; /* space for pre-printed footer on pad */
         }
 
         /* ── Print-specific ─────────────────────────────── */
@@ -230,7 +193,10 @@
                 print-color-adjust: exact !important;
                 color-adjust: exact !important;
             }
-            @page { margin: 10mm 12mm; }
+            @page {
+                margin: 10mm 12mm;
+                size: A4;
+            }
             body { padding: 0; }
         }
     </style>
@@ -244,271 +210,198 @@
         $regDate = $patient?->registration_date ?? $labReport->created_at;
         $reportDate = $labReport->report_date ?? $labReport->created_at;
         $refDoctor = $patient?->doctor?->doctor_name ?? $patient?->referring_doctor ?? '—';
-        
-        $totalDue = $patient ? 
+
+        $totalDue = $patient ?
             $patient->invoices()
                 ->where('status', '!=', 'Paid')
                 ->get()
                 ->sum(fn($i) => $i->total_amount - $i->paid_amount) : 0;
     @endphp
 
-    <!-- ═══════════ HEADER ═══════════ -->
-    <table class="header-bar" style="width:100%">
-        <tr>
-            <td style="width:40%;vertical-align:middle">
-                <h1 class="lab-name">Lahore Lab</h1>
-            </td>
-            <td style="width:20%;text-align:center;vertical-align:middle">
-                <!-- Caduceus Icon -->
-                <svg class="caduceus-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="32" cy="12" r="8" fill="#cc0000" opacity="0.15"/>
-                    <path d="M32 8 v48" stroke="#006064" stroke-width="2.5" fill="none"/>
-                    <path d="M26 14 c-6 4 -8 10 -2 14 c6 4 6 8 0 12 c-6 4 -4 10 2 14" stroke="#006064" stroke-width="2" fill="none"/>
-                    <path d="M38 14 c6 4 8 10 2 14 c-6 4 -6 8 0 12 c6 4 4 10 -2 14" stroke="#006064" stroke-width="2" fill="none"/>
-                    <circle cx="24" cy="10" r="3" fill="#cc0000"/>
-                    <circle cx="40" cy="10" r="3" fill="#cc0000"/>
-                    <line x1="22" y1="56" x2="42" y2="56" stroke="#006064" stroke-width="2.5"/>
-                </svg>
-            </td>
-            <td style="width:40%;text-align:right;vertical-align:middle">
-                <div class="accreditation-box">
-                    <div class="badge">ISO 15189</div>
-                    <div style="margin-top:3px;font-size:7pt;color:#777">Quality Assured Laboratory</div>
-                </div>
-            </td>
-        </tr>
-    </table>
+    <div class="page-wrapper">
 
-    <!-- ═══════════ SUB-HEADER ═══════════ -->
-    <div class="lab-subtitle">Laboratory Report</div>
+        <!-- ═══════════ HEADER SPACE (pre-printed on pad) ═══════════ -->
+        <div class="header-spacer"></div>
 
-    <!-- ═══════════ DUE AMOUNT CAUTION ═══════════ -->
-    @if($totalDue > 0)
-    <div style="background-color: #fee2e2; border: 2px solid #ef4444; color: #b91c1c; padding: 10px; margin: 10px 0; text-align: center; border-radius: 4px;">
-        <h2 style="margin: 0; font-size: 14pt; font-weight: 800; text-transform: uppercase;">CAUTION: PAYMENT PENDING</h2>
-        <p style="margin: 5px 0 0 0; font-size: 10pt; font-weight: 700;">
-            Total Outstanding Balance: ₨ {{ number_format($totalDue, 2) }}
-        </p>
-    </div>
-    @endif
+        <!-- ═══════════ DUE AMOUNT CAUTION ═══════════ -->
+        @if($totalDue > 0)
+        <div class="due-caution">
+            <h2>⚠ CAUTION: PAYMENT PENDING</h2>
+            <p>Total Outstanding Balance: ₨ {{ number_format($totalDue, 2) }}</p>
+        </div>
+        @endif
 
-    <!-- ═══════════ NEW HEADER INFORMATION GRID ═══════════ -->
-    <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
-        <tr>
-            <!-- Left Column -->
-            <td style="width:50%; vertical-align: top; padding-right: 15px;">
-                <table style="width:100%; border-collapse: collapse;">
-                    <tr>
-                        <td style="font-weight:700; width:130px; padding:2px 0; font-size:9pt;">Medical Record #</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $patient?->mr_number ?? '—' }} ({{ $labReport->report_number }})</span></td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Patient Name</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:800; text-transform:uppercase; font-size:10pt;">{{ $patient?->name ?? '—' }}</span></td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Specimen ID</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $labReport->specimen_id ?? '—' }}</span></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" style="padding-top:10px;">
-                            <div style="border:1.5px solid #444; border-radius:4px; min-height:60px; padding:8px; background:#fcfcfc;">
-                                <div style="font-weight:800; font-size:8pt; text-transform:uppercase; color:#444; border-bottom:1px solid #ddd; margin-bottom:5px; padding-bottom:2px;">Clinical Information</div>
-                                <div style="font-size:8.5pt; color:#222; font-style:italic; line-height:1.2;">
-                                    {{ $labReport->clinical_info ?? 'No abnormal findings noted. Please correlate clinically.' }}
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-
-            <!-- Right Column -->
-            <td style="width:50%; vertical-align: top; padding-left: 15px; border-left: 1px solid #ccc;">
-                <table style="width:100%; border-collapse: collapse;">
-                    <tr>
-                        <td style="font-weight:700; width:130px; padding:2px 0; font-size:9pt;">Age / Gender</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $patient?->age ?? '—' }}Y / {{ $patient?->gender ?? '—' }}</span></td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Location</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ strtoupper($labReport->location ?? 'LAHORE') }}</span></td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Requesting Physician</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ strtoupper($refDoctor) }}</span></td>
-                    </tr>
-                    <tr>
-                        <td style="font-weight:700; padding:2px 0; font-size:9pt;">Account #</td>
-                        <td style="padding:2px 0; font-size:9pt;">: &nbsp;<span style="font-weight:600;">{{ $labReport->account_number ?? '—' }}</span></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" style="padding-top:5px;">
-                            <table style="width:100%; border-collapse: collapse; margin-top:5px; border-top:1px solid #eee; padding-top:5px;">
-                                <tr>
-                                    <td style="font-weight:700; font-size:8pt; width:100px;">Requested On</td>
-                                    <td style="font-size:8pt;">: {{ $labReport->requested_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:700; font-size:8pt;">Collected On</td>
-                                    <td style="font-size:8pt;">: {{ $labReport->collected_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight:700; font-size:8pt;">Reported On</td>
-                                    <td style="font-size:8pt;">: {{ $labReport->reported_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
-
-    <!-- ═══════════ REPORT CATEGORY TITLE ═══════════ -->
-    @php
-        // Get the category name from the first test
-        $firstResult = $labReport->results?->first();
-        $categoryName = $firstResult?->test?->category?->name ?? 'LABORATORY';
-    @endphp
-    <div class="report-title">{{ strtoupper($categoryName) }}</div>
-
-    <!-- ═══════════ RESULTS TABLE HEADER ═══════════ -->
-    <table class="results-table">
-        <thead>
+        <!-- ═══════════ PATIENT INFORMATION ═══════════ -->
+        <div class="info-separator"></div>
+        <table class="patient-info-section">
             <tr>
-                <th class="col-test" style="text-align:left">Test</th>
-                <th class="col-result">Result</th>
-                <th class="col-flag"></th>
-                <th class="col-unit" style="text-align:left">Unit</th>
-                <th class="col-ref" style="text-align:left">Biological Reference</th>
-                <th class="col-method" style="text-align:left">Methodology</th>
+                <!-- Left Column -->
+                <td style="width: 50%; padding-right: 15px;">
+                    <table class="info-table">
+                        <tr>
+                            <td class="info-label">Medical Record #</td>
+                            <td>: &nbsp;<span class="info-value">{{ $patient?->mr_number ?? '—' }} ({{ $labReport->report_number }})</span></td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Patient Name</td>
+                            <td>: &nbsp;<span class="info-value-name">{{ $patient && $patient->gender === 'Male' ? 'Mr. ' : ($patient && $patient->gender === 'Female' ? 'Ms. ' : '') }}{{ $patient?->name ?? '—' }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Specimen ID</td>
+                            <td>: &nbsp;<span class="info-value">{{ $labReport->specimen_id ?? '—' }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Specimen</td>
+                            <td>
+                                @php
+                                    $src = $patient?->sample_source ?? 'Collected at Lab';
+                                    $map = [
+                                        'Sample from Allied Lahore Lab' => 'Collected at Lab',
+                                        'Sample from Allied Clinical Lab' => 'Collected at Lab',
+                                        'Collected At Lab' => 'Collected at Lab',
+                                        'Sample brought from Home' => 'Collected at Home',
+                                        'Collected At Home' => 'Collected at Home',
+                                        'Sample brought from Hospital' => 'From Hospital',
+                                        'Sample came from outside the lab' => 'Outside Referral Sample',
+                                        'Outside Referral Sample' => 'Outside Referral Sample',
+                                    ];
+                                    $display = $map[$src] ?? $src;
+                                @endphp
+                                : &nbsp;<span class="info-value">{{ $display }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+
+                <!-- Right Column -->
+                <td style="width: 50%; padding-left: 15px; border-left: 1px solid #ccc;">
+                    <table class="info-table">
+                        <tr>
+                            <td class="info-label">Age / Gender</td>
+                            <td>: &nbsp;<span class="info-value">{{ $patient?->age ?? '—' }}Y / {{ $patient?->gender ?? '—' }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Receptionist</td>
+                            <td>: &nbsp;<span class="info-value">{{ strtoupper($labReport->creator?->name ?? 'Receptionist') }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Requesting Physician</td>
+                            <td>: &nbsp;<span class="info-value">{{ strtoupper($refDoctor) }}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding-top: 5px;">
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 5px; border-top: 1px solid #eee; padding-top: 5px;">
+                                    <tr>
+                                        <td style="font-weight: 700; font-size: 8pt; width: 100px;">Requested On</td>
+                                        <td style="font-size: 8pt;">: {{ $labReport->requested_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 700; font-size: 8pt;">Collected On</td>
+                                        <td style="font-size: 8pt;">: {{ $labReport->collected_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 700; font-size: 8pt;">Reported On</td>
+                                        <td style="font-size: 8pt;">: {{ $labReport->reported_on?->format('d-M-Y h:i A') ?? '—' }}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
             </tr>
-        </thead>
-    </table>
-
-    <!-- ═══════════ TEST RESULTS BY GROUP ═══════════ -->
-    @foreach($groupedResults as $testId => $results)
-        @php
-            $test = $results->first()->test;
-        @endphp
-
-        <div class="section-hdr">
-            {{ $test->name }} @if($test->short_name)({{ $test->short_name }})@endif
-        </div>
-        <div class="sample-type">Sample Type : EDTA WHOLE BLOOD</div>
-
-        <table class="results-table">
-            <tbody>
-                @foreach($results as $result)
-                    @php
-                        $val = floatval($result->result_value);
-                        $min = floatval($result->normal_range_min);
-                        $max = floatval($result->normal_range_max);
-
-                        $isNumeric = is_numeric($result->result_value);
-                        $hasRange = !is_null($result->normal_range_min) && !is_null($result->normal_range_max);
-
-                        $flag = '';
-                        $valClass = '';
-
-                        if ($isNumeric && $hasRange) {
-                            if ($val < $min) {
-                                $flag = 'L';
-                                $valClass = 'val-low';
-                            } elseif ($val > $max) {
-                                $flag = 'H';
-                                $valClass = 'val-high';
-                            }
-                        }
-
-                        $rangeDisplay = $hasRange
-                            ? number_format($min, 1) . ' - ' . number_format($max, 1)
-                            : ($result->normal_range ?? '—');
-                    @endphp
-                    <tr>
-                        <td class="col-test">
-                            * {{ $result->test_component_name }}
-                        </td>
-                        <td class="col-result {{ $valClass }}">
-                            {{ $result->result_value ?? '—' }}
-                        </td>
-                        <td class="col-flag">
-                            @if($flag === 'H')
-                                <span class="flag-high">H</span>
-                            @elseif($flag === 'L')
-                                <span class="flag-low">L</span>
-                            @endif
-                        </td>
-                        <td class="col-unit">{{ $result->unit ?? '' }}</td>
-                        <td class="col-ref">{{ $rangeDisplay }}</td>
-                        <td class="col-method">{{ $result->methodology ?? '' }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
         </table>
-    @endforeach
 
-    <!-- ═══════════ FOOTER ═══════════ -->
-    <div class="footer-note">
-        * &nbsp;Tests marked with (*) are accredited by ISO 15189 certification
-    </div>
+        <!-- ═══════════ REPORT CATEGORY TITLE ═══════════ -->
+        @php
+            $firstResult = $labReport->results?->first();
+            $categoryName = $firstResult?->test?->category?->name ?? 'LABORATORY';
+        @endphp
+        <div class="report-title">{{ strtoupper($categoryName) }}</div>
 
-    <table class="footer-table">
-        <tr>
-            <td style="width:45%;text-align:center">
-                <div class="sig-block">
-                    <div class="sig-title">Verified by</div>
-                    <div class="sig-line"></div>
-                    <div class="sig-name">{{ $labReport->creator?->name ?? 'LAB TECHNICIAN' }}</div>
-                    <div class="sig-role">Lab Technician</div>
-                    <div class="sig-license">License No: —</div>
-                </div>
-            </td>
-            <td style="width:10%"></td>
-            <td style="width:45%;text-align:center">
-                <div class="sig-block">
-                    <div class="sig-title">Authorized by</div>
-                    <div class="sig-line"></div>
-                    <div class="sig-name">{{ $refDoctor }}</div>
-                    <div class="sig-role">Pathologist</div>
-                    <div class="sig-license">License No: —</div>
-                    @if($labReport->qr_code_path)
-                        <div style="margin-top:5px">
-                            <div class="stamp-box">
-                                Lahore Lab
-                            </div>
-                        </div>
-                    @else
-                        <div style="margin-top:5px">
-                            <div class="stamp-box">
-                                Lahore Lab
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            </td>
-        </tr>
-    </table>
+        <!-- ═══════════ RESULTS TABLE HEADER ═══════════ -->
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th class="col-test" style="text-align:left">Test</th>
+                    <th class="col-result">Result</th>
+                    <th class="col-flag"></th>
+                    <th class="col-unit" style="text-align:left">Unit</th>
+                    <th class="col-ref" style="text-align:left">Biological Reference</th>
+                </tr>
+            </thead>
+        </table>
 
-    <!-- ═══════════ QR CODE ═══════════ -->
-    @if($labReport->qr_code_path && \Illuminate\Support\Facades\File::exists(public_path('storage/qrcodes/' . $labReport->qr_code_path)))
-    <div style="text-align:center;margin-top:10px">
-        <div style="display:inline-block;border:1px solid #ccc;border-radius:6px;padding:8px;text-align:center">
-            <div style="font-size:7pt;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px">Report Verification</div>
-            <div style="width:80px;height:80px;margin:0 auto;overflow:hidden">
-                {!! file_get_contents(public_path('storage/qrcodes/' . $labReport->qr_code_path)) !!}
+        <!-- ═══════════ TEST RESULTS BY GROUP ═══════════ -->
+        @foreach($groupedResults as $testId => $results)
+            @php
+                $test = $results->first()->test;
+            @endphp
+
+            <div class="section-hdr">
+                {{ $test->name }} @if($test->short_name)({{ $test->short_name }})@endif
             </div>
-            <div style="font-size:6.5pt;color:#64748b;margin-top:4px">Scan to verify</div>
-        </div>
-    </div>
-    @endif
+            <div class="sample-type">Sample Type : EDTA WHOLE BLOOD</div>
 
-    <!-- ═══════════ END NOTE ═══════════ -->
-    <div style="text-align:center;font-size:7.5pt;color:#999;margin-top:10px;padding-top:8px;border-top:1px dotted #ccc">
-        This report is the property of Lahore Lab. Unauthorized reproduction is prohibited.<br>
-        For queries, contact: +92-42-XXXXXXXX | info@lahorelab.com
-    </div>
+            <table class="results-table">
+                <tbody>
+                    @foreach($results as $result)
+                        @php
+                            $val = floatval($result->result_value);
+                            $min = floatval($result->normal_range_min);
+                            $max = floatval($result->normal_range_max);
+
+                            $isNumeric = is_numeric($result->result_value);
+                            $hasRange = !is_null($result->normal_range_min) && !is_null($result->normal_range_max);
+
+                            $flag = '';
+                            $valClass = '';
+
+                            if ($isNumeric && $hasRange) {
+                                if ($val < $min) {
+                                    $flag = 'L';
+                                    $valClass = 'val-low';
+                                } elseif ($val > $max) {
+                                    $flag = 'H';
+                                    $valClass = 'val-high';
+                                }
+                            }
+
+                            $rangeDisplay = $hasRange
+                                ? number_format($min, 1) . ' - ' . number_format($max, 1)
+                                : ($result->normal_range ?? '—');
+                        @endphp
+                        <tr>
+                            <td class="col-test">
+                                * {{ $result->test_component_name }}
+                            </td>
+                            <td class="col-result {{ $valClass }}">
+                                {{ $result->result_value ?? '—' }}
+                            </td>
+                            <td class="col-flag">
+                                @if($flag === 'H')
+                                    <span class="flag-high">H</span>
+                                @elseif($flag === 'L')
+                                    <span class="flag-low">L</span>
+                                @endif
+                            </td>
+                            <td class="col-unit">{{ $result->unit ?? '' }}</td>
+                            <td class="col-ref">{{ $rangeDisplay }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endforeach
+
+        <!-- ═══════════ ACCREDITATION NOTE ═══════════ -->
+        <div style="font-size: 7.5pt; color: #666; padding: 6px 0 4px 0; margin-top: 15px;">
+            * &nbsp;Tests performed under strict quality control system
+        </div>
+
+    </div><!-- end .page-wrapper -->
+
+    <!-- ═══════════ FOOTER SPACE (pre-printed on pad) ═══════════ -->
+    <div class="footer-spacer"></div>
+
 
 @if(isset($forPrint) && $forPrint)
 <script>

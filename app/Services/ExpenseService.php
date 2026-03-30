@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Expense;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\UploadedFile;
 
 class ExpenseService
 {
@@ -16,10 +15,10 @@ class ExpenseService
     /**
      * Record a new expense
      * @param array $data
-     * @param UploadedFile|null $attachment
+     * @param array $attachments
      * @return Expense
      */
-    public function recordExpense(array $data, ?UploadedFile $attachment = null): Expense
+    public function recordExpense(array $data, array $attachments = []): Expense
     {
         // Determine Status based on Threshold Amount
         $status = 'Approved';
@@ -40,12 +39,13 @@ class ExpenseService
             'status' => $status,
         ]);
 
-        if ($attachment) {
-            $path = $attachment->store('expenses', 'public');
+        // Handle multiple attachments
+        foreach ($attachments as $file) {
+            $path = $file->store('expenses', 'public');
             $expense->attachments()->create([
                 'file_path' => $path,
-                'file_name' => $attachment->getClientOriginalName(),
-                'file_type' => $attachment->getClientMimeType(),
+                'file_name' => $file->getClientOriginalName(),
+                'file_type' => $file->getClientMimeType(),
             ]);
         }
 

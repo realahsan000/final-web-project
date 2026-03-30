@@ -32,8 +32,8 @@
                     <input type="hidden" name="status" value="{{ request('status') }}">
                 @endif
                 <div style="flex:1;min-width:250px">
-                    <label class="form-label">Search by Patient Name, MR Number or Report #</label>
-                    <input type="text" name="search" class="form-control" placeholder="e.g. John Doe, LAB-2026-00001, REP-…" value="{{ request('search') }}">
+                    <label class="form-label">Search by Patient Name, Phone, MR Number or Report #</label>
+                    <input type="text" name="search" class="form-control" placeholder="e.g. John Doe, 0300-1234567, LAB-2026-…" value="{{ request('search') }}">
                 </div>
                 <button type="submit" class="btn btn-primary">Search</button>
                 @if(request('search'))

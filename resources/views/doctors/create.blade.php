@@ -16,13 +16,27 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('doctors.store') }}" class="user-form">
+    <form method="POST" action="{{ route('doctors.store') }}" class="user-form" enctype="multipart/form-data">
         @csrf
 
         <div class="card" style="margin-bottom:1.5rem">
             <div class="card-header"><h3>Doctor Information</h3></div>
             <div class="card-body">
                 <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    {{-- Doctor Photo --}}
+                    <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 20px;">
+                        <label class="form-label">Doctor Photo <span class="optional">(optional)</span></label>
+                        <div style="display:flex; align-items:center; gap:20px;">
+                            <div id="photoPreview" style="width:80px; height:80px; border-radius:50%; background:#f3f4f6; border:2px dashed #d1d5db; display:flex; align-items:center; justify-content:center; overflow:hidden">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                            <input type="file" name="photo" id="photoInput" class="form-input @error('photo') is-invalid @enderror" accept="image/*" style="padding: 8px;">
+                        </div>
+                        @error('photo')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     {{-- Doctor Name --}}
                     <div class="form-group">
                         <label class="form-label">Doctor Name <span class="required">*</span></label>

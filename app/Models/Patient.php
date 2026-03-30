@@ -37,6 +37,7 @@ class Patient extends Authenticatable
         'created_by',
         'phone_verified_at',
         'portal_enabled',
+        'sample_source',
     ];
 
     /**
@@ -175,6 +176,19 @@ class Patient extends Authenticatable
     }
 
     // ─── Helpers ───────────────────────────────────────────
+
+    /**
+     * Get the total outstanding dues for the patient from all unpaid or partially paid invoices.
+     */
+    public function getOutstandingDuesAttribute(): float
+    {
+        return $this->invoices()
+            ->whereIn('status', ['Unpaid', 'Partial'])
+            ->get()
+            ->sum(function ($invoice) {
+                return max(0, $invoice->total_amount - $invoice->paid_amount);
+            });
+    }
 
     /**
      * Check if the patient can be safely deleted.

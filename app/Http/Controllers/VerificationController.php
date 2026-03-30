@@ -39,10 +39,25 @@ class VerificationController extends Controller
         // Load relationships for display
         if ($type === 'report') {
             $report->load(['patient', 'doctor', 'reportTests.test.category']);
+            return view('verification.report', compact('report', 'type'));
         } else {
-            $report->load(['patient', 'results.test']);
-        }
+            // It's a lab_report. Check for unpaid invoices first (Security)
+            $report->load(['patient', 'results.test.category', 'visit', 'creator']);
+            $patient = $report->patient;
+            
+            if ($patient) {
+                $totalDue = $patient->invoices()
+                    ->selectRaw('SUM(total_amount - paid_amount) as balance')
+                    ->where('status', '!=', 'Paid')
+                    ->value('balance') ?? 0;
 
-        return view('verification.report', compact('report', 'type'));
+                if ($totalDue > 0) {
+                    abort(403, 'This report cannot be viewed online because there is an outstanding balance of Rs ' . number_format($totalDue, 2) . ' on this account. Please clear your dues at the laboratory to access your reports.');
+                }
+            }
+
+            // Return the PDF view directly for browser rendering
+            return view('pdf.lab-report', ['labReport' => $report, 'forPrint' => false]);
+        }
     }
 }

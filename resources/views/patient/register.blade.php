@@ -56,7 +56,14 @@
                 @if ($errors->any())
                     <div class="alert alert-danger">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                        {{ $errors->first() }}
+                        <div style="display:flex;flex-direction:column;margin-left:10px">
+                            <strong style="font-size:14px;margin-bottom:4px">Registration Incomplete</strong>
+                            <ul style="margin:0;padding-left:16px;font-size:13px">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
                 @endif
 
@@ -124,7 +131,7 @@
                 </div>
 
                 <div class="login-footer">
-                    <p>&copy; {{ date('Y') }} LabSys — Patient Portal</p>
+                    <p>&copy; {{ date('Y') }} Allied Lahore Lab &mdash; Patient Portal</p>
                 </div>
             </div>
         </div>

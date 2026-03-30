@@ -327,6 +327,12 @@ class LabReportModuleTest extends TestCase
             'test_component_name' => 'WBC',
             'result_value'        => '7500',
         ]);
+
+        // saveResults auto-completes the report when all results are filled
+        $this->assertDatabaseHas('lab_reports', [
+            'id'     => $labReport->id,
+            'status' => 'Completed',
+        ]);
     }
 
     public function test_results_support_text_values(): void
@@ -392,12 +398,18 @@ class LabReportModuleTest extends TestCase
                 ],
             ]);
 
-        // Mark completed
+        // saveResults auto-completes the report, so it's already completed
+        $this->assertDatabaseHas('lab_reports', [
+            'id'     => $labReport->id,
+            'status' => 'Completed',
+        ]);
+
+        // Calling markCompleted again should return 'info' (already completed)
         $response = $this->actingAs($technician)
             ->patch(route('lab-reports.complete', $labReport));
 
         $response->assertRedirect(route('lab-reports.show', $labReport));
-        $response->assertSessionHas('success');
+        $response->assertSessionHas('info');
 
         $this->assertDatabaseHas('lab_reports', [
             'id'     => $labReport->id,

@@ -52,32 +52,63 @@ class DashboardController extends Controller
 
         // --- Calculate Stats ---
 
-        $totalPatients = Patient::count();
+        try {
+            $totalPatients = Patient::count();
+        } catch (\Exception $e) {
+            $totalPatients = 0;
+        }
 
-        $testsInPeriod = LabReport::whereBetween('created_at', [$startDate, $endDate])->count();
+        try {
+            $testsInPeriod = LabReport::whereBetween('created_at', [$startDate, $endDate])->count();
 
-        $pendingReports = LabReport::where('status', LabReport::STATUS_PENDING)->count();
+            $pendingReports = LabReport::whereBetween('created_at', [$startDate, $endDate])
+                ->where('status', LabReport::STATUS_PENDING)
+                ->count();
+        } catch (\Exception $e) {
+            $testsInPeriod = 0;
+            $pendingReports = 0;
+        }
 
         // Billing calculation
-        $revenueInPeriod = 0;
-        $dueAmount = 0;
-
-        if (\Illuminate\Support\Facades\Schema::hasColumn('lab_reports', 'paid_amount')) {
-            $revenueInPeriod = LabReport::whereBetween('created_at', [$startDate, $endDate])->sum('paid_amount');
-            $dueAmount = LabReport::where('payment_status', '!=', 'Paid')->sum(\Illuminate\Support\Facades\DB::raw('total_amount - paid_amount'));
+        try {
+            $revenueInPeriod = \App\Models\Payment::whereBetween('payment_date', [$startDate, $endDate])->sum('amount');
+            
+            $dueAmount = \App\Models\Invoice::whereBetween('created_at', [$startDate, $endDate])
+                ->where('status', '!=', 'Paid')
+                ->sum(\Illuminate\Support\Facades\DB::raw('total_amount - paid_amount'));
+        } catch (\Exception $e) {
+            $revenueInPeriod = 0;
+            $dueAmount = 0;
         }
 
         // --- Low Stock Alert (R19) ---
-        $lowStockService = new LowStockService();
-        $lowStockCount = $lowStockService->getLowStockCount();
-        $criticalStockCount = \App\Models\Reagent::critical()->count();
+        try {
+            $lowStockService = new LowStockService();
+            $lowStockCount = $lowStockService->getLowStockCount();
+            $criticalStockCount = \App\Models\Reagent::critical()->count();
+        } catch (\Exception $e) {
+            $lowStockCount = 0;
+            $criticalStockCount = 0;
+        }
 
         // --- Expiry Alert (R20) ---
-        $expiryService = new \App\Services\ExpiryAlertService();
-        $expiryAlertCount = $expiryService->getAlertCount();
+        try {
+            $expiryService = new \App\Services\ExpiryAlertService();
+            $expiryAlertCount = $expiryService->getAlertCount();
+        } catch (\Exception $e) {
+            $expiryAlertCount = 0;
+        }
 
         // --- Fetch Lists ---
-        $recentReports = LabReport::with('patient')->orderByDesc('created_at')->limit(5)->get();
+        try {
+            $recentReports = LabReport::with('patient')
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->orderByDesc('created_at')
+                ->limit(5)
+                ->get();
+        } catch (\Exception $e) {
+            $recentReports = collect();
+        }
         $upcomingAppointments = [];
 
         return view('dashboard', compact(
@@ -95,5 +126,6 @@ class DashboardController extends Controller
             'criticalStockCount',
             'expiryAlertCount'
         ));
+
     }
 }

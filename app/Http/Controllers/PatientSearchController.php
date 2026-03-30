@@ -43,8 +43,17 @@ class PatientSearchController extends Controller
                     ->orderByDesc('lab_reports.created_at')
                     ->limit(1),
             ])
-            ->smartSearch($term)
-            ->orderByDesc('patients.created_at');
+            ->smartSearch($term);
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('registration_date', '>=', $request->input('date_from'));
+        }
+
+        if ($request->filled('date_to')) {
+            $query->whereDate('registration_date', '<=', $request->input('date_to'));
+        }
+
+        $query->orderByDesc('patients.created_at');
 
         $patients = $query->paginate(10)->withQueryString();
 
@@ -75,9 +84,29 @@ class PatientSearchController extends Controller
 
         $patients = Patient::query()
             ->smartSearch($term)
-            ->select('id', 'mr_number', 'name', 'phone')
+            ->select('id', 'mr_number', 'name', 'phone', 'age', 'gender', 'blood_group', 'marital_status', 'cnic', 'email', 'address', 'doctor_id', 'referring_doctor', 'consultant_doctor')
+            ->addSelect([
+                'recent_test_name' => DB::table('report_results')
+                    ->join('lab_reports', 'report_results.lab_report_id', '=', 'lab_reports.id')
+                    ->join('tests', 'report_results.test_id', '=', 'tests.id')
+                    ->select('tests.name')
+                    ->whereColumn('lab_reports.patient_id', 'patients.id')
+                    ->orderByDesc('lab_reports.created_at')
+                    ->limit(1),
+                'recent_test_date' => DB::table('lab_reports')
+                    ->select('created_at')
+                    ->whereColumn('patient_id', 'patients.id')
+                    ->orderByDesc('created_at')
+                    ->limit(1),
+            ])
             ->limit(8)
-            ->get();
+            ->get()
+            ->map(function ($patient) {
+                if ($patient->recent_test_date) {
+                    $patient->recent_test_date_formatted = \Carbon\Carbon::parse($patient->recent_test_date)->format('d M, Y');
+                }
+                return $patient;
+            });
 
         return response()->json($patients);
     }

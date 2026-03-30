@@ -19,6 +19,7 @@ class UpdateDoctorRequest extends FormRequest
             'commission_type'  => ['required', 'in:percentage,fixed'],
             'commission_value' => ['required', 'numeric', 'min:0'],
             'status'           => ['required', 'in:active,inactive'],
+            'photo'            => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
         ];
     }
 

@@ -44,6 +44,7 @@
                 <thead>
                     <tr>
                         <th>#</th>
+                        <th style="width:50px">Photo</th>
                         <th>Doctor Name</th>
                         <th>Phone</th>
                         <th>Commission Type</th>
@@ -56,6 +57,15 @@
                     @forelse ($doctors as $doctor)
                         <tr>
                             <td>{{ $doctor->id }}</td>
+                            <td>
+                                <div style="width:40px; height:40px; border-radius:50%; background:#f3f4f6; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; overflow:hidden">
+                                    @if($doctor->photo_path)
+                                        <img src="{{ asset('storage/' . $doctor->photo_path) }}" alt="Dr" style="width:100%; height:100%; object-fit:cover">
+                                    @else
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    @endif
+                                </div>
+                            </td>
                             <td style="font-weight:600">{{ $doctor->doctor_name }}</td>
                             <td>{{ $doctor->phone ?? '—' }}</td>
                             <td>

@@ -101,13 +101,13 @@ class PatientPortalController extends Controller
             ->where('status', LabReport::STATUS_COMPLETED)
             ->firstOrFail();
 
-        // Check if PDF file exists
-        if (empty($report->pdf_file_path) || ! file_exists(storage_path('app/' . $report->pdf_file_path))) {
+        // Check if PDF file exists on the public disk (where ReportPdfController stores it)
+        if (empty($report->pdf_file_path) || ! Storage::disk('public')->exists($report->pdf_file_path)) {
             return back()->with('error', 'Report PDF is not available yet. Please contact the lab.');
         }
 
-        return response()->download(
-            storage_path('app/' . $report->pdf_file_path),
+        return Storage::disk('public')->download(
+            $report->pdf_file_path,
             "Report-{$report->report_number}.pdf"
         );
     }

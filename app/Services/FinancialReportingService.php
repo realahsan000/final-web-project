@@ -12,47 +12,44 @@ use Illuminate\Support\Facades\DB;
 class FinancialReportingService
 {
     /**
-     * Get a live summary of today's basic financial metrics.
+     * Get a summary of financial metrics for a specific date range.
      */
-    public function getLiveDailySummary(Carbon $date): array
+    public function getSummaryForRange(Carbon $start, Carbon $end): array
     {
-        $startOfDay = $date->startOfDay()->toDateTimeString();
-        $endOfDay = $date->endOfDay()->toDateTimeString();
+        $startStr = $start->startOfDay()->toDateTimeString();
+        $endStr = $end->endOfDay()->toDateTimeString();
 
-        // 1. Invoices Generated Today
-        $invoices = Invoice::whereBetween('created_at', [$startOfDay, $endOfDay])->get();
-        // Sum total generated amounts today (expected income, regardless of paid status)
+        // 1. Invoices & Revenue
+        $invoices = Invoice::whereBetween('created_at', [$startStr, $endStr])->get();
         $totalRevenue = $invoices->sum('subtotal');
         $totalDiscounts = $invoices->sum(function ($invoice) {
             return $invoice->subtotal - $invoice->total_amount;
         });
-        $netReceivable = $invoices->sum('total_amount'); // Expected actual collectable
+        $netReceivable = $invoices->sum('total_amount');
 
-        // 2. Payments Received Today (from invoices, can be for past invoices too)
-        // Group by Method
-        $payments = Payment::whereBetween('payment_date', [$startOfDay, $endOfDay])->get();
+        // 2. Payments Received (Collections)
+        $payments = Payment::whereBetween('payment_date', [$startStr, $endStr])->get();
         $invoiceCashReceived = $payments->where('payment_method', 'Cash')->sum('amount');
         $invoiceCardReceived = $payments->where('payment_method', 'Card')->sum('amount');
         $invoiceOnlineReceived = $payments->where('payment_method', 'Online')->sum('amount');
         $totalReceived = $payments->sum('amount');
 
-        // Total Pending specifically for TODAY's invoices
+        // Total Pending specifically for these invoices
         $totalPending = $invoices->sum(function ($invoice) {
             return max(0, $invoice->total_amount - $invoice->paid_amount);
         });
 
-        // 3. Cash Drawer Activity (Opening, Closing, Adjustments)
-        $cashEntries = CashEntry::whereBetween('entry_date', [$startOfDay, $endOfDay])->get();
-        $openingCash = $cashEntries->where('category', 'opening_balance')->sum('amount');
-        $closingCash = $cashEntries->where('category', 'closing_balance')->sum('amount');
+        // 3. Expenses
+        $totalExpenses = \App\Models\Expense::whereBetween('expense_date', [$start->toDateString(), $end->toDateString()])
+            ->where('status', 'Approved')
+            ->sum('amount');
+
+        // 4. Cash Flow
+        $cashEntries = CashEntry::whereBetween('entry_date', [$start->toDateString(), $end->toDateString()])->get();
         $cashIn = $cashEntries->where('type', 'in')->whereNotIn('category', ['opening_balance', 'closing_balance'])->sum('amount');
         $cashOut = $cashEntries->where('type', 'out')->whereNotIn('category', ['opening_balance', 'closing_balance'])->sum('amount');
 
-        // Drawer Calculation: Opening + Received Cash + Misc Cash In - Misc Cash Out
-        $calculatedCashInDrawer = $openingCash + $invoiceCashReceived + $cashIn - $cashOut;
-
         return [
-            'report_date' => $date->toDateString(),
             'total_invoices' => $invoices->count(),
             'total_revenue' => $totalRevenue,
             'total_discounts' => $totalDiscounts,
@@ -62,12 +59,19 @@ class FinancialReportingService
             'invoice_online_received' => $invoiceOnlineReceived,
             'total_received' => $totalReceived,
             'total_pending' => $totalPending,
-            'opening_cash' => $openingCash,
-            'closing_cash' => $closingCash,
+            'total_expenses' => $totalExpenses,
             'cash_in' => $cashIn,
             'cash_out' => $cashOut,
-            'calculated_cash_in_drawer' => $calculatedCashInDrawer,
+            'net_profit' => $totalReceived - $totalExpenses,
         ];
+    }
+
+    /**
+     * Get a live summary of today's basic financial metrics.
+     */
+    public function getLiveDailySummary(Carbon $date): array
+    {
+        return $this->getSummaryForRange($date, $date);
     }
 
     /**
@@ -102,32 +106,89 @@ class FinancialReportingService
     }
 
     /**
+     * Get chart data for comparison.
+     */
+    public function getComparisonChartData(string $period): array
+    {
+        $data = [
+            'labels' => [],
+            'revenue' => [],
+            'expenses' => [],
+        ];
+
+        switch ($period) {
+            case 'weekly':
+                $start = Carbon::now()->startOfWeek();
+                for ($i = 0; $i < 7; $i++) {
+                    $date = $start->copy()->addDays($i);
+                    $data['labels'][] = $date->format('D');
+                    $summary = $this->getLiveDailySummary($date);
+                    $data['revenue'][] = $summary['total_received'] ?? 0;
+                    $data['expenses'][] = $summary['total_expenses'] ?? 0;
+                }
+                break;
+            case 'monthly':
+                $start = Carbon::now()->startOfMonth();
+                $end = Carbon::now()->endOfMonth();
+                while ($start->lte($end)) {
+                    $data['labels'][] = $start->format('d M');
+                    $summary = $this->getLiveDailySummary($start);
+                    $data['revenue'][] = $summary['total_received'] ?? 0;
+                    $data['expenses'][] = $summary['total_expenses'] ?? 0;
+                    $start->addDays(2); // Every 2 days to keep chart clean
+                }
+                break;
+            case 'yearly':
+                for ($m = 1; $m <= 12; $m++) {
+                    $data['labels'][] = Carbon::create()->month($m)->format('M');
+                    $startMonth = Carbon::now()->month($m)->startOfMonth();
+                    $endMonth = Carbon::now()->month($m)->endOfMonth();
+                    $summary = $this->getSummaryForRange($startMonth, $endMonth);
+                    $data['revenue'][] = $summary['total_received'] ?? 0;
+                    $data['expenses'][] = $summary['total_expenses'] ?? 0;
+                }
+                break;
+            default: // daily
+                for ($h = 9; $h <= 20; $h++) { // Working hours
+                    $data['labels'][] = Carbon::create()->hour($h)->format('ga');
+                    $startHour = Carbon::now()->hour($h)->startOfHour();
+                    $endHour = Carbon::now()->hour($h)->endOfHour();
+                    
+                    $rev = Payment::whereBetween('payment_date', [$startHour, $endHour])->sum('amount');
+                    $exp = \App\Models\Expense::whereBetween('created_at', [$startHour, $endHour])->sum('amount');
+                    
+                    $data['revenue'][] = $rev;
+                    $data['expenses'][] = $exp;
+                }
+                break;
+        }
+
+        return $data;
+    }
+
+    /**
      * Get overarching trends for the dashboard comparing today and yesterday
      */
-    public function getDashboardMetrics(): array
+    public function getDashboardMetrics(string $period = 'daily'): array
     {
-        $today = Carbon::today();
-        $yesterday = Carbon::yesterday();
+        $start = Carbon::today();
+        $end = Carbon::today();
 
-        $todayMetrics = $this->getLiveDailySummary($today);
-        $yesterdayMetrics = $this->getLiveDailySummary($yesterday);
-
-        $revenueGrowth = 0;
-        if ($yesterdayMetrics['total_revenue'] > 0) {
-            $revenueGrowth = (($todayMetrics['total_revenue'] - $yesterdayMetrics['total_revenue']) / $yesterdayMetrics['total_revenue']) * 100;
+        switch ($period) {
+            case 'weekly':
+                $start = Carbon::now()->startOfWeek();
+                $end = Carbon::now()->endOfWeek();
+                break;
+            case 'monthly':
+                $start = Carbon::now()->startOfMonth();
+                $end = Carbon::now()->endOfMonth();
+                break;
+            case 'yearly':
+                $start = Carbon::now()->startOfYear();
+                $end = Carbon::now()->endOfYear();
+                break;
         }
 
-        $collectionsGrowth = 0;
-        if ($yesterdayMetrics['total_received'] > 0) {
-            $collectionsGrowth = (($todayMetrics['total_received'] - $yesterdayMetrics['total_received']) / $yesterdayMetrics['total_received']) * 100;
-        }
-
-        return [
-            'today' => $todayMetrics,
-            'yesterday' => $yesterdayMetrics,
-            'revenue_growth' => round($revenueGrowth, 1),
-            'collections_growth' => round($collectionsGrowth, 1),
-            'pending_payments' => $todayMetrics['total_pending'], // Just today's pending
-        ];
+        return $this->getSummaryForRange($start, $end);
     }
 }

@@ -41,6 +41,9 @@ class StorePatientRequest extends FormRequest
             'discount_type'    => ['nullable', 'string', Rule::in(['percentage', 'fixed'])],
             'discount_value'   => ['nullable', 'numeric', 'min:0'],
             'paid_amount'      => ['nullable', 'numeric', 'min:0'],
+            'registration_date'=> 'nullable|date',
+            'portal_enabled'   => 'nullable|boolean',
+            'sample_source'    => ['required', 'string', Rule::in(['Collected at Lab', 'From Hospital', 'Collected at Home', 'Outside Referral Sample'])],
         ];
     }
 
@@ -50,10 +53,20 @@ class StorePatientRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.regex'   => 'Phone must be a valid Pakistani number (e.g. 0300-1234567 or 03001234567).',
-            'gender.in'     => 'Gender must be Male, Female, or Other.',
-            'age.min'       => 'Age cannot be negative.',
-            'age.max'       => 'Age cannot exceed 150.',
+            'name.required'    => 'Patient name is required.',
+            'name.max'         => 'Patient name cannot exceed 255 characters.',
+            'age.required'     => 'Patient age is required.',
+            'age.numeric'      => 'Age must be a number.',
+            'age.min'          => 'Age cannot be negative.',
+            'age.max'          => 'Age cannot exceed 150.',
+            'gender.required'  => 'Gender selection is required.',
+            'gender.in'        => 'Gender must be Male, Female, or Other.',
+            'phone.required'   => 'Phone number is required.',
+            'phone.regex'      => 'Phone must be a valid Pakistani number (e.g. 0300-1234567 or 03001234567).',
+            'cnic.regex'       => 'CNIC must be a valid format (e.g. 35201-1234567-1).',
+            'email.email'      => 'Please enter a valid email address.',
+            'sample_source.required' => 'Please select a sample source option.',
+            'sample_source.in'      => 'Invalid sample source selection.',
         ];
     }
 }

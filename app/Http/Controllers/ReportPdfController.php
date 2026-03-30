@@ -31,8 +31,8 @@ class ReportPdfController extends Controller
      */
     public function preview(LabReport $labReport)
     {
-        $this->blockTechnicians();
-        $this->ensureReportIsCompleted($labReport);
+        // Ensure QR code/token exists before preview
+        $this->ensureQrCodeExists($labReport);
         
         // Eager load everything needed for the report
         $labReport->load(['patient.doctor', 'visit', 'results.test.category', 'creator', 'generatedBy']);
@@ -51,29 +51,7 @@ class ReportPdfController extends Controller
         
         $labReport->load(['patient.doctor', 'visit', 'results.test.category', 'creator']);
 
-        // R25: Generate verification token & QR code if not already set
-        if (empty($labReport->verification_token)) {
-            $token = $labReport->generateVerificationToken();
-            $verificationUrl = url('/verify-report/' . $token);
-
-            $qrFileName = 'lab_report_' . $labReport->id . '.svg';
-            
-            // Generate QR code if not in unit tests and library exists
-            if (!app()->runningUnitTests() && class_exists(\SimpleSoftwareIO\QrCode\Facades\QrCode::class)) {
-                $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
-                    ->size(300)
-                    ->errorCorrection('H')
-                    ->generate($verificationUrl);
-
-                \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
-                \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
-            }
-
-            $labReport->update([
-                'verification_token' => $token,
-                'qr_code_path'       => $qrFileName,
-            ]);
-        }
+        $this->ensureQrCodeExists($labReport);
 
         $pdf = Pdf::loadView('pdf.lab-report', ['labReport' => $labReport]);
         
@@ -96,8 +74,7 @@ class ReportPdfController extends Controller
             'pdf_file_path' => $path,
         ]);
 
-        return redirect()->route('lab-reports.show', $labReport)
-            ->with('success', 'PDF Report generated successfully.');
+        return Storage::disk('public')->download($path, $fileName);
     }
 
     /**
@@ -161,6 +138,35 @@ class ReportPdfController extends Controller
             if ($totalDue > 0) {
                 abort(403, 'Cannot access PDF. The patient has a total pending due amount of Rs ' . number_format($totalDue, 2) . '. Please clear all dues first.');
             }
+        }
+    }
+
+    /**
+     * R25: Generate verification token & QR code if not already set
+     */
+    private function ensureQrCodeExists(LabReport $labReport)
+    {
+        if (empty($labReport->verification_token)) {
+            $token = $labReport->generateVerificationToken();
+            $verificationUrl = url('/verify-report/' . $token);
+
+            $qrFileName = 'lab_report_' . $labReport->id . '.svg';
+            
+            // Generate QR code if not in unit tests and library exists
+            if (!app()->runningUnitTests() && class_exists(\SimpleSoftwareIO\QrCode\Facades\QrCode::class)) {
+                $qrImage = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')
+                    ->size(300)
+                    ->errorCorrection('H')
+                    ->generate($verificationUrl);
+
+                \Illuminate\Support\Facades\Storage::disk('public')->makeDirectory('qrcodes');
+                \Illuminate\Support\Facades\Storage::disk('public')->put('qrcodes/' . $qrFileName, $qrImage);
+            }
+
+            $labReport->update([
+                'verification_token' => $token,
+                'qr_code_path'       => $qrFileName,
+            ]);
         }
     }
 }

@@ -37,6 +37,17 @@
                         <ul id="autocompleteResults" class="autocomplete-dropdown" style="display:none; position:absolute; top:100%; left:0; width:100%; background:#fff; border:1px solid var(--gray-200); border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:0; margin:4px 0 0 0; list-style:none; z-index:1000; max-height:300px; overflow-y:auto;">
                         </ul>
                     </div>
+                    
+                    <div style="width:160px;">
+                        <label class="form-label" style="margin-bottom:6px;display:block;font-weight:600;color:var(--gray-300)">From Date</label>
+                        <input type="date" id="dateFrom" name="date_from" class="form-input" value="{{ request('date_from') }}" style="width:100%;height:46px;font-size:14px">
+                    </div>
+                    
+                    <div style="width:160px;">
+                        <label class="form-label" style="margin-bottom:6px;display:block;font-weight:600;color:var(--gray-300)">To Date</label>
+                        <input type="date" id="dateTo" name="date_to" class="form-input" value="{{ request('date_to') }}" style="width:100%;height:46px;font-size:14px">
+                    </div>
+
                     <button type="submit" class="btn btn-primary" style="height:46px;padding:0 28px;font-size:15px">
                         Search
                     </button>
@@ -102,15 +113,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const autoResults = document.getElementById('autocompleteResults');
     const results     = document.getElementById('searchResults');
     const paginDiv    = document.getElementById('searchPagination');
+    const dateFromInput = document.getElementById('dateFrom');
+    const dateToInput   = document.getElementById('dateTo');
     let debounce      = null;
 
     if (!input) return;
 
-    input.addEventListener('input', function () {
+    function triggerSearch() {
         clearTimeout(debounce);
-        const q = this.value.trim();
+        const q = input.value.trim();
+        const dFrom = dateFromInput.value;
+        const dTo   = dateToInput.value;
 
-        if (q.length < 1) {
+        if (q.length < 1 && !dFrom && !dTo) {
             autoResults.style.display = 'none';
             // Reset to empty state
             results.innerHTML = `
@@ -127,10 +142,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         debounce = setTimeout(function () {
-            // Fetch Autocomplete Dropdown
-            fetch(`{{ route('patient.search.autocomplete') }}?q=${encodeURIComponent(q)}`)
-                .then(r => r.json())
-                .then(patients => {
+            // Fetch Autocomplete Dropdown (only based on search query, not dates)
+            if (q.length >= 1) {
+                fetch(`{{ route('patient.search.autocomplete') }}?q=${encodeURIComponent(q)}`)
+                    .then(r => r.json())
+                    .then(patients => {
                     if (patients.length > 0) {
                         autoResults.innerHTML = '';
                         patients.forEach(p => {
@@ -156,6 +172,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         autoResults.style.display = 'none';
                     }
                 });
+            } else {
+                autoResults.style.display = 'none';
+            }
 
             // Fetch Main Table Results (Simultaneously)
             // Show loading state
@@ -166,7 +185,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>`;
 
-            fetch(`{{ route('patient.search.results') }}?q=${encodeURIComponent(q)}`, {
+            let fetchUrl = `{{ route('patient.search.results') }}?q=${encodeURIComponent(q)}`;
+            if (dFrom) fetchUrl += `&date_from=${encodeURIComponent(dFrom)}`;
+            if (dTo) fetchUrl += `&date_to=${encodeURIComponent(dTo)}`;
+
+            fetch(fetchUrl, {
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest',
                     'Accept': 'application/json',
@@ -186,7 +209,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>`;
             });
         }, 350);
-    });
+    }
+
+    input.addEventListener('input', triggerSearch);
+    dateFromInput.addEventListener('change', triggerSearch);
+    dateToInput.addEventListener('change', triggerSearch);
 
     // Hide autocomplete when clicking outside
     document.addEventListener('click', function(e) {

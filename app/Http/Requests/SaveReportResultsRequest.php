@@ -25,7 +25,7 @@ class SaveReportResultsRequest extends FormRequest
             'results'                         => ['required', 'array', 'min:1'],
             'results.*.test_id'               => ['required', 'exists:tests,id'],
             'results.*.test_component_name'   => ['required', 'string', 'max:255'],
-            'results.*.result_value'          => ['required', 'string', 'max:255'],
+            'results.*.result_value'          => ['nullable', 'string', 'max:255'],
             'results.*.unit'                  => ['nullable', 'string', 'max:50'],
             'results.*.normal_range'          => ['nullable', 'string', 'max:100'],
         ];
@@ -39,7 +39,6 @@ class SaveReportResultsRequest extends FormRequest
         return [
             'results.required'                        => 'Please enter at least one result.',
             'results.*.test_component_name.required'  => 'Component name is required for each result row.',
-            'results.*.result_value.required'         => 'Result value is required for each component.',
         ];
     }
 }

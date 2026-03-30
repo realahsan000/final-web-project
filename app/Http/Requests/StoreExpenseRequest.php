@@ -30,7 +30,8 @@ class StoreExpenseRequest extends FormRequest
             'expense_date' => ['required', 'date', 'before_or_equal:today'],
             'vendor' => ['nullable', 'string', 'max:255'],
             'reference_number' => ['nullable', 'string', 'max:255'],
-            'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'], // Max 5MB
+            'attachments'   => ['nullable', 'array', 'max:7'],
+            'attachments.*' => ['file', 'mimes:jpg,jpeg,png', 'max:5120'],
         ];
     }
 

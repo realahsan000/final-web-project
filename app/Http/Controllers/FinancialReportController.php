@@ -19,10 +19,13 @@ class FinancialReportController extends Controller
     /**
      * Display the high-level financial dashboard.
      */
-    public function dashboard()
+    public function dashboard(Request $request)
     {
-        $metrics = $this->reportingService->getDashboardMetrics();
-        return view('financial-reports.dashboard', compact('metrics'));
+        $filter = $request->input('period', 'daily');
+        $metrics = $this->reportingService->getDashboardMetrics($filter);
+        $chartData = $this->reportingService->getComparisonChartData($filter);
+        
+        return view('financial-reports.dashboard', compact('metrics', 'chartData', 'filter'));
     }
 
     /**

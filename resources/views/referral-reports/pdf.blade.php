@@ -71,8 +71,21 @@
 </head>
 <body>
 
+    @php
+        $logoPath = public_path('images/logo.png');
+        $logoBase64 = '';
+        if (file_exists($logoPath)) {
+            $logoData = file_get_contents($logoPath);
+            $logoBase64 = 'data:image/' . pathinfo($logoPath, PATHINFO_EXTENSION) . ';base64,' . base64_encode($logoData);
+        }
+    @endphp
     <div class="header">
-        <h1>LabSys Referral Report</h1>
+        @if($logoBase64)
+            <img src="{{ $logoBase64 }}" style="height: 60px; max-width: 250px; object-fit: contain; margin-bottom: 5px;">
+        @else
+            <h1>Allied Clinical Lab</h1>
+        @endif
+        <h2 style="margin:0; font-size:18px; color:#1e3a8a;">Referral Report</h2>
         <p>Report Type: {{ $summary['type'] === 'overview' ? 'Aggregated Overview' : 'Doctor Detail — ' . $summary['doctor_name'] }}</p>
         <p>Generated on: {{ now()->format('Y-m-d H:i') }}</p>
     </div>

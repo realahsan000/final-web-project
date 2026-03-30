@@ -14,15 +14,21 @@
     {{-- ===== LEFT SIDEBAR ===== --}}
     <aside class="sidebar">
         <div class="sidebar-logo">
-            <div class="logo-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 3h6v11l-3 3-3-3V3z"/>
-                    <path d="M6 21h12"/>
-                    <path d="M6 21l3-6"/>
-                    <path d="M18 21l-3-6"/>
-                </svg>
-            </div>
-            <span class="logo-text">LabSys</span>
+            <a href="{{ route('dashboard') }}" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+                <div style="flex-shrink:0; display:flex; align-items:center; justify-content:center; width:38px; height:38px;">
+                    <svg viewBox="0 0 100 100" style="width:100%; height:100%; transform:scale(1.1)">
+                        <!-- Geometric "A" Icon -->
+                        <!-- Black/Dark Left Slant -->
+                        <path d="M15 90 L42 28 L58 28 L31 90 H15Z" fill="#ffffff" /> <!-- White to be visible on dark sidebar -->
+                        <!-- Red Accent Top & Right -->
+                        <path d="M42 28 L60 10 L90 90 L74 90 L58 28 H42Z" fill="#ef4444" />
+                    </svg>
+                </div>
+                <div style="display:flex; flex-direction:column; line-height:1.1">
+                    <span style="font-size:16px; font-weight:400; color:#fff; letter-spacing:0.8px; opacity:0.9">Allied</span>
+                    <span style="font-size:14px; font-weight:800; color:#ef4444; letter-spacing:-0.4px">ClinicalLab</span>
+                </div>
+            </a>
         </div>
 
         <nav class="sidebar-nav">
@@ -40,16 +46,6 @@
             {{-- Patients — Admin + Receptionist + Technician (read-only) --}}
             @if (auth()->user()->isAdmin() || auth()->user()->isReceptionist())
             <a href="{{ route('patients.index') }}" class="nav-item {{ request()->is('patients*') ? 'active' : '' }}">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-                <span>Patients</span>
-            </a>
-            @elseif (auth()->user()->isTechnician())
-            <a href="{{ route('patients.readonly') }}" class="nav-item {{ request()->is('patients-view*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                     <circle cx="9" cy="7" r="4"/>
@@ -77,8 +73,8 @@
                 <span>Search Patient</span>
             </a>
 
-            {{-- Tests — Admin + Technician --}}
-            @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
+            {{-- Tests — Admin Only --}}
+            @if (auth()->user()->isAdmin())
             <a href="{{ route('test-management.tests.index') }}" class="nav-item {{ request()->is('test-management*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 3h6v11l-3 3-3-3V3z"/>
@@ -90,8 +86,8 @@
             </a>
             @endif
 
-            {{-- Result Entry (R9) — Admin + Technician --}}
-            @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
+            {{-- Result Entry — Admin Only --}}
+            @if (auth()->user()->isAdmin())
             <a href="{{ route('lab-reports.index') }}" class="nav-item {{ request()->is('lab-reports*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -101,8 +97,18 @@
             </a>
             @endif
 
-            {{-- Reports — Admin + Technician + Receptionist (read-only) --}}
-            @if (auth()->user()->isAdmin() || auth()->user()->isTechnician())
+            {{-- Quick Edit Report --}}
+            @if(auth()->check() && auth()->user()->isAdmin())
+            <a href="#" onclick="openQuickEditModal(); return false;" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span>Quick Edit Report</span>
+            </a>
+            @endif
+
+            {{-- Reports — Admin Only --}}
+            @if (auth()->user()->isAdmin())
             <a href="{{ route('reports.index') }}" class="nav-item {{ request()->is('reports*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -183,8 +189,13 @@
                 </svg>
                 <span>Inventory</span>
                 @php 
-                    $lowStockBadge = \App\Models\Reagent::lowStock()->count(); 
-                    $expiryBadge = \App\Models\ReagentBatch::whereIn('expiry_status', ['Expiring Soon', 'Critical', 'Expired'])->count();
+                    try {
+                        $lowStockBadge = \App\Models\Reagent::lowStock()->count(); 
+                        $expiryBadge = \App\Models\ReagentBatch::whereIn('expiry_status', ['Expiring Soon', 'Critical', 'Expired'])->count();
+                    } catch (\Exception $e) {
+                        $lowStockBadge = 0;
+                        $expiryBadge = 0;
+                    }
                 @endphp
                 @if($lowStockBadge > 0)
                     <span style="background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Low Stock">{{ $lowStockBadge }}</span>
@@ -197,24 +208,16 @@
                 <span>Stock History</span>
             </a>
 
-            {{-- Appointments (R23) — all roles --}}
             @if(auth()->user()->isAdmin() || auth()->user()->isReceptionist())
             <a href="{{ route('appointments.index') }}" class="nav-item {{ request()->is('appointments*') && !request()->is('appointments-view*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                 </svg>
                 <span>Appointments</span>
-                @php $pendingAppts = \App\Models\Appointment::where('status', 'pending')->count(); @endphp
+                @php try { $pendingAppts = \App\Models\Appointment::where('status', 'pending')->count(); } catch (\Exception $e) { $pendingAppts = 0; } @endphp
                 @if($pendingAppts > 0)
                     <span style="background:#eab308;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Pending">{{ $pendingAppts }}</span>
                 @endif
-            </a>
-            @elseif(auth()->user()->isTechnician())
-            <a href="{{ route('appointments.readonly') }}" class="nav-item {{ request()->is('appointments-view*') ? 'active' : '' }}">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                <span>Appointments</span>
             </a>
             @endif
 
@@ -230,6 +233,26 @@
                 <span>User Management</span>
             </a>
             
+            {{-- Staff Salary Management --}}
+            <a href="{{ route('admin.staff.index') }}" class="nav-item {{ request()->is('admin/staff*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>Salary Management</span>
+            </a>
+            
+            {{-- Salesman Management --}}
+            <a href="{{ route('admin.salesmen.ledger') }}" class="nav-item {{ request()->is('admin/salesmen*') ? 'active' : '' }}">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+                <span>Salesmen</span>
+                @php try { $salesmenDueBadge = \App\Models\Salesman::where('total_due', '>', 0)->count(); } catch (\Exception $e) { $salesmenDueBadge = 0; } @endphp
+                @if($salesmenDueBadge > 0)
+                    <span style="background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Due Payments">{{ $salesmenDueBadge }}</span>
+                @endif
+            </a>
+
             {{-- Doctors & Commissions (R16) --}}
             <a href="{{ route('doctors.index') }}" class="nav-item {{ request()->is('doctors*') ? 'active' : '' }}">
                 <svg class="nav-icon" viewBox="0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -264,7 +287,7 @@
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
                 <span>SMS Notifications</span>
-                @php $failedSmsBadge = \App\Models\SmsNotification::where('status', 'failed')->count(); @endphp
+                @php try { $failedSmsBadge = \App\Models\SmsNotification::where('status', 'failed')->count(); } catch (\Exception $e) { $failedSmsBadge = 0; } @endphp
                 @if($failedSmsBadge > 0)
                     <span style="background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto" title="Failed SMS">{{ $failedSmsBadge }}</span>
                 @endif
@@ -353,6 +376,189 @@
             @yield('content')
         </main>
     </div>
+
+    @if(auth()->check() && auth()->user()->isAdmin())
+    {{-- Quick Edit Modal --}}
+    <div id="quickEditModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s">
+        <div style="background:#fff;border-radius:20px;width:90%;max-width:600px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);transform:scale(0.95) translateY(20px);transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);overflow:hidden" id="quickEditModalContent">
+            <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);padding:24px 32px;border-bottom:2px solid #fde047;display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:14px">
+                    <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(245,158,11,0.3)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </div>
+                    <div>
+                        <h3 style="margin:0;font-size:20px;font-weight:800;color:#92400e;letter-spacing:-0.2px">Quick Edit Report</h3>
+                        <p style="margin:2px 0 0 0;color:#b45309;font-size:13px;font-weight:600">Search and edit an existing report</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeQuickEditModal()" style="background:none;border:none;color:#d97706;cursor:pointer;padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background 0.2s" onmouseover="this.style.background='rgba(217,119,6,0.1)'" onmouseout="this.style.background='none'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div style="padding:32px">
+                <label style="font-weight:700;color:#334155;font-size:15px;margin-bottom:12px;display:block">Search by MR Number or Report Number</label>
+                <input type="text" id="editReportSearch" placeholder="e.g. LAB-2026-00001 or REP-2026-00001" style="width:100%;height:56px;padding:0 20px;border:2px solid #fde68a;border-radius:14px;font-size:16px;color:#1e293b;outline:none;background:#fffbeb;transition:all 0.2s">
+                <div id="editReportResult" style="margin-top:16px;display:none"></div>
+                <div style="margin-top:28px;display:flex;gap:12px;justify-content:flex-end">
+                    <a href="{{ route('lab-reports.index') }}" style="height:48px;padding:0 24px;border-radius:12px;font-size:15px;font-weight:700;border:2px solid #e2e8f0;color:#64748b;background:#f8fafc;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;white-space:nowrap" class="action-btn-sec">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        View All
+                    </a>
+                    <button type="button" onclick="searchReport()" style="height:48px;padding:0 28px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#f59e0b,#d97706);transition:all 0.2s;box-shadow:0 4px 10px rgba(245,158,11,0.3)" class="action-btn-main">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        Search & Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    function searchReport() {
+        var editInput = document.getElementById('editReportSearch');
+        if (!editInput) return;
+        var query = editInput.value.trim();
+        var resultDiv = document.getElementById('editReportResult');
+        if (query === '') {
+            if (resultDiv) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '<div style="padding:16px 20px;background:#fef2f2;border-radius:12px;border:1px solid #fecaca;color:#b91c1c;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Please enter a report number or MR number to search.</div>';
+            }
+            return;
+        }
+        if (resultDiv) {
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div style="padding:16px;text-align:center;color:#64748b;font-weight:500;">Searching...</div>';
+        }
+        fetch('/api/search-reports?q=' + encodeURIComponent(query))
+            .then(res => res.json())
+            .then(data => {
+                if (!resultDiv) return;
+                if (data.length === 0) {
+                    resultDiv.innerHTML = '<div style="padding:16px 20px;background:#fef2f2;border-radius:12px;border:1px solid #fecaca;color:#b91c1c;font-weight:500;">No reports found for "'+query+'".</div>';
+                    return;
+                }
+                let html = '<div style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px;padding:8px;background:#f8fafc;">';
+                data.forEach(report => {
+                    html += `<a href="/lab-reports/${report.id}/edit" style="display:block;padding:12px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;text-decoration:none;color:#1e293b;transition:all 0.2s" onmouseover="this.style.borderColor='#fbbf24';this.style.boxShadow='0 4px 6px rgba(251,191,36,0.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'"><div style="font-weight:800;color:#92400e;margin-bottom:6px;font-size:16px">${report.report_number}</div><div style="font-size:14px;color:#475569;display:flex;flex-wrap:wrap;gap:12px"><span><strong style="color:#334155">MR:</strong> ${report.mr_number || 'N/A'}</span><span><strong style="color:#334155">Name:</strong> ${report.patient_name || 'N/A'}</span><span><strong style="color:#334155">Date:</strong> ${report.date || 'N/A'}</span></div></a>`;
+                });
+                html += '</div>';
+                resultDiv.innerHTML = html;
+            })
+            .catch(err => {
+                if (resultDiv) resultDiv.innerHTML = '<div style="padding:16px;color:#ef4444;font-weight:600;">Error searching reports. Please try again.</div>';
+            });
+    }
+
+    function openQuickEditModal() {
+        var modal = document.getElementById('quickEditModal');
+        var content = document.getElementById('quickEditModalContent');
+        var searchInput = document.getElementById('editReportSearch');
+        var resultDiv = document.getElementById('editReportResult');
+        if (modal && content) {
+            modal.style.display = 'flex';
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.style.borderColor = '#fde68a';
+                searchInput.style.boxShadow = 'none';
+            }
+            if (resultDiv) {
+                resultDiv.style.display = 'none';
+            }
+            setTimeout(function() {
+                modal.style.opacity = '1';
+                content.style.transform = 'scale(1) translateY(0)';
+                if (searchInput) searchInput.focus();
+            }, 10);
+        }
+    }
+
+    function closeQuickEditModal() {
+        var modal = document.getElementById('quickEditModal');
+        var content = document.getElementById('quickEditModalContent');
+        if (modal && content) {
+            modal.style.opacity = '0';
+            content.style.transform = 'scale(0.95) translateY(20px)';
+            setTimeout(function() {
+                modal.style.display = 'none';
+            }, 300);
+        }
+    }
+
+    window.addEventListener('click', function(event) {
+        var modal = document.getElementById('quickEditModal');
+        if (event.target === modal) {
+            closeQuickEditModal();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var editInput = document.getElementById('editReportSearch');
+        if (editInput) {
+            let timeout = null;
+            editInput.addEventListener('keyup', function(e) {
+                clearTimeout(timeout);
+                timeout = setTimeout(searchReport, 400); 
+            });
+            editInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    clearTimeout(timeout);
+                    searchReport();
+                }
+            });
+            editInput.addEventListener('focus', function() {
+                this.style.borderColor = '#f59e0b';
+                this.style.boxShadow = '0 0 0 4px rgba(245,158,11,0.15)';
+            });
+            editInput.addEventListener('blur', function() {
+                this.style.borderColor = '#fde68a';
+                this.style.boxShadow = 'none';
+            });
+        }
+    });
+    </script>
+    @endif
+
+    {{-- Global: Enter key moves to next input field in all forms --}}
+    <script>
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter') return;
+        const el = e.target;
+        // Skip textareas (Enter = newline), submit buttons, and elements with data-no-enter-nav
+        if (el.tagName === 'TEXTAREA' || el.type === 'submit' || el.dataset.noEnterNav) return;
+        // Only handle form inputs and selects
+        if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;
+        // Don't interfere with search fields that have their own Enter handlers
+        if (el.classList.contains('no-enter-tab')) return;
+
+        e.preventDefault();
+
+        // Find the closest form or modal container
+        const container = el.closest('form') || el.closest('[role="dialog"]') || el.closest('.modal') || document.body;
+
+        // Get all focusable fields in the container
+        const fields = Array.from(container.querySelectorAll(
+            'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([disabled]):not([readonly]),' +
+            'select:not([disabled]),' +
+            'textarea:not([disabled]):not([readonly])'
+        )).filter(f => f.offsetParent !== null); // Only visible fields
+
+        const idx = fields.indexOf(el);
+        if (idx > -1 && idx < fields.length - 1) {
+            // Move to next field
+            fields[idx + 1].focus();
+            // Select text in input fields for easy overwrite
+            if (fields[idx + 1].tagName === 'INPUT' && fields[idx + 1].select) {
+                fields[idx + 1].select();
+            }
+        } else if (idx === fields.length - 1) {
+            // Last field — find the submit button and focus it
+            const submitBtn = container.querySelector('button[type="submit"], input[type="submit"]');
+            if (submitBtn) submitBtn.focus();
+        }
+    });
+    </script>
+
     @yield('scripts')
 </body>
 </html>
