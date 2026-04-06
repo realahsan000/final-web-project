@@ -10,86 +10,87 @@
             font-family: 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
             font-size: 10pt;
             color: #1a1a1a;
-            line-height: 1.4;
+            line-height: 1.35;
             position: relative;
             min-height: 100%;
+            margin: 0 !important;
         }
 
         /* ── Page Wrapper ──────────────────────────────── */
         .page-wrapper {
             width: 100%;
             min-height: 100%;
-            padding: 0 25px;
+            padding: 0;
             position: relative;
             padding-bottom: 15px;
         }
 
-        /* ── Header space (pre-printed on pad) ──────────── */
-        .header-spacer {
-            height: 100px; /* space for pre-printed header on pad */
+        /* ── Report Title Banner ───────────────────────── */
+        .report-main-title {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            padding: 8px 0 6px 0;
+            letter-spacing: 1px;
         }
 
-        /* ── Patient Info ───────────────────────────────── */
-        .patient-info-section {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            margin-bottom: 10px;
+        /* ── Patient Info Box ─────────────────── */
+        .patient-info-box {
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+            padding: 6px 0 8px 0;
+            margin-bottom: 2px;
         }
-        .patient-info-section td {
-            vertical-align: top;
-        }
-        .info-table {
+        .patient-info-grid {
             width: 100%;
             border-collapse: collapse;
         }
-        .info-table td {
-            padding: 3px 0;
-            font-size: 9pt;
+        .patient-info-grid td {
+            padding: 1.5px 4px;
+            font-size: 8.5pt;
             vertical-align: top;
+            line-height: 1.4;
         }
-        .info-label {
+        .pi-label {
             font-weight: 700;
             color: #333;
             white-space: nowrap;
-            width: 130px;
+            width: 1%;
         }
-        .info-value {
+        .pi-value {
             font-weight: 600;
             color: #000;
+            white-space: nowrap;
         }
-        .info-value-name {
+        .pi-value-name {
             font-weight: 800;
             color: #000;
             text-transform: uppercase;
-            font-size: 10pt;
+            font-size: 9pt;
+            white-space: nowrap;
         }
-        .info-separator {
-            border-top: 1.5px solid #1a1a1a;
-            margin: 10px 0 8px 0;
+        .pi-colon {
+            width: 10px;
+            padding: 0 2px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .pi-date-label {
+            font-weight: 700;
+            color: #333;
+            white-space: nowrap;
+            text-align: right;
+            padding-right: 4px;
+            width: 1%;
+        }
+        .pi-date-value {
+            font-weight: 600;
+            color: #000;
+            white-space: nowrap;
         }
 
-        /* ── QR Code Area ──────────────────────────────── */
-        .qr-area {
-            text-align: right;
-            vertical-align: top;
-        }
-        .qr-box {
-            width: 75px;
-            height: 75px;
-            border: 1.5px solid #333;
-            padding: 3px;
-            border-radius: 4px;
-            background: #fff;
-            overflow: hidden;
-            display: inline-block;
-        }
-        .qr-label {
-            font-size: 6.5pt;
-            color: #666;
-            text-align: center;
-            margin-top: 2px;
-        }
+
 
         /* ── Due Amount Caution ─────────────────────────── */
         .due-caution {
@@ -113,33 +114,32 @@
             font-weight: 700;
         }
 
-        /* ── Report Title ──────────────────────────────── */
+        /* ── Category Title ───────────────────────────── */
         .report-title {
             text-align: center;
             font-size: 14pt;
             font-weight: 800;
             color: #1a1a1a;
-            padding: 8px 0 5px 0;
-            border-bottom: 2px solid #1a1a1a;
-            border-top: 1px solid #ccc;
-            margin-bottom: 4px;
+            padding: 10px 0 6px 0;
+            margin-bottom: 2px;
             letter-spacing: 2px;
             text-transform: uppercase;
+            border-bottom: 1px solid #999;
         }
 
         /* ── Section Headers ───────────────────────────── */
         .section-hdr {
             font-weight: 800;
-            font-size: 10.5pt;
+            font-size: 10pt;
             color: #1a1a1a;
-            padding: 6px 8px 3px 8px;
-            border-bottom: 1px solid #999;
-            margin-top: 6px;
+            padding: 5px 4px 2px 4px;
+            border-bottom: 1px solid #bbb;
+            margin-top: 4px;
         }
         .sample-type {
-            font-size: 9pt;
+            font-size: 8.5pt;
             color: #444;
-            padding: 2px 8px 4px 8px;
+            padding: 1px 4px 3px 4px;
             font-weight: 600;
         }
 
@@ -149,19 +149,19 @@
             border-collapse: collapse;
         }
         .results-table th {
-            background-color: #f0f0f0;
+            background-color: #f5f5f5;
             color: #333;
-            font-size: 8.5pt;
+            font-size: 8pt;
             font-weight: 700;
             text-transform: capitalize;
-            padding: 5px 8px;
-            border-bottom: 2px solid #666;
+            padding: 4px 4px;
+            border-bottom: 1.5px solid #666;
             border-top: 1px solid #999;
         }
         .results-table td {
-            padding: 4px 8px;
-            border-bottom: 1px solid #ddd;
-            font-size: 9.5pt;
+            padding: 3px 4px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 8.5pt;
             vertical-align: top;
         }
         .results-table tr:last-child td {
@@ -169,11 +169,11 @@
         }
 
         /* Column widths & alignment */
-        .col-test { width: 25%; text-align: left; }
-        .col-result { width: 12%; text-align: center; font-weight: 700; }
-        .col-flag { width: 4%; text-align: center; }
-        .col-unit { width: 10%; text-align: left; }
-        .col-ref { width: 49%; text-align: left; }
+        .col-test   { width: 35%; text-align: left; }
+        .col-result { width: 15%; text-align: center; font-weight: 700; }
+        .col-flag   { width: 5%;  text-align: center; }
+        .col-unit   { width: 15%; text-align: left; }
+        .col-ref    { width: 30%; text-align: center; }
 
         /* Result flags */
         .flag-high { color: #cc0000; font-weight: 800; }
@@ -181,10 +181,27 @@
         .val-high  { color: #cc0000; font-weight: 800; }
         .val-low   { color: #0033cc; font-weight: 800; }
 
-        /* ── Footer space (pre-printed on pad) ──────────── */
+        /* ── Footer space ──────────────────────────────── */
         .footer-spacer {
-            height: 60px; /* space for pre-printed footer on pad */
+            height: 60px;
         }
+
+        /* ── Accreditation ─────────────────────────────── */
+        .accreditation-note {
+            font-size: 7.5pt;
+            color: #666;
+            padding: 6px 0 4px 0;
+            margin-top: 15px;
+        }
+
+        /* ── Results Border Box ────────────────────────── */
+        .results-border-box {
+            border: 2px solid #333;
+            padding: 0 2px 10px 2px;
+            margin-top: 2px;
+        }
+
+
 
         /* ── Print-specific ─────────────────────────────── */
         @media print {
@@ -194,7 +211,7 @@
                 color-adjust: exact !important;
             }
             @page {
-                margin: 10mm 12mm;
+                margin: 2mm 2mm;
                 size: A4;
             }
             body { padding: 0; }
@@ -207,9 +224,14 @@
         $patient = $labReport->patient;
         $visit = $labReport->visit;
         $groupedResults = $labReport->results?->groupBy('test_id');
-        $regDate = $patient?->registration_date ?? $labReport->created_at;
-        $reportDate = $labReport->report_date ?? $labReport->created_at;
-        $refDoctor = $patient?->doctor?->doctor_name ?? $patient?->referring_doctor ?? '—';
+        $regDate = $labReport->requested_on ?? $labReport->created_at;
+        $collDate = $labReport->collected_on ?? $labReport->created_at;
+        $reportDate = $labReport->reported_on ?? $labReport->created_at;
+        $reqPhysicianRaw = $patient?->doctor?->doctor_name;
+        $reqPhysician = !empty(trim($reqPhysicianRaw ?? '')) ? $reqPhysicianRaw : 'SELF';
+
+        $referredByRaw = $patient?->referring_doctor;
+        $referredBy = !empty(trim($referredByRaw ?? '')) ? $referredByRaw : 'SELF';
 
         $totalDue = $patient ?
             $patient->invoices()
@@ -220,8 +242,13 @@
 
     <div class="page-wrapper">
 
-        <!-- ═══════════ HEADER SPACE (pre-printed on pad) ═══════════ -->
-        <div class="header-spacer"></div>
+        <!-- ═══════════ HEADER LOGO ═══════════ -->
+        <div class="report-header" style="text-align: center; margin-bottom: 5px; padding-top: 10px;">
+            <img src="{{ public_path('images/logo.png') }}" style="max-height: 85px; width: auto;" alt="Allied Lab">
+        </div>
+
+        <!-- ═══════════ LABORATORY REPORT TITLE ═══════════ -->
+        <div class="report-main-title">Laboratory Report</div>
 
         <!-- ═══════════ DUE AMOUNT CAUTION ═══════════ -->
         @if($totalDue > 0)
@@ -231,91 +258,114 @@
         </div>
         @endif
 
-        <!-- ═══════════ PATIENT INFORMATION ═══════════ -->
-        <div class="info-separator"></div>
-        <table class="patient-info-section">
-            <tr>
-                <!-- Left Column -->
-                <td style="width: 50%; padding-right: 15px;">
-                    <table class="info-table">
-                        <tr>
-                            <td class="info-label">Medical Record #</td>
-                            <td>: &nbsp;<span class="info-value">{{ $patient?->mr_number ?? '—' }} ({{ $labReport->report_number }})</span></td>
-                        </tr>
-                        <tr>
-                            <td class="info-label">Patient Name</td>
-                            <td>: &nbsp;<span class="info-value-name">{{ $patient && $patient->gender === 'Male' ? 'Mr. ' : ($patient && $patient->gender === 'Female' ? 'Ms. ' : '') }}{{ $patient?->name ?? '—' }}</span></td>
-                        </tr>
-                        <tr>
-                            <td class="info-label">Specimen ID</td>
-                            <td>: &nbsp;<span class="info-value">{{ $labReport->specimen_id ?? '—' }}</span></td>
-                        </tr>
-                        <tr>
-                            <td class="info-label">Specimen</td>
-                            <td>
-                                @php
-                                    $src = $patient?->sample_source ?? 'Collected at Lab';
-                                    $map = [
-                                        'Sample from Allied Lahore Lab' => 'Collected at Lab',
-                                        'Sample from Allied Clinical Lab' => 'Collected at Lab',
-                                        'Collected At Lab' => 'Collected at Lab',
-                                        'Sample brought from Home' => 'Collected at Home',
-                                        'Collected At Home' => 'Collected at Home',
-                                        'Sample brought from Hospital' => 'From Hospital',
-                                        'Sample came from outside the lab' => 'Outside Referral Sample',
-                                        'Outside Referral Sample' => 'Outside Referral Sample',
-                                    ];
-                                    $display = $map[$src] ?? $src;
-                                @endphp
-                                : &nbsp;<span class="info-value">{{ $display }}</span>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
+        <!-- ═══════════ PATIENT INFORMATION BOX ═══════════ -->
+        <div class="patient-info-box">
+            <table class="patient-info-grid">
+                <tr>
+                    {{-- ── LEFT COLUMN ── --}}
+                    <td style="width:26%; vertical-align:top; padding:0;">
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td class="pi-label">Sample No</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $labReport->specimen_id ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">MR No</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $patient?->mr_number ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Visit No</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $labReport->report_number ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">NIC</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $patient?->cnic ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Blood Group</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value" style="text-transform:uppercase;">{{ !empty($patient?->blood_group) ? $patient->blood_group : 'Unknown' }}</td>
+                            </tr>
+                        </table>
+                    </td>
 
-                <!-- Right Column -->
-                <td style="width: 50%; padding-left: 15px; border-left: 1px solid #ccc;">
-                    <table class="info-table">
-                        <tr>
-                            <td class="info-label">Age / Gender</td>
-                            <td>: &nbsp;<span class="info-value">{{ $patient?->age ?? '—' }}Y / {{ $patient?->gender ?? '—' }}</span></td>
-                        </tr>
-                        <tr>
-                            <td class="info-label">Receptionist</td>
-                            <td>: &nbsp;<span class="info-value">{{ strtoupper($labReport->creator?->name ?? 'Receptionist') }}</span></td>
-                        </tr>
-                        <tr>
-                            <td class="info-label">Requesting Physician</td>
-                            <td>: &nbsp;<span class="info-value">{{ strtoupper($refDoctor) }}</span></td>
-                        </tr>
-                        <tr>
-                            <td colspan="2" style="padding-top: 5px;">
-                                <table style="width: 100%; border-collapse: collapse; margin-top: 5px; border-top: 1px solid #eee; padding-top: 5px;">
-                                    <tr>
-                                        <td style="font-weight: 700; font-size: 8pt; width: 100px;">Requested On</td>
-                                        <td style="font-size: 8pt;">: {{ $labReport->requested_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700; font-size: 8pt;">Collected On</td>
-                                        <td style="font-size: 8pt;">: {{ $labReport->collected_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: 700; font-size: 8pt;">Reported On</td>
-                                        <td style="font-size: 8pt;">: {{ $labReport->reported_on?->format('d-M-Y h:i A') ?? '—' }}</td>
-                                    </tr>
-                                </table>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
+                    {{-- ── MIDDLE COLUMN ── --}}
+                    <td style="width:42%; vertical-align:top; padding:0;">
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td class="pi-label">Name</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value-name">{{ $patient?->name ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">DOB & Age</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $patient?->age ?? '—' }}Y</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Gender</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ $patient?->gender ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Requesting Physician</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ strtoupper($reqPhysician) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Referred By</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-value">{{ strtoupper($referredBy) }}</td>
+                            </tr>
+                        </table>
+                    </td>
+
+                    {{-- ── RIGHT COLUMN (DATES) ── --}}
+                    <td style="width:32%; vertical-align:top; padding:0;">
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td class="pi-label">Registered Date</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-date-value">{{ $regDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Collection Date</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-date-value">{{ $collDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Receiving Time</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-date-value">{{ $collDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label">Reporting Time</td>
+                                <td class="pi-colon">:</td>
+                                <td class="pi-date-value">{{ $reportDate?->format('d-m-Y h:i A') ?? '—' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="pi-label"></td>
+                                <td class="pi-colon"></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
 
         <!-- ═══════════ REPORT CATEGORY TITLE ═══════════ -->
         @php
             $firstResult = $labReport->results?->first();
             $categoryName = $firstResult?->test?->category?->name ?? 'LABORATORY';
         @endphp
+        <div class="results-border-box">
         <div class="report-title">{{ strtoupper($categoryName) }}</div>
 
         <!-- ═══════════ RESULTS TABLE HEADER ═══════════ -->
@@ -323,10 +373,10 @@
             <thead>
                 <tr>
                     <th class="col-test" style="text-align:left">Test</th>
+                    <th class="col-ref">Biological Reference</th>
+                    <th class="col-unit" style="text-align:left">Unit</th>
                     <th class="col-result">Result</th>
                     <th class="col-flag"></th>
-                    <th class="col-unit" style="text-align:left">Unit</th>
-                    <th class="col-ref" style="text-align:left">Biological Reference</th>
                 </tr>
             </thead>
         </table>
@@ -374,6 +424,8 @@
                             <td class="col-test">
                                 * {{ $result->test_component_name }}
                             </td>
+                            <td class="col-ref">{{ $rangeDisplay }}</td>
+                            <td class="col-unit">{{ $result->unit ?? '' }}</td>
                             <td class="col-result {{ $valClass }}">
                                 {{ $result->result_value ?? '—' }}
                             </td>
@@ -384,8 +436,6 @@
                                     <span class="flag-low">L</span>
                                 @endif
                             </td>
-                            <td class="col-unit">{{ $result->unit ?? '' }}</td>
-                            <td class="col-ref">{{ $rangeDisplay }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -393,13 +443,14 @@
         @endforeach
 
         <!-- ═══════════ ACCREDITATION NOTE ═══════════ -->
-        <div style="font-size: 7.5pt; color: #666; padding: 6px 0 4px 0; margin-top: 15px;">
+        <div class="accreditation-note">
             * &nbsp;Tests performed under strict quality control system
         </div>
+        </div><!-- end .results-border-box -->
 
     </div><!-- end .page-wrapper -->
 
-    <!-- ═══════════ FOOTER SPACE (pre-printed on pad) ═══════════ -->
+    <!-- ═══════════ FOOTER SPACE ═══════════ -->
     <div class="footer-spacer"></div>
 
 

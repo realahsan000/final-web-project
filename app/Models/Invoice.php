@@ -16,7 +16,7 @@ class Invoice extends Model
     protected $fillable = [
         'invoice_number', 'patient_id', 'lab_report_id', 'subtotal',
         'discount_type', 'discount_value', 'total_amount', 'paid_amount',
-        'status', 'created_by'
+        'expected_report_date', 'status', 'created_by'
     ];
 
     public function patient(): BelongsTo

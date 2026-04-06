@@ -57,7 +57,7 @@ class InvoiceController extends Controller
 
     public function show(Invoice $invoice)
     {
-        $invoice->load(['patient', 'items', 'payments.receiver', 'creator', 'labReport']);
+        $invoice->load(['patient', 'items.item', 'payments.receiver', 'creator', 'labReport']);
         return view('invoices.show', compact('invoice'));
     }
 }

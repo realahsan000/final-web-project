@@ -45,7 +45,7 @@
             <form method="GET" action="{{ route('test-management.tests.index') }}" style="display:flex;gap:12px;align-items:flex-end">
                 <div class="form-group" style="flex:1;margin:0">
                     <label class="form-label">Search</label>
-                    <input type="text" name="search" class="form-input" placeholder="Search by name or short name..." value="{{ request('search') }}">
+                    <input type="text" name="search" class="form-input" placeholder="Search by ID, name or short name..." value="{{ request('search') }}">
                 </div>
                 <div class="form-group" style="width:220px;margin:0">
                     <label class="form-label">Category</label>
@@ -74,13 +74,15 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>#</th>
+                            <th>ID</th>
                             <th>Name</th>
                             <th>Short Name</th>
                             <th>Category</th>
                             <th>Price (Rs)</th>
                             <th>Unit</th>
                             <th>Ranges</th>
+                            <th>Frequency</th>
+                            <th>Turnaround</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -88,7 +90,7 @@
                     <tbody>
                         @forelse ($tests as $test)
                             <tr>
-                                <td>{{ $loop->iteration + ($tests->currentPage() - 1) * $tests->perPage() }}</td>
+                                <td style="font-weight:700;color:#6366f1;">#{{ $test->id }}</td>
                                 <td style="font-weight:600">{{ $test->name }}</td>
                                 <td>{{ $test->short_name ?? '—' }}</td>
                                 <td>
@@ -97,6 +99,8 @@
                                 <td>{{ number_format($test->price, 2) }}</td>
                                 <td>{{ $test->unit ?? '—' }}</td>
                                 <td>{{ $test->normal_ranges_count }}</td>
+                                <td>{{ $test->test_frequency ?? '—' }}</td>
+                                <td>{{ $test->report_turnaround ?? '—' }}</td>
                                 <td>
                                     @if ($test->is_active)
                                         <span class="status completed">Active</span>

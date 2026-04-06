@@ -1,0 +1,47 @@
+TestNo 1: a | M: 1-2 | F: 2-2
+TestNo 1: aa | M: 1-2 | F: 2-2
+TestNo 1: aaa | M: 1-2 | F: 2-2
+TestNo 1: aaaa | M: 1-2 | F: 2-2
+TestNo 1: aaaaa | M: 1-2 | F: 2-2
+TestNo 1: aaaaaa | M: 1-2 | F: 2-2
+TestNo 1: aaaaaaa | M: 1-2 | F: 2-2
+TestNo 1: aaaaaaaa | M: 1-2 | F: 2-2
+TestNo 142: CPK | M: Upto 196 | F: Upto - 196
+TestNo 142: CKMB | M: 0  -  25 | F: 0 - 25
+TestNo 142: AST (SGOT) | M: 5 - 38 | F: 5 - 32
+TestNo 503: Serum Creatinine | M: 0.6 - 1.4 | F: 0.6 - 1.2
+TestNo 257: Haemoglobin | M: 13 - 18 | F: 11.5 - 16.0
+TestNo 257: Total RBC | M: 4.5 - 6.5 | F: 4.0 - 5.5
+TestNo 257: MCV | M: 80 - 96 | F: 76 - 96
+TestNo 257: HCT (PVC) | M: 38 - 52 | F: 36 - 46
+TestNo 318: HDL Cholestrol | M: 35 -45 | F: 35 - 60
+TestNo 445: 1-1/2 Hrs ABF | M: Upto: 150.00 | F: Upto: 150
+TestNo 109: Creatinine | M: 0.5 - 1.2 | F: 0.5 - 1.1
+TestNo 217: L H | M: 05 - 10 | F: *F.Phase: 0.8-27.1
+TestNo 217: F S H | M: 1.3 - 11.5 | F: F.Phase: 0.8 - 27.1
+TestNo 217: Prolactin | M: 1.0 - 18.0 | F: Cyclic: 1.0 - 27.0
+TestNo 217: Progesterone | M: 0.13 - 1.26 | F: F.Phase: 0.06 - 1.26
+TestNo 217: Testosterone | M: 3.0 - 12.0 | F: 0.07 - 0.65
+TestNo 217: Beta HCG | M: < 10.0 | F: *5 WG = 50-7000
+TestNo 263: Haemoglobin | M: 13 - 18 | F: 11.5 - 16.0
+TestNo 215: ESR | M: 1 - 10 | F: 1 - 20
+TestNo 482: RBC | M: 4.5 - 6.5 | F: 3.8 - 5.8
+TestNo 383: Prolactin | M: 1.0 - 18.0 | F: See Below
+TestNo 382: Progesterone | M: 0.13 - 1.26 | F: - Folicular Phase: 0.06 - 1.26
+TestNo 472: Testosterone | M: 3.0 - 12.0 | F: 0.07 - 0.65
+TestNo 196: DHEA-SO4 | M: 80 - 560 | F: 35 - 430
+TestNo 607: Feriitin | M: 38 - 457 | F: *
+TestNo 480: Total Lipids | M: 450 - 1000 | F: 450  - 1000
+TestNo 91: ASOT Titre | M: Up to: 200 | F: Upto: 200
+TestNo 166: Creatinine | M: 0.5 - 1.4 | F: 0.5 - 1.2
+TestNo 165: CPK | M: 24 - 195 | F: 24 - 170
+TestNo 845: AST (SGOT) | M: 5 - 38 | F: 5 - 32
+TestNo 256: HDL Cholesterol | M: 35 - 45 | F: 35 - 55
+TestNo 793: Urea Clearance | M: 64 - 99 | F: 63 - 99
+TestNo 691: HCT (PCV) | M: 40 - 54 | F: 37 - 47
+TestNo 710: T4 (Free) | M: 0.8 - 2.0 | F: 0.8 - 2.2
+TestNo 318: Chylomicrons | M: 0 - 100 | F: 0- 100
+TestNo 498: Uric Acid | M: 3.4 - 7.0 | F: 2.4 - 5.7
+TestNo 305: S. Iron | M: 59 - 148 | F: 50 - 150
+TestNo 240: Free Testosterone | M: 3.84 - 34.17 | F: 0.01 - 7.01
+TestNo 111: Haemoglobin | M: 13 - 18 | F: 11.0 - 15.0

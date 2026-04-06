@@ -77,9 +77,9 @@
 
                     {{-- Phone --}}
                     <div class="form-group">
-                        <label class="form-label">Phone Number <span class="required">*</span></label>
+                        <label class="form-label">Phone Number <span class="optional">(optional)</span></label>
                         <input type="text" name="phone" class="form-input @error('phone') is-invalid @enderror"
-                               placeholder="e.g. 0300-1234567" value="{{ old('phone', $patient->phone) }}" required>
+                               placeholder="e.g. 0300-1234567" value="{{ old('phone', $patient->phone) }}">
                         @error('phone')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
@@ -214,6 +214,58 @@ document.addEventListener('DOMContentLoaded', function () {
         doctorSelect.addEventListener('change', toggleManualDoctor);
         toggleManualDoctor(); // Init on load
     }
+
+    // ── Keyboard Navigation: Enter / Arrow Keys ──
+    const formInputs = Array.from(document.querySelectorAll('.user-form input:not([type="hidden"]):not(.test-checkbox), .user-form select'));
+    formInputs.forEach(function(input, index) {
+        input.addEventListener('keydown', function(e) {
+            const isBack = e.key === 'ArrowLeft';
+            const isForward = e.key === 'ArrowRight' || e.key === 'Enter';
+
+            if (isBack || isForward) {
+                const isText = ['text', 'number', 'email', 'tel', 'password'].includes(input.type) || input.tagName === 'INPUT' && !input.type;
+                const isSelect = input.tagName === 'SELECT';
+                const isRadio = input.type === 'radio';
+                
+                let shouldNavigate = false;
+
+                if (isForward) {
+                    if (e.key === 'Enter') {
+                        shouldNavigate = true;
+                    } else if (e.key === 'ArrowRight') {
+                        if (isSelect || isRadio) {
+                            shouldNavigate = true;
+                        } else if (isText) {
+                            shouldNavigate = (input.selectionEnd === input.value.length);
+                        }
+                    }
+                } else if (isBack) {
+                    if (isSelect || isRadio) {
+                        shouldNavigate = true;
+                    } else if (isText) {
+                        shouldNavigate = (input.selectionStart === 0);
+                    }
+                }
+
+                if (shouldNavigate) {
+                    e.preventDefault();
+                    let nextIndex = index + (isForward ? 1 : -1);
+                    
+                    while (nextIndex >= 0 && nextIndex < formInputs.length) {
+                        const next = formInputs[nextIndex];
+                        if (next.offsetParent !== null && !next.disabled && !next.readOnly) {
+                            next.focus();
+                            if (next.tagName === 'INPUT' && ['text', 'number', 'email', 'tel'].includes(next.type)) {
+                                next.select();
+                            }
+                            break;
+                        }
+                        nextIndex += (isForward ? 1 : -1);
+                    }
+                }
+            }
+        });
+    });
 });
 </script>
 @endsection

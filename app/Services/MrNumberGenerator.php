@@ -10,33 +10,30 @@ class MrNumberGenerator
     /**
      * Generate the next unique MR number.
      *
-     * Format: LAB-YYYY-XXXXX
-     * Example: LAB-2026-00001
+     * Format: Simple sequential integer (never resets)
+     * Example: 1, 2, 3, 4, 5 ... (no prefix, no zero-padding)
      *
-     * Sequence resets yearly. Thread-safe via DB locking.
+     * Thread-safe via DB locking.
      */
     public function generate(): string
     {
         return DB::transaction(function () {
-            $year = now()->year;
-            $prefix = "LAB-{$year}-";
-
-            // Get the latest MR number for the current year (with lock)
-            $latest = Patient::where('mr_number', 'like', "{$prefix}%")
+            // Find the highest numeric-only MR number in the database.
+            // This handles the transition from old format (LAB-2026-XXXXX)
+            // by only looking at pure numeric MR numbers.
+            $latest = Patient::whereRaw("mr_number REGEXP '^[0-9]+$'")
                 ->lockForUpdate()
-                ->orderByDesc('mr_number')
+                ->orderByRaw('CAST(mr_number AS UNSIGNED) DESC')
                 ->value('mr_number');
 
             if ($latest) {
-                // Extract the numeric part and increment
-                $lastSequence = (int) substr($latest, -5);
-                $nextSequence = $lastSequence + 1;
+                $nextSequence = (int) $latest + 1;
             } else {
-                // First patient of the year
+                // First patient with new format
                 $nextSequence = 1;
             }
 
-            return $prefix . str_pad($nextSequence, 5, '0', STR_PAD_LEFT);
+            return (string) $nextSequence;
         });
     }
 }

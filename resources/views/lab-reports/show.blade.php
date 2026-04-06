@@ -54,6 +54,14 @@
                     <strong>{{ $labReport->patient?->gender }}, {{ $labReport->patient?->age }} yrs</strong>
                 </div>
                 <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">NIC</small>
+                    <strong>{{ $labReport->patient?->cnic ?? '—' }}</strong>
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Blood Group</small>
+                    <strong>{{ !empty($labReport->patient?->blood_group) ? $labReport->patient->blood_group : 'Unknown' }}</strong>
+                </div>
+                <div>
                     <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Visit Date</small>
                     <strong>{{ $labReport->visit?->visit_date?->format('d M Y') }}</strong>
                 </div>
@@ -79,11 +87,16 @@
             <h3>Test Results</h3>
         </div>
         <div class="card-body" style="padding:0">
-            <div class="table-wrapper">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Test</th>
+            <form id="smsForm" method="POST" action="{{ route('lab-reports.send-sms', $labReport) }}">
+                @csrf
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="sms-checkbox-cell" style="display:none; width:40px; text-align:center;">
+                                    <input type="checkbox" id="selectAllSms" title="Select All">
+                                </th>
+                                <th>Test</th>
                             <th>Component</th>
                             <th>Result</th>
                             <th>Unit</th>
@@ -94,6 +107,11 @@
                         @php $currentTestId = null; @endphp
                         @forelse ($labReport->results?->sortBy('test_id') as $result)
                             <tr>
+                                <td class="sms-checkbox-cell" style="display:none; text-align:center;">
+                                    @if($result->result_value)
+                                        <input type="checkbox" name="component_ids[]" value="{{ $result->id }}" class="sms-component-check" style="cursor:pointer;">
+                                    @endif
+                                </td>
                                 <td>
                                     @if ($result->test_id !== $currentTestId)
                                         <strong>{{ $result->test?->name }}</strong>
@@ -122,6 +140,14 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Send SMS Action Section (Hidden by default) -->
+            <div id="sendSmsContainer" style="display:none; padding:16px; border-top:1px solid #e2e8f0; background:#f8fafc; text-align:right;">
+                <button type="submit" class="btn btn-primary" style="background:#10b981; border-color:#059669; padding:8px 24px;">
+                    ✉️ Send SMS to Patient
+                </button>
+            </div>
+            </form>
         </div>
     </div>
 
@@ -222,7 +248,74 @@
                         Last generated: {{ $labReport->generated_at->diffForHumans() }}
                     </span>
                 @endif
+                
+                <!-- Send SMS Toggle -->
+                <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:0.9rem; font-weight:600; color:#475569;">SMS Mode</span>
+                    <label style="position:relative; display:inline-block; width:44px; height:24px; margin-bottom:0;">
+                        <input type="checkbox" id="smsToggle" style="opacity:0; width:0; height:0;">
+                        <span style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#cbd5e1; transition:.4s; border-radius:24px;" id="smsToggleSlider">
+                            <span style="position:absolute; content:''; height:18px; width:18px; left:3px; bottom:3px; background-color:white; transition:.4s; border-radius:50%;" id="smsToggleCircle"></span>
+                        </span>
+                    </label>
+                </div>
             </div>
         </div>
     @endif
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const smsToggle = document.getElementById('smsToggle');
+        const smsToggleSlider = document.getElementById('smsToggleSlider');
+        const smsToggleCircle = document.getElementById('smsToggleCircle');
+        const smsCells = document.querySelectorAll('.sms-checkbox-cell');
+        const sendSmsContainer = document.getElementById('sendSmsContainer');
+        const smsCheckboxes = document.querySelectorAll('.sms-component-check');
+        const selectAllSms = document.getElementById('selectAllSms');
+
+        if(smsToggle) {
+            smsToggle.addEventListener('change', function() {
+                const isEnabled = this.checked;
+                
+                // Toggle switch UI
+                if(isEnabled) {
+                    smsToggleSlider.style.backgroundColor = '#10b981';
+                    smsToggleCircle.style.transform = 'translateX(20px)';
+                } else {
+                    smsToggleSlider.style.backgroundColor = '#cbd5e1';
+                    smsToggleCircle.style.transform = 'translateX(0)';
+                }
+                
+                smsCells.forEach(cell => cell.style.display = isEnabled ? 'table-cell' : 'none');
+                
+                sendSmsContainer.style.display = isEnabled ? 'block' : 'none';
+                
+                // Uncheck all if disabled
+                if (!isEnabled) {
+                    smsCheckboxes.forEach(cb => cb.checked = false);
+                    if (selectAllSms) selectAllSms.checked = false;
+                }
+            });
+
+            const updateSmsContainer = () => {
+                const checkedCount = Array.from(smsCheckboxes).filter(chk => chk.checked).length;
+                if (selectAllSms) {
+                    selectAllSms.checked = checkedCount === smsCheckboxes.length && smsCheckboxes.length > 0;
+                }
+            };
+
+            smsCheckboxes.forEach(cb => {
+                cb.addEventListener('change', updateSmsContainer);
+            });
+
+            if (selectAllSms) {
+                selectAllSms.addEventListener('change', function() {
+                    const isChecked = this.checked;
+                    smsCheckboxes.forEach(cb => cb.checked = isChecked);
+                    updateSmsContainer();
+                });
+            }
+        }
+    });
+</script>
 @endsection

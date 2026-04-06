@@ -44,118 +44,172 @@
     {{-- Result Entry Form --}}
     <form method="POST" action="{{ route('lab-reports.results.save', $labReport) }}" id="resultsForm">
         @csrf
-        @method('PUT')
+        @method('PUT')        @php
+            $groupedResults = $labReport->results?->groupBy('test_id');
+            $testCount = $groupedResults->count();
+        @endphp
+
+        {{-- Test Tabs --}}
+        <div class="tabs-wrapper">
+            @foreach ($groupedResults as $testId => $results)
+                @php $testName = $results->first()->test->name; @endphp
+                <button type="button" class="test-tab {{ $loop->first ? 'active' : '' }}" 
+                    data-tab-target="test-group-{{ $testId }}"
+                    id="tab-btn-{{ $testId }}">
+                    {{ $testName }}
+                </button>
+            @endforeach
+        </div>
 
         <div id="resultsContainer">
-            @php
-                $groupedResults = $labReport->results?->groupBy('test_id');
-                $testIndex = 0;
-            @endphp
-
             @foreach ($groupedResults as $testId => $results)
                 @php
                     $test = $results->first()->test;
-                    $testIndex++;
+                    $testIndex = $loop->index;
+                    $testComponents = \App\Models\TestComponent::where('test_id', $testId)->get()->keyBy('component_name');
                 @endphp
-                <div class="card test-card" style="margin-bottom:1.5rem" data-test-id="{{ $testId }}">
-                    {{-- Department / Test Header --}}
-                    <div class="card-header test-header">
-                        <div>
-                            <h3 style="margin:0;font-size:1.1rem">
-                                {{ $test->name }}
-                                @if ($test->short_name)
-                                    <span class="test-short">({{ $test->short_name }})</span>
-                                @endif
-                            </h3>
-                            <span class="test-category">{{ $test->category?->name ?? '' }}</span>
+                <div class="tab-pane {{ $loop->first ? 'active' : '' }}" id="test-group-{{ $testId }}">
+                    <div class="card test-card" style="margin-bottom:1.5rem" data-test-id="{{ $testId }}">
+                        {{-- Department / Test Header --}}
+                        <div class="card-header test-header">
+                            <div>
+                                <h3 style="margin:0;font-size:1.1rem">
+                                    {{ $test->name }}
+                                    @if ($test->short_name)
+                                        <span class="test-short">({{ $test->short_name }})</span>
+                                    @endif
+                                </h3>
+                                <span class="test-category">{{ $test->category?->name ?? '' }}</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="card-body" style="padding:0">
-                        <div class="table-wrapper">
-                            <table class="data-table component-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width:22%">Component</th>
-                                        <th style="width:18%">Result Value</th>
-                                        <th style="width:10%">Unit</th>
-                                        <th style="width:13%;text-align:center" class="range-col">Low (Min)</th>
-                                        <th style="width:13%;text-align:center" class="range-col">High (Max)</th>
-                                        <th style="width:14%;text-align:center">Status</th>
-                                        <th style="width:10%">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="component-rows">
-                                    @foreach ($results as $idx => $result)
-                                        @php
-                                            // Fallback dummy values (10 and 50) if the DB holds NULL
-                                            $minVal = $result->normal_range_min ?? 10.00;
-                                            $maxVal = $result->normal_range_max ?? 50.00;
-                                        @endphp
-                                        <tr class="component-row" data-row-key="{{ $loop->parent->index }}_{{ $idx }}">
-                                            <td>
-                                                <input type="hidden" name="results[{{ $loop->parent->index }}_{{ $idx }}][test_id]" value="{{ $testId }}">
-                                                <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][test_component_name]"
-                                                    class="form-control" value="{{ old("results.{$loop->parent->index}_{$idx}.test_component_name", $result->test_component_name) }}"
-                                                    placeholder="e.g. Hemoglobin" required>
-                                            </td>
-                                            <td>
-                                                <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][result_value]"
-                                                    class="form-control result-input" value="{{ old("results.{$loop->parent->index}_{$idx}.result_value", $result->result_value) }}"
-                                                    placeholder="Enter value"
-                                                    data-min="{{ $minVal }}"
-                                                    data-max="{{ $maxVal }}">
-                                            </td>
-                                            <td>
-                                                <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][unit]"
-                                                    class="form-control unit-input" value="{{ old("results.{$loop->parent->index}_{$idx}.unit", $result->unit) }}"
-                                                    placeholder="Unit" readonly style="background:var(--bg-hover,#f9fafb)">
-                                            </td>
-                                            <td style="text-align:center">
-                                                <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range_min]"
-                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_min", $minVal) }}"
-                                                    placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
-                                                <input type="hidden" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range]"
-                                                    value="{{ $result->normal_range ?? "10.00 - 50.00" }}">
-                                            </td>
-                                            <td style="text-align:center">
-                                                <input type="text" name="results[{{ $loop->parent->index }}_{{ $idx }}][normal_range_max]"
-                                                    class="form-control range-input" value="{{ old("results.{$loop->parent->index}_{$idx}.normal_range_max", $maxVal) }}"
-                                                    placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
-                                            </td>
-                                            <td style="text-align:center">
-                                                <span class="status-badge" data-status="">—</span>
-                                            </td>
-                                            <td>
-                                                <button type="button" class="btn btn-outline btn-sm remove-row-btn" style="color:var(--danger,#ef4444)" title="Remove">
-                                                    ✕
-                                                </button>
+                        <div class="card-body" style="padding:0">
+                            <div class="table-wrapper">
+                                <table class="data-table component-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:22%">Component</th>
+                                            <th style="width:18%">Result Value</th>
+                                            <th style="width:10%">Unit</th>
+                                            <th style="width:13%;text-align:center" class="range-col">Low (Min)</th>
+                                            <th style="width:13%;text-align:center" class="range-col">High (Max)</th>
+                                            <th style="width:14%;text-align:center">Status</th>
+                                            <th style="width:10%">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="component-rows">
+                                        @foreach ($results as $idx => $result)
+                                            @php
+                                                $minVal = $result->normal_range_min ?? 10.00;
+                                                $maxVal = $result->normal_range_max ?? 50.00;
+                                            @endphp
+                                            <tr class="component-row" data-row-key="{{ $testIndex }}_{{ $idx }}">
+                                                <td>
+                                                    <input type="hidden" name="results[{{ $testIndex }}_{{ $idx }}][test_id]" value="{{ $testId }}">
+                                                    <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][test_component_name]"
+                                                        class="form-control" value="{{ old("results.{$testIndex}_{$idx}.test_component_name", $result->test_component_name) }}"
+                                                        placeholder="e.g. Hemoglobin" required>
+                                                </td>
+                                                <td>
+                                                    @php
+                                                        $componentModel = $testComponents->get($result->test_component_name);
+                                                        $options = $componentModel ? $componentModel->options : null;
+                                                    @endphp
+                                                    
+                                                    @if(is_array($options) && count($options) > 0)
+                                                        <select name="results[{{ $testIndex }}_{{ $idx }}][result_value]"
+                                                            class="form-control result-input form-select"
+                                                            data-min="{{ $minVal }}"
+                                                            data-max="{{ $maxVal }}">
+                                                            <option value="">Select...</option>
+                                                            @foreach($options as $opt)
+                                                                <option value="{{ $opt }}" {{ old("results.{$testIndex}_{$idx}.result_value", $result->result_value) == $opt ? 'selected' : '' }}>
+                                                                    {{ $opt }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    @else
+                                                        <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][result_value]"
+                                                            class="form-control result-input" value="{{ old("results.{$testIndex}_{$idx}.result_value", $result->result_value) }}"
+                                                            placeholder="Enter value"
+                                                            data-min="{{ $minVal }}"
+                                                            data-max="{{ $maxVal }}">
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][unit]"
+                                                        class="form-control unit-input" value="{{ old("results.{$testIndex}_{$idx}.unit", $result->unit) }}"
+                                                        placeholder="Unit" readonly style="background:var(--bg-hover,#f9fafb)">
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][normal_range_min]"
+                                                        class="form-control range-input" value="{{ old("results.{$testIndex}_{$idx}.normal_range_min", $minVal) }}"
+                                                        placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
+                                                    <input type="hidden" name="results[{{ $testIndex }}_{{ $idx }}][normal_range]"
+                                                        value="{{ $result->normal_range ?? "10.00 - 50.00" }}">
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][normal_range_max]"
+                                                        class="form-control range-input" value="{{ old("results.{$testIndex}_{$idx}.normal_range_max", $maxVal) }}"
+                                                        placeholder="—" readonly style="text-align:center;background:var(--bg-hover,#f9fafb)">
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <span class="status-badge" data-status="">—</span>
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-outline btn-sm remove-row-btn" style="color:var(--danger,#ef4444)" title="Remove">
+                                                        ✕
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="summary-row">
+                                            <td colspan="7" style="padding:12px 16px">
+                                                <div class="test-summary">
+                                                    <span class="summary-label">Summary:</span>
+                                                    <span class="summary-normal">0 Normal</span>
+                                                    <span class="summary-separator">·</span>
+                                                    <span class="summary-low">0 Low</span>
+                                                    <span class="summary-separator">·</span>
+                                                    <span class="summary-high">0 High</span>
+                                                    <span class="summary-separator">·</span>
+                                                    <span class="summary-pending">0 Pending</span>
+                                                </div>
                                             </td>
                                         </tr>
-                                    @endforeach
-                                </tbody>
-                                <tfoot>
-                                    <tr class="summary-row">
-                                        <td colspan="7" style="padding:12px 16px">
-                                            <div class="test-summary">
-                                                <span class="summary-label">Summary:</span>
-                                                <span class="summary-normal">0 Normal</span>
-                                                <span class="summary-separator">·</span>
-                                                <span class="summary-low">0 Low</span>
-                                                <span class="summary-separator">·</span>
-                                                <span class="summary-high">0 High</span>
-                                                <span class="summary-separator">·</span>
-                                                <span class="summary-pending">0 Pending</span>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tfoot>
-                            </table>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        {{-- Card-level navigation --}}
+                        <div class="nav-actions">
+                            @if (!$loop->first)
+                                <button type="button" class="btn-nav btn-prev" onclick="switchPrev()">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                    Previous
+                                </button>
+                            @endif
+
+                            @if (!$loop->last)
+                                <button type="button" class="btn-nav btn-next" onclick="switchNext()">
+                                    Next
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                            @else
+                                <button type="button" class="btn-nav btn-next finish" onclick="document.getElementById('resultsForm').submit()">
+                                    Finish & Save
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                </button>
+                            @endif
                         </div>
                     </div>
                 </div>
             @endforeach
         </div>
+      </div>
 
 
         {{-- Validation Errors --}}
@@ -342,6 +396,113 @@
             border-color: #16a34a;
             background: rgba(34, 197, 94, 0.04);
         }
+
+        /* ── Tab Navigation ────────────────────────────────── */
+        .tabs-wrapper {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tabs-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+        .test-tab {
+            padding: 12px 24px;
+            background: #fff;
+            border: 2px solid var(--gray-200);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: none;
+        }
+        .test-tab:hover {
+            background: var(--gray-50);
+            color: var(--primary-600);
+        }
+        .test-tab.active {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: #fff;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+        .test-tab.completed::after {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        /* ── Tab Pane ───────────────────────────────────────── */
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Navigation Buttons ─────────────────────────────── */
+        .nav-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 1.5rem 2rem;
+            background: var(--gray-50);
+            border-top: 2px solid var(--gray-100);
+            gap: 12px;
+        }
+        .btn-nav {
+            height: 44px;
+            padding: 0 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-prev {
+            background: #fff;
+            color: var(--gray-600);
+            border: 2px solid var(--gray-200);
+        }
+        .btn-prev:hover {
+            border-color: var(--gray-300);
+            background: var(--gray-50);
+        }
+        .btn-next {
+            background: var(--primary-600);
+            color: #fff;
+        }
+        .btn-next:hover {
+            background: var(--primary-700);
+            transform: translateX(2px);
+        }
+        .btn-next.finish {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
     </style>
 @endsection
 
@@ -418,6 +579,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('input', function (e) {
         if (e.target.classList.contains('result-input')) {
             calcStatus(e.target);
+            updateTabCompletionStatus(e.target.closest('.tab-pane'));
         }
     });
 
@@ -426,6 +588,81 @@ document.addEventListener('DOMContentLoaded', function () {
         calcStatus(input);
     });
 
+    // ── Tab Management ────────────────────────────────────
+    const tabs = document.querySelectorAll('.test-tab');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    function switchTab(targetId) {
+        // Update tabs UI
+        tabs.forEach(t => {
+            if (t.dataset.tabTarget === targetId) {
+                t.classList.add('active');
+            } else {
+                t.classList.remove('active');
+            }
+        });
+
+        // Update panes visibility
+        panes.forEach(p => {
+            if (p.id === targetId) {
+                p.classList.add('active');
+                // Focus first input in active pane
+                const firstInput = p.querySelector('.result-input');
+                if (firstInput) firstInput.focus();
+            } else {
+                p.classList.remove('active');
+            }
+        });
+
+        // Scroll tab into view if needed
+        const activeTab = document.querySelector('.test-tab.active');
+        if (activeTab) {
+            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            switchTab(this.dataset.tabTarget);
+        });
+    });
+
+    window.switchNext = function() {
+        const activeTab = document.querySelector('.test-tab.active');
+        const nextTab = activeTab.nextElementSibling;
+        if (nextTab && nextTab.classList.contains('test-tab')) {
+            switchTab(nextTab.dataset.tabTarget);
+        }
+    };
+
+    window.switchPrev = function() {
+        const activeTab = document.querySelector('.test-tab.active');
+        const prevTab = activeTab.previousElementSibling;
+        if (prevTab && prevTab.classList.contains('test-tab')) {
+            switchTab(prevTab.dataset.tabTarget);
+        }
+    };
+
+    function updateTabCompletionStatus(pane) {
+        if (!pane) return;
+        const testId = pane.id.replace('test-group-', '');
+        const tabBtn = document.getElementById('tab-btn-' + testId);
+        
+        const inputs = pane.querySelectorAll('.result-input');
+        let allFilled = true;
+        inputs.forEach(input => {
+            if (input.value.trim() === '') allFilled = false;
+        });
+
+        if (allFilled && inputs.length > 0) {
+            tabBtn.classList.add('completed');
+        } else {
+            tabBtn.classList.remove('completed');
+        }
+    }
+
+    // Initial completion status
+    panes.forEach(p => updateTabCompletionStatus(p));
 
     // ── Remove Component Row ──────────────────────────────
     document.addEventListener('click', function (e) {
@@ -434,12 +671,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var row  = btn.closest('.component-row');
         var card = btn.closest('.test-card');
+        var pane = btn.closest('.tab-pane');
         row.remove();
 
         if (card && card.querySelectorAll('.component-row').length === 0) {
-            card.remove();
+            // If card empty, remove tab too
+            const testId = pane.id.replace('test-group-', '');
+            const tabBtn = document.getElementById('tab-btn-' + testId);
+            tabBtn.remove();
+            pane.remove();
+            
+            // Switch to first available tab
+            const firstTab = document.querySelector('.test-tab');
+            if (firstTab) switchTab(firstTab.dataset.tabTarget);
         } else if (card) {
             updateSummary(card);
+            updateTabCompletionStatus(pane);
         }
     });
 
@@ -449,11 +696,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Enter' && e.target.classList.contains('result-input')) {
             e.preventDefault(); // Prevent form submission
             
-            const inputs = Array.from(document.querySelectorAll('.result-input'));
+            const pane = e.target.closest('.tab-pane');
+            const inputs = Array.from(pane.querySelectorAll('.result-input'));
             const currentIndex = inputs.indexOf(e.target);
             
             if (currentIndex > -1 && currentIndex < inputs.length - 1) {
                 inputs[currentIndex + 1].focus();
+            } else if (currentIndex === inputs.length - 1) {
+                // Last input in this tab, move to next tab
+                window.switchNext();
             }
         }
     });

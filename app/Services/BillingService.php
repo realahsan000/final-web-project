@@ -16,9 +16,9 @@ class BillingService
     /**
      * Create a new invoice containing tests or packages
      */
-    public function createInvoice(Patient $patient, array $itemsData, int $createdBy, ?string $discountType = null, ?float $discountValue = null, ?int $labReportId = null)
+    public function createInvoice(Patient $patient, array $itemsData, int $createdBy, ?string $discountType = null, ?float $discountValue = null, ?int $labReportId = null, ?string $expectedReportDate = null)
     {
-        return DB::transaction(function () use ($patient, $itemsData, $discountType, $discountValue, $labReportId, $createdBy) {
+        return DB::transaction(function () use ($patient, $itemsData, $discountType, $discountValue, $labReportId, $createdBy, $expectedReportDate) {
 
             // 1. Calculate Subtotal
             $subtotal = 0;
@@ -82,6 +82,7 @@ class BillingService
                 'discount_value' => $discountValue,
                 'total_amount' => $totalAmount,
                 'paid_amount' => 0.00,
+                'expected_report_date' => $expectedReportDate,
                 'status' => $totalAmount == 0 ? 'Paid' : 'Unpaid',
                 'created_by' => $createdBy,
             ]);

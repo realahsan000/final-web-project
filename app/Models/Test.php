@@ -24,6 +24,12 @@ class Test extends Model
         'price',
         'unit',
         'is_active',
+        'test_frequency',
+        'report_turnaround',
+        'test_code',
+        'sample_required',
+        'after_days',
+        'report_heading',
     ];
 
     /**

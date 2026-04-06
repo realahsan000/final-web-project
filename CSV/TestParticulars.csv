@@ -1,0 +1,4646 @@
+TestPartID,TestNo,PARTICULARS,Part-Head No,Part-Head,PartType,Results,UNITS,SUPERSCRIPT,MALE,FEMALE,Y/N
+2,1,a,0,,,,cal,,1-2,2-2,FALSE
+3,1,aa,0,,,,mg,,1-2,2-2,FALSE
+4,1,aaa,0,,Norml,,kg,,1-2,2-2,FALSE
+5,1,aaaa,0,,Norml,,ml,,1-2,2-2,FALSE
+6,1,aaaaa,0,,Norml,,dl,,1-2,2-2,FALSE
+7,1,aaaaaa,0,,Norml,,ml,,1-2,2-2,FALSE
+8,1,aaaaaaa,0,,Norml,,kg,,1-2,2-2,FALSE
+9,1,aaaaaaaa,0,,Norml,,cng,,1-2,2-2,FALSE
+16,3,Dengue (IgM),0,,n,,,,,,FALSE
+23,142,CPK,0,,N,,U/I,,Upto 196,Upto - 196,TRUE
+24,142,CKMB,0,,N,,U/I,,0  -  25,0 - 25,TRUE
+25,142,AST (SGOT),0,,N,,U/I,,5 - 38,5 - 32,TRUE
+26,142,LDH,0,,N,,U/I,,225 - 450,225 - 450,TRUE
+27,142,Alpha MBDH,0,,N,,U/I,,55 - 140,55 - 140,TRUE
+29,291,lgA,0,,,,mg / dl,,90 - 400,90 - 400,FALSE
+30,291,lgG,0,,,,mg / dl,,800 - 1800,800 - 1800,FALSE
+31,291,lgM,0,,,,mg / dl,,60 - 280,60 - 280,FALSE
+32,291,lgE,0,,,,KIU / L,,02 - 200,02 - 200,FALSE
+33,291,C3,0,,,,mg / dl,,40.0 - 120.0,40.0 - 120.0,FALSE
+34,479,MCA,0,,N,1,U/ml,,1 - 10,,FALSE
+35,503,B.U.N,0,,,,mg/dl,,8 - 25,8 - 25,FALSE
+36,503,Blood Urea,0,,,,mg/dl,,10 - 50,10 - 50,FALSE
+37,503,Serum Creatinine,0,,,,mg/dl,,0.6 - 1.4,0.6 - 1.2,FALSE
+38,503,Urinary Urea,0,,,,mg/dl,,,,FALSE
+39,503,Urinary Clearance,0,,,,ml/min,,64 - 99,64 - 99,FALSE
+40,503,Urinary Creatinine,0,,,,mg/dl,,,,FALSE
+41,503,Creatinine Clearance,0,,,,ml/min,,95 - 160,95 - 160,FALSE
+42,503,Spot Urinary Proetein,0,,,,mg/L,,,,FALSE
+43,9,Sodium,0,,N,,mmol/l,,18 - 88,18 - 88,FALSE
+44,9,Potassium,0,,N,,mmol/24 Hrs,,25 - 100,25 - 100,FALSE
+45,9,Calcium,0,,N,,mg/24 Hrs,,100 - 249,100 - 249,FALSE
+46,9,Glucose,0,,N,,mmol/24 Hrs,,0.1 - 1,0.1 - 1,FALSE
+47,9,Urea,0,,N,,gm/24 Hrs,,15 - 40,15 - 40,FALSE
+48,9,Uric Acid,0,,N,,mg/24 Hrs,,250 - 750,250 - 750,FALSE
+49,9,Creatinine,0,,N,,gm/24 Hrs,,0.5 - 1.5,0.5 - 1.5,FALSE
+50,9,Phosphate,0,,N,,gm/24 Hrs,,0.7 - 1.5,0.7 - 1.5,FALSE
+51,9,Copper,0,,N,,mmol/25 Hrs,,0.2 - 1.5,0.2 - 1.5,FALSE
+52,9,Protein,0,,N,,mg/24 Hrs,,50 - 150,50 - 150,FALSE
+53,9,pH,0,,N,,,,,,FALSE
+54,9,Volume,0,,N,,ml,,,,FALSE
+55,9,Microalbumin,0,,N,,mg/L,,0 -20,0 -20,FALSE
+56,503,Spot Urinary Creatinine,0,,,,mg/dl,,,,FALSE
+58,528,Color,1,PHYSICAL EXAMINATION,N,Yellow,,,,,FALSE
+59,528,Turbidity,1,PHYSICAL EXAMINATION,N,Nil,,,,,FALSE
+60,528,Deposit,1,PHYSICAL EXAMINATION,N,Nil,,,,,FALSE
+62,528,Sp. Gravity,1,PHYSICAL EXAMINATION,N,1.020,,,,,FALSE
+64,528,pH,2,CHEMICAL ANALYSIS,N,5.0,,,,,FALSE
+65,528,Glucose,2,CHEMICAL ANALYSIS,N,Nil,,,,,FALSE
+66,528,Protein,2,CHEMICAL ANALYSIS,N,Nil,,,,,FALSE
+67,528,Ketone,2,CHEMICAL ANALYSIS,N,Nil,,,,,FALSE
+68,528,Urobilinogen,2,CHEMICAL ANALYSIS,N,Normal,,,,,FALSE
+69,528,Bilirubin,2,CHEMICAL ANALYSIS,N,Nil,,,,,FALSE
+70,528,Blood,2,CHEMICAL ANALYSIS,N,Nil,,,,,FALSE
+71,528,Leucocytes,2,CHEMICAL ANALYSIS,N,,,,,,FALSE
+75,528,Pus Cells,3,MICROSCOPIC EXAMINATION,N,0 - 1,/HPF,,,,FALSE
+76,528,Epithelial Cell,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+77,528,RBC,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+78,528,Crystals,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+79,528,Casts,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+80,528,Amorphous,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+81,528,Yeast Cells,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+82,528,Spermatozoa,3,MICROSCOPIC EXAMINATION,N,,/HPF,,,,FALSE
+84,259,,0,,,,,,,,FALSE
+85,259,,0,,,,,,,,FALSE
+87,257,Haemoglobin,1,BLOOD COMPLETE COUNT,n,,g/dl,,13 - 18,11.5 - 16.0,TRUE
+88,257,WBC (TLC),1,BLOOD COMPLETE COUNT,n,,x10  /uL,3,4 - 11,4 - 11,TRUE
+89,257,Total RBC,1,BLOOD COMPLETE COUNT,n,,x10  /uL,,4.5 - 6.5,4.0 - 5.5,TRUE
+90,257,MCV,1,BLOOD COMPLETE COUNT,n,,fL,6,80 - 96,76 - 96,TRUE
+92,257,RDW %,1,BLOOD COMPLETE COUNT,n,,%,,,,TRUE
+93,257,HCT (PVC),1,BLOOD COMPLETE COUNT,n,,%,,38 - 52,36 - 46,TRUE
+94,257,Platelets,1,BLOOD COMPLETE COUNT,n,,x10  /uL,3,150 - 450,150 - 450,TRUE
+98,257,MPV,1,BLOOD COMPLETE COUNT,n,,um    .,,,,TRUE
+105,257,MCH,1,BLOOD COMPLETE COUNT,n,,%,3,27 - 32,27 - 32,TRUE
+106,257,MCHC,1,BLOOD COMPLETE COUNT,n,,%,3,30 - 35,30 - 35,TRUE
+121,528,Bacteria,3,MICROSCOPIC EXAMINATION,N,Nil,/HPF,,,,FALSE
+122,578,Bilirubin Total,0,,,,mg/dl,,0.2 - 1.1,0.2 - 1.1,TRUE
+125,578,Bilirubin Direct,0,,,,mg/dl,,0.1 - 0.70,0.1 - 0.70,TRUE
+126,578,Bilirubin Indirect,0,,,,mg/dl,,0.1 - 0.40,0.1 - 0.40,TRUE
+127,578,SGPT (ALT),0,,,,U/L,,5 - 42,5 - 42,TRUE
+128,578,SGOT (AST),0,,,,U/L,,5 - 40,5 - 40,TRUE
+129,578,Alkaline Phasphatase,0,,,,U/L,,65 - 306,65 - 306,TRUE
+130,578,Gamma G.T.,0,,,,U/L,,7 - 32,7 - 32,TRUE
+131,578,Total Proteins,0,,,,g/dl,,6.4 - 8.3,6.4 - 8.3,TRUE
+132,578,Albumin,0,,,,g/dl,,3.4 - 5.4,3.4 - 5.4,TRUE
+136,270,   Interpretation,0,,N,,,,,,TRUE
+140,259,,0,,,,,,,,FALSE
+141,269,   Interpretation,0,,N,,,,,,TRUE
+143,269,- DNA Extraction,0,METHODOLOGIES,B,.,,,,,TRUE
+144,269,- Nested PCR,0,METHODOLOGIES,B,.,,,,,TRUE
+146,272,Interpretation,0,,N,,,,,,FALSE
+147,272,  - Standard Gel Method,1,METHODOLOGIES,B,:-,,,,,FALSE
+149,273,    Interpretation,0,,N,,,,,,TRUE
+155,274,Interpretation,0,,N,,,,,,FALSE
+156,274,  - RNA Extraction,1,METHODOLOGIES,B,:-,,,,,FALSE
+157,274,  - Nested PCR,1,METHODOLOGIES,B,.,,,,,FALSE
+161,280,"Anti HIV-1, 2",0,,HIV,,1.10,,,,TRUE
+162,291,C4,0,,,,mg/dl,,20 - 50,20 - 50,FALSE
+164,318,Cholesterol,1,,Left,,mg/dl,,"Less than: 200 (Expected)
+More than: 220 (Suspected)
+More than 260 (Elevated)","Less than: 200 (Expected)
+More than: 220 (Suspected)
+More than 260 (Elevated)",TRUE
+167,318,,1,,L,.,,,"-  Without Known Coronary Artery Disease Less Than 
+   Or Equal to 200: DESIRABLE","-  Without Known Coronary Artery Disease Less Than 
+   Or Equal to 200: DESIRABLE",TRUE
+168,318,,1,,L,.,,,,"-  With Known Coronary Artery Disease Less Than 
+   Or Equal to 160: OPTIMAL",TRUE
+169,318,Triglycerides,2,,N,,mg/dl,,50 - 150,50 - 150,TRUE
+170,318,HDL Cholestrol,2,,N,,mg/dl,,35 -45,35 - 60,TRUE
+171,318,,2,,L,.,,,"-  Without known Coronary Artery Disease More than 
+   Or Equal to 55: DESIRABLE","-  Without known Coronary Artery Disease More than 
+   Or Equal to 55: DESIRABLE",TRUE
+172,318,,2,,L,.,,,"-  With known Coronary Artery Disease Less than 
+   Or Equal to 35: OPTIMAL","-  With known Coronary Artery Disease Less than 
+   Or Equal to 35: OPTIMAL",TRUE
+175,434,Appearance,1,PHYSICAL EXAMINATION,N,,,,,,FALSE
+176,434,Mucous,1,PHYSICAL EXAMINATION,N,Nil,,,,,FALSE
+177,434,Consistency,1,PHYSICAL EXAMINATION,N,,,,,,FALSE
+178,434,Blood,1,PHYSICAL EXAMINATION,N,Nil,,,,,FALSE
+180,434,Occult Blood,2,CHEMICAL EXAMINATION,n/p,,,,,,FALSE
+181,434,pH,2,CHEMICAL EXAMINATION,N,,,,,,FALSE
+182,434,Reducing Sub,2,CHEMICAL EXAMINATION,N,,,,,,FALSE
+183,434,Trypsin,2,CHEMICAL EXAMINATION,N,,,,,,TRUE
+185,434,Pus Cells,3,MICROSCOPIC EXAMINATION,N,,,,,,TRUE
+186,434,RBC,3,MICROSCOPIC EXAMINATION,N,,,,,,TRUE
+188,434,Mucous,3,MICROSCOPIC EXAMINATION,N,,,,,,TRUE
+189,434,Vegetative,3,MICROSCOPIC EXAMINATION,N,Not Found,,,,,TRUE
+190,434,Ova,3,MICROSCOPIC EXAMINATION,N,Not Found,,,,,TRUE
+191,225,Fasting,0,,N,,mg/dl,,60 - 120,60 - 120,TRUE
+192,464,Before Lunch,0,,N,,mg/dl,,70 - 160,70 - 160,TRUE
+193,441,1 Hour PP,0,,N,,mg/dl,,Upto: 140,Upto: 140,FALSE
+194,434,Cysts,3,MICROSCOPIC EXAMINATION,N,Not Found,,,,,TRUE
+195,442,1/2 Hour ABF,0,,N,,mg/dl,,Upto: 130,Upto: 130,TRUE
+196,448,2-1/2 Hrs,0,,N,,mg/dl,,Upto: 170,Upto: 170,FALSE
+197,445,1-1/2 Hrs ABF,0,,N,,mg/dl,,Upto: 150.00,Upto: 150,TRUE
+198,453,2-Hour PP,0,,N,,mg/dl,,Upto: 160.00,Upto: 160.00,FALSE
+199,463,Before Dinner,0,,N,,mg/dl,,70 - 160,70 - 160,TRUE
+200,461,After Dinner,0,,N,,mg/dl,,70 - 160,70 - 160,TRUE
+201,462,After Lunch,0,,N,,mg/dl,,70 - 160,70 - 160,TRUE
+202,454,3-Hours PP,0,,N,,mg/dl,,70.00 - 160.00,70.00 - 160.00,FALSE
+203,109,Urea,0,,N,,mg/dl,,10 - 50,10 - 50,FALSE
+205,109,Creatinine,0,,N,,mg/dl,,0.5 - 1.2,0.5 - 1.1,FALSE
+209,109,GFR,0,,N,,mg/dl,,,,FALSE
+211,465,Glucose Random,0,,N,,mg/dl,,Upto: 160,Upto: 160,TRUE
+212,476,T-3,0,,N,,nmol/L,,1.2 - 3.0,1.2 - 3.0,FALSE
+213,476,T-4,0,,N,,nmol/L,,60 - 160,60 - 160,FALSE
+214,476,T S H,0,,N,,mIU/L,,0.30 - 5.0,0.30 - 5.0,FALSE
+215,476,Free T-3,0,,N,,Pmol/L,,2.5 - 5.2,2.5 - 5.2,FALSE
+232,218,Sodium,0,,N,,mmol/l,,135 - 155,135 - 155,TRUE
+233,218,Potassium,0,,N,,mmol/l,,3.5 - 5.5,3.5 - 5.5,TRUE
+234,218,Chloride,0,,N,,mmol/l,,92 - 108,92 - 108,TRUE
+235,218,Bicarbonate,0,,N,,mmol/l,,24 - 30,24 - 30,TRUE
+246,275,Interpretation,0,,N,,,,,,TRUE
+247,278,Anti HAV lgG,0,,n,,2.02,,,,TRUE
+248,278,Anti HAV lgM,0,,n,,2.0,,,,TRUE
+249,278,HBsAg,0,,n,,0.250,,,,TRUE
+250,278,Anti HBs,0,,n,,2.0,,,,TRUE
+251,278,Anti HBc lgG,0,,n,,2.0,,,,TRUE
+252,278,Anti HBc lgM,0,,n,,2.0,,,,TRUE
+253,278,HBe Ag,0,,n,,2.0,,,,TRUE
+254,278,Anti HBe,0,,n,,2.0,,,,TRUE
+255,278,Anti HCV,0,,n,,0.300,,,,TRUE
+256,278,Anti HDV lgM,0,,n,,2.0,,,,TRUE
+258,194,Phenytoin (Dilantin),0,,N,,ug/ml,,,,FALSE
+259,194,Phenobarbital,0,,N,,ug/ml,,,,FALSE
+260,194,Valporic Acid (Epival),0,,N,,ug/ml,,,,FALSE
+261,194,Digoxin (Dose 0.25 mg/dl),0,,N,,ng/ml,,,,FALSE
+262,194,Carbamazepine (Tegretol),0,,N,,ug/ml,,6 - 12,6 - 12,FALSE
+263,156,Direct,0,,n/p,,,,,,TRUE
+264,157,Indirect,0,,n/p,,,,,,TRUE
+265,118,Blood Group,0,,N,,,,,,TRUE
+266,118,Rh Factor,0,,n/p,,,,,,TRUE
+269,351,    Interpretation,0,,N,,,,,,FALSE
+270,351,METHODOLOGIES,0,,H,:-,,,,,FALSE
+271,351,  - DNA Extraction,0,,B,.,,,,,FALSE
+272,351,  - Nested PCR,0,,B,.,,,,,FALSE
+273,380,Pregnancy Test,0,,n/p,,,,,,TRUE
+274,414,PREGNANCY,0,,H,,,,,,FALSE
+275,414,  - Test,0,,n/p,Negative,,,,,FALSE
+276,414,  - Titre,0,,N,1,,,,,FALSE
+277,414,,0,,N,-,,,,,FALSE
+278,414,TYPHIDOT,0,,H,,,,,,FALSE
+279,414,  - Typhidot (lgG),0,,n/p,Negative,,,,,FALSE
+280,414,  - V.D.R.L.,0,,N,FGJFG,,,,,FALSE
+281,414,.,0,,w,"In common with all region tests the VDRL test may give a small proportion of false positive results.  Such reactions can be caused by diseases such as infectious mononucleosis, leprosy, lupus erythematosus, vaccinia and virus pneumonia.",,,,,FALSE
+282,414,,0,,N,-,,,,,FALSE
+283,414,.,0,,w,"Reactive VDRL test specimen should be subject to further serological studies (I.e. TPHA, FTA, and ABS) since, as with any serological testing procedure, the diagonosis of syphilis should not be made on a single reactive result.",,,,,FALSE
+284,414,R.A. Factor,0,,n/p,Negative,,,,,FALSE
+285,414,Titre,0,,N,1,,,,,FALSE
+286,414,Monospot Test,0,,n/p,Negative,,,,,FALSE
+287,414,Anti Nuclear Antibody,0,,n/p,Negative,,,,,FALSE
+288,414,Ratio to Calibrator,0,,N,4,,,,,FALSE
+289,414,,0,,L,INTERPRETATION OF RESULT:,,,,,FALSE
+290,414,,0,,L,Ratio to Calibrator <0.70 = Negative,,,,,FALSE
+291,414,,0,,L,Ration to Calibrator 0.70 - 1.70 = Borderline (Repeat Test Recommended),,,,,FALSE
+292,414,,0,,L,Ratio to Calibrator < 1.0 = Positive,,,,,FALSE
+293,414,Anti DNA,0,,n/p,Negative,,,,,FALSE
+294,414,Titre,0,,N,1,,,,,FALSE
+295,414,ASOT Titre,0,,n,,200,,,,FALSE
+296,414,C-Reactive Protein,0,,N,,,,,,FALSE
+297,414,Anti ds DNA,0,,N,,,,,,FALSE
+298,414,,0,,L,Negative:     < 0.9,,,,,FALSE
+299,414,,0,,L,Border Line:   0.91 - 1.09,,,,,FALSE
+300,414,,0,,L,Posititive:     > 1.10,,,,,FALSE
+301,217,T-3,0,,N,1,nmol/L,,1.2 - 3.0,1.2 - 3.0,FALSE
+302,217,T-4,0,,N,1,nmol/L,,60 - 160,60 - 160,FALSE
+303,217,T S H,0,,N,1,mIU/L,,0.3 - 5.0,0.3 - 5.0,FALSE
+304,217,L H,0,,L,1,IU/1,,05 - 10,*F.Phase: 0.8-27.1,FALSE
+305,217,,0,,L,-,,,,*P.Phase: 9.6-155,FALSE
+306,217,,0,,L,-,,,,*L.Phase: 0.7 - 24.5,FALSE
+307,217,,0,,L,-,,,,Postp: 13.5 - 96,FALSE
+309,217,.,0,,N,-,,,,,FALSE
+310,217,F S H,0,,L,1,IU/I,,1.3 - 11.5,F.Phase: 0.8 - 27.1,FALSE
+311,217,,0,,L,-,,,,P.Phase: 9.6 - 155,FALSE
+312,217,,0,,L,-,,,,L.Phase: 0.7 - 24.5,FALSE
+313,217,,0,,L,-,,,,Postp: 13.5 - 96,FALSE
+315,217,.,0,,N,-,,,,,FALSE
+316,217,Prolactin,0,,L,1,ng/ml,,1.0 - 18.0,Cyclic: 1.0 - 27.0,FALSE
+317,217,,0,,L,-,,,,Postp: 27 - 129,FALSE
+318,217,.,0,,N,-,,,,,FALSE
+319,217,Progesterone,0,,L,1,ng/ml,,0.13 - 1.26,F.Phase: 0.06 - 1.26,FALSE
+320,217,,0,,L,-,,,,*O.Peak: 0.08 - 1.20,FALSE
+321,217,,0,,L,-,,,,L.Phase: 2.5 - 25.0,FALSE
+322,217,,0,,L,-,,,,Postp: 0.06 - 1.6,FALSE
+323,217,.,0,,N,-,,,,,FALSE
+324,217,Testosterone,0,,N,1,ng/ml,,3.0 - 12.0,0.07 - 0.65,FALSE
+325,217,Folic Acid (Folate),0,,N,1,ng/ml,,3.0 - 17.0,,FALSE
+326,217,Estrogen,0,,N,1,pg/ml,,,*M.F. Phase: 57 - 227,FALSE
+327,270,Standard Gel Method,1,METHODOLOGIES,B,.,,,,,TRUE
+328,271,Interpretation,0,,N,,,,,,TRUE
+330,271,   - RNA Extraction,1,METHODOLOGIES,B,.,,,,,TRUE
+331,271,   - Nested PCR,1,METHODOLOGIES,B,.,,,,,TRUE
+332,476,FREE T-4 (Thyroxine),0,,N,,Pmol/L,,11.5 - 23.0,11.5 - 23.0,FALSE
+333,479,Alpha Fecto-Protein,0,,N,1,IU/ml,,0.82 - 9.12,0.82 - 9.12,FALSE
+334,479,C E A,0,,N,1,ng/ml,,Smoker <5.0,,FALSE
+335,479,,0,,N,1,,,Non Smoker < 2.5,,FALSE
+336,479,CA-125,0,,N,1,U/ml,,< 35.0,,FALSE
+337,479,HCG Beta,0,,N,1,IU/ml,,< 10.0,,FALSE
+338,479,,0,,w,"  -                                                 5 Weeks of Gestation = 50-7,000",,,,,FALSE
+339,479,,0,,w,"  -                                                 7 Weeks of Gestation = 500-60,000",,,,,FALSE
+340,479,,0,,w,"  -                                             9 Weeks of Gestation = 17,000-2,00,000",,,,,FALSE
+341,479,,0,,w,"  -                                           11 Weeks of Gestation = 34,000-2,50,000",,,,,FALSE
+342,479,,0,,w,"  -                                           13 Weeks of Gestation = 25,000 - 2,20,000",,,,,FALSE
+343,479,,0,,w,"  -                                             4 Weeks after Conception = 1,110-31,500",,,,,FALSE
+344,479,,0,,w,  -,,,,,FALSE
+345,479,P.S.A,0,,N,1,ng/ml,,< 4.0,,FALSE
+346,479,CA-19-9,0,,N,1,,,,,FALSE
+347,479,CA-72-4,0,,N,1,,,,,FALSE
+348,479,CA-15-3,0,,N,1,,,7.5 - 53,,FALSE
+349,217,,0,,L,-,,,,P. Phase: 127 - 476,FALSE
+350,217,,0,,L,-,,,,*ML.Phase: 77 - 277,FALSE
+351,217,,0,,L,-,,,,Postp: <82,FALSE
+352,217,.,0,,L,-,,,,,FALSE
+353,217,Cortisol,0,,N,1,nM/L,,,AM = 260 - 720,FALSE
+354,217,.,0,,L,-,,,,PM =  50 - 350,FALSE
+355,217,.,0,,L,,,,,,FALSE
+356,217,"Cortisol (Urine 24 H
+rs)",0,,N,1,ug/24 Hrs,,42 - 218,42 - 218,FALSE
+357,217,Growth Hormone,0,,N,1,mIU/L,,< 20,< 20,FALSE
+358,217,Insulin,0,,N,1,uIU/ml,,2.5 - 23.0,2.5 - 23.0,FALSE
+359,217,VMA (Urine 24-Hrs),0,,N,1,mg/24 Hrs,,2.0 - 8.0,2.0 - 8.0,FALSE
+360,217,Estradiol,0,,N,1,pg/ml,,,M.F. Phase: 60 - 300,FALSE
+361,217,,0,,L,-,,,,P. Phase: 124 - 470,FALSE
+362,217,,0,,L,-,,,,ML. Phase: 80 - 275,FALSE
+363,217,,0,,L,-,,,,Postp Women: < 85,FALSE
+364,217,,0,,L,-,,,,,FALSE
+365,217,A C T H,0,,N,1,pg/ml,,< 50,< 50,FALSE
+366,217,DHEA-SO4,0,,N,1,ug/ml,,35 - 430,35 - 430,FALSE
+367,217,Parathyroid Hormone,0,,N,1,pg/ml,,9.0 - 55.0,9.0 - 55.0,FALSE
+368,217,C-Peptide,0,,N,1,ng/ml,,0 - 3.2,0 - 3.2,FALSE
+369,217,Beta HCG,0,,N,1,IU/L,,< 10.0,*5 WG = 50-7000,FALSE
+370,217,,0,,L,-,,,,7 WG = 500-60000,FALSE
+371,217,,0,,L,-,,,,9 WG = 17000-200000,FALSE
+372,217,,0,,L,-,,,,11 WG = 34000-250000,FALSE
+373,217,,0,,L,-,,,,13 WG = 25000-210000,FALSE
+377,138,Calcium (Ca+),0,,N,,mg/dl,,8.5 - 10.5,8.5 - 10.5,TRUE
+378,412,Sodium (Na+),0,,N,,mmol/L,,135 - 155,135 - 155,TRUE
+379,412,Potassium (K+},0,,N,,mmol/L,,3.4 - 5.5,3.4 - 5.5,TRUE
+380,412,Chloride (Cl-),0,,N,,mg/dl,,92 - 108,92 - 108,TRUE
+381,412,Bicorbonate (HCO3),0,,N,,mmol/L,,24 - 30,24 - 30,TRUE
+385,528,Mucous,3,MICROSCOPIC EXAMINATION,N,,/HPF,,,,FALSE
+386,528,Msc.,3,MICROSCOPIC EXAMINATION,N,,/HPF,,,,FALSE
+387,524,Sodium,0,,N,,mmol/l,,18 - 88,18 - 88,FALSE
+388,521,Potassium,0,,N,,mmol/24 Hrs,,25 - 100,25 - 100,FALSE
+389,505,Calcium,0,,N,,mg/24 Hrs,,100 - 249,100 - 249,FALSE
+390,495,Urea,0,,N,,mg/dl,,10 - 50,10 - 50,TRUE
+392,511,Creatinine,0,,N,,mg/24 Hrs,,0.5 - 1.5,0.5 - 1.5,FALSE
+393,519,Phosphate,0,,N,,gm/24 Hrs,,0.7 - 1.5,0.7 - 1.5,FALSE
+394,509,Copper,0,,N,,mmol/24 Hrs,,0.2 - 1.5,0.2 - 1.5,FALSE
+395,522,Urinary Protein (Spot),0,,N,,mg/dl,,0.0 - 15.0,0.0 - 15.0,TRUE
+396,549,pH,0,,N,,,,,,FALSE
+397,263,Haemoglobin,0,,N,,g/dl,,13 - 18,11.5 - 16.0,TRUE
+398,478,TLC,0,,N,,x10 /L,3,4.5 - 11.5,4.5 - 11.5,FALSE
+399,215,ESR,0,,N,,mm/1st Hour,,1 - 10,1 - 20,TRUE
+400,482,RBC,0,,N,,x10  /uL,6,4.5 - 6.5,3.8 - 5.8,TRUE
+401,327,MCV,0,,N,,fL,,76 - 96,76 - 96,TRUE
+402,368,Platelets,0,,N,,x10  /uL,3,150 - 450,150 - 450,TRUE
+403,325,MCH,0,,N,,pg,,27 - 32,27 - 32,TRUE
+404,326,MCHC,0,,N,,g/dl,,30 - 35,30 - 35,TRUE
+405,27,Absolute Neutrophil Count,0,,N,,%,,50 - 70,50 - 70,FALSE
+406,25,Absolute Lymphocyte Count,0,,N,,%,,18 - 42,18 - 42,FALSE
+407,26,Absolute Monocyte Count,0,,N,,%,,2 - 11,2 - 11,FALSE
+408,212,Eosinophils Count,0,,N,,x10   /uL,3,1 - 6,1 - 6,TRUE
+411,108,Bleeding Time,3,COAGULATION PROFILE,N,,Minute / Seconds,,2 - 7,2 - 7,TRUE
+412,150,Clotting Time,3,COAGULATION PROFILE,N,,Minutes / Seconds.,,5 - 11,5 - 11,TRUE
+413,229,Fibrinogen,3,COAGULATION PROFILE,N,,mg/dl,,200 - 400,200 - 400,TRUE
+414,219,FDPs,3,COAGULATION PROFILE,N,,ug/ml,,Less Than:  5,Less Than:  5,TRUE
+415,322,Malarial Parasite,0,,N,,,,,,TRUE
+417,364,Phenytoin (Dilantin),0,,N,,ug/ml,,,,FALSE
+418,363,Phenobarbitone,0,,N,,ug/ml,,,,FALSE
+419,558,3-Hours ABF,0,,N,Nil,,,,,TRUE
+420,197,Digoxin,0,,N,,ug/ml,,,,FALSE
+421,141,Carbamazepine (Tegretol),0,,N,,,,,,FALSE
+422,260,Anti HAV lgG,0,,n/p,,,,0.105,0.105,FALSE
+423,261,Anti HAV lgM,0,,n,,0.105,,,,FALSE
+424,268,HBsAg,0,,n/p,,,,,,TRUE
+425,59,Anti HBs,0,,n,,10.0,,,,TRUE
+426,56,Anti HBc lgG,0,,n,,1.500,,,,TRUE
+427,57,Anti HBc lgM,0,,n,,0.280,,,,TRUE
+428,266,HBeAg,0,,n,,0.200,,,,TRUE
+429,58,Anti HBe,0,,n/p,,,,Cut Off Value: 1.000,Cut Off Value: 1.000,TRUE
+430,61,Anti HCV,0,,n/p,,,,"Non Reactive:  < 0.10
+Equivocal: 0.10 - 0.40
+Reactive:  >= 0.50
+.
+.","Non Reactive:  < 0.10
+Equivocal: 0.10 - 0.40
+Reactive:  >= 0.50
+.
+.",TRUE
+432,467,T3,0,,N,,nmol/L,,0.9 - 3.0,0.9 - 3.0,TRUE
+433,470,T4 (Throxine),0,,N,,nmol/L,,65.0 - 175.0,65.0 - 175.0,TRUE
+434,492,TSH,0,,N,,mIU/L,,0.2 - 4.0,0.2 - 4.0,TRUE
+435,238,Free T-3,0,,N,,Pmol/L,,2.5 - 5.8,2.5 - 5.8,TRUE
+436,239,Free T-4 (Thyroxine),0,,N,,Pmol/L,,11.5 - 23.0,11.5 - 23.0,FALSE
+437,105,Bilirubin (Total),0,,N,,mg/dl,,0.2 - 1.1,0.2 - 1.1,TRUE
+438,104,Bilirubin (Direct),0,,N,,mg/dl,,0.1 - 0.4,0.1 - 0.4,TRUE
+439,106,Bilirubin (Indirect),0,,N,,mg/dl,,0.1 - 0.4,0.1 - 0.4,TRUE
+440,407,SGPT (ALT),0,,N,,U/L,,05 - 42,05 - 42,TRUE
+441,406,SGOT (AST),0,,N,,U/L,,05 - 40,05 - 40,TRUE
+442,34,Alkaline Phosphate,0,,N,,U/L,,UP TO 150,UP TO 150,TRUE
+443,246,Gamma GT,0,,N,,U/l,,10.0 - 50.0,10.0 - 50.0,FALSE
+444,481,Total Protein,0,,N,,g/dl,,8.4 - 8.3,8.4 - 8.3,TRUE
+445,30,Albumin,0,,N,,g/dl,,3.8 - 4.8,3.8 - 4.8,TRUE
+446,250,Globulin,0,,N,,g/dl,,3.4 - 4.8,3.4 - 4.8,TRUE
+447,267,HBsAg,0,,n/p,,,,"Non Reactive:  < 0.8
+Equivocal: 0.8 - 0.9
+Reactive:  >= 1.0","Non Reactive:  < 0.8
+Equivocal: 0.8 - 0.9
+Reactive:  >= 1.0",TRUE
+448,60,Anti HCV,0,,n/p,,,,,,TRUE
+449,128,BUN,0,,N,,mg/dl,,8 - 25,8 - 25,TRUE
+450,497,Urea Clearance,0,,N,,ml/min,,64 - 99,64 - 99,FALSE
+451,168,Creatinine Clearance,0,,N,,ml/min,,95 - 160,95 - 160,TRUE
+452,423,Spot Urinary Protein,0,,N,,mg/L,,,,FALSE
+453,419,Spot Urinary Creatinine,0,,N,,mg/dl,,,,FALSE
+454,529,Bile Pigment,0,,N,,,,,,FALSE
+455,530,Bile Salt,0,,N,,,,,,FALSE
+456,531,Urine Culture senstivity,0,,N,,,,,,FALSE
+457,532,Eosinophil Count,0,,N,,,,,,FALSE
+458,533,Ferric Chloride,0,,N,,,,,,FALSE
+459,534,Gonoria Screening,0,,N,,,,,,FALSE
+460,535,Hash Metabolites,0,,N,,,,,,FALSE
+461,536,Hash Metabolites,0,,N,,,,,,FALSE
+462,537,Heamoglobin,0,,N,,,,,,FALSE
+463,538,Heamosidrine Level,0,,N,,,,,,FALSE
+464,539,Lactate Level,0,,N,,,,,,FALSE
+465,540,Metanephrines,0,,N,,,,,,FALSE
+466,541,Myoglobins,0,,N,,,,,,FALSE
+467,542,Opiates,0,,N,,,,,,FALSE
+468,543,pH and Reducing,0,,N,,,,,,FALSE
+469,544,Porphobilinogen,0,,N,,,,,,FALSE
+470,545,Porphyrine,0,,N,,,,,,FALSE
+471,546,Specific Gravity,0,,N,,,,,,FALSE
+472,547,Catheter for Urea,0,,N,,,,,,FALSE
+473,548,Ketones,0,,N,,,,,,FALSE
+474,439,1 Hour ABF,0,,N,,mg/dl,,Upto: 140,Upto: 140,TRUE
+475,440,1 Hour after 75 Gms,0,,N,,mg/dl,,Upto: 140,Upto: 140,TRUE
+476,443,1/2 Hrs ABF after 50 Gms,0,,N,,mg/dl,,Upto: 130,Upto: 130,TRUE
+477,444,1/2 Hrs after 75 Gms,0,,N,,mg/dl,,Upto: 130,Upto: 130,TRUE
+478,446,1-1/2 Hrs ABF,0,,N,,,,,,FALSE
+479,447,1-1/2 Hrs after 75 Gms,0,,N,,mg/dl,,Upto: 150,Upto: 150,TRUE
+480,449,2-1/2 Hrs ABF,0,,N,,mg/dl,,Upto: 170,Upto: 170,TRUE
+481,450,2-Hrs ABF,0,,N,,mg/dl,,Upto: 160,Upto: 160,TRUE
+482,451,2-Hrs after 50 Gms,0,,N,,mg/dl,,Upto: 160,Upto: 160,TRUE
+483,452,2-Hrs after 75 Gms,0,,N,,mg/dl,,Upto: 160,Upto: 160,TRUE
+484,455,3-Hrs ABF,0,,N,,mg/dl,,Upto: 180,Upto: 180,TRUE
+485,456,4-Hours,0,,N,,,,,,FALSE
+486,457,5-Hours,0,,N,,,,,,FALSE
+487,458,1-Hour,0,,N,,,,,,FALSE
+488,459,2-Hours,0,,N,,,,,,FALSE
+489,460,After 3-Hours,0,,N,,,,,,FALSE
+502,551,Fasting,0,,N,Nil,,,,,TRUE
+503,552,Random,0,,N,Nil,,,,,TRUE
+504,553,1/2 Hour ABF,0,,N,Nil,,,,,TRUE
+505,554,1 Hour ABF,0,,N,Nil,,,,,TRUE
+506,555,1-1/2 Hrs ABF,0,,N,Nil,,,,,TRUE
+507,556,2 Hours ABF,0,,N,Nil,,,,,TRUE
+508,557,2-1/2 Hours ABF,0,,N,Nil,,,,,TRUE
+509,559,Before Lunch,0,,N,Nil,,,,,TRUE
+510,560,After Lunch,0,,N,Nil,,,,,TRUE
+511,561,Before Dinner,0,,N,Nil,,,,,TRUE
+512,562,After Dinner,0,,N,Nil,,,,,TRUE
+513,565,Valporic Acid (Epival),0,,N,,,,,,FALSE
+514,283,HIV (Aids),0,,n/p,,,,,,TRUE
+515,416,Sodium (Na+),0,,N,,mmol/L,,135 - 155,135 - 155,TRUE
+516,378,Potassium (K+),0,,N,,mmol/L,,3.5 - 5.5,3.5 - 5.5,TRUE
+517,146,Chloride (Cl-),0,,N,,mmol/L,,92 - 108,92 - 108,TRUE
+518,101,Bicarbonate (HCO3),0,,N,,mmol/L,,24 - 30,24 - 30,TRUE
+519,29,Phosphate,0,,N,,mg/dl,,8.1 - 10.5,8.1 - 10.5,FALSE
+520,321,Magnesium,0,,N,,mg/dl,,2.5 - 5.0,2.5 - 5.0,TRUE
+522,158,Copper,0,,N,,ug/dl,,"80 - 140
+- New Borns: 12.0 to 67.0 
+- Children upto 10 Years: 30 to 150","80 - 155
+- New Borns: 12.0 to 67.0
+- Children upto 10 Years: 30 to 150",TRUE
+527,39,Ammonia (NH3),0,,N,,umol/L,,11.2 - 48.2,11.2 - 48.2,TRUE
+528,319,Lithium (Li),0,,N,,mmol/L,,"- Therapeutic Range: 0.6 to 1.2
+- Toxic: More than 2.0","- Therapeutic Range: 0.6 to 1.2
+- Toxic: More than 2.0",TRUE
+531,36,ALPHA Feto-Protein,0,,N,,IU/ml,,0.46 - 6.41,0.46 - 6.41,FALSE
+532,129,CEA,0,,N,,ng/ml,,"Smoker: <5.0
+Non Smoker: < 2.5",,TRUE
+534,134,CA 125,0,,N,,U/ml,,< 35,< 35,TRUE
+535,99,Beta HCG,0,,Left,,IU/L,,"(See Below)
+.
+.","(See Below)
+.
+.",TRUE
+542,237,PSA,0,,N,,ng/ml,,Less than: 4.0,Less than: 4.0,TRUE
+543,136,CA 19-9,0,,N,,U/ml,,,,TRUE
+544,135,CA 15-3,0,,N,,U/ml,,7.6 - 53.0,7.6 - 53.0,FALSE
+545,324,MCA,0,,N,,U/ml,,1 - 10,1 - 10,TRUE
+546,469,T3,0,,N,,nmol/L,,0.9 - 3.0,0.9 - 3.0,TRUE
+547,469,T4,0,,N,,nmol/L,,65.0 - 175.0,65.0 - 175.0,TRUE
+548,469,TSH,0,,N,,mlU/L,,0.2 - 4.0,0.2 - 4.0,TRUE
+550,309,LH,0,,N,,IU/L,,"(See Below)
+.
+.","(See Below)
+.
+.",TRUE
+555,243,FSH,0,,Left,,IU/L,,"(See Below)
+.
+.","(See Below)
+.
+.",TRUE
+560,383,Prolactin,0,,Left,,ng/ml,,1.0 - 18.0,"See Below
+.
+.",TRUE
+563,382,Progesterone,0,,Left,,ng/ml,,0.13 - 1.26,"- Folicular Phase: 0.06 - 1.26
+- Ovulatory Peak: 0.08 - 1.20
+- Luteal Phase: 2.5 - 25.0
+- Postmenopausal: 0.06 - 1.6
+.",TRUE
+568,472,Testosterone,0,,N,,ng/ml,,3.0 - 12.0,0.07 - 0.65,TRUE
+569,234,Folic Acid (Folate),0,,N,,ng/ml,,3.6 - 22.4,3.6 - 22.4,FALSE
+570,160,Cortisol (AM),0,,N,,ug/dl,,3.0 - 16.0,3.0 - 16.0,TRUE
+571,161,Cortisol (PM),0,,N,,ug/dl,,3.0 - 16.0,3.0 - 16.0,TRUE
+572,162,Cortisol (Urine 24 Hours),0,,N,,ug/24 Hrs,,42 - 218,42 - 218,TRUE
+573,252,Growth Hormone,0,,N,,mlU/L,,Upto: 20,Upto: 20,TRUE
+574,295,Insulin,0,,N,,ulU/ml,,2.5 - 23.0,2.5 - 23.0,TRUE
+575,569,VMA (24 Hrs Urine),0,,N,,mg/24 Hrs,,2.0 - 8.0,2.0 - 8.0,TRUE
+576,216,Estradiol,0,,Left,,pg/ml,,,"- Middle folicular phase: 60 - 300
+- Preovulatory phase: 124 - 470
+- Middle luteal phase: 80 - 275
+- Postmenopausal women: Upto 85
+.",TRUE
+581,16,ACTH,0,,N,,pg/ml,,Upto: 50,Upto: 50,TRUE
+582,196,DHEA-SO4,0,,N,,ug/ml,,80 - 560,35 - 430,TRUE
+583,164,C-Peptide Level,0,,N,,ng/ml,,0 - 3.2,0 - 3.2,TRUE
+584,607,Feriitin,0,,N,,ng/ml,,38 - 457,*,FALSE
+585,607,,0,,w,* -                                            Pre-menopausal: 7.4 - 73,,,,,FALSE
+586,607,,0,,w,  -                                            Menopausal: 14 - 165,,,,,FALSE
+587,607,,0,,w,,,,,,FALSE
+588,607,HbA1C,0,,N,,%,,4.2 - 6.2,4.2 - 6.2,FALSE
+589,607,,0,,w, -                                            DIABETIC:,,,,,FALSE
+590,607,,0,,w, -                                            Good Control:  5.5 - 6.8%,,,,,FALSE
+591,607,,0,,w, -                                            Fair Control: 6.8 - 7.6%,,,,,FALSE
+592,607,,0,,w, -                                            Poor Control:   Above 7.6%,,,,,FALSE
+593,607,,0,,w, -,,,,,FALSE
+594,607,Vitamin B-12,0,,N,,pg/ml,,223.0 - 925.0,223.0 - 925.0,FALSE
+595,607,Folate (Folic Acid),0,,N,,ng/ml,,5.0 - 21.0,5.0 - 21.0,FALSE
+596,607,VMA-URINE,0,,N,,mg/24 Hrs,,2.0 - 8.0,2.0 - 8.0,FALSE
+597,480,Total Lipids,0,,N,,mg/dl,,450 - 1000,450  - 1000,TRUE
+598,226,Ferritin,0,,N,,ng/ml,,"Adults:  38 - 457
+
+Child 0-6 Months:  1.0 - 434
+Child 0.5 - 15 Yrs:  2.0 - 135","- Pre-Menopausal:  7.4 - 73
+- Menopausal: 14 - 165
+
+Child 0-6 Months:  1.0 - 434
+Child 0.5 - 15 Yrs:  2.0 - 135",TRUE
+601,265,HbA1C,0,,N,,%,,4.0 - 6.0,4.0 - 6.0,TRUE
+607,568,Vitamin B-12,0,,N,,pg/ml,,"(See Below)
+
+Normal:  180 - 914
+Intermediate:  145 - 179
+Deficiency:  <145","(See Below)
+
+Normal:  180 - 914
+Intermediate:  145 - 179
+Deficiency:  <145",FALSE
+608,147,Cholesterol,0,,N,,mg/dl,,"Less than: 200 (Expected)
+More than: 220 (Suspected)
+More than: 260 (Elevated)","Less than:  200 (Expected)
+More than: 220 (Suspected)
+More than: 260 (Elevated)",TRUE
+610,147,,0,,L,"-  Without Known Cornorary Artery Disease Less Than
+   Or Equal to 200: DESIRABLE.",,,,,TRUE
+611,147,,0,,L,"-  With Known Coronary Artery Disease Less Than 
+   Or Equal to 160: OPTIMAL",,,,,TRUE
+613,488,Triglycerides,0,,N,,mg/dl,,50 - 150,50 - 150,TRUE
+614,148,HDL Cholesterol,0,,N,,mg/dl,,45 - 65,45 - 65,FALSE
+615,148,,0,,W,- Without known Cornary Artery Disease More than or Equal to 55: DESIRABLE,,,,,FALSE
+616,148,,0,,W,- With known Coronary Artery Disease Less than or Eual to 35: OPTIMAL,,,,,FALSE
+617,148,,0,,N,.,,,,,FALSE
+618,609,LDL Cholesterol,0,,N,,mg/dl,,0 - 150,0 - 150,TRUE
+619,610,VLDL Cholestrol,0,,N,,mg/dl,,0 - 25,0 - 25,FALSE
+621,289,ICT Malaria,0,,n/p,,,,,,TRUE
+622,170,PATIENT's NAME:,0,,H,,,,,,TRUE
+624,170,Blood Group,0,,N,,,,,,TRUE
+625,170,Rh Factor,0,,n/p,,,,,,TRUE
+626,170,-,0,,L,.,,,,,TRUE
+627,170,DONOR's NAME:,0,,H,,,,,,TRUE
+629,170,Blood Group,0,,N,,,,,,TRUE
+630,170,Rh Factor,0,,n/p,,,,,,TRUE
+631,170,Blood Bag No,0,,N,,,,,,TRUE
+632,170,-,0,,L,.,,,,,TRUE
+633,271,   - Examination on Gel,1,METHODOLOGIES,B,.,,,,,TRUE
+634,274,  - Examination on Gel,0,,B,.,,,,,FALSE
+635,269,- Examination on Gel,0,METHODOLOGIES,B,.,,,,,TRUE
+636,414,,0,,w,> 300 Strong Positive for antibodies dsDNA. Highly diagnostic for SLE,,,,,FALSE
+637,351,  - Examination on Gel,0,,B,.,,,,,FALSE
+638,493,Typhidot IgG,0,,n/p,,,,,,FALSE
+640,396,R.A. Factor Qn,0,,n/p,,IU/mL,,0.0 - 8.0,0.0 - 8.0,TRUE
+641,338,Monospot,0,,N,,,,,,FALSE
+642,91,ASOT Titre,0,,N,,IU/ml,,Up to: 200,Upto: 200,TRUE
+643,49,Anti ds DNA,0,,N,,,,,,FALSE
+644,49,,0,,w,.,,, - Negative : < 0.9, - Negative : < 0.9,FALSE
+645,49,,0,,w,.,,, - Border Line : 0.91 - 1.09, - Border Line : 0.91 - 1.09,FALSE
+646,49,,0,,w,.,,, - Positive : > 1.10, - Positive : > 1.10,FALSE
+647,49,,0,,w,.,,," > 300 Strong Positive for antibodies dsDNA.  
+Highly diagnostic for SLE"," > 300 Strong Positive for antibodies dsDNA.  
+Highly diagnostic for SLE",FALSE
+648,166,Creatinine,0,,N,,mg/dl,,0.5 - 1.4,0.5 - 1.2,TRUE
+649,165,CPK,0,,N,,U/l,,24 - 195,24 - 170,TRUE
+650,149,CK-MB,0,,N,,U/l,,0 - 25,0 - 25,TRUE
+651,37,Alpha MBDH,0,,N,,U/l,,55 - 140,55 - 140,FALSE
+653,409,Colour,1,PHYSICAL EXAMINATION,N,Creamy White,,,,,TRUE
+654,409,Viscosity,1,PHYSICAL EXAMINATION,N,,,,,,TRUE
+655,409,Volume,1,PHYSICAL EXAMINATION,N,,ml,,1.5 - 5.0,,TRUE
+656,409,PH,1,PHYSICAL EXAMINATION,N,Alkaline,,,7.7 - 8.0,,TRUE
+657,409,Liquefaction Time,1,PHYSICAL EXAMINATION,N,,min,,,,TRUE
+659,409,Oders,1,PHYSICAL EXAMINATION,N,,,,50 - 120,,TRUE
+660,409,Total Sperm Count,2,MICROSCOPIC EXAMINATION,N,,million/ml,,50 - 120,,TRUE
+661,409,Pus Cells,2,MICROSCOPIC EXAMINATION,N,,/HPF,,,,TRUE
+663,409,RBC's,2,MICROSCOPIC EXAMINATION,N,,/HPF,,,,TRUE
+664,409,Epithelial Cells,2,MICROSCOPIC EXAMINATION,N,,/HPF,,,,TRUE
+665,409,Crystal,2,MICROSCOPIC EXAMINATION,N,,/HPF,,,,TRUE
+667,409,Excellent Motile,3,MOTILITY,N,,%,,More Than: 60,,TRUE
+668,409,Good Active Motile,3,MOTILITY,N,,%,,,,TRUE
+669,151,CMV IgG,0,,n,,12.0,,,,FALSE
+671,152,CMV IgM,0,,n,,1.0,,,,FALSE
+674,13,A/G Ratio,0,,N,,%,,,,TRUE
+675,849,   Interpretation,0,,N,,,,,,TRUE
+676,849,Standard Gel Method,1,METHODOLOGIES,B,.,,,,,TRUE
+678,340,Interpretation,0,,N,,,,,,TRUE
+679,340,-DNA Extraction,1,METHODOLOGIES,B,.,,,,,TRUE
+680,340,-Nested PCR,1,METHODOLOGIES,B,.,,,,,TRUE
+681,340,-Examination on Gel,1,METHODOLOGIES,B,.,,,,,TRUE
+682,845,AST (SGOT),0,,N,,U/l,,5 - 38,5 - 32,TRUE
+683,705,LDH,0,,N,,U/l,,Up to 480.0,Up to 480.0,TRUE
+684,847,Alpha MDBH,0,,N,,U/l,,55 - 140,55 - 140,TRUE
+685,434,Undigested Food Prticles,3,MICROSCOPIC EXAMINATION,N,,,,,,TRUE
+686,409,Sluggish Motile,3,MOTILITY,N,,%,,,,TRUE
+687,485,TPHA,0,,n/p,,,,"Negative:  < 1.0
+Equivocal:  1.0 - 5.0
+Positive:  > 5.0","Negative:  < 1.0
+Equivocal:  1.0 - 5.0
+Positive:  > 5.0",TRUE
+688,343,Mycodot,0,,n/p,,,,,,TRUE
+690,318,LDL Cholestrol,3,,N,,mg/dl,,Upto 150,Upto 150,TRUE
+691,318,VLDL Cholestrol,3,,N,,mg/dl,,Upto  25,Upto  25,TRUE
+692,770,H-Pylori,0,,n/p,,,,,,TRUE
+696,256,HDL Cholesterol,0,,N,,mg/dl,,35 - 45,35 - 55,TRUE
+698,679,Creatinine (Urine),0,,N,,mg/dl,,,,TRUE
+699,718,Urea (Urine),0,,N,,mg/dl,,,,TRUE
+700,719,Uric Acid (Urine),0,,N,,mg/dl,,,,TRUE
+701,587,Zinc Level,0,,N,,,,,,FALSE
+702,793,Urea Clearance,0,,N,,ml/min,,64 - 99,63 - 99,TRUE
+703,523,Urinary Protein (24-Hrs),0,,N,,gm/24 Hrs,,0.04 - 0.12,0.04 - 0.12,FALSE
+704,732,Name,1,P A T I E N T,N,,,,,,TRUE
+705,732,Blood Group,1,P A T I E N T,N,,,,,,TRUE
+706,732,Rh Factor,1,P A T I E N T,n/p,,,,,,TRUE
+707,732,-,1,P A T I E N T,L,.,,,,,TRUE
+708,732,Name,2,D O N O R,N,,,,,,TRUE
+709,732,Blood Group,2,D O N O R,N,,,,,,TRUE
+710,732,Rh Factor,2,D O N O R,n/p,,,,,,TRUE
+711,732,Blood Bag No,2,D O N O R,N,,,,,,TRUE
+712,732,-,2,D O N O R,L,.,,,,,TRUE
+713,732,Cross Matching,2,D O N O R,n/p,,,,,,TRUE
+714,732,HBsAg,3,SCREENING REPORT,n/p,,,,,,TRUE
+715,732,Anti HCV,3,SCREENING REPORT,n/p,,,,,,TRUE
+717,732,HIV,3,SCREENING REPORT,n/p,,,,,,TRUE
+718,169,Patient-Name,1,P A T I E N T,N,,,,,,TRUE
+719,169,Blood Group,1,P A T I E N T,N,,,,,,TRUE
+720,169,Rh Factor,1,P A T I E N T,n/p,,,,,,TRUE
+722,169,Donor-Name,2,D O N O R,N,,,,,,TRUE
+723,169,Blood Group,2,D O N O R,N,,,,,,TRUE
+724,169,Rh Factor,2,D O N O R,n/p,,,,,,TRUE
+725,169,Blood Bag No,2,D O N O R,N,,,,,,TRUE
+726,169,-,2,D O N O R,L,.,,,,,TRUE
+727,169,Cross Matching,2,D O N O R,N,,,,,,TRUE
+728,169,-,2,D O N O R,L,.,,,,,TRUE
+729,169,HBsAg,3,VIROGICAL REPORT,n,,0.250,,,,TRUE
+730,365,Phosphorous (PO4),0,,N,,mg/dl,,"Adults:  2.5 - 5.0
+Child:  4.0 - 7.0","Adults:  2.5 - 5.0
+Child:  4.0 - 7.0",TRUE
+731,571,WBC (TLC),0,,N,,x10  /uL,3,4 - 11,4 - 11,TRUE
+732,691,HCT (PCV),0,,N,,%,,40 - 54,37 - 47,TRUE
+734,832,INR,0,,N,,,,,,TRUE
+737,388,Prothrombin Time,3,COAGULATION PROFILE,N,,Sec.,,,,TRUE
+738,388,Control,3,COAGULATION PROFILE,N,11,Sec.,,,,FALSE
+739,23,APTT,3,COAGULATION PROFILE,N,,Sec.,,,,TRUE
+740,23,Control,3,COAGULATION PROFILE,N,,Sec.,,,,TRUE
+741,722,CA 72-4,0,,N,,U/ml,,50 - 150,50 - 150,TRUE
+742,709,T3 (Free),0,,N,,pg/ml,,"1.4 - 4.2
+1.
+1.4 - 4.2",1.8 - 4.2,FALSE
+743,710,T4 (Free),0,,N,,ng/dl,,0.8 - 2.0,0.8 - 2.2,TRUE
+744,163,Cortisol (Random Urine),0,,N,,mlU/L,,,,TRUE
+745,721,C-Peptide Level (Urine),0,,N,,,,,,TRUE
+746,785,Parathyroid Hormone,0,,N,,pg/ml,,12.0 - 88.0,12.0 - 88.0,TRUE
+747,468,T3 Uptake,0,,N,,,,,,TRUE
+749,409,Non Motile,3,MOTILITY,N,,%,,,,TRUE
+750,409,Normal,4,MORPHOLOGY,N,,%,,,,TRUE
+751,409,Abnormal,4,MORPHOLOGY,N,,%,,,,TRUE
+752,409,Giant Head,5,ABNORMALITY,N,,%,,,,TRUE
+753,409,Pin Head,5,ABNORMALITY,N,,%,,,,TRUE
+754,278,Anti HDV IgG,0,,n,,2.0,,,,TRUE
+755,278,Anti HEV IgG,0,,n,,2.0,,,,TRUE
+756,651,Anti HDV (Total),0,,n,,2.0,,,,TRUE
+757,630,Anti HGB,0,,n,,2.0,,,,TRUE
+758,631,Anti HSV IgG (1+2),0,,n,,2.0,,,,TRUE
+759,632,Anti HSV IgM (1+2),0,,n,,2.0,,,,TRUE
+760,774,Anti HGV IgG,0,,n,,2.0,,,,TRUE
+761,773,Anti HGV IgM,0,,n,,2.0,,,,TRUE
+762,409,Double Head,5,ABNORMALITY,N,,%,,,,TRUE
+763,409,Head Pieces,5,ABNORMALITY,N,,%,,,,FALSE
+764,256,,0,,L,"-  Without Known Coronary Artery Disease More than 
+   Or Equal to 55:  DESIRABLE",,,,,TRUE
+765,256,,0,,L,"-  With Known Coronary Artery Disease Less Than 
+   Or Equal to 35:  OPTIMAL",,,,,TRUE
+767,169,Anti HCV,3,VIROGICAL REPORT,n,,0.310,,,,TRUE
+768,746,D-Dimer,3,COAGULATION PROFILE,N,,ng/ml,,Less Than: 250,Less Than: 250,TRUE
+770,318,Chylomicrons,3,,N,,mg/dl,,0 - 100,0- 100,TRUE
+771,564,VLDL,0,,N,,mg/dl,,0 - 25,0 - 25,TRUE
+772,278,Anti HEV IgM,0,,n,,2.0,,,,TRUE
+773,434,Misc.,3,MICROSCOPIC EXAMINATION,N,,,,,,TRUE
+775,830,HDV Antigen,0,,n,,2.0,,,,TRUE
+776,650,Anti HBc (Total),0,,n,,2.0,,,,TRUE
+777,850,Anti HDV IgG,0,,n,,2.0,,,,TRUE
+778,851,Anti HDV IgM,0,,n,,2.0,,,,TRUE
+780,35,Alpha-MBDH,0,,N,,U/l,,55 - 140,55 - 140,TRUE
+781,498,Uric Acid,0,,N,,mg/dl,,3.4 - 7.0,2.4 - 5.7,TRUE
+782,62,Anti HEV IgG,0,,n,,1.00,,,,TRUE
+783,63,Anti HEV IgM,0,,n,,0.300,,,,TRUE
+784,172,Chylomicrons,0,,N,,mg/dl,,0-100,0-100,TRUE
+785,550,Urine Sugar,0,,N,,,,,,TRUE
+787,169,HIV,3,VIROGICAL REPORT,n,,1.100,,,,TRUE
+788,126,Plz Dble Click at Tst-Name,0,,N,,,,,,FALSE
+790,563,VDRL,0,,n/r,,,,"Reactive VDRL can be caused by diseases such as infectious mononucleosis, leprosy, lupus erythematosus, vaccinia and virus pneumonia.","Reactive VDRL can be caused by diseases such as infectious mononucleosis, leprosy, lupus erythematosus, vaccinia and virus pneumonia.",FALSE
+792,563,-,0,,L,-,,,"Reactive VDRL test specimens should be subject to further serological studies (i.e. TPHA, FTA and ABS) since, as with any serological testing procedure, the diagnosis of syphilis should not be made on a single reactive result.","Reactive VDRL test specimens should be subject to further serological studies (i.e. TPHA, FTA and ABS) since, as with any serological testing procedure, the diagnosis of syphilis should not be made on a single reactive result.",FALSE
+793,787,Stool for H.Pylori Antigen,0,,N,,,,,,TRUE
+794,323,Mantoux,0,,n/p,,,,,,TRUE
+795,323,-,0,,N,00 mm (Measured Area),,,,,FALSE
+796,323,INTERPRETATION:,1,,L,The diameter Induration and Erythema should be measured in millimeter.,,,,,FALSE
+797,323,POSITIVE REACTION:,2,TYPES OF REACTIONS,L,Induration and Erythema of 10mm or above is suggestive of positive Screening.,,,,,FALSE
+798,323,NEGATIVE REACTION:,2,TYPES OF REACTIONS,L,Induration and Erythema of less than 04 mm should be considered as negative Screening.,,,,,FALSE
+799,323,DOUBTFULL CASE:,2,TYPES OF REACTIONS,L,Induration and Erythema of 05mm 09mm diameter.,,,,,FALSE
+800,821,Mycodot IgG,0,,n,,1.000,,,,TRUE
+801,800,Mycodot IgG,0,,n,,0.147,,,,TRUE
+802,305,S. Iron,0,,N,,ug/dl,,59 - 148,50 - 150,TRUE
+803,466,T.I.B.C.,0,,N,,ug/dl,,250 - 400,250 - 400,TRUE
+804,487,Transferrin Saturation (Iron),0,,N,,%,,33,33,TRUE
+805,285,S.Homocystine Level,0,,N,,umol/l,,5.0 - 15.0,5.0 - 15.0,TRUE
+806,14,Serum A.C.Enzyme,0,,N,,U/I,,Upto: 52 at 37 C Temp.,Upto: 52 at 37 C Temp.,TRUE
+807,276,Anti H. Pylori IgG,0,,n,,15.0,,,,TRUE
+808,276,Anti H. Pylori IgA,0,,n,,15.0,,,,TRUE
+809,493,Typhidot IgM,0,,n/p,,,,,,FALSE
+810,493,IgM Positive only:,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever.,Acute Typhoid Fever.,FALSE
+811,493,IgG & IgM Positive,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever.,Acute Typhoid Fever.,FALSE
+812,493,,1,CLINICAL INTERPRETATION,L,.,,,(in the middle stage of infection),(in the middle stage of infection),FALSE
+813,493,IgG Positive only,1,CLINICAL INTERPRETATION,L,.,,,"Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.","Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.",FALSE
+814,493,,1,CLINICAL INTERPRETATION,L,.,,,"Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.","Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.",FALSE
+815,493,IgG & IgM Negative,2,,L,.,,,Probably Not Typhoid.,Probably Not Typhoid.,FALSE
+816,813,Typhidot IgG,0,,n/p,,,,,,TRUE
+817,813,IgG Positive only:,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever,Acute Typhoid Fever,FALSE
+818,813,IgG & IgM Positive:,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever,Acute Typhoid Fever,FALSE
+819,813,,1,CLINICAL INTERPRETATION,L,.,,,(in the middle stage of infection),(in the middle stage of infection),FALSE
+820,813,IgM Positive only:,1,CLINICAL INTERPRETATION,L,.,,,"Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.","Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.",FALSE
+821,813,,1,CLINICAL INTERPRETATION,L,.,,,"Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.","Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.",FALSE
+822,813,IgG & IgM Negative:,2,,L,.,,,Probably Not Typhoid.,Probably Not Typhoid.,FALSE
+823,767,Typhidot IgM,0,,n/p,,,,,,FALSE
+824,767,IgM Positive only:,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever.,Acute Typhoid Fever.,FALSE
+825,767,IgM & IgG Positive,1,CLINICAL INTERPRETATION,L,.,,,Acute Typhoid Fever.,Acute Typhoid Fever.,FALSE
+826,767,,1,CLINICAL INTERPRETATION,L,.,,,(In the middle stage of infection),(In the middle stage of infection),FALSE
+827,767,IgG Positive only:,1,CLINICAL INTERPRETATION,L,.,,,"Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.","Implications for the presence of IgG antibodies include previous infection (in which case current fever may not be due to typhoid), or relapse or re-infection.",FALSE
+828,767,,1,CLINICAL INTERPRETATION,L,.,,,"Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.","Therefore, it is important that interpretation be made together with the clinical symptoms in order to diagnose, if the patient is currently having typhoid.",FALSE
+829,767,IgM & IgG Negative:,2,,L,.,,,Probably Not Typhidot.,Probably Not Typhidot.,FALSE
+830,175,Volume,1,PHYSICAL EXAMINATION,N,00cc of CSF received in one syringe.,,,,,FALSE
+831,175,Appearance,1,PHYSICAL EXAMINATION,N,Clear/Watery,,,,,FALSE
+832,175,Xanthochromia,1,PHYSICAL EXAMINATION,N,Nil,,,,,FALSE
+833,175,Turbidity,1,PHYSICAL EXAMINATION,N,Nil,,,,,TRUE
+834,175,Deposit,1,PHYSICAL EXAMINATION,N,Nil,,,,,TRUE
+835,175,Clotting,1,PHYSICAL EXAMINATION,N,Nil,,,,,TRUE
+836,175,Glucose,2,BIOCHEMISTRY,N,,mg/dl,,40 - 75,40 - 75,TRUE
+837,175,Protein,2,BIOCHEMISTRY,N,,mg/dl,,20 - 45,20 - 45,TRUE
+838,175,Chloride,2,BIOCHEMISTRY,N,,mEq/l,,112 - 130,112 - 130,TRUE
+839,175,WBC's,3,MICROSCOPY,N,,/cmm,,Less Than: 5,Less Than: 5,TRUE
+840,175,RBC's,3,MICROSCOPY,N,,/cmm,,,,TRUE
+842,175,Neutrophils,3,MICROSCOPY,N,,,,,,TRUE
+843,175,Lymphocytes,3,MICROSCOPY,N,,,,,,TRUE
+844,40,Serum Amylase,0,,N,,U/l,,28.0 - 100.0,28.0 - 100.0,TRUE
+845,41,Urinary Amylase,0,,N,,AU/Hour,,Upto:  260,Upto:  260,TRUE
+846,614,      Total,1,Acid Phosphatase,N,,IU/l,,Upto: 6.5,Upto: 6.5,TRUE
+847,614,      Prostatic,1,Acid Phosphatase,N,,U/l,,Upto: 3.5,Upto: 3.5,TRUE
+848,32,Serum Aldolase,0,,N,,U/l,,Upto:  7.6,Upto:  7.6,FALSE
+849,706,Serum Lipase,0,,N,,U/l,,0.0 - 60.0,0.0 - 60.0,FALSE
+850,711,S. Toxoplasma IgG,0,,n,,45.2,,,,FALSE
+851,711,S. Toxoplasma IgM,0,,n,,2.5,,,,FALSE
+852,711,S. Rubella  IgG,0,,n,,1.1,,,,FALSE
+853,711,S. Rubella  IgM,0,,n,,2.5,,,,FALSE
+854,711,Cytomegalovirus  IgG,0,,n,,2.5,,,,FALSE
+855,711,Cytomegalovirus  IgM,0,,n,,2.5,,,,FALSE
+856,711,Herpes (Simplex 1),0,,n,,1.1,,,,FALSE
+857,483,S. Toxoplasma IgG,0,,n,,45.2,,,,TRUE
+858,484,S. Toxoplasma IgM,0,,n,,2.5,,,,FALSE
+859,404,S. Rubella IgG,0,,n,,2.00,,,,FALSE
+860,405,S. Rubella IgM,0,,n,,2.5,,,,FALSE
+861,427,Z.N. Staining,1,,N,Negative for Acid Fast Bacilli .,,,,,TRUE
+864,132,C-3,0,,N,,mg/dl,,89 - 154,89 - 154,TRUE
+865,133,C-4,0,,N,,mg/dl,,20 - 50,20 - 50,TRUE
+866,693,Ig E,0,,Left,,IU/ml,,"Atopy improbable: < 25
+Atopy not to be excluded: 25 - 100
+Atopy very probable: > 100","Atopy improbable: < 25
+Atopy not to be excluded: 25 - 100
+Atopy very probable: > 100",TRUE
+867,339,Morphine Derivatives,0,,n/p,,,,,,FALSE
+869,175,Gram's,4,STAINING,N,No Stainable Micro Organism Seen,,,,,FALSE
+870,175,Z-N,4,STAINING,N,Negative for Acid Fast Bacilli,,,,,FALSE
+871,85,Colour,1,PHYSICAL EXAMINATION:,N,Clear/Straw,,,,,FALSE
+872,85,Quantity,1,PHYSICAL EXAMINATION:,N,250ml,,,,,FALSE
+873,85,Turbidity,1,PHYSICAL EXAMINATION:,N,NIL,,,,,FALSE
+874,85,Clot Formation,1,PHYSICAL EXAMINATION:,N,NIL,,,,,FALSE
+875,85,Sediment,1,PHYSICAL EXAMINATION:,N,,,,,,FALSE
+876,85,Glucose,2,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+877,85,Protein,2,CHEMICAL EXAMINATION:,N,,g/dl,,,,FALSE
+878,85,Chloride,2,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+879,85,pH,2,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+880,85,Amylase,2,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+881,85,LDH,2,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+882,85,WBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+883,85,RBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+884,85,Neutrophils,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+885,85,Lymphocytes,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+886,85,Z-N,4,STAINING,N,Negative for Acid Fast Bacilli.,,,,,FALSE
+887,85,Gram's,4,STAINING,N,No Stainable Micro Organism Seen.,,,,,FALSE
+888,85,H&E,4,STAINING,N,,,,,,FALSE
+889,744,Colour,1,PHYSICAL EXAMINATION:,N,Straw/Clear,,,,,FALSE
+890,744,Quantity,1,PHYSICAL EXAMINATION:,N,000 ml,,,,,FALSE
+891,744,Turbidity,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+892,744,Clot Formation,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+893,744,Sediment,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+894,744,Glucose,2,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+895,744,Protein,2,CHEMICAL EXAMINATION:,N,,g/dl,,,,FALSE
+896,744,Chloride,2,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+897,744,pH.,2,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+898,744,Amylase,2,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+899,744,LDH,2,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+900,744,WBCs,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+901,744,RBCs,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+902,744,Neutrophils,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+903,744,Lymphocytes,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+904,744,Z-N,4,STAINING,N,Negative for Acid Fast Bacilli.,,,,,FALSE
+905,744,Gram's,4,STAINING,N,No Stainable Micro Organism Seen.,,,,,FALSE
+906,744,H & E,4,STAINING,N,,,,,,FALSE
+907,307,Colour,1,PHYSICAL EXAMINATION:,N,Clear/Straw,,,,,FALSE
+908,307,Quantity,1,PHYSICAL EXAMINATION:,N,000 ml,,,,,FALSE
+909,307,Turbidity,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+910,307,Clot Formation,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+911,307,Sediment,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+912,307,Glucose,2,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+913,307,Protein,2,CHEMICAL EXAMINATION:,N,,g/dl,,,,FALSE
+914,307,Chloride,2,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+915,307,pH.,2,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+916,307,Amylase,2,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+917,307,LDH,2,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+918,307,WBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+919,307,RBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+920,307,Neutrophils,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+921,307,Lymphocytes,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+922,307,Z-N,4,STAINING,N,Negative for Acid Fast Bacilli,,,,,FALSE
+923,307,Gram's,4,STAINING,N,No Stainable Micro Organism Seen.,,,,,FALSE
+924,307,H & E,4,STAINING,N,,,,,,FALSE
+925,356,Colour,1,PHYSICAL EXAMINATION:,N,Straw/Clear,,,,,FALSE
+926,356,Quantity,1,PHYSICAL EXAMINATION:,N,000 ml,,,,,FALSE
+927,356,Turbidity,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+928,356,Clot Formation,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+929,356,Sediment,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+930,356,Glucose,2,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+931,356,Protein,2,CHEMICAL EXAMINATION:,N,,G/dl,,,,FALSE
+932,356,Chloride,2,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+933,356,pH.,2,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+934,356,Amylase,2,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+935,356,LDH,2,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+936,356,WBCs,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+937,356,RBCs,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+938,356,Neutrophils,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+939,356,Lymphocytes,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+940,356,Z-N,4,STAINING,N,Negative for Acid Fast Bacilli.,,,,,FALSE
+941,356,Gram's,4,STAINING,N,No Stainable Micro Organism Seen,,,,,FALSE
+942,356,H & E,4,STAINING,N,,,,,,FALSE
+943,372,Colour,1,PHYSICAL EXAMINATION:,N,Clear/Straw,,,,,FALSE
+944,372,Quantity,1,PHYSICAL EXAMINATION:,N,000 ml,,,,,FALSE
+945,372,Turbidity,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+946,372,Clot Formation,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+947,372,Sediment,1,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+948,372,Glucose,2,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+949,372,Protein,2,CHEMICAL EXAMINATION:,N,,G/dl,,,,FALSE
+950,372,Chloride,2,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+951,372,pH.,2,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+952,372,Amylase,2,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+953,372,LDH,2,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+954,372,WBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+955,372,RBC's,3,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+956,372,Neutrophils,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+957,372,Lymphocytes,3,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+958,372,Z-N,4,S T A I N I N G:,N,No Stainable Micro Organism Seen.,,,,,FALSE
+959,372,Gram's,4,S T A I N I N G:,N,Negative for Acid Fast Bacilli,,,,,FALSE
+960,372,H & E,4,S T A I N I N G:,N,,,,,,FALSE
+961,231,SPECIMEN:,1,,H,,,,,,FALSE
+962,231,Colour,2,PHYSICAL EXAMINATION:,N,Straw/Clear,,,,,FALSE
+963,231,Quantity,2,PHYSICAL EXAMINATION:,N,000 ml,,,,,FALSE
+964,231,Turbidity,2,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+965,231,Clot Formation,2,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+966,231,Sediment,2,PHYSICAL EXAMINATION:,N,Nil,,,,,FALSE
+967,231,Glucose,3,CHEMICAL EXAMINATION:,N,,mg/dl,,80 - 180,80 - 180,FALSE
+968,231,Protein,3,CHEMICAL EXAMINATION:,N,,G/dl,,,,FALSE
+969,231,Chloride,3,CHEMICAL EXAMINATION:,N,,mmol/l,,94 - 111,94 - 111,FALSE
+970,231,pH.,3,CHEMICAL EXAMINATION:,N,,,,,,FALSE
+971,231,Amylase,3,CHEMICAL EXAMINATION:,N,,U/l,,Less Than: 220,Less Than: 220,FALSE
+972,231,LDH,3,CHEMICAL EXAMINATION:,N,,U/l,,55 - 140,55 - 140,FALSE
+973,231,WBC's,4,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+974,231,RBCs,4,MICROSCOPIC EXAMINATION:,N,,/Cmm,,,,FALSE
+975,231,Neutrophils,4,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+976,231,Lymphocytes,4,MICROSCOPIC EXAMINATION:,N,,%,,,,FALSE
+977,231,Z-N,5,S T A I N I N G:,N,Negative for Acid Fast Bacilli.,,,,,FALSE
+978,231,Gram's,5,S T A I N I N G:,N,No Stainable Micro Organism Seen.,,,,,FALSE
+979,231,H & E,5,S T A I N I N G:,N,,,,,,FALSE
+980,401,Retics Count,0,,N,,%,,0.5 - 2.5,0.5 - 2.5,TRUE
+981,19,ANA,0,,n/p,,,,,,FALSE
+982,668,S I D E,1,,H,RIGHT,LEFT,,,,FALSE
+983,668,Quantity,2,Physical Examination:,N,00 ml,00 ml,,,,FALSE
+984,668,Colour,2,Physical Examination:,N,White,White,,,,FALSE
+985,668,Sp. Gravity,2,Physical Examination:,N,,,,,,FALSE
+986,668,Sugar,3,Chemical Examination:,N,,,,,,FALSE
+987,668,Protein,3,Chemical Examination:,N,,,,,,FALSE
+988,668,pH.,3,Chemical Examination:,N,,,,,,FALSE
+989,668,Pus Cells,4,Microscopic Examination:,N,,,,,,FALSE
+990,668,Epithelial Cells,4,Microscopic Examination:,N,,,,,,FALSE
+991,668,RBC Cells,4,Microscopic Examination:,N,,,,,,FALSE
+992,668,Fat Globules,4,Microscopic Examination:,N,,,,,,FALSE
+993,668,Lactobaccili,4,Microscopic Examination:,N,,,,,,FALSE
+994,703,No of Stones,1,G R O S S:,N,,,,,,FALSE
+995,703,Size,1,G R O S S:,N,,,,,,FALSE
+996,703,Colour,1,G R O S S:,N,,,,,,FALSE
+997,703,Shape,1,G R O S S:,N,,,,,,FALSE
+998,703,Surface,1,G R O S S:,N,,,,,,FALSE
+999,703,Calcium,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1000,703,Oxalate,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1001,703,Phosphate,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1002,703,Magnesium,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1003,703,Ammonium,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1004,703,Uric Acid,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1005,703,Cystine,2,CHEMICAL ANALYSIS:,N,,%,,,,FALSE
+1006,171,C-Reactive Protein,0,,n/p,,mg/L,,6.0,6.0,FALSE
+1007,583,Xray,0,,N,OK,,,,,FALSE
+1009,852,Liver,0,,N,Measures 13.9cm in size.  Texture is uniform.  No focal defect seen intra/extra hepatic biliary channels are normal.,,,,,FALSE
+1010,852,Gall Bladder,0,,N,"Normal, No Stone or Mass seen",,,,,FALSE
+1011,852,Portal System,0,,N,PV+CBD Normal,,,,,FALSE
+1012,852,Spleen,0,,N,Normal,,,,,FALSE
+1013,852,Pancreas,0,,N,Normal,,,,,FALSE
+1014,852,Para Aortic Gland,0,,N,No enlarged Para Aortic Lymph Adenopathy seen,,,,,FALSE
+1015,852,Ascities/Pleural Effusion,0,,N,Not seen,,,,,FALSE
+1016,852,Right Kidney,0,,N,Measures 9.3x4.4cm in size.  C/M demarcation is well preserved.  No stone or hydronephrosis seen.,,,,,FALSE
+1017,852,Left Kidney,0,,N,Measures 9.3x4.4cm in size.  C/M demarcation is well preserved.  No stone or hydronephrosis seen.,,,,,FALSE
+1018,852,Urinary Bladder,0,,N,"Full, No Stone or Mass seen",,,,,FALSE
+1019,852,Prostate,0,,N,Measures 4.7x4.8x4.4cm in size.  Total weight 53gm (Normal 25gm) Post void residual urine nil.,,,,,FALSE
+1020,852,CONCLUSION:,0,,H,Normal Abdominal Scan,,,,,FALSE
+1021,853,No of Foetuses,0,E.D.D:-,N,One Two,,,,,FALSE
+1022,853,Lie,0,E.D.D:-,N,Longitudinal/Transverse/Oblique,,,,,FALSE
+1023,853,Presentation,0,E.D.D:-,N,Cephalic/Breech,,,,,FALSE
+1024,853,Foetal Heart Beat,0,E.D.D:-,N,Present/Absent,,,,,FALSE
+1025,853,Size of Gestational Sac,0,E.D.D:-,N,,Cms,,,,FALSE
+1026,853,Grown Rump Length,0,E.D.D:-,N,,Cms,,,,FALSE
+1027,853,Biparietal Diameter,0,E.D.D:-,N,,Cms,,,,FALSE
+1028,853,Femur Length,0,E.D.D:-,N,,Cms,,,,FALSE
+1029,853,Head Circumference,0,E.D.D:-,N,,Cms,,,,FALSE
+1030,853,Abdominal Circ./Diameter,0,E.D.D:-,N,,Cms,,,,FALSE
+1031,853,Gestational Age Based on Measurement,0,E.D.D:-,N,,Wks,,,,FALSE
+1032,853,Amount of Liquor,0,E.D.D:-,N,Adequate/Scanty/Excess,,,,,FALSE
+1033,853,Foetal Spine Rt. Lt. of the Maternal Spine,0,E.D.D:-,N,,,,,,FALSE
+1034,853,PLACENTA,0,,N,-  Fundal Anterior/Posterior,,,,,FALSE
+1035,853,,0,,N,-  Right/Left/Lat Uterine Wall-,,,,,FALSE
+1036,853,,0,,N,-  Upper Segment/Lower Seg-,,,,,FALSE
+1037,853,,0,,N,-  Placenta Low Lying-,,,,,FALSE
+1038,853,,0,,N,-  Covering/Not Covering Int. Os-,,,,,FALSE
+1039,254,Random,0,,N,,mg/dl,,70 - 150,70 - 150,TRUE
+1040,254,Fasting,0,,N,,mg/dl,,60 - 120,60 - 120,TRUE
+1041,254,1/2 Hr. ABF,0,,N,,mg/dl,,,,TRUE
+1042,254,1 Hr. ABF,0,,N,,mg/dl,,,,TRUE
+1043,254,1-1/2 Hrs. ABF,0,,N,,mg/dl,,,,TRUE
+1044,254,2 Hrs. ABF,0,,N,,mg/dl,,,,TRUE
+1045,254,2-1/2 Hrs. ABF,0,,N,,mg/dl,,,,TRUE
+1046,388,INR,3,COAGULATION PROFILE,N,,,,,,FALSE
+1047,437,Occult Blood,0,,n/p,,,,,,FALSE
+1049,171,-,0,,N,,,,,,FALSE
+1050,170,CROSS MATCHING,0,,H,,,,,,FALSE
+1051,169,VDRL,3,VIROGICAL REPORT,n/r,,,,,,FALSE
+1052,732,VDRL,3,SCREENING REPORT,n/r,,,,,,FALSE
+1053,572,Anisocytosis,6,WBC's Morphology,N,,,,,,FALSE
+1054,572,Microcytosis,6,WBC's Morphology,N,,,,,,FALSE
+1055,572,Hypochromia,6,WBC's Morphology,N,,,,,,FALSE
+1056,572,Spherocytes,6,WBC's Morphology,N,,,,,,FALSE
+1057,572,Elliptocytes,6,WBC's Morphology,N,,,,,,FALSE
+1058,572,Reticulocytes,6,WBC's Morphology,N,,,,,,FALSE
+1059,572,Poikilocytosis,6,WBC's Morphology,N,,,,,,FALSE
+1060,572,Marcrocytosis,6,WBC's Morphology,N,,,,,,FALSE
+1061,572,Polychromsia,6,WBC's Morphology,N,,,,,,FALSE
+1062,572,RBC Fragmentation,6,WBC's Morphology,N,,,,,,FALSE
+1063,572,Target Cells,6,WBC's Morphology,N,,,,,,FALSE
+1065,572,,6,WBC's Morphology,N,,,,,,FALSE
+1066,572,,6,WBC's Morphology,N,,,,,,FALSE
+1067,199,Neutrophils,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,40 - 75,40 - 75,FALSE
+1068,199,Lymphocytes,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,20 - 45,20 - 45,FALSE
+1069,199,Monocytes,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,2 - 10,2 - 10,FALSE
+1070,199,Eosinophils,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,1 - 6,1 - 6,FALSE
+1071,199,Basophils,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,, 0 - 1, 0 - 1,FALSE
+1072,199,Bands,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1073,199,Metamyelocytes,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1074,199,Myelocytes,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1075,199,Promyelocytes,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1076,199,Blasts,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1077,199,Normoblasts,2,DIFFERENTIAL LEUKOCYTES COUNT,N,,%,,,,FALSE
+1079,398,Anisocytosis,5,RBC's Morphology,N,,,,,,FALSE
+1080,398,Microcytosis,5,RBC's Morphology,N,,,,,,FALSE
+1081,398,Hypochromia,5,RBC's Morphology,N,,,,,,FALSE
+1082,398,Spherocytes,5,RBC's Morphology,N,,,,,,FALSE
+1083,398,Elliptocytes,5,RBC's Morphology,N,,,,,,FALSE
+1084,398,Reticulocytes,5,RBC's Morphology,N,,,,,,FALSE
+1085,398,Poikilocytosis,5,RBC's Morphology,N,,,,,,FALSE
+1086,398,Macrocytosis,5,RBC's Morphology,N,,,,,,FALSE
+1087,398,Polychromsia,5,RBC's Morphology,N,,,,,,FALSE
+1088,398,RBC Fragmentation,5,RBC's Morphology,N,,,,,,FALSE
+1089,398,Target Cells,5,RBC's Morphology,N,,,,,,FALSE
+1090,398,,5,RBC's Morphology,N,,,,,,FALSE
+1091,398,,5,RBC's Morphology,N,,,,,,FALSE
+1099,398,,5,RBC's Morphology,N,,,,,,FALSE
+1100,572,,6,WBC's Morphology,N,,,,,,FALSE
+1101,747,Dengue Virus (IgG),0,,n/p,,,,,,FALSE
+1102,747,Dengue Virus (IgM),0,,n/p,,,,,,FALSE
+1103,747,IgM Positive only,1,CLINICAL INTERPRETATION:,L,.,,,Indicative of primary dengue infection.,Indicative of primary dengue infection.,FALSE
+1104,747,IgG Positive only,1,CLINICAL INTERPRETATION:,L,.,,,Indicative of secondary or previous infection.,Indicative of secondary or previous infection.,FALSE
+1105,747,IgM & IgG Positive,2,,L,.,,,Indicative of late primary or early secondary dengue viral infection.,Indicative of late primary or early secondary dengue viral infection.,FALSE
+1106,747,IgM & IgG Negative,3,,L,.,,,No IgG & IgM antibodies were detected.,No IgG & IgM antibodies were detected.,FALSE
+1107,318,Risk Factor,3,,N,,,,,,FALSE
+1108,397,Saline Phase,6,R.H. Antibodies,n/p,,,,,,FALSE
+1109,397,Albumin Phase,6,R.H. Antibodies,n/p,,,,,,FALSE
+1110,397,Coombs Phase,6,R.H. Antibodies,n/p,,,,,,FALSE
+1111,221,F.N.A.C.,0,,N,,,,,,FALSE
+1125,33,Aldosteron Level,0,,N,,ng/dl,,"INFANTS
+Cord Blood: 40-200
+Premature: 19-141
+3-Days: 7-184
+1 Week: 5-175
+1-12 Months: 5-90
+CHILDREN
+1-2 Yrs: 7-54
+2-10 Yrs-Supine: 3-35
+2-10 Yrs-Upright: 5-80
+10-15 Yrs-Supine: 2-22
+10-15 Yrs-Upright: 4-48
+ADULTS
+Supine:  3-16
+Upright:  7-30","INFANTS
+Cord Blood: 40-200
+Premature: 19-141
+3-Days: 7-184
+1 Week: 5-175
+1-12 Months: 5-90
+CHILDREN
+1-2 Yrs: 7-54
+2-10 Yrs-Supine: 3-35
+2-10 Yrs-Upright: 5-80
+10-15 Yrs-Supine: 2-22
+10-15 Yrs-Upright: 4-48
+ADULTS
+Supine:  3-16
+Upright:  7-30",FALSE
+1126,761,Factor-XIII,0,,N,,%,,60.0 - 120.0,60.0 - 120.0,FALSE
+1127,77,Anti Sperm Abs (Scamual),0,,N,,U/ml,,,"Negative:  < 60.0
+Gray Zone:  > 60.0 to 100.0
+Positive:  > 100.0",FALSE
+1128,409,Tail Pieces,5,ABNORMALITY,N,,%,,,,FALSE
+1130,409,,5,ABNORMALITY,N,,%,,,,FALSE
+1132,409,,5,ABNORMALITY,N,,%,,,,FALSE
+1133,409,NOTE::,6,,N,,,,,,FALSE
+1134,388,ISI Value as per KIT,0,,L,,1.1,,,,FALSE
+1138,257,Neutrophils,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,40 - 75,40 - 75,FALSE
+1139,257,Lymphocytes,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,20 - 45,20 - 45,FALSE
+1140,257,Monocytes,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,02 - 10,02 - 10,FALSE
+1141,257,Eosinophils,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,01 - 06,01 - 06,FALSE
+1142,257,Basophils,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,< 01,< 01,FALSE
+1144,490,Troponin-I,0,,n/p,,,,,,FALSE
+1145,491,Troponin-T,0,,N/P,,0.30,,,,FALSE
+1146,489,TB Screening,0,,n/p,,,,,,FALSE
+1152,11,25-Hydroxy Vit-D3 Level,0,,N,,ng/ml,,"Vit-D Deficiency: < 20
+Vit-D Insufficiency:  20-30
+Vit-D Sufficiency: = 30-100
+Vit-D Intoxication: > 100","Vit-D Deficiency: < 20
+Vit-D Insufficiency:  20-30
+Vit-D Sufficiency: = 30-100
+Vit-D Intoxication: > 100",FALSE
+1159,257,Band Cells,2,DIFFERENTIAL LEUCOCYTES COUNT,N,,%,,,,FALSE
+1205,283,,0,,,,,,,,FALSE
+1206,283,,0,,,,,,,,FALSE
+1207,332,Microalbuminurea (Urine),0,,N,,mg/l,,0.0 - 30.0,0.0 - 30.0,FALSE
+1209,240,Free Testosterone,0,,N,,pg/ml,,3.84 - 34.17,0.01 - 7.01,FALSE
+1210,649,Albumin(Urine),0,,,,,,,,FALSE
+1211,111,Haemoglobin,0,,N,,g/dl,,13 - 18,11.0 - 15.0,FALSE
+1212,111,WBC (TLC),0,,N,,x10  /uL,3,4 - 11,4 - 11,FALSE
+1213,111,Platelets,0,,N,,x10  /uL,3,150 - 450,150 - 450,FALSE
+1214,348,Ovalution test,0,,N,,,,,,FALSE
+1215,573,Plz double click on test name,0,,L,,,,,,FALSE
+1216,732,MP,3,SCREENING REPORT,n/p,,,,,,FALSE
+1217,732,HB,3,SCREENING REPORT,N,,,,,,FALSE
+1218,251,Gram Stain,0,,n/p,,,,,,FALSE
+1219,585,Z.N.Staining,0,,n/p,,,,,,FALSE
+1220,72,Anti phopholipid IgG,0,,n,,10.0,,,,FALSE
+1221,72,,0,,N,,,,,,FALSE
+1222,660,SPECIMEN,0,,N,,,,,,FALSE
+1223,660,GROSS EXAMINATION,1,,N,,,,,,FALSE
+1224,660,MACRO EXAMINATION,2,,N,,,,,,FALSE
+1225,660,MICRO EXAMINATION,3,,N,,,,,,FALSE
+1226,660,OPINION,4,,N,,,,,,FALSE
+1228,642,Anti Tissue Transgludaminase IgA,0,,N,,10.0,,0,0,FALSE
+1229,643,Anti Tissue Transgludaminase IgG & IgA (combined),0,,N,,U/ml,,"Normal:  < 15
+Positive:  >=15","Normal:  < 15
+Positive:  >=15",FALSE
+1230,265,,0,,N,,,,,,FALSE
+1232,281,Interpretation,0,,N,,,,,,FALSE
+1233,281,,1,,H,,,,,,FALSE
+1234,282,Viral Load,0,,N,,,,,,FALSE
+1235,282,Interpretation,0,,N,,,,,,FALSE
+1236,772,Interpretation:,0,,N,,,,,,FALSE
+1238,578,Globulin,0,,,,g/dl,,2.5 - 3.5,2.5 - 3.5,FALSE
+1239,578,A/G Ratio,0,,,,%,,,,FALSE
+1240,107,.,0,,N,.,.,,.,.,FALSE
+1241,249,Glomerular Filtration Rate (GFR),0,,N,,mL/Min/1.73m^2,,See Below,See Below,FALSE
+1242,800,Mycodot IgM,0,,N,,,,,,FALSE
+1243,264,HB A,0,,N,,%,,95.0 - 98.0,95.0 - 98.0,FALSE
+1244,264,HB A2,0,,N,,"%
+
+
+
+
+
+
+
+
+
+
+
+%",,1.5 - 3.5,1.5 - 3.5,FALSE
+1245,66,Anti HIV - 1 & 2,0,,N,,,,"Non Reactive:  < 1.0
+Equivocal:  1.0 - 1.1
+Reactive:  > 1.1","Non Reactive:  < 1.0
+Equivocal:  1.0 - 1.1
+Reactive:  > 1.1",FALSE
+1246,65,Anti HIV (Screening),0,,n/p,,,,,,FALSE
+1247,624,Anti CCP (Anti Cyclic Citrullinated Peptide),0,,N,,U/ml,,"Normal:  < 05.0
+Positive:  > 05.0","Normal:  < 05.0
+Positive:  > 05.0",FALSE
+1248,3,,0,,n,,,,,,FALSE
+1255,2,,0,,N,,,,,,FALSE
+1256,2,,0,,N,,,,,,FALSE
+1257,2,,0,,N,,,,,,FALSE
+1258,2,,0,,N,,,,,,FALSE
+1259,2,,0,,N,,,,,,FALSE
+1260,2,,0,,N,,,,,,FALSE
+1261,2,,0,,N,,,,,,FALSE
+1262,2,,0,,N,,,,,,FALSE
+1263,2,,0,,N,,,,,,FALSE
+1264,4,,0,,N,,,,,,FALSE
+1265,4,,0,,N,,,,,,FALSE
+1266,4,,0,,N,,,,,,FALSE
+1267,4,,0,,N,,,,,,FALSE
+1268,4,,0,,N,,,,,,FALSE
+1269,4,,0,,N,,,,,,FALSE
+1270,4,,0,,N,,,,,,FALSE
+1271,4,,0,,N,,,,,,FALSE
+1272,4,,0,,N,,,,,,FALSE
+1273,5,,0,,N,,,,,,FALSE
+1274,5,,0,,N,,,,,,FALSE
+1275,5,,0,,N,,,,,,FALSE
+1276,5,,0,,N,,,,,,FALSE
+1277,5,,0,,N,,,,,,FALSE
+1278,5,,0,,N,,,,,,FALSE
+1279,5,,0,,N,,,,,,FALSE
+1280,5,,0,,N,,,,,,FALSE
+1281,5,,0,,N,,,,,,FALSE
+1282,12,,0,,N,,,,,,FALSE
+1283,12,,0,,N,,,,,,FALSE
+1284,12,,0,,N,,,,,,FALSE
+1285,12,,0,,N,,,,,,FALSE
+1286,12,,0,,N,,,,,,FALSE
+1287,12,,0,,N,,,,,,FALSE
+1288,12,,0,,N,,,,,,FALSE
+1289,12,,0,,N,,,,,,FALSE
+1290,12,,0,,N,,,,,,FALSE
+1291,612,,0,,N,,,,,,FALSE
+1292,612,,0,,N,,,,,,FALSE
+1293,612,,0,,N,,,,,,FALSE
+1294,612,,0,,N,,,,,,FALSE
+1295,612,,0,,N,,,,,,FALSE
+1296,612,,0,,N,,,,,,FALSE
+1297,612,,0,,N,,,,,,FALSE
+1298,612,,0,,N,,,,,,FALSE
+1299,612,,0,,N,,,,,,FALSE
+1300,24,,0,,N,,,,,,FALSE
+1301,24,,0,,N,,,,,,FALSE
+1302,24,,0,,N,,,,,,FALSE
+1303,24,,0,,N,,,,,,FALSE
+1304,24,,0,,N,,,,,,FALSE
+1305,24,,0,,N,,,,,,FALSE
+1306,24,,0,,N,,,,,,FALSE
+1307,24,,0,,N,,,,,,FALSE
+1308,24,,0,,N,,,,,,FALSE
+1309,28,,0,,N,,,,,,FALSE
+1310,28,,0,,N,,,,,,FALSE
+1311,28,,0,,N,,,,,,FALSE
+1312,28,,0,,N,,,,,,FALSE
+1313,28,,0,,N,,,,,,FALSE
+1314,28,,0,,N,,,,,,FALSE
+1315,28,,0,,N,,,,,,FALSE
+1316,28,,0,,N,,,,,,FALSE
+1317,28,,0,,N,,,,,,FALSE
+1318,616,,0,,N,,,,,,FALSE
+1319,616,,0,,N,,,,,,FALSE
+1320,616,,0,,N,,,,,,FALSE
+1321,616,,0,,N,,,,,,FALSE
+1322,616,,0,,N,,,,,,FALSE
+1323,616,,0,,N,,,,,,FALSE
+1324,616,,0,,N,,,,,,FALSE
+1325,616,,0,,N,,,,,,FALSE
+1326,616,,0,,N,,,,,,FALSE
+1327,615,,0,,N,,,,,,FALSE
+1328,615,,0,,N,,,,,,FALSE
+1329,615,,0,,N,,,,,,FALSE
+1330,615,,0,,N,,,,,,FALSE
+1331,615,,0,,N,,,,,,FALSE
+1332,615,,0,,N,,,,,,FALSE
+1333,615,,0,,N,,,,,,FALSE
+1334,615,,0,,N,,,,,,FALSE
+1335,615,,0,,N,,,,,,FALSE
+1336,613,,0,,N,,,,,,FALSE
+1337,613,,0,,N,,,,,,FALSE
+1338,613,,0,,N,,,,,,FALSE
+1339,613,,0,,N,,,,,,FALSE
+1340,613,,0,,N,,,,,,FALSE
+1341,613,,0,,N,,,,,,FALSE
+1342,613,,0,,N,,,,,,FALSE
+1343,613,,0,,N,,,,,,FALSE
+1344,613,,0,,N,,,,,,FALSE
+1345,652,,0,,N,,,,,,FALSE
+1346,652,,0,,N,,,,,,FALSE
+1347,652,,0,,N,,,,,,FALSE
+1348,652,,0,,N,,,,,,FALSE
+1349,652,,0,,N,,,,,,FALSE
+1350,652,,0,,N,,,,,,FALSE
+1351,652,,0,,N,,,,,,FALSE
+1352,652,,0,,N,,,,,,FALSE
+1353,652,,0,,N,,,,,,FALSE
+1354,792,,0,,N,,,,,,FALSE
+1355,792,,0,,N,,,,,,FALSE
+1356,792,,0,,N,,,,,,FALSE
+1357,792,,0,,N,,,,,,FALSE
+1358,792,,0,,N,,,,,,FALSE
+1359,792,,0,,N,,,,,,FALSE
+1360,792,,0,,N,,,,,,FALSE
+1361,792,,0,,N,,,,,,FALSE
+1362,792,,0,,N,,,,,,FALSE
+1363,31,,0,,N,,,,,,FALSE
+1364,31,,0,,N,,,,,,FALSE
+1365,31,,0,,N,,,,,,FALSE
+1366,31,,0,,N,,,,,,FALSE
+1367,31,,0,,N,,,,,,FALSE
+1368,31,,0,,N,,,,,,FALSE
+1369,31,,0,,N,,,,,,FALSE
+1370,31,,0,,N,,,,,,FALSE
+1371,31,,0,,N,,,,,,FALSE
+1372,617,,0,,N,,,,,,FALSE
+1373,617,,0,,N,,,,,,FALSE
+1374,617,,0,,N,,,,,,FALSE
+1375,617,,0,,N,,,,,,FALSE
+1376,617,,0,,N,,,,,,FALSE
+1377,617,,0,,N,,,,,,FALSE
+1378,617,,0,,N,,,,,,FALSE
+1379,617,,0,,N,,,,,,FALSE
+1380,617,,0,,N,,,,,,FALSE
+1381,618,,0,,N,,,,,,FALSE
+1382,618,,0,,N,,,,,,FALSE
+1383,618,,0,,N,,,,,,FALSE
+1384,618,,0,,N,,,,,,FALSE
+1385,618,,0,,N,,,,,,FALSE
+1386,618,,0,,N,,,,,,FALSE
+1387,618,,0,,N,,,,,,FALSE
+1388,618,,0,,N,,,,,,FALSE
+1389,618,,0,,N,,,,,,FALSE
+1390,38,,0,,N,,,,,,FALSE
+1391,38,,0,,N,,,,,,FALSE
+1392,38,,0,,N,,,,,,FALSE
+1393,38,,0,,N,,,,,,FALSE
+1394,38,,0,,N,,,,,,FALSE
+1395,38,,0,,N,,,,,,FALSE
+1396,38,,0,,N,,,,,,FALSE
+1397,38,,0,,N,,,,,,FALSE
+1398,38,,0,,N,,,,,,FALSE
+1399,20,,0,,N,,,,,,FALSE
+1400,20,,0,,N,,,,,,FALSE
+1401,20,,0,,N,,,,,,FALSE
+1402,20,,0,,N,,,,,,FALSE
+1403,20,,0,,N,,,,,,FALSE
+1404,20,,0,,N,,,,,,FALSE
+1405,20,,0,,N,,,,,,FALSE
+1406,20,,0,,N,,,,,,FALSE
+1407,20,,0,,N,,,,,,FALSE
+1408,21,,0,,N,,,,,,FALSE
+1409,21,,0,,N,,,,,,FALSE
+1410,21,,0,,N,,,,,,FALSE
+1411,21,,0,,N,,,,,,FALSE
+1412,21,,0,,N,,,,,,FALSE
+1413,21,,0,,N,,,,,,FALSE
+1414,21,,0,,N,,,,,,FALSE
+1415,21,,0,,N,,,,,,FALSE
+1416,21,,0,,N,,,,,,FALSE
+1417,619,,0,,N,,,,,,FALSE
+1418,619,,0,,N,,,,,,FALSE
+1419,619,,0,,N,,,,,,FALSE
+1420,619,,0,,N,,,,,,FALSE
+1421,619,,0,,N,,,,,,FALSE
+1422,619,,0,,N,,,,,,FALSE
+1423,619,,0,,N,,,,,,FALSE
+1424,619,,0,,N,,,,,,FALSE
+1425,619,,0,,N,,,,,,FALSE
+1426,620,,0,,N,,,,,,FALSE
+1427,620,,0,,N,,,,,,FALSE
+1428,620,,0,,N,,,,,,FALSE
+1429,620,,0,,N,,,,,,FALSE
+1430,620,,0,,N,,,,,,FALSE
+1431,620,,0,,N,,,,,,FALSE
+1432,620,,0,,N,,,,,,FALSE
+1433,620,,0,,N,,,,,,FALSE
+1434,620,,0,,N,,,,,,FALSE
+1435,22,,0,,N,,,,,,FALSE
+1436,22,,0,,N,,,,,,FALSE
+1437,22,,0,,N,,,,,,FALSE
+1438,22,,0,,N,,,,,,FALSE
+1439,22,,0,,N,,,,,,FALSE
+1440,22,,0,,N,,,,,,FALSE
+1441,22,,0,,N,,,,,,FALSE
+1442,22,,0,,N,,,,,,FALSE
+1443,22,,0,,N,,,,,,FALSE
+1444,43,,0,,N,,,,,,FALSE
+1445,43,,0,,N,,,,,,FALSE
+1446,43,,0,,N,,,,,,FALSE
+1447,43,,0,,N,,,,,,FALSE
+1448,43,,0,,N,,,,,,FALSE
+1449,43,,0,,N,,,,,,FALSE
+1450,43,,0,,N,,,,,,FALSE
+1451,43,,0,,N,,,,,,FALSE
+1452,43,,0,,N,,,,,,FALSE
+1453,44,,0,,N,,,,,,FALSE
+1454,44,,0,,N,,,,,,FALSE
+1455,44,,0,,N,,,,,,FALSE
+1456,44,,0,,N,,,,,,FALSE
+1457,44,,0,,N,,,,,,FALSE
+1458,44,,0,,N,,,,,,FALSE
+1459,44,,0,,N,,,,,,FALSE
+1460,44,,0,,N,,,,,,FALSE
+1461,44,,0,,N,,,,,,FALSE
+1462,621,,0,,N,,,,,,FALSE
+1463,621,,0,,N,,,,,,FALSE
+1464,621,,0,,N,,,,,,FALSE
+1465,621,,0,,N,,,,,,FALSE
+1466,621,,0,,N,,,,,,FALSE
+1467,621,,0,,N,,,,,,FALSE
+1468,621,,0,,N,,,,,,FALSE
+1469,621,,0,,N,,,,,,FALSE
+1470,621,,0,,N,,,,,,FALSE
+1471,623,,0,,N,,,,,,FALSE
+1472,623,,0,,N,,,,,,FALSE
+1473,623,,0,,N,,,,,,FALSE
+1474,623,,0,,N,,,,,,FALSE
+1475,623,,0,,N,,,,,,FALSE
+1476,623,,0,,N,,,,,,FALSE
+1477,623,,0,,N,,,,,,FALSE
+1478,623,,0,,N,,,,,,FALSE
+1479,623,,0,,N,,,,,,FALSE
+1480,622,,0,,N,,,,,,FALSE
+1481,622,,0,,N,,,,,,FALSE
+1482,622,,0,,N,,,,,,FALSE
+1483,622,,0,,N,,,,,,FALSE
+1484,622,,0,,N,,,,,,FALSE
+1485,622,,0,,N,,,,,,FALSE
+1486,622,,0,,N,,,,,,FALSE
+1487,622,,0,,N,,,,,,FALSE
+1488,622,,0,,N,,,,,,FALSE
+1489,45,,0,,N,,,,,,FALSE
+1490,45,,0,,N,,,,,,FALSE
+1491,45,,0,,N,,,,,,FALSE
+1492,45,,0,,N,,,,,,FALSE
+1493,45,,0,,N,,,,,,FALSE
+1494,45,,0,,N,,,,,,FALSE
+1495,45,,0,,N,,,,,,FALSE
+1496,45,,0,,N,,,,,,FALSE
+1497,45,,0,,N,,,,,,FALSE
+1498,46,,0,,N,,,,,,FALSE
+1499,46,,0,,N,,,,,,FALSE
+1500,46,,0,,N,,,,,,FALSE
+1501,46,,0,,N,,,,,,FALSE
+1502,46,,0,,N,,,,,,FALSE
+1503,46,,0,,N,,,,,,FALSE
+1504,46,,0,,N,,,,,,FALSE
+1505,46,,0,,N,,,,,,FALSE
+1506,46,,0,,N,,,,,,FALSE
+1507,47,,0,,N,,,,,,FALSE
+1508,47,,0,,N,,,,,,FALSE
+1509,47,,0,,N,,,,,,FALSE
+1510,47,,0,,N,,,,,,FALSE
+1511,47,,0,,N,,,,,,FALSE
+1512,47,,0,,N,,,,,,FALSE
+1513,47,,0,,N,,,,,,FALSE
+1514,47,,0,,N,,,,,,FALSE
+1515,47,,0,,N,,,,,,FALSE
+1516,48,,0,,N,,,,,,FALSE
+1517,48,,0,,N,,,,,,FALSE
+1518,48,,0,,N,,,,,,FALSE
+1519,48,,0,,N,,,,,,FALSE
+1520,48,,0,,N,,,,,,FALSE
+1521,48,,0,,N,,,,,,FALSE
+1522,48,,0,,N,,,,,,FALSE
+1523,48,,0,,N,,,,,,FALSE
+1524,48,,0,,N,,,,,,FALSE
+1525,625,,0,,N,,,,,,FALSE
+1526,625,,0,,N,,,,,,FALSE
+1527,625,,0,,N,,,,,,FALSE
+1528,625,,0,,N,,,,,,FALSE
+1529,625,,0,,N,,,,,,FALSE
+1530,625,,0,,N,,,,,,FALSE
+1531,625,,0,,N,,,,,,FALSE
+1532,625,,0,,N,,,,,,FALSE
+1533,625,,0,,N,,,,,,FALSE
+1534,626,,0,,N,,,,,,FALSE
+1535,626,,0,,N,,,,,,FALSE
+1536,626,,0,,N,,,,,,FALSE
+1537,626,,0,,N,,,,,,FALSE
+1538,626,,0,,N,,,,,,FALSE
+1539,626,,0,,N,,,,,,FALSE
+1540,626,,0,,N,,,,,,FALSE
+1541,626,,0,,N,,,,,,FALSE
+1542,626,,0,,N,,,,,,FALSE
+1543,627,,0,,N,,,,,,FALSE
+1544,627,,0,,N,,,,,,FALSE
+1545,627,,0,,N,,,,,,FALSE
+1546,627,,0,,N,,,,,,FALSE
+1547,627,,0,,N,,,,,,FALSE
+1548,627,,0,,N,,,,,,FALSE
+1549,627,,0,,N,,,,,,FALSE
+1550,627,,0,,N,,,,,,FALSE
+1551,627,,0,,N,,,,,,FALSE
+1552,50,,0,,N,,,,,,FALSE
+1553,50,,0,,N,,,,,,FALSE
+1554,50,,0,,N,,,,,,FALSE
+1555,50,,0,,N,,,,,,FALSE
+1556,50,,0,,N,,,,,,FALSE
+1557,50,,0,,N,,,,,,FALSE
+1558,50,,0,,N,,,,,,FALSE
+1559,50,,0,,N,,,,,,FALSE
+1560,50,,0,,N,,,,,,FALSE
+1561,628,,0,,N,,,,,,FALSE
+1562,628,,0,,N,,,,,,FALSE
+1563,628,,0,,N,,,,,,FALSE
+1564,628,,0,,N,,,,,,FALSE
+1565,628,,0,,N,,,,,,FALSE
+1566,628,,0,,N,,,,,,FALSE
+1567,628,,0,,N,,,,,,FALSE
+1568,628,,0,,N,,,,,,FALSE
+1569,628,,0,,N,,,,,,FALSE
+1570,629,,0,,N,,,,,,FALSE
+1571,629,,0,,N,,,,,,FALSE
+1572,629,,0,,N,,,,,,FALSE
+1573,629,,0,,N,,,,,,FALSE
+1574,629,,0,,N,,,,,,FALSE
+1575,629,,0,,N,,,,,,FALSE
+1576,629,,0,,N,,,,,,FALSE
+1577,629,,0,,N,,,,,,FALSE
+1578,629,,0,,N,,,,,,FALSE
+1579,51,,0,,N,,,,,,FALSE
+1580,51,,0,,N,,,,,,FALSE
+1581,51,,0,,N,,,,,,FALSE
+1582,51,,0,,N,,,,,,FALSE
+1583,51,,0,,N,,,,,,FALSE
+1584,51,,0,,N,,,,,,FALSE
+1585,51,,0,,N,,,,,,FALSE
+1586,51,,0,,N,,,,,,FALSE
+1587,51,,0,,N,,,,,,FALSE
+1588,52,,0,,N,,,,,,FALSE
+1589,52,,0,,N,,,,,,FALSE
+1590,52,,0,,N,,,,,,FALSE
+1591,52,,0,,N,,,,,,FALSE
+1592,52,,0,,N,,,,,,FALSE
+1593,52,,0,,N,,,,,,FALSE
+1594,52,,0,,N,,,,,,FALSE
+1595,52,,0,,N,,,,,,FALSE
+1596,52,,0,,N,,,,,,FALSE
+1597,53,,0,,N,,,,,,FALSE
+1598,53,,0,,N,,,,,,FALSE
+1599,53,,0,,N,,,,,,FALSE
+1600,53,,0,,N,,,,,,FALSE
+1601,53,,0,,N,,,,,,FALSE
+1602,53,,0,,N,,,,,,FALSE
+1603,53,,0,,N,,,,,,FALSE
+1604,53,,0,,N,,,,,,FALSE
+1605,53,,0,,N,,,,,,FALSE
+1606,54,,0,,N,,,,,,FALSE
+1607,54,,0,,N,,,,,,FALSE
+1608,54,,0,,N,,,,,,FALSE
+1609,54,,0,,N,,,,,,FALSE
+1610,54,,0,,N,,,,,,FALSE
+1611,54,,0,,N,,,,,,FALSE
+1612,54,,0,,N,,,,,,FALSE
+1613,54,,0,,N,,,,,,FALSE
+1614,54,,0,,N,,,,,,FALSE
+1615,67,,0,,N,,,,,,FALSE
+1616,67,,0,,N,,,,,,FALSE
+1617,67,,0,,N,,,,,,FALSE
+1618,67,,0,,N,,,,,,FALSE
+1619,67,,0,,N,,,,,,FALSE
+1620,67,,0,,N,,,,,,FALSE
+1621,67,,0,,N,,,,,,FALSE
+1622,67,,0,,N,,,,,,FALSE
+1623,67,,0,,N,,,,,,FALSE
+1624,68,,0,,N,,,,,,FALSE
+1625,68,,0,,N,,,,,,FALSE
+1626,68,,0,,N,,,,,,FALSE
+1627,68,,0,,N,,,,,,FALSE
+1628,68,,0,,N,,,,,,FALSE
+1629,68,,0,,N,,,,,,FALSE
+1630,68,,0,,N,,,,,,FALSE
+1631,68,,0,,N,,,,,,FALSE
+1632,68,,0,,N,,,,,,FALSE
+1633,633,,0,,N,,,,,,FALSE
+1634,633,,0,,N,,,,,,FALSE
+1635,633,,0,,N,,,,,,FALSE
+1636,633,,0,,N,,,,,,FALSE
+1637,633,,0,,N,,,,,,FALSE
+1638,633,,0,,N,,,,,,FALSE
+1639,633,,0,,N,,,,,,FALSE
+1640,633,,0,,N,,,,,,FALSE
+1641,633,,0,,N,,,,,,FALSE
+1642,634,,0,,N,,,,,,FALSE
+1643,634,,0,,N,,,,,,FALSE
+1644,634,,0,,N,,,,,,FALSE
+1645,634,,0,,N,,,,,,FALSE
+1646,634,,0,,N,,,,,,FALSE
+1647,634,,0,,N,,,,,,FALSE
+1648,634,,0,,N,,,,,,FALSE
+1649,634,,0,,N,,,,,,FALSE
+1650,634,,0,,N,,,,,,FALSE
+1651,69,,0,,N,,,,,,FALSE
+1652,69,,0,,N,,,,,,FALSE
+1653,69,,0,,N,,,,,,FALSE
+1654,69,,0,,N,,,,,,FALSE
+1655,69,,0,,N,,,,,,FALSE
+1656,69,,0,,N,,,,,,FALSE
+1657,69,,0,,N,,,,,,FALSE
+1658,69,,0,,N,,,,,,FALSE
+1659,69,,0,,N,,,,,,FALSE
+1660,70,,0,,N,,,,,,FALSE
+1661,70,,0,,N,,,,,,FALSE
+1662,70,,0,,N,,,,,,FALSE
+1663,70,,0,,N,,,,,,FALSE
+1664,70,,0,,N,,,,,,FALSE
+1665,70,,0,,N,,,,,,FALSE
+1666,70,,0,,N,,,,,,FALSE
+1667,70,,0,,N,,,,,,FALSE
+1668,70,,0,,N,,,,,,FALSE
+1669,635,,0,,N,,,,,,FALSE
+1670,635,,0,,N,,,,,,FALSE
+1671,635,,0,,N,,,,,,FALSE
+1672,635,,0,,N,,,,,,FALSE
+1673,635,,0,,N,,,,,,FALSE
+1674,635,,0,,N,,,,,,FALSE
+1675,635,,0,,N,,,,,,FALSE
+1676,635,,0,,N,,,,,,FALSE
+1677,635,,0,,N,,,,,,FALSE
+1678,636,,0,,N,,,,,,FALSE
+1679,636,,0,,N,,,,,,FALSE
+1680,636,,0,,N,,,,,,FALSE
+1681,636,,0,,N,,,,,,FALSE
+1682,636,,0,,N,,,,,,FALSE
+1683,636,,0,,N,,,,,,FALSE
+1684,636,,0,,N,,,,,,FALSE
+1685,636,,0,,N,,,,,,FALSE
+1686,636,,0,,N,,,,,,FALSE
+1687,73,,0,,N,,,,,,FALSE
+1688,73,,0,,N,,,,,,FALSE
+1689,73,,0,,N,,,,,,FALSE
+1690,73,,0,,N,,,,,,FALSE
+1691,73,,0,,N,,,,,,FALSE
+1692,73,,0,,N,,,,,,FALSE
+1693,73,,0,,N,,,,,,FALSE
+1694,73,,0,,N,,,,,,FALSE
+1695,73,,0,,N,,,,,,FALSE
+1696,639,,0,,N,,,,,,FALSE
+1697,639,,0,,N,,,,,,FALSE
+1698,639,,0,,N,,,,,,FALSE
+1699,639,,0,,N,,,,,,FALSE
+1700,639,,0,,N,,,,,,FALSE
+1701,639,,0,,N,,,,,,FALSE
+1702,639,,0,,N,,,,,,FALSE
+1703,639,,0,,N,,,,,,FALSE
+1704,639,,0,,N,,,,,,FALSE
+1705,637,,0,,N,,,,,,FALSE
+1706,637,,0,,N,,,,,,FALSE
+1707,637,,0,,N,,,,,,FALSE
+1708,637,,0,,N,,,,,,FALSE
+1709,637,,0,,N,,,,,,FALSE
+1710,637,,0,,N,,,,,,FALSE
+1711,637,,0,,N,,,,,,FALSE
+1712,637,,0,,N,,,,,,FALSE
+1713,637,,0,,N,,,,,,FALSE
+1714,638,,0,,N,,,,,,FALSE
+1715,638,,0,,N,,,,,,FALSE
+1716,638,,0,,N,,,,,,FALSE
+1717,638,,0,,N,,,,,,FALSE
+1718,638,,0,,N,,,,,,FALSE
+1719,638,,0,,N,,,,,,FALSE
+1720,638,,0,,N,,,,,,FALSE
+1721,638,,0,,N,,,,,,FALSE
+1722,638,,0,,N,,,,,,FALSE
+1723,75,,0,,N,,,,,,FALSE
+1724,75,,0,,N,,,,,,FALSE
+1725,75,,0,,N,,,,,,FALSE
+1726,75,,0,,N,,,,,,FALSE
+1727,75,,0,,N,,,,,,FALSE
+1728,75,,0,,N,,,,,,FALSE
+1729,75,,0,,N,,,,,,FALSE
+1730,75,,0,,N,,,,,,FALSE
+1731,75,,0,,N,,,,,,FALSE
+1732,76,,0,,N,,,,,,FALSE
+1733,76,,0,,N,,,,,,FALSE
+1734,76,,0,,N,,,,,,FALSE
+1735,76,,0,,N,,,,,,FALSE
+1736,76,,0,,N,,,,,,FALSE
+1737,76,,0,,N,,,,,,FALSE
+1738,76,,0,,N,,,,,,FALSE
+1739,76,,0,,N,,,,,,FALSE
+1740,76,,0,,N,,,,,,FALSE
+1741,640,,0,,N,,,,,,FALSE
+1742,640,,0,,N,,,,,,FALSE
+1743,640,,0,,N,,,,,,FALSE
+1744,640,,0,,N,,,,,,FALSE
+1745,640,,0,,N,,,,,,FALSE
+1746,640,,0,,N,,,,,,FALSE
+1747,640,,0,,N,,,,,,FALSE
+1748,640,,0,,N,,,,,,FALSE
+1749,640,,0,,N,,,,,,FALSE
+1750,641,,0,,N,,,,,,FALSE
+1751,641,,0,,N,,,,,,FALSE
+1752,641,,0,,N,,,,,,FALSE
+1753,641,,0,,N,,,,,,FALSE
+1754,641,,0,,N,,,,,,FALSE
+1755,641,,0,,N,,,,,,FALSE
+1756,641,,0,,N,,,,,,FALSE
+1757,641,,0,,N,,,,,,FALSE
+1758,641,,0,,N,,,,,,FALSE
+1759,78,,0,,N,,,,,,FALSE
+1760,78,,0,,N,,,,,,FALSE
+1761,78,,0,,N,,,,,,FALSE
+1762,78,,0,,N,,,,,,FALSE
+1763,78,,0,,N,,,,,,FALSE
+1764,78,,0,,N,,,,,,FALSE
+1765,78,,0,,N,,,,,,FALSE
+1766,78,,0,,N,,,,,,FALSE
+1767,78,,0,,N,,,,,,FALSE
+1768,79,,0,,N,,,,,,FALSE
+1769,79,,0,,N,,,,,,FALSE
+1770,79,,0,,N,,,,,,FALSE
+1771,79,,0,,N,,,,,,FALSE
+1772,79,,0,,N,,,,,,FALSE
+1773,79,,0,,N,,,,,,FALSE
+1774,79,,0,,N,,,,,,FALSE
+1775,79,,0,,N,,,,,,FALSE
+1776,79,,0,,N,,,,,,FALSE
+1777,644,,0,,N,,,,,,FALSE
+1778,644,,0,,N,,,,,,FALSE
+1779,644,,0,,N,,,,,,FALSE
+1780,644,,0,,N,,,,,,FALSE
+1781,644,,0,,N,,,,,,FALSE
+1782,644,,0,,N,,,,,,FALSE
+1783,644,,0,,N,,,,,,FALSE
+1784,644,,0,,N,,,,,,FALSE
+1785,644,,0,,N,,,,,,FALSE
+1786,645,,0,,N,,,,,,FALSE
+1787,645,,0,,N,,,,,,FALSE
+1788,645,,0,,N,,,,,,FALSE
+1789,645,,0,,N,,,,,,FALSE
+1790,645,,0,,N,,,,,,FALSE
+1791,645,,0,,N,,,,,,FALSE
+1792,645,,0,,N,,,,,,FALSE
+1793,645,,0,,N,,,,,,FALSE
+1794,645,,0,,N,,,,,,FALSE
+1795,81,,0,,N,,,,,,FALSE
+1796,81,,0,,N,,,,,,FALSE
+1797,81,,0,,N,,,,,,FALSE
+1798,81,,0,,N,,,,,,FALSE
+1799,81,,0,,N,,,,,,FALSE
+1800,81,,0,,N,,,,,,FALSE
+1801,81,,0,,N,,,,,,FALSE
+1802,81,,0,,N,,,,,,FALSE
+1803,81,,0,,N,,,,,,FALSE
+1804,82,,0,,N,,,,,,FALSE
+1805,82,,0,,N,,,,,,FALSE
+1806,82,,0,,N,,,,,,FALSE
+1807,82,,0,,N,,,,,,FALSE
+1808,82,,0,,N,,,,,,FALSE
+1809,82,,0,,N,,,,,,FALSE
+1810,82,,0,,N,,,,,,FALSE
+1811,82,,0,,N,,,,,,FALSE
+1812,82,,0,,N,,,,,,FALSE
+1813,83,,0,,N,,,,,,FALSE
+1814,83,,0,,N,,,,,,FALSE
+1815,83,,0,,N,,,,,,FALSE
+1816,83,,0,,N,,,,,,FALSE
+1817,83,,0,,N,,,,,,FALSE
+1818,83,,0,,N,,,,,,FALSE
+1819,83,,0,,N,,,,,,FALSE
+1820,83,,0,,N,,,,,,FALSE
+1821,83,,0,,N,,,,,,FALSE
+1822,84,,0,,N,,,,,,FALSE
+1823,84,,0,,N,,,,,,FALSE
+1824,84,,0,,N,,,,,,FALSE
+1825,84,,0,,N,,,,,,FALSE
+1826,84,,0,,N,,,,,,FALSE
+1827,84,,0,,N,,,,,,FALSE
+1828,84,,0,,N,,,,,,FALSE
+1829,84,,0,,N,,,,,,FALSE
+1830,84,,0,,N,,,,,,FALSE
+1831,86,,0,,N,,,,,,FALSE
+1832,86,,0,,N,,,,,,FALSE
+1833,86,,0,,N,,,,,,FALSE
+1834,86,,0,,N,,,,,,FALSE
+1835,86,,0,,N,,,,,,FALSE
+1836,86,,0,,N,,,,,,FALSE
+1837,86,,0,,N,,,,,,FALSE
+1838,86,,0,,N,,,,,,FALSE
+1839,86,,0,,N,,,,,,FALSE
+1840,87,,0,,N,,,,,,FALSE
+1841,87,,0,,N,,,,,,FALSE
+1842,87,,0,,N,,,,,,FALSE
+1843,87,,0,,N,,,,,,FALSE
+1844,87,,0,,N,,,,,,FALSE
+1845,87,,0,,N,,,,,,FALSE
+1846,87,,0,,N,,,,,,FALSE
+1847,87,,0,,N,,,,,,FALSE
+1848,87,,0,,N,,,,,,FALSE
+1849,88,,0,,N,,,,,,FALSE
+1850,88,,0,,N,,,,,,FALSE
+1851,88,,0,,N,,,,,,FALSE
+1852,88,,0,,N,,,,,,FALSE
+1853,88,,0,,N,,,,,,FALSE
+1854,88,,0,,N,,,,,,FALSE
+1855,88,,0,,N,,,,,,FALSE
+1856,88,,0,,N,,,,,,FALSE
+1857,88,,0,,N,,,,,,FALSE
+1858,89,,0,,N,,,,,,FALSE
+1859,89,,0,,N,,,,,,FALSE
+1860,89,,0,,N,,,,,,FALSE
+1861,89,,0,,N,,,,,,FALSE
+1862,89,,0,,N,,,,,,FALSE
+1863,89,,0,,N,,,,,,FALSE
+1864,89,,0,,N,,,,,,FALSE
+1865,89,,0,,N,,,,,,FALSE
+1866,89,,0,,N,,,,,,FALSE
+1867,646,,0,,N,,,,,,FALSE
+1868,646,,0,,N,,,,,,FALSE
+1869,646,,0,,N,,,,,,FALSE
+1870,646,,0,,N,,,,,,FALSE
+1871,646,,0,,N,,,,,,FALSE
+1872,646,,0,,N,,,,,,FALSE
+1873,646,,0,,N,,,,,,FALSE
+1874,646,,0,,N,,,,,,FALSE
+1875,646,,0,,N,,,,,,FALSE
+1876,90,,0,,N,,,,,,FALSE
+1877,90,,0,,N,,,,,,FALSE
+1878,90,,0,,N,,,,,,FALSE
+1879,90,,0,,N,,,,,,FALSE
+1880,90,,0,,N,,,,,,FALSE
+1881,90,,0,,N,,,,,,FALSE
+1882,90,,0,,N,,,,,,FALSE
+1883,90,,0,,N,,,,,,FALSE
+1884,90,,0,,N,,,,,,FALSE
+1885,647,,0,,N,,,,,,FALSE
+1886,647,,0,,N,,,,,,FALSE
+1887,647,,0,,N,,,,,,FALSE
+1888,647,,0,,N,,,,,,FALSE
+1889,647,,0,,N,,,,,,FALSE
+1890,647,,0,,N,,,,,,FALSE
+1891,647,,0,,N,,,,,,FALSE
+1892,647,,0,,N,,,,,,FALSE
+1893,647,,0,,N,,,,,,FALSE
+1902,92,,0,,N,,,,,,FALSE
+1903,92,,0,,N,,,,,,FALSE
+1904,92,,0,,N,,,,,,FALSE
+1905,92,,0,,N,,,,,,FALSE
+1906,92,,0,,N,,,,,,FALSE
+1907,92,,0,,N,,,,,,FALSE
+1908,92,,0,,N,,,,,,FALSE
+1909,92,,0,,N,,,,,,FALSE
+1910,92,,0,,N,,,,,,FALSE
+1911,94,,0,,N,,,,,,FALSE
+1912,94,,0,,N,,,,,,FALSE
+1913,94,,0,,N,,,,,,FALSE
+1914,94,,0,,N,,,,,,FALSE
+1915,94,,0,,N,,,,,,FALSE
+1916,94,,0,,N,,,,,,FALSE
+1917,94,,0,,N,,,,,,FALSE
+1918,94,,0,,N,,,,,,FALSE
+1919,94,,0,,N,,,,,,FALSE
+1920,648,,0,,N,,,,,,FALSE
+1921,648,,0,,N,,,,,,FALSE
+1922,648,,0,,N,,,,,,FALSE
+1923,648,,0,,N,,,,,,FALSE
+1924,648,,0,,N,,,,,,FALSE
+1925,648,,0,,N,,,,,,FALSE
+1926,648,,0,,N,,,,,,FALSE
+1927,648,,0,,N,,,,,,FALSE
+1928,648,,0,,N,,,,,,FALSE
+1929,96,,0,,N,,,,,,FALSE
+1930,96,,0,,N,,,,,,FALSE
+1931,96,,0,,N,,,,,,FALSE
+1932,96,,0,,N,,,,,,FALSE
+1933,96,,0,,N,,,,,,FALSE
+1934,96,,0,,N,,,,,,FALSE
+1935,96,,0,,N,,,,,,FALSE
+1936,96,,0,,N,,,,,,FALSE
+1937,96,,0,,N,,,,,,FALSE
+1938,837,,0,,N,,,,,,FALSE
+1939,837,,0,,N,,,,,,FALSE
+1940,837,,0,,N,,,,,,FALSE
+1941,837,,0,,N,,,,,,FALSE
+1942,837,,0,,N,,,,,,FALSE
+1943,837,,0,,N,,,,,,FALSE
+1944,837,,0,,N,,,,,,FALSE
+1945,837,,0,,N,,,,,,FALSE
+1946,837,,0,,N,,,,,,FALSE
+1947,98,,0,,N,,,,,,FALSE
+1948,98,,0,,N,,,,,,FALSE
+1949,98,,0,,N,,,,,,FALSE
+1950,98,,0,,N,,,,,,FALSE
+1951,98,,0,,N,,,,,,FALSE
+1952,98,,0,,N,,,,,,FALSE
+1953,98,,0,,N,,,,,,FALSE
+1954,98,,0,,N,,,,,,FALSE
+1955,98,,0,,N,,,,,,FALSE
+1956,659,,0,,N,,,,,,FALSE
+1957,659,,0,,N,,,,,,FALSE
+1958,659,,0,,N,,,,,,FALSE
+1959,659,,0,,N,,,,,,FALSE
+1960,659,,0,,N,,,,,,FALSE
+1961,659,,0,,N,,,,,,FALSE
+1962,659,,0,,N,,,,,,FALSE
+1963,659,,0,,N,,,,,,FALSE
+1964,659,,0,,N,,,,,,FALSE
+1965,102,,0,,N,,,,,,FALSE
+1966,102,,0,,N,,,,,,FALSE
+1967,102,,0,,N,,,,,,FALSE
+1968,102,,0,,N,,,,,,FALSE
+1969,102,,0,,N,,,,,,FALSE
+1970,102,,0,,N,,,,,,FALSE
+1971,102,,0,,N,,,,,,FALSE
+1972,102,,0,,N,,,,,,FALSE
+1973,102,,0,,N,,,,,,FALSE
+1974,655,,0,,N,,,,,,FALSE
+1975,655,,0,,N,,,,,,FALSE
+1976,655,,0,,N,,,,,,FALSE
+1977,655,,0,,N,,,,,,FALSE
+1978,655,,0,,N,,,,,,FALSE
+1979,655,,0,,N,,,,,,FALSE
+1980,655,,0,,N,,,,,,FALSE
+1981,655,,0,,N,,,,,,FALSE
+1982,655,,0,,N,,,,,,FALSE
+1983,663,,0,,N,,,,,,FALSE
+1984,663,,0,,N,,,,,,FALSE
+1985,663,,0,,N,,,,,,FALSE
+1986,663,,0,,N,,,,,,FALSE
+1987,663,,0,,N,,,,,,FALSE
+1988,663,,0,,N,,,,,,FALSE
+1989,663,,0,,N,,,,,,FALSE
+1990,663,,0,,N,,,,,,FALSE
+1991,663,,0,,N,,,,,,FALSE
+1992,107,,0,,N,,,,,,FALSE
+1993,107,,0,,N,,,,,,FALSE
+1994,107,,0,,N,,,,,,FALSE
+1995,107,,0,,N,,,,,,FALSE
+1996,107,,0,,N,,,,,,FALSE
+1997,107,,0,,N,,,,,,FALSE
+1998,107,,0,,N,,,,,,FALSE
+1999,107,,0,,N,,,,,,FALSE
+2000,656,,0,,N,,,,,,FALSE
+2001,656,,0,,N,,,,,,FALSE
+2002,656,,0,,N,,,,,,FALSE
+2003,656,,0,,N,,,,,,FALSE
+2004,656,,0,,N,,,,,,FALSE
+2005,656,,0,,N,,,,,,FALSE
+2006,656,,0,,N,,,,,,FALSE
+2007,656,,0,,N,,,,,,FALSE
+2008,656,,0,,N,,,,,,FALSE
+2009,662,,0,,N,,,,,,FALSE
+2010,662,,0,,N,,,,,,FALSE
+2011,662,,0,,N,,,,,,FALSE
+2012,662,,0,,N,,,,,,FALSE
+2013,662,,0,,N,,,,,,FALSE
+2014,662,,0,,N,,,,,,FALSE
+2015,662,,0,,N,,,,,,FALSE
+2016,662,,0,,N,,,,,,FALSE
+2017,662,,0,,N,,,,,,FALSE
+2018,661,,0,,N,,,,,,FALSE
+2019,661,,0,,N,,,,,,FALSE
+2020,661,,0,,N,,,,,,FALSE
+2021,661,,0,,N,,,,,,FALSE
+2022,661,,0,,N,,,,,,FALSE
+2023,661,,0,,N,,,,,,FALSE
+2024,661,,0,,N,,,,,,FALSE
+2025,661,,0,,N,,,,,,FALSE
+2026,661,,0,,N,,,,,,FALSE
+2027,110,,0,,N,,,,,,FALSE
+2028,110,,0,,N,,,,,,FALSE
+2029,110,,0,,N,,,,,,FALSE
+2030,110,,0,,N,,,,,,FALSE
+2031,110,,0,,N,,,,,,FALSE
+2032,110,,0,,N,,,,,,FALSE
+2033,110,,0,,N,,,,,,FALSE
+2034,110,,0,,N,,,,,,FALSE
+2035,110,,0,,N,,,,,,FALSE
+2036,112,,0,,N,,,,,,FALSE
+2037,112,,0,,N,,,,,,FALSE
+2038,112,,0,,N,,,,,,FALSE
+2039,112,,0,,N,,,,,,FALSE
+2040,112,,0,,N,,,,,,FALSE
+2041,112,,0,,N,,,,,,FALSE
+2042,112,,0,,N,,,,,,FALSE
+2043,112,,0,,N,,,,,,FALSE
+2044,112,,0,,N,,,,,,FALSE
+2045,664,,0,,N,,,,,,FALSE
+2046,664,,0,,N,,,,,,FALSE
+2047,664,,0,,N,,,,,,FALSE
+2048,664,,0,,N,,,,,,FALSE
+2049,664,,0,,N,,,,,,FALSE
+2050,664,,0,,N,,,,,,FALSE
+2051,664,,0,,N,,,,,,FALSE
+2052,664,,0,,N,,,,,,FALSE
+2053,664,,0,,N,,,,,,FALSE
+2054,113,,0,,N,,,,,,FALSE
+2055,113,,0,,N,,,,,,FALSE
+2056,113,,0,,N,,,,,,FALSE
+2057,113,,0,,N,,,,,,FALSE
+2058,113,,0,,N,,,,,,FALSE
+2059,113,,0,,N,,,,,,FALSE
+2060,113,,0,,N,,,,,,FALSE
+2061,113,,0,,N,,,,,,FALSE
+2062,113,,0,,N,,,,,,FALSE
+2063,114,,0,,N,,,,,,FALSE
+2064,114,,0,,N,,,,,,FALSE
+2065,114,,0,,N,,,,,,FALSE
+2066,114,,0,,N,,,,,,FALSE
+2067,114,,0,,N,,,,,,FALSE
+2068,114,,0,,N,,,,,,FALSE
+2069,114,,0,,N,,,,,,FALSE
+2070,114,,0,,N,,,,,,FALSE
+2071,114,,0,,N,,,,,,FALSE
+2072,665,,0,,N,,,,,,FALSE
+2073,665,,0,,N,,,,,,FALSE
+2074,665,,0,,N,,,,,,FALSE
+2075,665,,0,,N,,,,,,FALSE
+2076,665,,0,,N,,,,,,FALSE
+2077,665,,0,,N,,,,,,FALSE
+2078,665,,0,,N,,,,,,FALSE
+2079,665,,0,,N,,,,,,FALSE
+2080,665,,0,,N,,,,,,FALSE
+2081,117,,0,,N,,,,,,FALSE
+2082,117,,0,,N,,,,,,FALSE
+2083,117,,0,,N,,,,,,FALSE
+2084,117,,0,,N,,,,,,FALSE
+2085,117,,0,,N,,,,,,FALSE
+2086,117,,0,,N,,,,,,FALSE
+2087,117,,0,,N,,,,,,FALSE
+2088,117,,0,,N,,,,,,FALSE
+2089,117,,0,,N,,,,,,FALSE
+2090,666,,0,,N,,,,,,FALSE
+2091,666,,0,,N,,,,,,FALSE
+2092,666,,0,,N,,,,,,FALSE
+2093,666,,0,,N,,,,,,FALSE
+2094,666,,0,,N,,,,,,FALSE
+2095,666,,0,,N,,,,,,FALSE
+2096,666,,0,,N,,,,,,FALSE
+2097,666,,0,,N,,,,,,FALSE
+2098,666,,0,,N,,,,,,FALSE
+2099,667,,0,,N,,,,,,FALSE
+2100,667,,0,,N,,,,,,FALSE
+2101,667,,0,,N,,,,,,FALSE
+2102,667,,0,,N,,,,,,FALSE
+2103,667,,0,,N,,,,,,FALSE
+2104,667,,0,,N,,,,,,FALSE
+2105,667,,0,,N,,,,,,FALSE
+2106,667,,0,,N,,,,,,FALSE
+2107,667,,0,,N,,,,,,FALSE
+2108,119,,0,,N,,,,,,FALSE
+2109,119,,0,,N,,,,,,FALSE
+2110,119,,0,,N,,,,,,FALSE
+2111,119,,0,,N,,,,,,FALSE
+2112,119,,0,,N,,,,,,FALSE
+2113,119,,0,,N,,,,,,FALSE
+2114,119,,0,,N,,,,,,FALSE
+2115,119,,0,,N,,,,,,FALSE
+2116,119,,0,,N,,,,,,FALSE
+2117,674,,0,,N,,,,,,FALSE
+2118,674,,0,,N,,,,,,FALSE
+2119,674,,0,,N,,,,,,FALSE
+2120,674,,0,,N,,,,,,FALSE
+2121,674,,0,,N,,,,,,FALSE
+2122,674,,0,,N,,,,,,FALSE
+2123,674,,0,,N,,,,,,FALSE
+2124,674,,0,,N,,,,,,FALSE
+2125,674,,0,,N,,,,,,FALSE
+2126,669,,0,,N,,,,,,FALSE
+2127,669,,0,,N,,,,,,FALSE
+2128,669,,0,,N,,,,,,FALSE
+2129,669,,0,,N,,,,,,FALSE
+2130,669,,0,,N,,,,,,FALSE
+2131,669,,0,,N,,,,,,FALSE
+2132,669,,0,,N,,,,,,FALSE
+2133,669,,0,,N,,,,,,FALSE
+2134,669,,0,,N,,,,,,FALSE
+2135,670,,0,,N,,,,,,FALSE
+2136,670,,0,,N,,,,,,FALSE
+2137,670,,0,,N,,,,,,FALSE
+2138,670,,0,,N,,,,,,FALSE
+2139,670,,0,,N,,,,,,FALSE
+2140,670,,0,,N,,,,,,FALSE
+2141,670,,0,,N,,,,,,FALSE
+2142,670,,0,,N,,,,,,FALSE
+2143,670,,0,,N,,,,,,FALSE
+2144,671,,0,,N,,,,,,FALSE
+2145,671,,0,,N,,,,,,FALSE
+2146,671,,0,,N,,,,,,FALSE
+2147,671,,0,,N,,,,,,FALSE
+2148,671,,0,,N,,,,,,FALSE
+2149,671,,0,,N,,,,,,FALSE
+2150,671,,0,,N,,,,,,FALSE
+2151,671,,0,,N,,,,,,FALSE
+2152,671,,0,,N,,,,,,FALSE
+2153,672,,0,,N,,,,,,FALSE
+2154,672,,0,,N,,,,,,FALSE
+2155,672,,0,,N,,,,,,FALSE
+2156,672,,0,,N,,,,,,FALSE
+2157,672,,0,,N,,,,,,FALSE
+2158,672,,0,,N,,,,,,FALSE
+2159,672,,0,,N,,,,,,FALSE
+2160,672,,0,,N,,,,,,FALSE
+2161,672,,0,,N,,,,,,FALSE
+2162,121,,0,,N,,,,,,FALSE
+2163,121,,0,,N,,,,,,FALSE
+2164,121,,0,,N,,,,,,FALSE
+2165,121,,0,,N,,,,,,FALSE
+2166,121,,0,,N,,,,,,FALSE
+2167,121,,0,,N,,,,,,FALSE
+2168,121,,0,,N,,,,,,FALSE
+2169,121,,0,,N,,,,,,FALSE
+2170,121,,0,,N,,,,,,FALSE
+2171,122,,0,,N,,,,,,FALSE
+2172,122,,0,,N,,,,,,FALSE
+2173,122,,0,,N,,,,,,FALSE
+2174,122,,0,,N,,,,,,FALSE
+2175,122,,0,,N,,,,,,FALSE
+2176,122,,0,,N,,,,,,FALSE
+2177,122,,0,,N,,,,,,FALSE
+2178,122,,0,,N,,,,,,FALSE
+2179,122,,0,,N,,,,,,FALSE
+2180,120,,0,,N,,,,,,FALSE
+2181,120,,0,,N,,,,,,FALSE
+2182,120,,0,,N,,,,,,FALSE
+2183,120,,0,,N,,,,,,FALSE
+2184,120,,0,,N,,,,,,FALSE
+2185,120,,0,,N,,,,,,FALSE
+2186,120,,0,,N,,,,,,FALSE
+2187,120,,0,,N,,,,,,FALSE
+2188,120,,0,,N,,,,,,FALSE
+2189,673,,0,,N,,,,,,FALSE
+2190,673,,0,,N,,,,,,FALSE
+2191,673,,0,,N,,,,,,FALSE
+2192,673,,0,,N,,,,,,FALSE
+2193,673,,0,,N,,,,,,FALSE
+2194,673,,0,,N,,,,,,FALSE
+2195,673,,0,,N,,,,,,FALSE
+2196,673,,0,,N,,,,,,FALSE
+2197,673,,0,,N,,,,,,FALSE
+2198,123,,0,,N,,,,,,FALSE
+2199,123,,0,,N,,,,,,FALSE
+2200,123,,0,,N,,,,,,FALSE
+2201,123,,0,,N,,,,,,FALSE
+2202,123,,0,,N,,,,,,FALSE
+2203,123,,0,,N,,,,,,FALSE
+2204,123,,0,,N,,,,,,FALSE
+2205,123,,0,,N,,,,,,FALSE
+2206,123,,0,,N,,,,,,FALSE
+2207,124,,0,,N,,,,,,FALSE
+2208,124,,0,,N,,,,,,FALSE
+2209,124,,0,,N,,,,,,FALSE
+2210,124,,0,,N,,,,,,FALSE
+2211,124,,0,,N,,,,,,FALSE
+2212,124,,0,,N,,,,,,FALSE
+2213,124,,0,,N,,,,,,FALSE
+2214,124,,0,,N,,,,,,FALSE
+2215,124,,0,,N,,,,,,FALSE
+2216,125,,0,,N,,,,,,FALSE
+2217,125,,0,,N,,,,,,FALSE
+2218,125,,0,,N,,,,,,FALSE
+2219,125,,0,,N,,,,,,FALSE
+2220,125,,0,,N,,,,,,FALSE
+2221,125,,0,,N,,,,,,FALSE
+2222,125,,0,,N,,,,,,FALSE
+2223,125,,0,,N,,,,,,FALSE
+2224,125,,0,,N,,,,,,FALSE
+2225,127,,0,,N,,,,,,FALSE
+2226,127,,0,,N,,,,,,FALSE
+2227,127,,0,,N,,,,,,FALSE
+2228,127,,0,,N,,,,,,FALSE
+2229,127,,0,,N,,,,,,FALSE
+2230,127,,0,,N,,,,,,FALSE
+2231,127,,0,,N,,,,,,FALSE
+2232,127,,0,,N,,,,,,FALSE
+2233,127,,0,,N,,,,,,FALSE
+2234,131,,0,,N,,,,,,FALSE
+2235,131,,0,,N,,,,,,FALSE
+2236,131,,0,,N,,,,,,FALSE
+2237,131,,0,,N,,,,,,FALSE
+2238,131,,0,,N,,,,,,FALSE
+2239,131,,0,,N,,,,,,FALSE
+2240,131,,0,,N,,,,,,FALSE
+2241,131,,0,,N,,,,,,FALSE
+2242,131,,0,,N,,,,,,FALSE
+2243,137,,0,,N,,,,,,FALSE
+2244,137,,0,,N,,,,,,FALSE
+2245,137,,0,,N,,,,,,FALSE
+2246,137,,0,,N,,,,,,FALSE
+2247,137,,0,,N,,,,,,FALSE
+2248,137,,0,,N,,,,,,FALSE
+2249,137,,0,,N,,,,,,FALSE
+2250,137,,0,,N,,,,,,FALSE
+2251,137,,0,,N,,,,,,FALSE
+2252,680,,0,,N,,,,,,FALSE
+2253,680,,0,,N,,,,,,FALSE
+2254,680,,0,,N,,,,,,FALSE
+2255,680,,0,,N,,,,,,FALSE
+2256,680,,0,,N,,,,,,FALSE
+2257,680,,0,,N,,,,,,FALSE
+2258,680,,0,,N,,,,,,FALSE
+2259,680,,0,,N,,,,,,FALSE
+2260,680,,0,,N,,,,,,FALSE
+2261,675,,0,,N,,,,,,FALSE
+2262,675,,0,,N,,,,,,FALSE
+2263,675,,0,,N,,,,,,FALSE
+2264,675,,0,,N,,,,,,FALSE
+2265,675,,0,,N,,,,,,FALSE
+2266,675,,0,,N,,,,,,FALSE
+2267,675,,0,,N,,,,,,FALSE
+2268,675,,0,,N,,,,,,FALSE
+2269,675,,0,,N,,,,,,FALSE
+2270,723,,0,,N,,,,,,FALSE
+2271,723,,0,,N,,,,,,FALSE
+2272,723,,0,,N,,,,,,FALSE
+2273,723,,0,,N,,,,,,FALSE
+2274,723,,0,,N,,,,,,FALSE
+2275,723,,0,,N,,,,,,FALSE
+2276,723,,0,,N,,,,,,FALSE
+2277,723,,0,,N,,,,,,FALSE
+2278,723,,0,,N,,,,,,FALSE
+2279,724,,0,,N,,,,,,FALSE
+2280,724,,0,,N,,,,,,FALSE
+2281,724,,0,,N,,,,,,FALSE
+2282,724,,0,,N,,,,,,FALSE
+2283,724,,0,,N,,,,,,FALSE
+2284,724,,0,,N,,,,,,FALSE
+2285,724,,0,,N,,,,,,FALSE
+2286,724,,0,,N,,,,,,FALSE
+2287,724,,0,,N,,,,,,FALSE
+2288,725,,0,,N,,,,,,FALSE
+2289,725,,0,,N,,,,,,FALSE
+2290,725,,0,,N,,,,,,FALSE
+2291,725,,0,,N,,,,,,FALSE
+2292,725,,0,,N,,,,,,FALSE
+2293,725,,0,,N,,,,,,FALSE
+2294,725,,0,,N,,,,,,FALSE
+2295,725,,0,,N,,,,,,FALSE
+2296,725,,0,,N,,,,,,FALSE
+2297,726,,0,,N,,,,,,FALSE
+2298,726,,0,,N,,,,,,FALSE
+2299,726,,0,,N,,,,,,FALSE
+2300,726,,0,,N,,,,,,FALSE
+2301,726,,0,,N,,,,,,FALSE
+2302,726,,0,,N,,,,,,FALSE
+2303,726,,0,,N,,,,,,FALSE
+2304,726,,0,,N,,,,,,FALSE
+2305,726,,0,,N,,,,,,FALSE
+2306,727,,0,,N,,,,,,FALSE
+2307,727,,0,,N,,,,,,FALSE
+2308,727,,0,,N,,,,,,FALSE
+2309,727,,0,,N,,,,,,FALSE
+2310,727,,0,,N,,,,,,FALSE
+2311,727,,0,,N,,,,,,FALSE
+2312,727,,0,,N,,,,,,FALSE
+2313,727,,0,,N,,,,,,FALSE
+2314,727,,0,,N,,,,,,FALSE
+2315,143,,0,,N,,,,,,FALSE
+2316,143,,0,,N,,,,,,FALSE
+2317,143,,0,,N,,,,,,FALSE
+2318,143,,0,,N,,,,,,FALSE
+2319,143,,0,,N,,,,,,FALSE
+2320,143,,0,,N,,,,,,FALSE
+2321,143,,0,,N,,,,,,FALSE
+2322,143,,0,,N,,,,,,FALSE
+2323,143,,0,,N,,,,,,FALSE
+2324,144,,0,,N,,,,,,FALSE
+2325,144,,0,,N,,,,,,FALSE
+2326,144,,0,,N,,,,,,FALSE
+2327,144,,0,,N,,,,,,FALSE
+2328,144,,0,,N,,,,,,FALSE
+2329,144,,0,,N,,,,,,FALSE
+2330,144,,0,,N,,,,,,FALSE
+2331,144,,0,,N,,,,,,FALSE
+2332,144,,0,,N,,,,,,FALSE
+2333,728,,0,,N,,,,,,FALSE
+2334,728,,0,,N,,,,,,FALSE
+2335,728,,0,,N,,,,,,FALSE
+2336,728,,0,,N,,,,,,FALSE
+2337,728,,0,,N,,,,,,FALSE
+2338,728,,0,,N,,,,,,FALSE
+2339,728,,0,,N,,,,,,FALSE
+2340,728,,0,,N,,,,,,FALSE
+2341,728,,0,,N,,,,,,FALSE
+2342,729,,0,,N,,,,,,FALSE
+2343,729,,0,,N,,,,,,FALSE
+2344,729,,0,,N,,,,,,FALSE
+2345,729,,0,,N,,,,,,FALSE
+2346,729,,0,,N,,,,,,FALSE
+2347,729,,0,,N,,,,,,FALSE
+2348,729,,0,,N,,,,,,FALSE
+2349,729,,0,,N,,,,,,FALSE
+2350,729,,0,,N,,,,,,FALSE
+2351,730,,0,,N,,,,,,FALSE
+2352,730,,0,,N,,,,,,FALSE
+2353,730,,0,,N,,,,,,FALSE
+2354,730,,0,,N,,,,,,FALSE
+2355,730,,0,,N,,,,,,FALSE
+2356,730,,0,,N,,,,,,FALSE
+2357,730,,0,,N,,,,,,FALSE
+2358,730,,0,,N,,,,,,FALSE
+2359,730,,0,,N,,,,,,FALSE
+2360,145,,0,,N,,,,,,FALSE
+2361,145,,0,,N,,,,,,FALSE
+2362,145,,0,,N,,,,,,FALSE
+2363,145,,0,,N,,,,,,FALSE
+2364,145,,0,,N,,,,,,FALSE
+2365,145,,0,,N,,,,,,FALSE
+2366,145,,0,,N,,,,,,FALSE
+2367,145,,0,,N,,,,,,FALSE
+2368,145,,0,,N,,,,,,FALSE
+2369,676,,0,,N,,,,,,FALSE
+2370,676,,0,,N,,,,,,FALSE
+2371,676,,0,,N,,,,,,FALSE
+2372,676,,0,,N,,,,,,FALSE
+2373,676,,0,,N,,,,,,FALSE
+2374,676,,0,,N,,,,,,FALSE
+2375,676,,0,,N,,,,,,FALSE
+2376,676,,0,,N,,,,,,FALSE
+2377,676,,0,,N,,,,,,FALSE
+2378,677,,0,,N,,,,,,FALSE
+2379,677,,0,,N,,,,,,FALSE
+2380,677,,0,,N,,,,,,FALSE
+2381,677,,0,,N,,,,,,FALSE
+2382,677,,0,,N,,,,,,FALSE
+2383,677,,0,,N,,,,,,FALSE
+2384,677,,0,,N,,,,,,FALSE
+2385,677,,0,,N,,,,,,FALSE
+2386,677,,0,,N,,,,,,FALSE
+2387,731,,0,,N,,,,,,FALSE
+2388,731,,0,,N,,,,,,FALSE
+2389,731,,0,,N,,,,,,FALSE
+2390,731,,0,,N,,,,,,FALSE
+2391,731,,0,,N,,,,,,FALSE
+2392,731,,0,,N,,,,,,FALSE
+2393,731,,0,,N,,,,,,FALSE
+2394,731,,0,,N,,,,,,FALSE
+2395,731,,0,,N,,,,,,FALSE
+2396,153,,0,,N,,,,,,FALSE
+2397,153,,0,,N,,,,,,FALSE
+2398,153,,0,,N,,,,,,FALSE
+2399,153,,0,,N,,,,,,FALSE
+2400,153,,0,,N,,,,,,FALSE
+2401,153,,0,,N,,,,,,FALSE
+2402,153,,0,,N,,,,,,FALSE
+2403,153,,0,,N,,,,,,FALSE
+2404,153,,0,,N,,,,,,FALSE
+2405,154,,0,,N,,,,,,FALSE
+2406,154,,0,,N,,,,,,FALSE
+2407,154,,0,,N,,,,,,FALSE
+2408,154,,0,,N,,,,,,FALSE
+2409,154,,0,,N,,,,,,FALSE
+2410,154,,0,,N,,,,,,FALSE
+2411,154,,0,,N,,,,,,FALSE
+2412,154,,0,,N,,,,,,FALSE
+2413,154,,0,,N,,,,,,FALSE
+2414,678,,0,,N,,,,,,FALSE
+2415,678,,0,,N,,,,,,FALSE
+2416,678,,0,,N,,,,,,FALSE
+2417,678,,0,,N,,,,,,FALSE
+2418,678,,0,,N,,,,,,FALSE
+2419,678,,0,,N,,,,,,FALSE
+2420,678,,0,,N,,,,,,FALSE
+2421,678,,0,,N,,,,,,FALSE
+2422,678,,0,,N,,,,,,FALSE
+2423,159,,0,,N,,,,,,FALSE
+2424,159,,0,,N,,,,,,FALSE
+2425,159,,0,,N,,,,,,FALSE
+2426,159,,0,,N,,,,,,FALSE
+2427,159,,0,,N,,,,,,FALSE
+2428,159,,0,,N,,,,,,FALSE
+2429,159,,0,,N,,,,,,FALSE
+2430,159,,0,,N,,,,,,FALSE
+2431,159,,0,,N,,,,,,FALSE
+2432,173,,0,,N,,,,,,FALSE
+2433,173,,0,,N,,,,,,FALSE
+2434,173,,0,,N,,,,,,FALSE
+2435,173,,0,,N,,,,,,FALSE
+2436,173,,0,,N,,,,,,FALSE
+2437,173,,0,,N,,,,,,FALSE
+2438,173,,0,,N,,,,,,FALSE
+2439,173,,0,,N,,,,,,FALSE
+2440,173,,0,,N,,,,,,FALSE
+2441,174,,0,,N,,,,,,FALSE
+2442,174,,0,,N,,,,,,FALSE
+2443,174,,0,,N,,,,,,FALSE
+2444,174,,0,,N,,,,,,FALSE
+2445,174,,0,,N,,,,,,FALSE
+2446,174,,0,,N,,,,,,FALSE
+2447,174,,0,,N,,,,,,FALSE
+2448,174,,0,,N,,,,,,FALSE
+2449,174,,0,,N,,,,,,FALSE
+2450,682,,0,,N,,,,,,FALSE
+2451,682,,0,,N,,,,,,FALSE
+2452,682,,0,,N,,,,,,FALSE
+2453,682,,0,,N,,,,,,FALSE
+2454,682,,0,,N,,,,,,FALSE
+2455,682,,0,,N,,,,,,FALSE
+2456,682,,0,,N,,,,,,FALSE
+2457,682,,0,,N,,,,,,FALSE
+2458,682,,0,,N,,,,,,FALSE
+2459,735,,0,,N,,,,,,FALSE
+2460,735,,0,,N,,,,,,FALSE
+2461,735,,0,,N,,,,,,FALSE
+2462,735,,0,,N,,,,,,FALSE
+2463,735,,0,,N,,,,,,FALSE
+2464,735,,0,,N,,,,,,FALSE
+2465,735,,0,,N,,,,,,FALSE
+2466,735,,0,,N,,,,,,FALSE
+2467,735,,0,,N,,,,,,FALSE
+2468,178,,0,,N,,,,,,FALSE
+2469,178,,0,,N,,,,,,FALSE
+2470,178,,0,,N,,,,,,FALSE
+2471,178,,0,,N,,,,,,FALSE
+2472,178,,0,,N,,,,,,FALSE
+2473,178,,0,,N,,,,,,FALSE
+2474,178,,0,,N,,,,,,FALSE
+2475,178,,0,,N,,,,,,FALSE
+2476,178,,0,,N,,,,,,FALSE
+2477,734,,0,,N,,,,,,FALSE
+2478,734,,0,,N,,,,,,FALSE
+2479,734,,0,,N,,,,,,FALSE
+2480,734,,0,,N,,,,,,FALSE
+2481,734,,0,,N,,,,,,FALSE
+2482,734,,0,,N,,,,,,FALSE
+2483,734,,0,,N,,,,,,FALSE
+2484,734,,0,,N,,,,,,FALSE
+2485,734,,0,,N,,,,,,FALSE
+2486,179,,0,,N,,,,,,FALSE
+2487,179,,0,,N,,,,,,FALSE
+2488,179,,0,,N,,,,,,FALSE
+2489,179,,0,,N,,,,,,FALSE
+2490,179,,0,,N,,,,,,FALSE
+2491,179,,0,,N,,,,,,FALSE
+2492,179,,0,,N,,,,,,FALSE
+2493,179,,0,,N,,,,,,FALSE
+2494,179,,0,,N,,,,,,FALSE
+2495,180,,0,,N,,,,,,FALSE
+2496,180,,0,,N,,,,,,FALSE
+2497,180,,0,,N,,,,,,FALSE
+2498,180,,0,,N,,,,,,FALSE
+2499,180,,0,,N,,,,,,FALSE
+2500,180,,0,,N,,,,,,FALSE
+2501,180,,0,,N,,,,,,FALSE
+2502,180,,0,,N,,,,,,FALSE
+2503,180,,0,,N,,,,,,FALSE
+2504,181,,0,,N,,,,,,FALSE
+2505,181,,0,,N,,,,,,FALSE
+2506,181,,0,,N,,,,,,FALSE
+2507,181,,0,,N,,,,,,FALSE
+2508,181,,0,,N,,,,,,FALSE
+2509,181,,0,,N,,,,,,FALSE
+2510,181,,0,,N,,,,,,FALSE
+2511,181,,0,,N,,,,,,FALSE
+2512,181,,0,,N,,,,,,FALSE
+2513,182,,0,,N,,,,,,FALSE
+2514,182,,0,,N,,,,,,FALSE
+2515,182,,0,,N,,,,,,FALSE
+2516,182,,0,,N,,,,,,FALSE
+2517,182,,0,,N,,,,,,FALSE
+2518,182,,0,,N,,,,,,FALSE
+2519,182,,0,,N,,,,,,FALSE
+2520,182,,0,,N,,,,,,FALSE
+2521,182,,0,,N,,,,,,FALSE
+2522,183,,0,,N,,,,,,FALSE
+2523,183,,0,,N,,,,,,FALSE
+2524,183,,0,,N,,,,,,FALSE
+2525,183,,0,,N,,,,,,FALSE
+2526,183,,0,,N,,,,,,FALSE
+2527,183,,0,,N,,,,,,FALSE
+2528,183,,0,,N,,,,,,FALSE
+2529,183,,0,,N,,,,,,FALSE
+2530,183,,0,,N,,,,,,FALSE
+2531,184,,0,,N,,,,,,FALSE
+2532,184,,0,,N,,,,,,FALSE
+2533,184,,0,,N,,,,,,FALSE
+2534,184,,0,,N,,,,,,FALSE
+2535,184,,0,,N,,,,,,FALSE
+2536,184,,0,,N,,,,,,FALSE
+2537,184,,0,,N,,,,,,FALSE
+2538,184,,0,,N,,,,,,FALSE
+2539,184,,0,,N,,,,,,FALSE
+2540,185,,0,,N,,,,,,FALSE
+2541,185,,0,,N,,,,,,FALSE
+2542,185,,0,,N,,,,,,FALSE
+2543,185,,0,,N,,,,,,FALSE
+2544,185,,0,,N,,,,,,FALSE
+2545,185,,0,,N,,,,,,FALSE
+2546,185,,0,,N,,,,,,FALSE
+2547,185,,0,,N,,,,,,FALSE
+2548,185,,0,,N,,,,,,FALSE
+2549,186,,0,,N,,,,,,FALSE
+2550,186,,0,,N,,,,,,FALSE
+2551,186,,0,,N,,,,,,FALSE
+2552,186,,0,,N,,,,,,FALSE
+2553,186,,0,,N,,,,,,FALSE
+2554,186,,0,,N,,,,,,FALSE
+2555,186,,0,,N,,,,,,FALSE
+2556,186,,0,,N,,,,,,FALSE
+2557,186,,0,,N,,,,,,FALSE
+2558,187,,0,,N,,,,,,FALSE
+2559,187,,0,,N,,,,,,FALSE
+2560,187,,0,,N,,,,,,FALSE
+2561,187,,0,,N,,,,,,FALSE
+2562,187,,0,,N,,,,,,FALSE
+2563,187,,0,,N,,,,,,FALSE
+2564,187,,0,,N,,,,,,FALSE
+2565,187,,0,,N,,,,,,FALSE
+2566,187,,0,,N,,,,,,FALSE
+2567,188,,0,,N,,,,,,FALSE
+2568,188,,0,,N,,,,,,FALSE
+2569,188,,0,,N,,,,,,FALSE
+2570,188,,0,,N,,,,,,FALSE
+2571,188,,0,,N,,,,,,FALSE
+2572,188,,0,,N,,,,,,FALSE
+2573,188,,0,,N,,,,,,FALSE
+2574,188,,0,,N,,,,,,FALSE
+2575,188,,0,,N,,,,,,FALSE
+2576,189,,0,,N,,,,,,FALSE
+2577,189,,0,,N,,,,,,FALSE
+2578,189,,0,,N,,,,,,FALSE
+2579,189,,0,,N,,,,,,FALSE
+2580,189,,0,,N,,,,,,FALSE
+2581,189,,0,,N,,,,,,FALSE
+2582,189,,0,,N,,,,,,FALSE
+2583,189,,0,,N,,,,,,FALSE
+2584,189,,0,,N,,,,,,FALSE
+2585,733,,0,,N,,,,,,FALSE
+2586,733,,0,,N,,,,,,FALSE
+2587,733,,0,,N,,,,,,FALSE
+2588,733,,0,,N,,,,,,FALSE
+2589,733,,0,,N,,,,,,FALSE
+2590,733,,0,,N,,,,,,FALSE
+2591,733,,0,,N,,,,,,FALSE
+2592,733,,0,,N,,,,,,FALSE
+2593,733,,0,,N,,,,,,FALSE
+2594,736,,0,,N,,,,,,FALSE
+2595,736,,0,,N,,,,,,FALSE
+2596,736,,0,,N,,,,,,FALSE
+2597,736,,0,,N,,,,,,FALSE
+2598,736,,0,,N,,,,,,FALSE
+2599,736,,0,,N,,,,,,FALSE
+2600,736,,0,,N,,,,,,FALSE
+2611,737,,0,,N,,,,,,FALSE
+2612,737,,0,,N,,,,,,FALSE
+2613,737,,0,,N,,,,,,FALSE
+2614,737,,0,,N,,,,,,FALSE
+2615,737,,0,,N,,,,,,FALSE
+2616,737,,0,,N,,,,,,FALSE
+2617,737,,0,,N,,,,,,FALSE
+2618,737,,0,,N,,,,,,FALSE
+2619,737,,0,,N,,,,,,FALSE
+2620,190,,0,,N,,,,,,FALSE
+2621,190,,0,,N,,,,,,FALSE
+2622,190,,0,,N,,,,,,FALSE
+2623,190,,0,,N,,,,,,FALSE
+2624,190,,0,,N,,,,,,FALSE
+2625,190,,0,,N,,,,,,FALSE
+2626,190,,0,,N,,,,,,FALSE
+2627,190,,0,,N,,,,,,FALSE
+2628,190,,0,,N,,,,,,FALSE
+2629,191,,0,,N,,,,,,FALSE
+2630,191,,0,,N,,,,,,FALSE
+2631,191,,0,,N,,,,,,FALSE
+2632,191,,0,,N,,,,,,FALSE
+2633,191,,0,,N,,,,,,FALSE
+2634,191,,0,,N,,,,,,FALSE
+2635,191,,0,,N,,,,,,FALSE
+2636,191,,0,,N,,,,,,FALSE
+2637,191,,0,,N,,,,,,FALSE
+2638,192,,0,,N,,,,,,FALSE
+2639,192,,0,,N,,,,,,FALSE
+2640,192,,0,,N,,,,,,FALSE
+2641,192,,0,,N,,,,,,FALSE
+2642,192,,0,,N,,,,,,FALSE
+2643,192,,0,,N,,,,,,FALSE
+2644,192,,0,,N,,,,,,FALSE
+2645,192,,0,,N,,,,,,FALSE
+2646,192,,0,,N,,,,,,FALSE
+2647,745,,0,,N,,,,,,FALSE
+2648,745,,0,,N,,,,,,FALSE
+2649,745,,0,,N,,,,,,FALSE
+2650,745,,0,,N,,,,,,FALSE
+2651,745,,0,,N,,,,,,FALSE
+2652,745,,0,,N,,,,,,FALSE
+2653,745,,0,,N,,,,,,FALSE
+2654,745,,0,,N,,,,,,FALSE
+2655,745,,0,,N,,,,,,FALSE
+2656,738,,0,,N,,,,,,FALSE
+2657,738,,0,,N,,,,,,FALSE
+2658,738,,0,,N,,,,,,FALSE
+2659,738,,0,,N,,,,,,FALSE
+2660,738,,0,,N,,,,,,FALSE
+2661,738,,0,,N,,,,,,FALSE
+2662,738,,0,,N,,,,,,FALSE
+2663,738,,0,,N,,,,,,FALSE
+2664,738,,0,,N,,,,,,FALSE
+2665,739,,0,,N,,,,,,FALSE
+2666,739,,0,,N,,,,,,FALSE
+2667,739,,0,,N,,,,,,FALSE
+2668,739,,0,,N,,,,,,FALSE
+2669,739,,0,,N,,,,,,FALSE
+2670,739,,0,,N,,,,,,FALSE
+2671,739,,0,,N,,,,,,FALSE
+2672,739,,0,,N,,,,,,FALSE
+2673,739,,0,,N,,,,,,FALSE
+2674,740,,0,,N,,,,,,FALSE
+2675,740,,0,,N,,,,,,FALSE
+2676,740,,0,,N,,,,,,FALSE
+2677,740,,0,,N,,,,,,FALSE
+2678,740,,0,,N,,,,,,FALSE
+2679,740,,0,,N,,,,,,FALSE
+2680,740,,0,,N,,,,,,FALSE
+2681,740,,0,,N,,,,,,FALSE
+2682,740,,0,,N,,,,,,FALSE
+2683,741,,0,,N,,,,,,FALSE
+2684,741,,0,,N,,,,,,FALSE
+2685,741,,0,,N,,,,,,FALSE
+2686,741,,0,,N,,,,,,FALSE
+2687,741,,0,,N,,,,,,FALSE
+2688,741,,0,,N,,,,,,FALSE
+2689,741,,0,,N,,,,,,FALSE
+2690,741,,0,,N,,,,,,FALSE
+2691,741,,0,,N,,,,,,FALSE
+2692,742,,0,,N,,,,,,FALSE
+2693,742,,0,,N,,,,,,FALSE
+2694,742,,0,,N,,,,,,FALSE
+2695,742,,0,,N,,,,,,FALSE
+2696,742,,0,,N,,,,,,FALSE
+2697,742,,0,,N,,,,,,FALSE
+2698,742,,0,,N,,,,,,FALSE
+2699,742,,0,,N,,,,,,FALSE
+2700,742,,0,,N,,,,,,FALSE
+2701,743,,0,,N,,,,,,FALSE
+2702,743,,0,,N,,,,,,FALSE
+2703,743,,0,,N,,,,,,FALSE
+2704,743,,0,,N,,,,,,FALSE
+2705,743,,0,,N,,,,,,FALSE
+2706,743,,0,,N,,,,,,FALSE
+2707,743,,0,,N,,,,,,FALSE
+2708,743,,0,,N,,,,,,FALSE
+2709,743,,0,,N,,,,,,FALSE
+2710,193,,0,,N,,,,,,FALSE
+2711,193,,0,,N,,,,,,FALSE
+2712,193,,0,,N,,,,,,FALSE
+2713,193,,0,,N,,,,,,FALSE
+2714,193,,0,,N,,,,,,FALSE
+2715,193,,0,,N,,,,,,FALSE
+2716,193,,0,,N,,,,,,FALSE
+2717,193,,0,,N,,,,,,FALSE
+2718,193,,0,,N,,,,,,FALSE
+2719,198,,0,,N,,,,,,FALSE
+2720,198,,0,,N,,,,,,FALSE
+2721,198,,0,,N,,,,,,FALSE
+2722,198,,0,,N,,,,,,FALSE
+2723,198,,0,,N,,,,,,FALSE
+2724,198,,0,,N,,,,,,FALSE
+2725,198,,0,,N,,,,,,FALSE
+2726,198,,0,,N,,,,,,FALSE
+2727,198,,0,,N,,,,,,FALSE
+2728,204,,0,,N,,,,,,FALSE
+2729,204,,0,,N,,,,,,FALSE
+2730,204,,0,,N,,,,,,FALSE
+2731,204,,0,,N,,,,,,FALSE
+2732,204,,0,,N,,,,,,FALSE
+2733,204,,0,,N,,,,,,FALSE
+2734,204,,0,,N,,,,,,FALSE
+2735,204,,0,,N,,,,,,FALSE
+2736,204,,0,,N,,,,,,FALSE
+2737,205,,0,,N,,,,,,FALSE
+2738,205,,0,,N,,,,,,FALSE
+2739,205,,0,,N,,,,,,FALSE
+2740,205,,0,,N,,,,,,FALSE
+2741,205,,0,,N,,,,,,FALSE
+2742,205,,0,,N,,,,,,FALSE
+2743,205,,0,,N,,,,,,FALSE
+2744,205,,0,,N,,,,,,FALSE
+2745,205,,0,,N,,,,,,FALSE
+2746,206,,0,,N,,,,,,FALSE
+2747,206,,0,,N,,,,,,FALSE
+2748,206,,0,,N,,,,,,FALSE
+2749,206,,0,,N,,,,,,FALSE
+2750,206,,0,,N,,,,,,FALSE
+2751,206,,0,,N,,,,,,FALSE
+2752,206,,0,,N,,,,,,FALSE
+2753,206,,0,,N,,,,,,FALSE
+2754,206,,0,,N,,,,,,FALSE
+2755,207,,0,,N,,,,,,FALSE
+2756,207,,0,,N,,,,,,FALSE
+2757,207,,0,,N,,,,,,FALSE
+2758,207,,0,,N,,,,,,FALSE
+2759,207,,0,,N,,,,,,FALSE
+2760,207,,0,,N,,,,,,FALSE
+2761,207,,0,,N,,,,,,FALSE
+2762,207,,0,,N,,,,,,FALSE
+2763,207,,0,,N,,,,,,FALSE
+2764,208,,0,,N,,,,,,FALSE
+2765,208,,0,,N,,,,,,FALSE
+2766,208,,0,,N,,,,,,FALSE
+2767,208,,0,,N,,,,,,FALSE
+2768,208,,0,,N,,,,,,FALSE
+2769,208,,0,,N,,,,,,FALSE
+2770,208,,0,,N,,,,,,FALSE
+2771,208,,0,,N,,,,,,FALSE
+2772,208,,0,,N,,,,,,FALSE
+2773,748,,0,,N,,,,,,FALSE
+2774,748,,0,,N,,,,,,FALSE
+2775,748,,0,,N,,,,,,FALSE
+2776,748,,0,,N,,,,,,FALSE
+2777,748,,0,,N,,,,,,FALSE
+2778,748,,0,,N,,,,,,FALSE
+2779,748,,0,,N,,,,,,FALSE
+2780,748,,0,,N,,,,,,FALSE
+2781,748,,0,,N,,,,,,FALSE
+2782,210,,0,,N,,,,,,FALSE
+2783,210,,0,,N,,,,,,FALSE
+2784,210,,0,,N,,,,,,FALSE
+2785,210,,0,,N,,,,,,FALSE
+2786,210,,0,,N,,,,,,FALSE
+2787,210,,0,,N,,,,,,FALSE
+2788,210,,0,,N,,,,,,FALSE
+2789,210,,0,,N,,,,,,FALSE
+2790,210,,0,,N,,,,,,FALSE
+2791,749,,0,,N,,,,,,FALSE
+2792,749,,0,,N,,,,,,FALSE
+2793,749,,0,,N,,,,,,FALSE
+2794,749,,0,,N,,,,,,FALSE
+2795,749,,0,,N,,,,,,FALSE
+2796,749,,0,,N,,,,,,FALSE
+2797,749,,0,,N,,,,,,FALSE
+2798,749,,0,,N,,,,,,FALSE
+2799,749,,0,,N,,,,,,FALSE
+2800,750,,0,,N,,,,,,FALSE
+2801,750,,0,,N,,,,,,FALSE
+2802,750,,0,,N,,,,,,FALSE
+2803,750,,0,,N,,,,,,FALSE
+2804,750,,0,,N,,,,,,FALSE
+2805,750,,0,,N,,,,,,FALSE
+2806,750,,0,,N,,,,,,FALSE
+2807,750,,0,,N,,,,,,FALSE
+2808,750,,0,,N,,,,,,FALSE
+2809,751,,0,,N,,,,,,FALSE
+2810,751,,0,,N,,,,,,FALSE
+2811,751,,0,,N,,,,,,FALSE
+2812,751,,0,,N,,,,,,FALSE
+2813,751,,0,,N,,,,,,FALSE
+2814,751,,0,,N,,,,,,FALSE
+2815,751,,0,,N,,,,,,FALSE
+2816,751,,0,,N,,,,,,FALSE
+2817,751,,0,,N,,,,,,FALSE
+2818,684,,0,,N,,,,,,FALSE
+2819,684,,0,,N,,,,,,FALSE
+2820,684,,0,,N,,,,,,FALSE
+2821,684,,0,,N,,,,,,FALSE
+2822,684,,0,,N,,,,,,FALSE
+2823,684,,0,,N,,,,,,FALSE
+2824,684,,0,,N,,,,,,FALSE
+2825,684,,0,,N,,,,,,FALSE
+2826,684,,0,,N,,,,,,FALSE
+2827,752,,0,,N,,,,,,FALSE
+2828,752,,0,,N,,,,,,FALSE
+2829,752,,0,,N,,,,,,FALSE
+2830,752,,0,,N,,,,,,FALSE
+2831,752,,0,,N,,,,,,FALSE
+2832,752,,0,,N,,,,,,FALSE
+2833,752,,0,,N,,,,,,FALSE
+2834,752,,0,,N,,,,,,FALSE
+2835,752,,0,,N,,,,,,FALSE
+2836,753,,0,,N,,,,,,FALSE
+2837,753,,0,,N,,,,,,FALSE
+2838,753,,0,,N,,,,,,FALSE
+2839,753,,0,,N,,,,,,FALSE
+2840,753,,0,,N,,,,,,FALSE
+2841,753,,0,,N,,,,,,FALSE
+2842,753,,0,,N,,,,,,FALSE
+2843,753,,0,,N,,,,,,FALSE
+2844,753,,0,,N,,,,,,FALSE
+2845,222,,0,,N,,,,,,FALSE
+2846,222,,0,,N,,,,,,FALSE
+2847,222,,0,,N,,,,,,FALSE
+2848,222,,0,,N,,,,,,FALSE
+2849,222,,0,,N,,,,,,FALSE
+2850,222,,0,,N,,,,,,FALSE
+2851,222,,0,,N,,,,,,FALSE
+2852,222,,0,,N,,,,,,FALSE
+2853,222,,0,,N,,,,,,FALSE
+2854,757,,0,,N,,,,,,FALSE
+2855,757,,0,,N,,,,,,FALSE
+2856,757,,0,,N,,,,,,FALSE
+2857,757,,0,,N,,,,,,FALSE
+2858,757,,0,,N,,,,,,FALSE
+2859,757,,0,,N,,,,,,FALSE
+2860,757,,0,,N,,,,,,FALSE
+2861,757,,0,,N,,,,,,FALSE
+2862,757,,0,,N,,,,,,FALSE
+2863,754,,0,,N,,,,,,FALSE
+2864,754,,0,,N,,,,,,FALSE
+2865,754,,0,,N,,,,,,FALSE
+2866,754,,0,,N,,,,,,FALSE
+2867,754,,0,,N,,,,,,FALSE
+2868,754,,0,,N,,,,,,FALSE
+2869,754,,0,,N,,,,,,FALSE
+2870,754,,0,,N,,,,,,FALSE
+2871,754,,0,,N,,,,,,FALSE
+2872,755,,0,,N,,,,,,FALSE
+2873,755,,0,,N,,,,,,FALSE
+2874,755,,0,,N,,,,,,FALSE
+2875,755,,0,,N,,,,,,FALSE
+2876,755,,0,,N,,,,,,FALSE
+2877,755,,0,,N,,,,,,FALSE
+2878,755,,0,,N,,,,,,FALSE
+2879,755,,0,,N,,,,,,FALSE
+2880,755,,0,,N,,,,,,FALSE
+2881,756,,0,,N,,,,,,FALSE
+2882,756,,0,,N,,,,,,FALSE
+2883,756,,0,,N,,,,,,FALSE
+2884,756,,0,,N,,,,,,FALSE
+2885,756,,0,,N,,,,,,FALSE
+2886,756,,0,,N,,,,,,FALSE
+2887,756,,0,,N,,,,,,FALSE
+2888,756,,0,,N,,,,,,FALSE
+2889,756,,0,,N,,,,,,FALSE
+2890,758,,0,,N,,,,,,FALSE
+2891,758,,0,,N,,,,,,FALSE
+2892,758,,0,,N,,,,,,FALSE
+2893,758,,0,,N,,,,,,FALSE
+2894,758,,0,,N,,,,,,FALSE
+2895,758,,0,,N,,,,,,FALSE
+2896,758,,0,,N,,,,,,FALSE
+2897,758,,0,,N,,,,,,FALSE
+2898,758,,0,,N,,,,,,FALSE
+2899,759,,0,,N,,,,,,FALSE
+2900,759,,0,,N,,,,,,FALSE
+2901,759,,0,,N,,,,,,FALSE
+2902,759,,0,,N,,,,,,FALSE
+2903,759,,0,,N,,,,,,FALSE
+2904,759,,0,,N,,,,,,FALSE
+2905,759,,0,,N,,,,,,FALSE
+2906,759,,0,,N,,,,,,FALSE
+2907,759,,0,,N,,,,,,FALSE
+2908,760,,0,,N,,,,,,FALSE
+2909,760,,0,,N,,,,,,FALSE
+2910,760,,0,,N,,,,,,FALSE
+2911,760,,0,,N,,,,,,FALSE
+2912,760,,0,,N,,,,,,FALSE
+2913,760,,0,,N,,,,,,FALSE
+2914,760,,0,,N,,,,,,FALSE
+2915,760,,0,,N,,,,,,FALSE
+2916,760,,0,,N,,,,,,FALSE
+2917,223,,0,,N,,,,,,FALSE
+2918,223,,0,,N,,,,,,FALSE
+2919,223,,0,,N,,,,,,FALSE
+2920,223,,0,,N,,,,,,FALSE
+2921,223,,0,,N,,,,,,FALSE
+2922,223,,0,,N,,,,,,FALSE
+2923,223,,0,,N,,,,,,FALSE
+2924,223,,0,,N,,,,,,FALSE
+2925,223,,0,,N,,,,,,FALSE
+2926,224,,0,,N,,,,,,FALSE
+2927,224,,0,,N,,,,,,FALSE
+2928,224,,0,,N,,,,,,FALSE
+2929,224,,0,,N,,,,,,FALSE
+2930,224,,0,,N,,,,,,FALSE
+2931,224,,0,,N,,,,,,FALSE
+2932,224,,0,,N,,,,,,FALSE
+2933,224,,0,,N,,,,,,FALSE
+2934,224,,0,,N,,,,,,FALSE
+2935,762,,0,,N,,,,,,FALSE
+2936,762,,0,,N,,,,,,FALSE
+2937,762,,0,,N,,,,,,FALSE
+2938,762,,0,,N,,,,,,FALSE
+2939,762,,0,,N,,,,,,FALSE
+2940,762,,0,,N,,,,,,FALSE
+2941,762,,0,,N,,,,,,FALSE
+2942,762,,0,,N,,,,,,FALSE
+2943,762,,0,,N,,,,,,FALSE
+2944,763,,0,,N,,,,,,FALSE
+2945,763,,0,,N,,,,,,FALSE
+2946,763,,0,,N,,,,,,FALSE
+2947,763,,0,,N,,,,,,FALSE
+2948,763,,0,,N,,,,,,FALSE
+2949,763,,0,,N,,,,,,FALSE
+2950,763,,0,,N,,,,,,FALSE
+2951,763,,0,,N,,,,,,FALSE
+2952,763,,0,,N,,,,,,FALSE
+2953,227,,0,,N,,,,,,FALSE
+2954,227,,0,,N,,,,,,FALSE
+2955,227,,0,,N,,,,,,FALSE
+2956,227,,0,,N,,,,,,FALSE
+2957,227,,0,,N,,,,,,FALSE
+2958,227,,0,,N,,,,,,FALSE
+2959,227,,0,,N,,,,,,FALSE
+2960,227,,0,,N,,,,,,FALSE
+2961,227,,0,,N,,,,,,FALSE
+2962,228,,0,,N,,,,,,FALSE
+2963,228,,0,,N,,,,,,FALSE
+2964,228,,0,,N,,,,,,FALSE
+2965,228,,0,,N,,,,,,FALSE
+2966,228,,0,,N,,,,,,FALSE
+2967,228,,0,,N,,,,,,FALSE
+2968,228,,0,,N,,,,,,FALSE
+2969,228,,0,,N,,,,,,FALSE
+2970,228,,0,,N,,,,,,FALSE
+2971,232,,0,,N,,,,,,FALSE
+2972,232,,0,,N,,,,,,FALSE
+2973,232,,0,,N,,,,,,FALSE
+2974,232,,0,,N,,,,,,FALSE
+2975,232,,0,,N,,,,,,FALSE
+2976,232,,0,,N,,,,,,FALSE
+2977,232,,0,,N,,,,,,FALSE
+2978,232,,0,,N,,,,,,FALSE
+2979,232,,0,,N,,,,,,FALSE
+2980,236,,0,,N,,,,,,FALSE
+2981,236,,0,,N,,,,,,FALSE
+2982,236,,0,,N,,,,,,FALSE
+2983,236,,0,,N,,,,,,FALSE
+2984,236,,0,,N,,,,,,FALSE
+2985,236,,0,,N,,,,,,FALSE
+2986,236,,0,,N,,,,,,FALSE
+2987,236,,0,,N,,,,,,FALSE
+2988,236,,0,,N,,,,,,FALSE
+2989,686,,0,,N,,,,,,FALSE
+2990,686,,0,,N,,,,,,FALSE
+2991,686,,0,,N,,,,,,FALSE
+2992,686,,0,,N,,,,,,FALSE
+2993,686,,0,,N,,,,,,FALSE
+2994,686,,0,,N,,,,,,FALSE
+2995,686,,0,,N,,,,,,FALSE
+2996,686,,0,,N,,,,,,FALSE
+2997,686,,0,,N,,,,,,FALSE
+2998,241,,0,,N,,,,,,FALSE
+2999,241,,0,,N,,,,,,FALSE
+3000,241,,0,,N,,,,,,FALSE
+3001,241,,0,,N,,,,,,FALSE
+3002,241,,0,,N,,,,,,FALSE
+3003,241,,0,,N,,,,,,FALSE
+3004,241,,0,,N,,,,,,FALSE
+3005,241,,0,,N,,,,,,FALSE
+3006,241,,0,,N,,,,,,FALSE
+3007,242,,0,,N,,,,,,FALSE
+3008,242,,0,,N,,,,,,FALSE
+3009,242,,0,,N,,,,,,FALSE
+3010,242,,0,,N,,,,,,FALSE
+3011,242,,0,,N,,,,,,FALSE
+3012,242,,0,,N,,,,,,FALSE
+3013,242,,0,,N,,,,,,FALSE
+3014,242,,0,,N,,,,,,FALSE
+3015,242,,0,,N,,,,,,FALSE
+3016,764,,0,,N,,,,,,FALSE
+3017,764,,0,,N,,,,,,FALSE
+3018,764,,0,,N,,,,,,FALSE
+3019,764,,0,,N,,,,,,FALSE
+3020,764,,0,,N,,,,,,FALSE
+3021,764,,0,,N,,,,,,FALSE
+3022,764,,0,,N,,,,,,FALSE
+3023,764,,0,,N,,,,,,FALSE
+3024,764,,0,,N,,,,,,FALSE
+3025,244,,0,,N,,,,,,FALSE
+3026,244,,0,,N,,,,,,FALSE
+3027,244,,0,,N,,,,,,FALSE
+3028,244,,0,,N,,,,,,FALSE
+3029,244,,0,,N,,,,,,FALSE
+3030,244,,0,,N,,,,,,FALSE
+3031,244,,0,,N,,,,,,FALSE
+3032,244,,0,,N,,,,,,FALSE
+3033,244,,0,,N,,,,,,FALSE
+3034,765,,0,,N,,,,,,FALSE
+3035,765,,0,,N,,,,,,FALSE
+3036,765,,0,,N,,,,,,FALSE
+3037,765,,0,,N,,,,,,FALSE
+3038,765,,0,,N,,,,,,FALSE
+3039,765,,0,,N,,,,,,FALSE
+3040,765,,0,,N,,,,,,FALSE
+3041,765,,0,,N,,,,,,FALSE
+3042,765,,0,,N,,,,,,FALSE
+3043,245,,0,,N,,,,,,FALSE
+3044,245,,0,,N,,,,,,FALSE
+3045,245,,0,,N,,,,,,FALSE
+3046,245,,0,,N,,,,,,FALSE
+3047,245,,0,,N,,,,,,FALSE
+3048,245,,0,,N,,,,,,FALSE
+3049,245,,0,,N,,,,,,FALSE
+3050,245,,0,,N,,,,,,FALSE
+3051,245,,0,,N,,,,,,FALSE
+3052,782,,0,,N,,,,,,FALSE
+3053,782,,0,,N,,,,,,FALSE
+3054,782,,0,,N,,,,,,FALSE
+3055,782,,0,,N,,,,,,FALSE
+3056,782,,0,,N,,,,,,FALSE
+3057,782,,0,,N,,,,,,FALSE
+3058,782,,0,,N,,,,,,FALSE
+3059,782,,0,,N,,,,,,FALSE
+3060,782,,0,,N,,,,,,FALSE
+3061,687,,0,,N,,,,,,FALSE
+3062,687,,0,,N,,,,,,FALSE
+3063,687,,0,,N,,,,,,FALSE
+3064,687,,0,,N,,,,,,FALSE
+3065,687,,0,,N,,,,,,FALSE
+3066,687,,0,,N,,,,,,FALSE
+3067,687,,0,,N,,,,,,FALSE
+3068,687,,0,,N,,,,,,FALSE
+3069,687,,0,,N,,,,,,FALSE
+3070,776,,0,,N,,,,,,FALSE
+3071,776,,0,,N,,,,,,FALSE
+3072,776,,0,,N,,,,,,FALSE
+3073,776,,0,,N,,,,,,FALSE
+3074,776,,0,,N,,,,,,FALSE
+3075,776,,0,,N,,,,,,FALSE
+3076,776,,0,,N,,,,,,FALSE
+3077,776,,0,,N,,,,,,FALSE
+3078,776,,0,,N,,,,,,FALSE
+3079,769,,0,,N,,,,,,FALSE
+3080,769,,0,,N,,,,,,FALSE
+3081,769,,0,,N,,,,,,FALSE
+3082,769,,0,,N,,,,,,FALSE
+3083,769,,0,,N,,,,,,FALSE
+3084,769,,0,,N,,,,,,FALSE
+3085,769,,0,,N,,,,,,FALSE
+3086,769,,0,,N,,,,,,FALSE
+3087,769,,0,,N,,,,,,FALSE
+3088,247,,0,,N,,,,,,FALSE
+3089,247,,0,,N,,,,,,FALSE
+3090,247,,0,,N,,,,,,FALSE
+3091,247,,0,,N,,,,,,FALSE
+3092,247,,0,,N,,,,,,FALSE
+3093,247,,0,,N,,,,,,FALSE
+3094,247,,0,,N,,,,,,FALSE
+3095,247,,0,,N,,,,,,FALSE
+3096,247,,0,,N,,,,,,FALSE
+3097,248,,0,,N,,,,,,FALSE
+3098,248,,0,,N,,,,,,FALSE
+3099,248,,0,,N,,,,,,FALSE
+3100,248,,0,,N,,,,,,FALSE
+3101,248,,0,,N,,,,,,FALSE
+3102,248,,0,,N,,,,,,FALSE
+3103,248,,0,,N,,,,,,FALSE
+3104,248,,0,,N,,,,,,FALSE
+3105,248,,0,,N,,,,,,FALSE
+3106,798,,0,,N,,,,,,FALSE
+3107,798,,0,,N,,,,,,FALSE
+3108,798,,0,,N,,,,,,FALSE
+3109,798,,0,,N,,,,,,FALSE
+3110,798,,0,,N,,,,,,FALSE
+3111,798,,0,,N,,,,,,FALSE
+3112,798,,0,,N,,,,,,FALSE
+3113,798,,0,,N,,,,,,FALSE
+3114,798,,0,,N,,,,,,FALSE
+3115,781,,0,,N,,,,,,FALSE
+3116,781,,0,,N,,,,,,FALSE
+3117,781,,0,,N,,,,,,FALSE
+3118,781,,0,,N,,,,,,FALSE
+3119,781,,0,,N,,,,,,FALSE
+3120,781,,0,,N,,,,,,FALSE
+3121,781,,0,,N,,,,,,FALSE
+3122,781,,0,,N,,,,,,FALSE
+3123,781,,0,,N,,,,,,FALSE
+3124,780,,0,,N,,,,,,FALSE
+3125,780,,0,,N,,,,,,FALSE
+3126,780,,0,,N,,,,,,FALSE
+3127,780,,0,,N,,,,,,FALSE
+3128,780,,0,,N,,,,,,FALSE
+3129,780,,0,,N,,,,,,FALSE
+3130,780,,0,,N,,,,,,FALSE
+3131,780,,0,,N,,,,,,FALSE
+3132,780,,0,,N,,,,,,FALSE
+3133,689,,0,,N,,,,,,FALSE
+3134,689,,0,,N,,,,,,FALSE
+3135,689,,0,,N,,,,,,FALSE
+3136,689,,0,,N,,,,,,FALSE
+3137,689,,0,,N,,,,,,FALSE
+3138,689,,0,,N,,,,,,FALSE
+3139,689,,0,,N,,,,,,FALSE
+3140,689,,0,,N,,,,,,FALSE
+3141,689,,0,,N,,,,,,FALSE
+3142,258,,0,,N,,,,,,FALSE
+3143,258,,0,,N,,,,,,FALSE
+3144,258,,0,,N,,,,,,FALSE
+3145,258,,0,,N,,,,,,FALSE
+3146,258,,0,,N,,,,,,FALSE
+3147,258,,0,,N,,,,,,FALSE
+3148,258,,0,,N,,,,,,FALSE
+3149,258,,0,,N,,,,,,FALSE
+3150,258,,0,,N,,,,,,FALSE
+3151,688,,0,,N,,,,,,FALSE
+3152,688,,0,,N,,,,,,FALSE
+3153,688,,0,,N,,,,,,FALSE
+3154,688,,0,,N,,,,,,FALSE
+3155,688,,0,,N,,,,,,FALSE
+3156,688,,0,,N,,,,,,FALSE
+3157,688,,0,,N,,,,,,FALSE
+3158,688,,0,,N,,,,,,FALSE
+3159,688,,0,,N,,,,,,FALSE
+3160,690,,0,,N,,,,,,FALSE
+3161,690,,0,,N,,,,,,FALSE
+3162,690,,0,,N,,,,,,FALSE
+3163,690,,0,,N,,,,,,FALSE
+3164,690,,0,,N,,,,,,FALSE
+3165,690,,0,,N,,,,,,FALSE
+3166,690,,0,,N,,,,,,FALSE
+3167,690,,0,,N,,,,,,FALSE
+3168,690,,0,,N,,,,,,FALSE
+3169,775,,0,,N,,,,,,FALSE
+3170,775,,0,,N,,,,,,FALSE
+3171,775,,0,,N,,,,,,FALSE
+3172,775,,0,,N,,,,,,FALSE
+3173,775,,0,,N,,,,,,FALSE
+3174,775,,0,,N,,,,,,FALSE
+3175,775,,0,,N,,,,,,FALSE
+3176,775,,0,,N,,,,,,FALSE
+3177,775,,0,,N,,,,,,FALSE
+3178,779,,0,,N,,,,,,FALSE
+3179,779,,0,,N,,,,,,FALSE
+3180,779,,0,,N,,,,,,FALSE
+3181,779,,0,,N,,,,,,FALSE
+3182,779,,0,,N,,,,,,FALSE
+3183,779,,0,,N,,,,,,FALSE
+3184,779,,0,,N,,,,,,FALSE
+3185,779,,0,,N,,,,,,FALSE
+3186,779,,0,,N,,,,,,FALSE
+3187,277,,0,,N,,,,,,FALSE
+3188,277,,0,,N,,,,,,FALSE
+3189,277,,0,,N,,,,,,FALSE
+3190,277,,0,,N,,,,,,FALSE
+3191,277,,0,,N,,,,,,FALSE
+3192,277,,0,,N,,,,,,FALSE
+3193,277,,0,,N,,,,,,FALSE
+3194,277,,0,,N,,,,,,FALSE
+3195,277,,0,,N,,,,,,FALSE
+3196,279,,0,,N,,,,,,FALSE
+3197,279,,0,,N,,,,,,FALSE
+3198,279,,0,,N,,,,,,FALSE
+3199,279,,0,,N,,,,,,FALSE
+3200,279,,0,,N,,,,,,FALSE
+3201,279,,0,,N,,,,,,FALSE
+3202,279,,0,,N,,,,,,FALSE
+3203,279,,0,,N,,,,,,FALSE
+3204,279,,0,,N,,,,,,FALSE
+3205,284,,0,,N,,,,,,FALSE
+3206,284,,0,,N,,,,,,FALSE
+3207,284,,0,,N,,,,,,FALSE
+3208,284,,0,,N,,,,,,FALSE
+3209,284,,0,,N,,,,,,FALSE
+3210,284,,0,,N,,,,,,FALSE
+3211,284,,0,,N,,,,,,FALSE
+3212,284,,0,,N,,,,,,FALSE
+3213,284,,0,,N,,,,,,FALSE
+3214,771,,0,,N,,,,,,FALSE
+3215,771,,0,,N,,,,,,FALSE
+3216,771,,0,,N,,,,,,FALSE
+3217,771,,0,,N,,,,,,FALSE
+3218,771,,0,,N,,,,,,FALSE
+3219,771,,0,,N,,,,,,FALSE
+3220,771,,0,,N,,,,,,FALSE
+3221,771,,0,,N,,,,,,FALSE
+3222,771,,0,,N,,,,,,FALSE
+3223,286,,0,,N,,,,,,FALSE
+3224,286,,0,,N,,,,,,FALSE
+3225,286,,0,,N,,,,,,FALSE
+3226,286,,0,,N,,,,,,FALSE
+3227,286,,0,,N,,,,,,FALSE
+3228,286,,0,,N,,,,,,FALSE
+3229,286,,0,,N,,,,,,FALSE
+3230,286,,0,,N,,,,,,FALSE
+3231,286,,0,,N,,,,,,FALSE
+3232,287,,0,,N,,,,,,FALSE
+3233,287,,0,,N,,,,,,FALSE
+3234,287,,0,,N,,,,,,FALSE
+3235,287,,0,,N,,,,,,FALSE
+3236,287,,0,,N,,,,,,FALSE
+3237,287,,0,,N,,,,,,FALSE
+3238,287,,0,,N,,,,,,FALSE
+3239,287,,0,,N,,,,,,FALSE
+3240,287,,0,,N,,,,,,FALSE
+3241,288,,0,,N,,,,,,FALSE
+3242,288,,0,,N,,,,,,FALSE
+3243,288,,0,,N,,,,,,FALSE
+3244,288,,0,,N,,,,,,FALSE
+3245,288,,0,,N,,,,,,FALSE
+3246,288,,0,,N,,,,,,FALSE
+3247,288,,0,,N,,,,,,FALSE
+3248,288,,0,,N,,,,,,FALSE
+3249,288,,0,,N,,,,,,FALSE
+3250,692,,0,,N,,,,,,FALSE
+3251,692,,0,,N,,,,,,FALSE
+3252,692,,0,,N,,,,,,FALSE
+3253,692,,0,,N,,,,,,FALSE
+3254,692,,0,,N,,,,,,FALSE
+3255,692,,0,,N,,,,,,FALSE
+3256,692,,0,,N,,,,,,FALSE
+3257,692,,0,,N,,,,,,FALSE
+3258,692,,0,,N,,,,,,FALSE
+3259,694,,0,,N,,,,,,FALSE
+3260,694,,0,,N,,,,,,FALSE
+3261,694,,0,,N,,,,,,FALSE
+3262,694,,0,,N,,,,,,FALSE
+3263,694,,0,,N,,,,,,FALSE
+3264,694,,0,,N,,,,,,FALSE
+3265,694,,0,,N,,,,,,FALSE
+3266,694,,0,,N,,,,,,FALSE
+3267,694,,0,,N,,,,,,FALSE
+3268,695,,0,,N,,,,,,FALSE
+3269,695,,0,,N,,,,,,FALSE
+3270,695,,0,,N,,,,,,FALSE
+3271,695,,0,,N,,,,,,FALSE
+3272,695,,0,,N,,,,,,FALSE
+3273,695,,0,,N,,,,,,FALSE
+3274,695,,0,,N,,,,,,FALSE
+3275,695,,0,,N,,,,,,FALSE
+3276,695,,0,,N,,,,,,FALSE
+3277,292,,0,,N,,,,,,FALSE
+3278,292,,0,,N,,,,,,FALSE
+3279,292,,0,,N,,,,,,FALSE
+3280,292,,0,,N,,,,,,FALSE
+3281,292,,0,,N,,,,,,FALSE
+3282,292,,0,,N,,,,,,FALSE
+3283,292,,0,,N,,,,,,FALSE
+3284,292,,0,,N,,,,,,FALSE
+3285,292,,0,,N,,,,,,FALSE
+3286,296,,0,,N,,,,,,FALSE
+3287,296,,0,,N,,,,,,FALSE
+3288,296,,0,,N,,,,,,FALSE
+3289,296,,0,,N,,,,,,FALSE
+3290,296,,0,,N,,,,,,FALSE
+3291,296,,0,,N,,,,,,FALSE
+3292,296,,0,,N,,,,,,FALSE
+3293,296,,0,,N,,,,,,FALSE
+3294,296,,0,,N,,,,,,FALSE
+3295,297,,0,,N,,,,,,FALSE
+3296,297,,0,,N,,,,,,FALSE
+3297,297,,0,,N,,,,,,FALSE
+3298,297,,0,,N,,,,,,FALSE
+3299,297,,0,,N,,,,,,FALSE
+3300,297,,0,,N,,,,,,FALSE
+3301,297,,0,,N,,,,,,FALSE
+3302,297,,0,,N,,,,,,FALSE
+3303,297,,0,,N,,,,,,FALSE
+3304,298,,0,,N,,,,,,FALSE
+3305,298,,0,,N,,,,,,FALSE
+3306,298,,0,,N,,,,,,FALSE
+3307,298,,0,,N,,,,,,FALSE
+3308,298,,0,,N,,,,,,FALSE
+3309,298,,0,,N,,,,,,FALSE
+3310,298,,0,,N,,,,,,FALSE
+3311,298,,0,,N,,,,,,FALSE
+3312,298,,0,,N,,,,,,FALSE
+3313,299,,0,,N,,,,,,FALSE
+3314,299,,0,,N,,,,,,FALSE
+3315,299,,0,,N,,,,,,FALSE
+3316,299,,0,,N,,,,,,FALSE
+3317,299,,0,,N,,,,,,FALSE
+3318,299,,0,,N,,,,,,FALSE
+3319,299,,0,,N,,,,,,FALSE
+3320,299,,0,,N,,,,,,FALSE
+3321,299,,0,,N,,,,,,FALSE
+3322,300,,0,,N,,,,,,FALSE
+3323,300,,0,,N,,,,,,FALSE
+3324,300,,0,,N,,,,,,FALSE
+3325,300,,0,,N,,,,,,FALSE
+3326,300,,0,,N,,,,,,FALSE
+3327,300,,0,,N,,,,,,FALSE
+3328,300,,0,,N,,,,,,FALSE
+3329,300,,0,,N,,,,,,FALSE
+3330,300,,0,,N,,,,,,FALSE
+3331,301,,0,,N,,,,,,FALSE
+3332,301,,0,,N,,,,,,FALSE
+3333,301,,0,,N,,,,,,FALSE
+3334,301,,0,,N,,,,,,FALSE
+3335,301,,0,,N,,,,,,FALSE
+3336,301,,0,,N,,,,,,FALSE
+3337,301,,0,,N,,,,,,FALSE
+3338,301,,0,,N,,,,,,FALSE
+3339,301,,0,,N,,,,,,FALSE
+3340,302,,0,,N,,,,,,FALSE
+3341,302,,0,,N,,,,,,FALSE
+3342,302,,0,,N,,,,,,FALSE
+3343,302,,0,,N,,,,,,FALSE
+3344,302,,0,,N,,,,,,FALSE
+3345,302,,0,,N,,,,,,FALSE
+3346,302,,0,,N,,,,,,FALSE
+3347,302,,0,,N,,,,,,FALSE
+3348,302,,0,,N,,,,,,FALSE
+3349,306,,0,,N,,,,,,FALSE
+3350,306,,0,,N,,,,,,FALSE
+3351,306,,0,,N,,,,,,FALSE
+3352,306,,0,,N,,,,,,FALSE
+3353,306,,0,,N,,,,,,FALSE
+3354,306,,0,,N,,,,,,FALSE
+3355,306,,0,,N,,,,,,FALSE
+3356,306,,0,,N,,,,,,FALSE
+3357,306,,0,,N,,,,,,FALSE
+3358,701,,0,,N,,,,,,FALSE
+3359,701,,0,,N,,,,,,FALSE
+3360,701,,0,,N,,,,,,FALSE
+3361,701,,0,,N,,,,,,FALSE
+3362,701,,0,,N,,,,,,FALSE
+3363,701,,0,,N,,,,,,FALSE
+3364,701,,0,,N,,,,,,FALSE
+3365,701,,0,,N,,,,,,FALSE
+3366,701,,0,,N,,,,,,FALSE
+3367,696,,0,,N,,,,,,FALSE
+3368,696,,0,,N,,,,,,FALSE
+3369,696,,0,,N,,,,,,FALSE
+3370,696,,0,,N,,,,,,FALSE
+3371,696,,0,,N,,,,,,FALSE
+3372,696,,0,,N,,,,,,FALSE
+3373,696,,0,,N,,,,,,FALSE
+3374,696,,0,,N,,,,,,FALSE
+3375,696,,0,,N,,,,,,FALSE
+3376,697,,0,,N,,,,,,FALSE
+3377,697,,0,,N,,,,,,FALSE
+3378,697,,0,,N,,,,,,FALSE
+3379,697,,0,,N,,,,,,FALSE
+3380,697,,0,,N,,,,,,FALSE
+3381,697,,0,,N,,,,,,FALSE
+3382,697,,0,,N,,,,,,FALSE
+3383,697,,0,,N,,,,,,FALSE
+3384,697,,0,,N,,,,,,FALSE
+3385,698,,0,,N,,,,,,FALSE
+3386,698,,0,,N,,,,,,FALSE
+3387,698,,0,,N,,,,,,FALSE
+3388,698,,0,,N,,,,,,FALSE
+3389,698,,0,,N,,,,,,FALSE
+3390,698,,0,,N,,,,,,FALSE
+3391,698,,0,,N,,,,,,FALSE
+3392,698,,0,,N,,,,,,FALSE
+3393,698,,0,,N,,,,,,FALSE
+3394,699,,0,,N,,,,,,FALSE
+3395,699,,0,,N,,,,,,FALSE
+3396,699,,0,,N,,,,,,FALSE
+3397,699,,0,,N,,,,,,FALSE
+3398,699,,0,,N,,,,,,FALSE
+3399,699,,0,,N,,,,,,FALSE
+3400,699,,0,,N,,,,,,FALSE
+3401,699,,0,,N,,,,,,FALSE
+3402,699,,0,,N,,,,,,FALSE
+3403,700,,0,,N,,,,,,FALSE
+3404,700,,0,,N,,,,,,FALSE
+3405,700,,0,,N,,,,,,FALSE
+3406,700,,0,,N,,,,,,FALSE
+3407,700,,0,,N,,,,,,FALSE
+3408,700,,0,,N,,,,,,FALSE
+3409,700,,0,,N,,,,,,FALSE
+3410,700,,0,,N,,,,,,FALSE
+3411,700,,0,,N,,,,,,FALSE
+3412,778,,0,,N,,,,,,FALSE
+3413,778,,0,,N,,,,,,FALSE
+3414,778,,0,,N,,,,,,FALSE
+3415,778,,0,,N,,,,,,FALSE
+3416,778,,0,,N,,,,,,FALSE
+3417,778,,0,,N,,,,,,FALSE
+3418,778,,0,,N,,,,,,FALSE
+3419,778,,0,,N,,,,,,FALSE
+3420,778,,0,,N,,,,,,FALSE
+3421,823,,0,,N,,,,,,FALSE
+3422,823,,0,,N,,,,,,FALSE
+3423,823,,0,,N,,,,,,FALSE
+3424,823,,0,,N,,,,,,FALSE
+3425,823,,0,,N,,,,,,FALSE
+3426,823,,0,,N,,,,,,FALSE
+3427,823,,0,,N,,,,,,FALSE
+3428,823,,0,,N,,,,,,FALSE
+3429,823,,0,,N,,,,,,FALSE
+3430,815,,0,,N,,,,,,FALSE
+3431,815,,0,,N,,,,,,FALSE
+3432,815,,0,,N,,,,,,FALSE
+3433,815,,0,,N,,,,,,FALSE
+3434,815,,0,,N,,,,,,FALSE
+3435,815,,0,,N,,,,,,FALSE
+3436,815,,0,,N,,,,,,FALSE
+3437,815,,0,,N,,,,,,FALSE
+3438,815,,0,,N,,,,,,FALSE
+3439,816,,0,,N,,,,,,FALSE
+3440,816,,0,,N,,,,,,FALSE
+3441,816,,0,,N,,,,,,FALSE
+3442,816,,0,,N,,,,,,FALSE
+3443,816,,0,,N,,,,,,FALSE
+3444,816,,0,,N,,,,,,FALSE
+3445,816,,0,,N,,,,,,FALSE
+3446,816,,0,,N,,,,,,FALSE
+3447,816,,0,,N,,,,,,FALSE
+3448,817,,0,,N,,,,,,FALSE
+3449,817,,0,,N,,,,,,FALSE
+3450,817,,0,,N,,,,,,FALSE
+3451,817,,0,,N,,,,,,FALSE
+3452,817,,0,,N,,,,,,FALSE
+3453,817,,0,,N,,,,,,FALSE
+3454,817,,0,,N,,,,,,FALSE
+3455,817,,0,,N,,,,,,FALSE
+3456,817,,0,,N,,,,,,FALSE
+3457,818,,0,,N,,,,,,FALSE
+3458,818,,0,,N,,,,,,FALSE
+3459,818,,0,,N,,,,,,FALSE
+3460,818,,0,,N,,,,,,FALSE
+3461,818,,0,,N,,,,,,FALSE
+3462,818,,0,,N,,,,,,FALSE
+3463,818,,0,,N,,,,,,FALSE
+3464,818,,0,,N,,,,,,FALSE
+3465,818,,0,,N,,,,,,FALSE
+3466,819,,0,,N,,,,,,FALSE
+3467,819,,0,,N,,,,,,FALSE
+3468,819,,0,,N,,,,,,FALSE
+3469,819,,0,,N,,,,,,FALSE
+3470,819,,0,,N,,,,,,FALSE
+3471,819,,0,,N,,,,,,FALSE
+3472,819,,0,,N,,,,,,FALSE
+3473,819,,0,,N,,,,,,FALSE
+3474,819,,0,,N,,,,,,FALSE
+3475,820,,0,,N,,,,,,FALSE
+3476,820,,0,,N,,,,,,FALSE
+3477,820,,0,,N,,,,,,FALSE
+3478,820,,0,,N,,,,,,FALSE
+3479,820,,0,,N,,,,,,FALSE
+3480,820,,0,,N,,,,,,FALSE
+3481,820,,0,,N,,,,,,FALSE
+3482,820,,0,,N,,,,,,FALSE
+3483,820,,0,,N,,,,,,FALSE
+3484,831,,0,,N,,,,,,FALSE
+3485,831,,0,,N,,,,,,FALSE
+3486,831,,0,,N,,,,,,FALSE
+3487,831,,0,,N,,,,,,FALSE
+3488,831,,0,,N,,,,,,FALSE
+3489,831,,0,,N,,,,,,FALSE
+3490,831,,0,,N,,,,,,FALSE
+3491,831,,0,,N,,,,,,FALSE
+3492,831,,0,,N,,,,,,FALSE
+3493,822,,0,,N,,,,,,FALSE
+3494,822,,0,,N,,,,,,FALSE
+3495,822,,0,,N,,,,,,FALSE
+3496,822,,0,,N,,,,,,FALSE
+3497,822,,0,,N,,,,,,FALSE
+3498,822,,0,,N,,,,,,FALSE
+3499,822,,0,,N,,,,,,FALSE
+3500,822,,0,,N,,,,,,FALSE
+3501,822,,0,,N,,,,,,FALSE
+3502,310,,0,,N,,,,,,FALSE
+3503,310,,0,,N,,,,,,FALSE
+3504,310,,0,,N,,,,,,FALSE
+3505,310,,0,,N,,,,,,FALSE
+3506,310,,0,,N,,,,,,FALSE
+3507,310,,0,,N,,,,,,FALSE
+3508,310,,0,,N,,,,,,FALSE
+3509,310,,0,,N,,,,,,FALSE
+3510,310,,0,,N,,,,,,FALSE
+3511,311,,0,,N,,,,,,FALSE
+3512,311,,0,,N,,,,,,FALSE
+3513,311,,0,,N,,,,,,FALSE
+3514,311,,0,,N,,,,,,FALSE
+3515,311,,0,,N,,,,,,FALSE
+3516,311,,0,,N,,,,,,FALSE
+3517,311,,0,,N,,,,,,FALSE
+3518,311,,0,,N,,,,,,FALSE
+3519,311,,0,,N,,,,,,FALSE
+3520,704,,0,,N,,,,,,FALSE
+3521,704,,0,,N,,,,,,FALSE
+3522,704,,0,,N,,,,,,FALSE
+3523,704,,0,,N,,,,,,FALSE
+3524,704,,0,,N,,,,,,FALSE
+3525,704,,0,,N,,,,,,FALSE
+3526,704,,0,,N,,,,,,FALSE
+3527,704,,0,,N,,,,,,FALSE
+3528,704,,0,,N,,,,,,FALSE
+3529,768,,0,,N,,,,,,FALSE
+3530,768,,0,,N,,,,,,FALSE
+3531,768,,0,,N,,,,,,FALSE
+3532,768,,0,,N,,,,,,FALSE
+3533,768,,0,,N,,,,,,FALSE
+3534,768,,0,,N,,,,,,FALSE
+3535,768,,0,,N,,,,,,FALSE
+3536,768,,0,,N,,,,,,FALSE
+3537,768,,0,,N,,,,,,FALSE
+3538,312,,0,,N,,,,,,FALSE
+3539,312,,0,,N,,,,,,FALSE
+3540,312,,0,,N,,,,,,FALSE
+3541,312,,0,,N,,,,,,FALSE
+3542,312,,0,,N,,,,,,FALSE
+3543,312,,0,,N,,,,,,FALSE
+3544,312,,0,,N,,,,,,FALSE
+3545,312,,0,,N,,,,,,FALSE
+3546,312,,0,,N,,,,,,FALSE
+3547,824,,0,,N,,,,,,FALSE
+3548,824,,0,,N,,,,,,FALSE
+3549,824,,0,,N,,,,,,FALSE
+3550,824,,0,,N,,,,,,FALSE
+3551,824,,0,,N,,,,,,FALSE
+3552,824,,0,,N,,,,,,FALSE
+3553,824,,0,,N,,,,,,FALSE
+3554,824,,0,,N,,,,,,FALSE
+3555,824,,0,,N,,,,,,FALSE
+3556,825,,0,,N,,,,,,FALSE
+3557,825,,0,,N,,,,,,FALSE
+3558,825,,0,,N,,,,,,FALSE
+3559,825,,0,,N,,,,,,FALSE
+3560,825,,0,,N,,,,,,FALSE
+3561,825,,0,,N,,,,,,FALSE
+3562,825,,0,,N,,,,,,FALSE
+3563,825,,0,,N,,,,,,FALSE
+3564,825,,0,,N,,,,,,FALSE
+3565,826,,0,,N,,,,,,FALSE
+3566,826,,0,,N,,,,,,FALSE
+3567,826,,0,,N,,,,,,FALSE
+3568,826,,0,,N,,,,,,FALSE
+3569,826,,0,,N,,,,,,FALSE
+3570,826,,0,,N,,,,,,FALSE
+3571,826,,0,,N,,,,,,FALSE
+3572,826,,0,,N,,,,,,FALSE
+3573,826,,0,,N,,,,,,FALSE
+3574,313,,0,,N,,,,,,FALSE
+3575,313,,0,,N,,,,,,FALSE
+3576,313,,0,,N,,,,,,FALSE
+3577,313,,0,,N,,,,,,FALSE
+3578,313,,0,,N,,,,,,FALSE
+3579,313,,0,,N,,,,,,FALSE
+3580,313,,0,,N,,,,,,FALSE
+3581,313,,0,,N,,,,,,FALSE
+3582,313,,0,,N,,,,,,FALSE
+3591,320,,0,,N,,,,,,FALSE
+3592,320,,0,,N,,,,,,FALSE
+3593,320,,0,,N,,,,,,FALSE
+3594,320,,0,,N,,,,,,FALSE
+3595,320,,0,,N,,,,,,FALSE
+3596,320,,0,,N,,,,,,FALSE
+3597,320,,0,,N,,,,,,FALSE
+3598,320,,0,,N,,,,,,FALSE
+3599,320,,0,,N,,,,,,FALSE
+3600,827,,0,,N,,,,,,FALSE
+3601,827,,0,,N,,,,,,FALSE
+3602,827,,0,,N,,,,,,FALSE
+3603,827,,0,,N,,,,,,FALSE
+3604,827,,0,,N,,,,,,FALSE
+3605,827,,0,,N,,,,,,FALSE
+3606,827,,0,,N,,,,,,FALSE
+3607,827,,0,,N,,,,,,FALSE
+3608,827,,0,,N,,,,,,FALSE
+3609,328,,0,,N,,,,,,FALSE
+3610,328,,0,,N,,,,,,FALSE
+3611,328,,0,,N,,,,,,FALSE
+3612,328,,0,,N,,,,,,FALSE
+3613,328,,0,,N,,,,,,FALSE
+3614,328,,0,,N,,,,,,FALSE
+3615,328,,0,,N,,,,,,FALSE
+3616,328,,0,,N,,,,,,FALSE
+3617,328,,0,,N,,,,,,FALSE
+3618,329,,0,,N,,,,,,FALSE
+3619,329,,0,,N,,,,,,FALSE
+3620,329,,0,,N,,,,,,FALSE
+3621,329,,0,,N,,,,,,FALSE
+3622,329,,0,,N,,,,,,FALSE
+3623,329,,0,,N,,,,,,FALSE
+3624,329,,0,,N,,,,,,FALSE
+3625,329,,0,,N,,,,,,FALSE
+3626,329,,0,,N,,,,,,FALSE
+3627,330,,0,,N,,,,,,FALSE
+3628,330,,0,,N,,,,,,FALSE
+3629,330,,0,,N,,,,,,FALSE
+3630,330,,0,,N,,,,,,FALSE
+3631,330,,0,,N,,,,,,FALSE
+3632,330,,0,,N,,,,,,FALSE
+3633,330,,0,,N,,,,,,FALSE
+3634,330,,0,,N,,,,,,FALSE
+3635,330,,0,,N,,,,,,FALSE
+3636,331,,0,,N,,,,,,FALSE
+3637,331,,0,,N,,,,,,FALSE
+3638,331,,0,,N,,,,,,FALSE
+3639,331,,0,,N,,,,,,FALSE
+3640,331,,0,,N,,,,,,FALSE
+3641,331,,0,,N,,,,,,FALSE
+3642,331,,0,,N,,,,,,FALSE
+3643,331,,0,,N,,,,,,FALSE
+3644,331,,0,,N,,,,,,FALSE
+3653,334,,0,,N,,,,,,FALSE
+3654,334,,0,,N,,,,,,FALSE
+3655,334,,0,,N,,,,,,FALSE
+3656,334,,0,,N,,,,,,FALSE
+3657,334,,0,,N,,,,,,FALSE
+3658,334,,0,,N,,,,,,FALSE
+3659,334,,0,,N,,,,,,FALSE
+3660,334,,0,,N,,,,,,FALSE
+3661,334,,0,,N,,,,,,FALSE
+3662,333,,0,,N,,,,,,FALSE
+3663,333,,0,,N,,,,,,FALSE
+3664,333,,0,,N,,,,,,FALSE
+3665,333,,0,,N,,,,,,FALSE
+3666,333,,0,,N,,,,,,FALSE
+3667,333,,0,,N,,,,,,FALSE
+3668,333,,0,,N,,,,,,FALSE
+3669,333,,0,,N,,,,,,FALSE
+3670,333,,0,,N,,,,,,FALSE
+3671,335,,0,,N,,,,,,FALSE
+3672,335,,0,,N,,,,,,FALSE
+3673,335,,0,,N,,,,,,FALSE
+3674,335,,0,,N,,,,,,FALSE
+3675,335,,0,,N,,,,,,FALSE
+3676,335,,0,,N,,,,,,FALSE
+3677,335,,0,,N,,,,,,FALSE
+3678,335,,0,,N,,,,,,FALSE
+3679,335,,0,,N,,,,,,FALSE
+3680,336,,0,,N,,,,,,FALSE
+3681,336,,0,,N,,,,,,FALSE
+3682,336,,0,,N,,,,,,FALSE
+3683,336,,0,,N,,,,,,FALSE
+3684,336,,0,,N,,,,,,FALSE
+3685,336,,0,,N,,,,,,FALSE
+3686,336,,0,,N,,,,,,FALSE
+3687,336,,0,,N,,,,,,FALSE
+3688,336,,0,,N,,,,,,FALSE
+3689,337,,0,,N,,,,,,FALSE
+3690,337,,0,,N,,,,,,FALSE
+3691,337,,0,,N,,,,,,FALSE
+3692,337,,0,,N,,,,,,FALSE
+3693,337,,0,,N,,,,,,FALSE
+3694,337,,0,,N,,,,,,FALSE
+3695,337,,0,,N,,,,,,FALSE
+3696,337,,0,,N,,,,,,FALSE
+3697,337,,0,,N,,,,,,FALSE
+3706,828,,0,,N,,,,,,FALSE
+3707,828,,0,,N,,,,,,FALSE
+3708,828,,0,,N,,,,,,FALSE
+3709,828,,0,,N,,,,,,FALSE
+3710,828,,0,,N,,,,,,FALSE
+3711,828,,0,,N,,,,,,FALSE
+3712,828,,0,,N,,,,,,FALSE
+3713,828,,0,,N,,,,,,FALSE
+3714,828,,0,,N,,,,,,FALSE
+3715,341,,0,,N,,,,,,FALSE
+3716,341,,0,,N,,,,,,FALSE
+3717,341,,0,,N,,,,,,FALSE
+3718,341,,0,,N,,,,,,FALSE
+3719,341,,0,,N,,,,,,FALSE
+3720,341,,0,,N,,,,,,FALSE
+3721,341,,0,,N,,,,,,FALSE
+3722,341,,0,,N,,,,,,FALSE
+3723,341,,0,,N,,,,,,FALSE
+3724,342,,0,,N,,,,,,FALSE
+3725,342,,0,,N,,,,,,FALSE
+3726,342,,0,,N,,,,,,FALSE
+3727,342,,0,,N,,,,,,FALSE
+3728,342,,0,,N,,,,,,FALSE
+3729,342,,0,,N,,,,,,FALSE
+3730,342,,0,,N,,,,,,FALSE
+3731,342,,0,,N,,,,,,FALSE
+3732,342,,0,,N,,,,,,FALSE
+3733,707,,0,,N,,,,,,FALSE
+3734,707,,0,,N,,,,,,FALSE
+3735,707,,0,,N,,,,,,FALSE
+3736,707,,0,,N,,,,,,FALSE
+3737,707,,0,,N,,,,,,FALSE
+3738,707,,0,,N,,,,,,FALSE
+3739,707,,0,,N,,,,,,FALSE
+3740,707,,0,,N,,,,,,FALSE
+3741,707,,0,,N,,,,,,FALSE
+3742,344,,0,,N,,,,,,FALSE
+3743,344,,0,,N,,,,,,FALSE
+3744,344,,0,,N,,,,,,FALSE
+3745,344,,0,,N,,,,,,FALSE
+3746,344,,0,,N,,,,,,FALSE
+3747,344,,0,,N,,,,,,FALSE
+3748,344,,0,,N,,,,,,FALSE
+3749,344,,0,,N,,,,,,FALSE
+3750,344,,0,,N,,,,,,FALSE
+3751,345,,0,,N,,,,,,FALSE
+3752,345,,0,,N,,,,,,FALSE
+3753,345,,0,,N,,,,,,FALSE
+3754,345,,0,,N,,,,,,FALSE
+3755,345,,0,,N,,,,,,FALSE
+3756,345,,0,,N,,,,,,FALSE
+3757,345,,0,,N,,,,,,FALSE
+3758,345,,0,,N,,,,,,FALSE
+3759,345,,0,,N,,,,,,FALSE
+3760,784,,0,,N,,,,,,FALSE
+3761,784,,0,,N,,,,,,FALSE
+3762,784,,0,,N,,,,,,FALSE
+3763,784,,0,,N,,,,,,FALSE
+3764,784,,0,,N,,,,,,FALSE
+3765,784,,0,,N,,,,,,FALSE
+3766,784,,0,,N,,,,,,FALSE
+3767,784,,0,,N,,,,,,FALSE
+3768,784,,0,,N,,,,,,FALSE
+3769,805,,0,,N,,,,,,FALSE
+3770,805,,0,,N,,,,,,FALSE
+3771,805,,0,,N,,,,,,FALSE
+3772,805,,0,,N,,,,,,FALSE
+3773,805,,0,,N,,,,,,FALSE
+3774,805,,0,,N,,,,,,FALSE
+3775,805,,0,,N,,,,,,FALSE
+3776,805,,0,,N,,,,,,FALSE
+3777,805,,0,,N,,,,,,FALSE
+3778,346,,0,,N,,,,,,FALSE
+3779,346,,0,,N,,,,,,FALSE
+3780,346,,0,,N,,,,,,FALSE
+3781,346,,0,,N,,,,,,FALSE
+3782,346,,0,,N,,,,,,FALSE
+3783,346,,0,,N,,,,,,FALSE
+3784,346,,0,,N,,,,,,FALSE
+3785,346,,0,,N,,,,,,FALSE
+3786,346,,0,,N,,,,,,FALSE
+3787,829,,0,,N,,,,,,FALSE
+3788,829,,0,,N,,,,,,FALSE
+3789,829,,0,,N,,,,,,FALSE
+3790,829,,0,,N,,,,,,FALSE
+3791,829,,0,,N,,,,,,FALSE
+3792,829,,0,,N,,,,,,FALSE
+3793,829,,0,,N,,,,,,FALSE
+3794,829,,0,,N,,,,,,FALSE
+3795,829,,0,,N,,,,,,FALSE
+3796,804,,0,,N,,,,,,FALSE
+3797,804,,0,,N,,,,,,FALSE
+3798,804,,0,,N,,,,,,FALSE
+3799,804,,0,,N,,,,,,FALSE
+3800,804,,0,,N,,,,,,FALSE
+3801,804,,0,,N,,,,,,FALSE
+3802,804,,0,,N,,,,,,FALSE
+3803,804,,0,,N,,,,,,FALSE
+3804,804,,0,,N,,,,,,FALSE
+3805,803,,0,,N,,,,,,FALSE
+3806,803,,0,,N,,,,,,FALSE
+3807,803,,0,,N,,,,,,FALSE
+3808,803,,0,,N,,,,,,FALSE
+3809,803,,0,,N,,,,,,FALSE
+3810,803,,0,,N,,,,,,FALSE
+3811,803,,0,,N,,,,,,FALSE
+3812,803,,0,,N,,,,,,FALSE
+3813,803,,0,,N,,,,,,FALSE
+3814,802,,0,,N,,,,,,FALSE
+3815,802,,0,,N,,,,,,FALSE
+3816,802,,0,,N,,,,,,FALSE
+3817,802,,0,,N,,,,,,FALSE
+3818,802,,0,,N,,,,,,FALSE
+3819,802,,0,,N,,,,,,FALSE
+3820,802,,0,,N,,,,,,FALSE
+3821,802,,0,,N,,,,,,FALSE
+3822,802,,0,,N,,,,,,FALSE
+3831,349,,0,,N,,,,,,FALSE
+3832,349,,0,,N,,,,,,FALSE
+3833,349,,0,,N,,,,,,FALSE
+3834,349,,0,,N,,,,,,FALSE
+3835,349,,0,,N,,,,,,FALSE
+3836,349,,0,,N,,,,,,FALSE
+3837,349,,0,,N,,,,,,FALSE
+3838,349,,0,,N,,,,,,FALSE
+3839,349,,0,,N,,,,,,FALSE
+3840,350,,0,,N,,,,,,FALSE
+3841,350,,0,,N,,,,,,FALSE
+3842,350,,0,,N,,,,,,FALSE
+3843,350,,0,,N,,,,,,FALSE
+3844,350,,0,,N,,,,,,FALSE
+3845,350,,0,,N,,,,,,FALSE
+3846,350,,0,,N,,,,,,FALSE
+3847,350,,0,,N,,,,,,FALSE
+3848,350,,0,,N,,,,,,FALSE
+3849,352,,0,,N,,,,,,FALSE
+3850,352,,0,,N,,,,,,FALSE
+3851,352,,0,,N,,,,,,FALSE
+3852,352,,0,,N,,,,,,FALSE
+3853,352,,0,,N,,,,,,FALSE
+3854,352,,0,,N,,,,,,FALSE
+3855,352,,0,,N,,,,,,FALSE
+3856,352,,0,,N,,,,,,FALSE
+3857,352,,0,,N,,,,,,FALSE
+3858,353,,0,,N,,,,,,FALSE
+3859,353,,0,,N,,,,,,FALSE
+3860,353,,0,,N,,,,,,FALSE
+3861,353,,0,,N,,,,,,FALSE
+3862,353,,0,,N,,,,,,FALSE
+3863,353,,0,,N,,,,,,FALSE
+3864,353,,0,,N,,,,,,FALSE
+3865,353,,0,,N,,,,,,FALSE
+3866,353,,0,,N,,,,,,FALSE
+3867,354,,0,,N,,,,,,FALSE
+3868,354,,0,,N,,,,,,FALSE
+3869,354,,0,,N,,,,,,FALSE
+3870,354,,0,,N,,,,,,FALSE
+3871,354,,0,,N,,,,,,FALSE
+3872,354,,0,,N,,,,,,FALSE
+3873,354,,0,,N,,,,,,FALSE
+3874,354,,0,,N,,,,,,FALSE
+3875,354,,0,,N,,,,,,FALSE
+3876,801,Anisocytosis,0,,N,,,,,,FALSE
+3877,801,Microcytosis,0,,N,,,,,,FALSE
+3878,801,Macrocytosis,0,,N,,,,,,FALSE
+3879,801,Pencil Cells,0,,N,,,,,,FALSE
+3880,801,Target Cells,0,,N,,,,,,FALSE
+3881,801,Polychromasia,0,,N,,,,,,FALSE
+3882,801,Spherocytes,0,,N,,,,,,FALSE
+3883,801,Rouleaux Formation,0,,N,,,,,,FALSE
+3884,801,Dimorphia,0,,N,,,,,,FALSE
+3885,355,,0,,N,,,,,,FALSE
+3886,355,,0,,N,,,,,,FALSE
+3887,355,,0,,N,,,,,,FALSE
+3888,355,,0,,N,,,,,,FALSE
+3889,355,,0,,N,,,,,,FALSE
+3890,355,,0,,N,,,,,,FALSE
+3891,355,,0,,N,,,,,,FALSE
+3892,355,,0,,N,,,,,,FALSE
+3893,355,,0,,N,,,,,,FALSE
+3894,786,,0,,N,,,,,,FALSE
+3895,786,,0,,N,,,,,,FALSE
+3896,786,,0,,N,,,,,,FALSE
+3897,786,,0,,N,,,,,,FALSE
+3898,786,,0,,N,,,,,,FALSE
+3899,786,,0,,N,,,,,,FALSE
+3900,786,,0,,N,,,,,,FALSE
+3901,786,,0,,N,,,,,,FALSE
+3902,786,,0,,N,,,,,,FALSE
+3903,357,,0,,N,,,,,,FALSE
+3904,357,,0,,N,,,,,,FALSE
+3905,357,,0,,N,,,,,,FALSE
+3906,357,,0,,N,,,,,,FALSE
+3907,357,,0,,N,,,,,,FALSE
+3908,357,,0,,N,,,,,,FALSE
+3909,357,,0,,N,,,,,,FALSE
+3910,357,,0,,N,,,,,,FALSE
+3911,357,,0,,N,,,,,,FALSE
+3912,358,,0,,N,,,,,,FALSE
+3913,358,,0,,N,,,,,,FALSE
+3914,358,,0,,N,,,,,,FALSE
+3915,358,,0,,N,,,,,,FALSE
+3916,358,,0,,N,,,,,,FALSE
+3917,358,,0,,N,,,,,,FALSE
+3918,358,,0,,N,,,,,,FALSE
+3919,358,,0,,N,,,,,,FALSE
+3920,358,,0,,N,,,,,,FALSE
+3921,359,,0,,N,,,,,,FALSE
+3922,359,,0,,N,,,,,,FALSE
+3923,359,,0,,N,,,,,,FALSE
+3924,359,,0,,N,,,,,,FALSE
+3925,359,,0,,N,,,,,,FALSE
+3926,359,,0,,N,,,,,,FALSE
+3927,359,,0,,N,,,,,,FALSE
+3928,359,,0,,N,,,,,,FALSE
+3929,359,,0,,N,,,,,,FALSE
+3930,360,,0,,N,,,,,,FALSE
+3931,360,,0,,N,,,,,,FALSE
+3932,360,,0,,N,,,,,,FALSE
+3933,360,,0,,N,,,,,,FALSE
+3934,360,,0,,N,,,,,,FALSE
+3935,360,,0,,N,,,,,,FALSE
+3936,360,,0,,N,,,,,,FALSE
+3937,360,,0,,N,,,,,,FALSE
+3938,360,,0,,N,,,,,,FALSE
+3939,809,,0,,N,,,,,,FALSE
+3940,809,,0,,N,,,,,,FALSE
+3941,809,,0,,N,,,,,,FALSE
+3942,809,,0,,N,,,,,,FALSE
+3943,809,,0,,N,,,,,,FALSE
+3944,809,,0,,N,,,,,,FALSE
+3945,809,,0,,N,,,,,,FALSE
+3946,809,,0,,N,,,,,,FALSE
+3947,809,,0,,N,,,,,,FALSE
+3948,361,,0,,N,,,,,,FALSE
+3949,361,,0,,N,,,,,,FALSE
+3950,361,,0,,N,,,,,,FALSE
+3951,361,,0,,N,,,,,,FALSE
+3952,361,,0,,N,,,,,,FALSE
+3953,361,,0,,N,,,,,,FALSE
+3954,361,,0,,N,,,,,,FALSE
+3955,361,,0,,N,,,,,,FALSE
+3956,361,,0,,N,,,,,,FALSE
+3957,362,,0,,N,,,,,,FALSE
+3958,362,,0,,N,,,,,,FALSE
+3959,362,,0,,N,,,,,,FALSE
+3960,362,,0,,N,,,,,,FALSE
+3961,362,,0,,N,,,,,,FALSE
+3962,362,,0,,N,,,,,,FALSE
+3963,362,,0,,N,,,,,,FALSE
+3964,362,,0,,N,,,,,,FALSE
+3965,362,,0,,N,,,,,,FALSE
+3966,806,,0,,N,,,,,,FALSE
+3967,806,,0,,N,,,,,,FALSE
+3968,806,,0,,N,,,,,,FALSE
+3969,806,,0,,N,,,,,,FALSE
+3970,806,,0,,N,,,,,,FALSE
+3971,806,,0,,N,,,,,,FALSE
+3972,806,,0,,N,,,,,,FALSE
+3973,806,,0,,N,,,,,,FALSE
+3974,806,,0,,N,,,,,,FALSE
+3975,808,,0,,N,,,,,,FALSE
+3976,808,,0,,N,,,,,,FALSE
+3977,808,,0,,N,,,,,,FALSE
+3978,808,,0,,N,,,,,,FALSE
+3979,808,,0,,N,,,,,,FALSE
+3980,808,,0,,N,,,,,,FALSE
+3981,808,,0,,N,,,,,,FALSE
+3982,808,,0,,N,,,,,,FALSE
+3983,808,,0,,N,,,,,,FALSE
+3984,367,,0,,N,,,,,,FALSE
+3985,367,,0,,N,,,,,,FALSE
+3986,367,,0,,N,,,,,,FALSE
+3987,367,,0,,N,,,,,,FALSE
+3988,367,,0,,N,,,,,,FALSE
+3989,367,,0,,N,,,,,,FALSE
+3990,367,,0,,N,,,,,,FALSE
+3991,367,,0,,N,,,,,,FALSE
+3992,367,,0,,N,,,,,,FALSE
+3993,370,,0,,N,,,,,,FALSE
+3994,370,,0,,N,,,,,,FALSE
+3995,370,,0,,N,,,,,,FALSE
+3996,370,,0,,N,,,,,,FALSE
+3997,370,,0,,N,,,,,,FALSE
+3998,370,,0,,N,,,,,,FALSE
+3999,370,,0,,N,,,,,,FALSE
+4000,370,,0,,N,,,,,,FALSE
+4001,370,,0,,N,,,,,,FALSE
+4002,371,,0,,N,,,,,,FALSE
+4003,371,,0,,N,,,,,,FALSE
+4004,371,,0,,N,,,,,,FALSE
+4005,371,,0,,N,,,,,,FALSE
+4006,371,,0,,N,,,,,,FALSE
+4007,371,,0,,N,,,,,,FALSE
+4008,371,,0,,N,,,,,,FALSE
+4009,371,,0,,N,,,,,,FALSE
+4010,371,,0,,N,,,,,,FALSE
+4011,373,,0,,N,,,,,,FALSE
+4012,373,,0,,N,,,,,,FALSE
+4013,373,,0,,N,,,,,,FALSE
+4014,373,,0,,N,,,,,,FALSE
+4015,373,,0,,N,,,,,,FALSE
+4016,373,,0,,N,,,,,,FALSE
+4017,373,,0,,N,,,,,,FALSE
+4018,373,,0,,N,,,,,,FALSE
+4019,373,,0,,N,,,,,,FALSE
+4020,374,,0,,N,,,,,,FALSE
+4021,374,,0,,N,,,,,,FALSE
+4022,374,,0,,N,,,,,,FALSE
+4023,374,,0,,N,,,,,,FALSE
+4024,374,,0,,N,,,,,,FALSE
+4025,374,,0,,N,,,,,,FALSE
+4026,374,,0,,N,,,,,,FALSE
+4027,374,,0,,N,,,,,,FALSE
+4028,374,,0,,N,,,,,,FALSE
+4029,375,,0,,N,,,,,,FALSE
+4030,375,,0,,N,,,,,,FALSE
+4031,375,,0,,N,,,,,,FALSE
+4032,375,,0,,N,,,,,,FALSE
+4033,375,,0,,N,,,,,,FALSE
+4034,375,,0,,N,,,,,,FALSE
+4035,375,,0,,N,,,,,,FALSE
+4036,375,,0,,N,,,,,,FALSE
+4037,375,,0,,N,,,,,,FALSE
+4038,376,,0,,N,,,,,,FALSE
+4039,376,,0,,N,,,,,,FALSE
+4040,376,,0,,N,,,,,,FALSE
+4041,376,,0,,N,,,,,,FALSE
+4042,376,,0,,N,,,,,,FALSE
+4043,376,,0,,N,,,,,,FALSE
+4044,376,,0,,N,,,,,,FALSE
+4045,376,,0,,N,,,,,,FALSE
+4046,376,,0,,N,,,,,,FALSE
+4047,807,,0,,N,,,,,,FALSE
+4048,807,,0,,N,,,,,,FALSE
+4049,807,,0,,N,,,,,,FALSE
+4050,807,,0,,N,,,,,,FALSE
+4051,807,,0,,N,,,,,,FALSE
+4052,807,,0,,N,,,,,,FALSE
+4053,807,,0,,N,,,,,,FALSE
+4054,807,,0,,N,,,,,,FALSE
+4055,807,,0,,N,,,,,,FALSE
+4056,377,,0,,N,,,,,,FALSE
+4057,377,,0,,N,,,,,,FALSE
+4058,377,,0,,N,,,,,,FALSE
+4059,377,,0,,N,,,,,,FALSE
+4060,377,,0,,N,,,,,,FALSE
+4061,377,,0,,N,,,,,,FALSE
+4062,377,,0,,N,,,,,,FALSE
+4063,377,,0,,N,,,,,,FALSE
+4064,377,,0,,N,,,,,,FALSE
+4065,812,,0,,N,,,,,,FALSE
+4066,812,,0,,N,,,,,,FALSE
+4067,812,,0,,N,,,,,,FALSE
+4068,812,,0,,N,,,,,,FALSE
+4069,812,,0,,N,,,,,,FALSE
+4070,812,,0,,N,,,,,,FALSE
+4071,812,,0,,N,,,,,,FALSE
+4072,812,,0,,N,,,,,,FALSE
+4073,812,,0,,N,,,,,,FALSE
+4074,814,,0,,N,,,,,,FALSE
+4075,814,,0,,N,,,,,,FALSE
+4076,814,,0,,N,,,,,,FALSE
+4077,814,,0,,N,,,,,,FALSE
+4078,814,,0,,N,,,,,,FALSE
+4079,814,,0,,N,,,,,,FALSE
+4080,814,,0,,N,,,,,,FALSE
+4081,814,,0,,N,,,,,,FALSE
+4082,814,,0,,N,,,,,,FALSE
+4083,379,,0,,N,,,,,,FALSE
+4084,379,,0,,N,,,,,,FALSE
+4085,379,,0,,N,,,,,,FALSE
+4086,379,,0,,N,,,,,,FALSE
+4087,379,,0,,N,,,,,,FALSE
+4088,379,,0,,N,,,,,,FALSE
+4089,379,,0,,N,,,,,,FALSE
+4090,379,,0,,N,,,,,,FALSE
+4091,379,,0,,N,,,,,,FALSE
+4092,381,,0,,N,,,,,,FALSE
+4093,381,,0,,N,,,,,,FALSE
+4094,381,,0,,N,,,,,,FALSE
+4095,381,,0,,N,,,,,,FALSE
+4096,381,,0,,N,,,,,,FALSE
+4097,381,,0,,N,,,,,,FALSE
+4098,381,,0,,N,,,,,,FALSE
+4099,381,,0,,N,,,,,,FALSE
+4100,381,,0,,N,,,,,,FALSE
+4101,384,,0,,N,,,,,,FALSE
+4102,384,,0,,N,,,,,,FALSE
+4103,384,,0,,N,,,,,,FALSE
+4104,384,,0,,N,,,,,,FALSE
+4105,384,,0,,N,,,,,,FALSE
+4106,384,,0,,N,,,,,,FALSE
+4107,384,,0,,N,,,,,,FALSE
+4108,384,,0,,N,,,,,,FALSE
+4109,384,,0,,N,,,,,,FALSE
+4110,385,,0,,N,,,,,,FALSE
+4111,385,,0,,N,,,,,,FALSE
+4112,385,,0,,N,,,,,,FALSE
+4113,385,,0,,N,,,,,,FALSE
+4114,385,,0,,N,,,,,,FALSE
+4115,385,,0,,N,,,,,,FALSE
+4116,385,,0,,N,,,,,,FALSE
+4117,385,,0,,N,,,,,,FALSE
+4118,385,,0,,N,,,,,,FALSE
+4119,387,,0,,N,,,,,,FALSE
+4120,387,,0,,N,,,,,,FALSE
+4121,387,,0,,N,,,,,,FALSE
+4122,387,,0,,N,,,,,,FALSE
+4123,387,,0,,N,,,,,,FALSE
+4124,387,,0,,N,,,,,,FALSE
+4125,387,,0,,N,,,,,,FALSE
+4126,387,,0,,N,,,,,,FALSE
+4127,387,,0,,N,,,,,,FALSE
+4128,389,,0,,N,,,,,,FALSE
+4129,389,,0,,N,,,,,,FALSE
+4130,389,,0,,N,,,,,,FALSE
+4131,389,,0,,N,,,,,,FALSE
+4132,389,,0,,N,,,,,,FALSE
+4133,389,,0,,N,,,,,,FALSE
+4134,389,,0,,N,,,,,,FALSE
+4135,389,,0,,N,,,,,,FALSE
+4136,389,,0,,N,,,,,,FALSE
+4137,390,,0,,N,,,,,,FALSE
+4138,390,,0,,N,,,,,,FALSE
+4139,390,,0,,N,,,,,,FALSE
+4140,390,,0,,N,,,,,,FALSE
+4141,390,,0,,N,,,,,,FALSE
+4142,390,,0,,N,,,,,,FALSE
+4143,390,,0,,N,,,,,,FALSE
+4144,390,,0,,N,,,,,,FALSE
+4145,390,,0,,N,,,,,,FALSE
+4146,391,,0,,N,,,,,,FALSE
+4147,391,,0,,N,,,,,,FALSE
+4148,391,,0,,N,,,,,,FALSE
+4149,391,,0,,N,,,,,,FALSE
+4150,391,,0,,N,,,,,,FALSE
+4151,391,,0,,N,,,,,,FALSE
+4152,391,,0,,N,,,,,,FALSE
+4153,391,,0,,N,,,,,,FALSE
+4154,391,,0,,N,,,,,,FALSE
+4155,392,,0,,N,,,,,,FALSE
+4156,392,,0,,N,,,,,,FALSE
+4157,392,,0,,N,,,,,,FALSE
+4158,392,,0,,N,,,,,,FALSE
+4159,392,,0,,N,,,,,,FALSE
+4160,392,,0,,N,,,,,,FALSE
+4161,392,,0,,N,,,,,,FALSE
+4162,392,,0,,N,,,,,,FALSE
+4163,392,,0,,N,,,,,,FALSE
+4164,393,,0,,N,,,,,,FALSE
+4165,393,,0,,N,,,,,,FALSE
+4166,393,,0,,N,,,,,,FALSE
+4167,393,,0,,N,,,,,,FALSE
+4168,393,,0,,N,,,,,,FALSE
+4169,393,,0,,N,,,,,,FALSE
+4170,393,,0,,N,,,,,,FALSE
+4171,393,,0,,N,,,,,,FALSE
+4172,393,,0,,N,,,,,,FALSE
+4173,394,,0,,N,,,,,,FALSE
+4174,394,,0,,N,,,,,,FALSE
+4175,394,,0,,N,,,,,,FALSE
+4176,394,,0,,N,,,,,,FALSE
+4177,394,,0,,N,,,,,,FALSE
+4178,394,,0,,N,,,,,,FALSE
+4179,394,,0,,N,,,,,,FALSE
+4180,394,,0,,N,,,,,,FALSE
+4181,394,,0,,N,,,,,,FALSE
+4182,799,,0,,N,,,,,,FALSE
+4183,799,,0,,N,,,,,,FALSE
+4184,799,,0,,N,,,,,,FALSE
+4185,799,,0,,N,,,,,,FALSE
+4186,799,,0,,N,,,,,,FALSE
+4187,799,,0,,N,,,,,,FALSE
+4188,799,,0,,N,,,,,,FALSE
+4189,799,,0,,N,,,,,,FALSE
+4190,799,,0,,N,,,,,,FALSE
+4191,811,,0,,N,,,,,,FALSE
+4192,811,,0,,N,,,,,,FALSE
+4193,811,,0,,N,,,,,,FALSE
+4194,811,,0,,N,,,,,,FALSE
+4195,811,,0,,N,,,,,,FALSE
+4196,811,,0,,N,,,,,,FALSE
+4197,811,,0,,N,,,,,,FALSE
+4198,811,,0,,N,,,,,,FALSE
+4199,811,,0,,N,,,,,,FALSE
+4200,794,,0,,N,,,,,,FALSE
+4201,794,,0,,N,,,,,,FALSE
+4202,794,,0,,N,,,,,,FALSE
+4203,794,,0,,N,,,,,,FALSE
+4204,794,,0,,N,,,,,,FALSE
+4205,794,,0,,N,,,,,,FALSE
+4206,794,,0,,N,,,,,,FALSE
+4207,794,,0,,N,,,,,,FALSE
+4208,794,,0,,N,,,,,,FALSE
+4209,399,,0,,N,,,,,,FALSE
+4210,399,,0,,N,,,,,,FALSE
+4211,399,,0,,N,,,,,,FALSE
+4212,399,,0,,N,,,,,,FALSE
+4213,399,,0,,N,,,,,,FALSE
+4214,399,,0,,N,,,,,,FALSE
+4215,399,,0,,N,,,,,,FALSE
+4216,399,,0,,N,,,,,,FALSE
+4217,399,,0,,N,,,,,,FALSE
+4218,400,,0,,N,,,,,,FALSE
+4219,400,,0,,N,,,,,,FALSE
+4220,400,,0,,N,,,,,,FALSE
+4221,400,,0,,N,,,,,,FALSE
+4222,400,,0,,N,,,,,,FALSE
+4223,400,,0,,N,,,,,,FALSE
+4224,400,,0,,N,,,,,,FALSE
+4225,400,,0,,N,,,,,,FALSE
+4226,400,,0,,N,,,,,,FALSE
+4227,795,,0,,N,,,,,,FALSE
+4228,795,,0,,N,,,,,,FALSE
+4229,795,,0,,N,,,,,,FALSE
+4230,795,,0,,N,,,,,,FALSE
+4231,795,,0,,N,,,,,,FALSE
+4232,795,,0,,N,,,,,,FALSE
+4233,795,,0,,N,,,,,,FALSE
+4234,795,,0,,N,,,,,,FALSE
+4235,795,,0,,N,,,,,,FALSE
+4236,402,,0,,N,,,,,,FALSE
+4237,402,,0,,N,,,,,,FALSE
+4238,402,,0,,N,,,,,,FALSE
+4239,402,,0,,N,,,,,,FALSE
+4240,402,,0,,N,,,,,,FALSE
+4241,402,,0,,N,,,,,,FALSE
+4242,402,,0,,N,,,,,,FALSE
+4243,402,,0,,N,,,,,,FALSE
+4244,402,,0,,N,,,,,,FALSE
+4245,810,,0,,N,,,,,,FALSE
+4246,810,,0,,N,,,,,,FALSE
+4247,810,,0,,N,,,,,,FALSE
+4248,810,,0,,N,,,,,,FALSE
+4249,810,,0,,N,,,,,,FALSE
+4250,810,,0,,N,,,,,,FALSE
+4251,810,,0,,N,,,,,,FALSE
+4252,810,,0,,N,,,,,,FALSE
+4253,810,,0,,N,,,,,,FALSE
+4254,796,,0,,N,,,,,,FALSE
+4255,796,,0,,N,,,,,,FALSE
+4256,796,,0,,N,,,,,,FALSE
+4257,796,,0,,N,,,,,,FALSE
+4258,796,,0,,N,,,,,,FALSE
+4259,796,,0,,N,,,,,,FALSE
+4260,796,,0,,N,,,,,,FALSE
+4261,796,,0,,N,,,,,,FALSE
+4262,796,,0,,N,,,,,,FALSE
+4263,797,,0,,N,,,,,,FALSE
+4264,797,,0,,N,,,,,,FALSE
+4265,797,,0,,N,,,,,,FALSE
+4266,797,,0,,N,,,,,,FALSE
+4267,797,,0,,N,,,,,,FALSE
+4268,797,,0,,N,,,,,,FALSE
+4269,797,,0,,N,,,,,,FALSE
+4270,797,,0,,N,,,,,,FALSE
+4271,797,,0,,N,,,,,,FALSE
+4272,788,,0,,N,,,,,,FALSE
+4273,788,,0,,N,,,,,,FALSE
+4274,788,,0,,N,,,,,,FALSE
+4275,788,,0,,N,,,,,,FALSE
+4276,788,,0,,N,,,,,,FALSE
+4277,788,,0,,N,,,,,,FALSE
+4278,788,,0,,N,,,,,,FALSE
+4279,788,,0,,N,,,,,,FALSE
+4280,788,,0,,N,,,,,,FALSE
+4281,410,,0,,N,,,,,,FALSE
+4282,410,,0,,N,,,,,,FALSE
+4283,410,,0,,N,,,,,,FALSE
+4284,410,,0,,N,,,,,,FALSE
+4285,410,,0,,N,,,,,,FALSE
+4286,410,,0,,N,,,,,,FALSE
+4287,410,,0,,N,,,,,,FALSE
+4288,410,,0,,N,,,,,,FALSE
+4289,410,,0,,N,,,,,,FALSE
+4290,413,,0,,N,,,,,,FALSE
+4291,413,,0,,N,,,,,,FALSE
+4292,413,,0,,N,,,,,,FALSE
+4293,413,,0,,N,,,,,,FALSE
+4294,413,,0,,N,,,,,,FALSE
+4295,413,,0,,N,,,,,,FALSE
+4296,413,,0,,N,,,,,,FALSE
+4297,413,,0,,N,,,,,,FALSE
+4298,413,,0,,N,,,,,,FALSE
+4299,408,,0,,N,,,,,,FALSE
+4300,408,,0,,N,,,,,,FALSE
+4301,408,,0,,N,,,,,,FALSE
+4302,408,,0,,N,,,,,,FALSE
+4303,408,,0,,N,,,,,,FALSE
+4304,408,,0,,N,,,,,,FALSE
+4305,408,,0,,N,,,,,,FALSE
+4306,408,,0,,N,,,,,,FALSE
+4307,408,,0,,N,,,,,,FALSE
+4308,766,,0,,N,,,,,,FALSE
+4309,766,,0,,N,,,,,,FALSE
+4310,766,,0,,N,,,,,,FALSE
+4311,766,,0,,N,,,,,,FALSE
+4312,766,,0,,N,,,,,,FALSE
+4313,766,,0,,N,,,,,,FALSE
+4314,766,,0,,N,,,,,,FALSE
+4315,766,,0,,N,,,,,,FALSE
+4316,766,,0,,N,,,,,,FALSE
+4317,415,,0,,N,,,,,,FALSE
+4318,415,,0,,N,,,,,,FALSE
+4319,415,,0,,N,,,,,,FALSE
+4320,415,,0,,N,,,,,,FALSE
+4321,415,,0,,N,,,,,,FALSE
+4322,415,,0,,N,,,,,,FALSE
+4323,415,,0,,N,,,,,,FALSE
+4324,415,,0,,N,,,,,,FALSE
+4325,415,,0,,N,,,,,,FALSE
+4326,708,,0,,N,,,,,,FALSE
+4327,708,,0,,N,,,,,,FALSE
+4328,708,,0,,N,,,,,,FALSE
+4329,708,,0,,N,,,,,,FALSE
+4330,708,,0,,N,,,,,,FALSE
+4331,708,,0,,N,,,,,,FALSE
+4332,708,,0,,N,,,,,,FALSE
+4333,708,,0,,N,,,,,,FALSE
+4334,708,,0,,N,,,,,,FALSE
+4335,426,,0,,N,,,,,,FALSE
+4336,426,,0,,N,,,,,,FALSE
+4337,426,,0,,N,,,,,,FALSE
+4338,426,,0,,N,,,,,,FALSE
+4339,426,,0,,N,,,,,,FALSE
+4340,426,,0,,N,,,,,,FALSE
+4341,426,,0,,N,,,,,,FALSE
+4342,426,,0,,N,,,,,,FALSE
+4343,426,,0,,N,,,,,,FALSE
+4344,428,,0,,N,,,,,,FALSE
+4345,428,,0,,N,,,,,,FALSE
+4346,428,,0,,N,,,,,,FALSE
+4347,428,,0,,N,,,,,,FALSE
+4348,428,,0,,N,,,,,,FALSE
+4349,428,,0,,N,,,,,,FALSE
+4350,428,,0,,N,,,,,,FALSE
+4351,428,,0,,N,,,,,,FALSE
+4352,428,,0,,N,,,,,,FALSE
+4353,429,,0,,N,,,,,,FALSE
+4354,429,,0,,N,,,,,,FALSE
+4355,429,,0,,N,,,,,,FALSE
+4356,429,,0,,N,,,,,,FALSE
+4357,429,,0,,N,,,,,,FALSE
+4358,429,,0,,N,,,,,,FALSE
+4359,429,,0,,N,,,,,,FALSE
+4360,429,,0,,N,,,,,,FALSE
+4361,429,,0,,N,,,,,,FALSE
+4362,790,,0,,N,,,,,,FALSE
+4363,790,,0,,N,,,,,,FALSE
+4364,790,,0,,N,,,,,,FALSE
+4365,790,,0,,N,,,,,,FALSE
+4366,790,,0,,N,,,,,,FALSE
+4367,790,,0,,N,,,,,,FALSE
+4368,790,,0,,N,,,,,,FALSE
+4369,790,,0,,N,,,,,,FALSE
+4370,790,,0,,N,,,,,,FALSE
+4371,430,,0,,N,,,,,,FALSE
+4372,430,,0,,N,,,,,,FALSE
+4373,430,,0,,N,,,,,,FALSE
+4374,430,,0,,N,,,,,,FALSE
+4375,430,,0,,N,,,,,,FALSE
+4376,430,,0,,N,,,,,,FALSE
+4377,430,,0,,N,,,,,,FALSE
+4378,430,,0,,N,,,,,,FALSE
+4379,430,,0,,N,,,,,,FALSE
+4380,431,,0,,N,,,,,,FALSE
+4381,431,,0,,N,,,,,,FALSE
+4382,431,,0,,N,,,,,,FALSE
+4383,431,,0,,N,,,,,,FALSE
+4384,431,,0,,N,,,,,,FALSE
+4385,431,,0,,N,,,,,,FALSE
+4386,431,,0,,N,,,,,,FALSE
+4387,431,,0,,N,,,,,,FALSE
+4388,431,,0,,N,,,,,,FALSE
+4389,432,,0,,N,,,,,,FALSE
+4390,432,,0,,N,,,,,,FALSE
+4391,432,,0,,N,,,,,,FALSE
+4392,432,,0,,N,,,,,,FALSE
+4393,432,,0,,N,,,,,,FALSE
+4394,432,,0,,N,,,,,,FALSE
+4395,432,,0,,N,,,,,,FALSE
+4396,432,,0,,N,,,,,,FALSE
+4397,432,,0,,N,,,,,,FALSE
+4406,433,,0,,N,,,,,,FALSE
+4407,433,,0,,N,,,,,,FALSE
+4408,433,,0,,N,,,,,,FALSE
+4409,433,,0,,N,,,,,,FALSE
+4410,433,,0,,N,,,,,,FALSE
+4411,433,,0,,N,,,,,,FALSE
+4412,433,,0,,N,,,,,,FALSE
+4413,433,,0,,N,,,,,,FALSE
+4414,433,,0,,N,,,,,,FALSE
+4415,435,,0,,N,,,,,,FALSE
+4416,435,,0,,N,,,,,,FALSE
+4417,435,,0,,N,,,,,,FALSE
+4418,435,,0,,N,,,,,,FALSE
+4419,435,,0,,N,,,,,,FALSE
+4420,435,,0,,N,,,,,,FALSE
+4421,435,,0,,N,,,,,,FALSE
+4422,435,,0,,N,,,,,,FALSE
+4423,435,,0,,N,,,,,,FALSE
+4424,436,,0,,N,,,,,,FALSE
+4425,436,,0,,N,,,,,,FALSE
+4426,436,,0,,N,,,,,,FALSE
+4427,436,,0,,N,,,,,,FALSE
+4428,436,,0,,N,,,,,,FALSE
+4429,436,,0,,N,,,,,,FALSE
+4430,436,,0,,N,,,,,,FALSE
+4431,436,,0,,N,,,,,,FALSE
+4432,436,,0,,N,,,,,,FALSE
+4441,438,,0,,N,,,,,,FALSE
+4442,438,,0,,N,,,,,,FALSE
+4443,438,,0,,N,,,,,,FALSE
+4444,438,,0,,N,,,,,,FALSE
+4445,438,,0,,N,,,,,,FALSE
+4446,438,,0,,N,,,,,,FALSE
+4447,438,,0,,N,,,,,,FALSE
+4448,438,,0,,N,,,,,,FALSE
+4449,438,,0,,N,,,,,,FALSE
+4450,471,,0,,N,,,,,,FALSE
+4451,471,,0,,N,,,,,,FALSE
+4452,471,,0,,N,,,,,,FALSE
+4453,471,,0,,N,,,,,,FALSE
+4454,471,,0,,N,,,,,,FALSE
+4455,471,,0,,N,,,,,,FALSE
+4456,471,,0,,N,,,,,,FALSE
+4457,471,,0,,N,,,,,,FALSE
+4458,471,,0,,N,,,,,,FALSE
+4459,473,,0,,N,,,,,,FALSE
+4460,473,,0,,N,,,,,,FALSE
+4461,473,,0,,N,,,,,,FALSE
+4462,473,,0,,N,,,,,,FALSE
+4463,473,,0,,N,,,,,,FALSE
+4464,473,,0,,N,,,,,,FALSE
+4465,473,,0,,N,,,,,,FALSE
+4466,473,,0,,N,,,,,,FALSE
+4467,473,,0,,N,,,,,,FALSE
+4468,474,,0,,N,,,,,,FALSE
+4469,474,,0,,N,,,,,,FALSE
+4470,474,,0,,N,,,,,,FALSE
+4471,474,,0,,N,,,,,,FALSE
+4472,474,,0,,N,,,,,,FALSE
+4473,474,,0,,N,,,,,,FALSE
+4474,474,,0,,N,,,,,,FALSE
+4475,474,,0,,N,,,,,,FALSE
+4476,474,,0,,N,,,,,,FALSE
+4477,475,,0,,N,,,,,,FALSE
+4478,475,,0,,N,,,,,,FALSE
+4479,475,,0,,N,,,,,,FALSE
+4480,475,,0,,N,,,,,,FALSE
+4481,475,,0,,N,,,,,,FALSE
+4482,475,,0,,N,,,,,,FALSE
+4483,475,,0,,N,,,,,,FALSE
+4484,475,,0,,N,,,,,,FALSE
+4485,475,,0,,N,,,,,,FALSE
+4486,712,,0,,N,,,,,,FALSE
+4487,712,,0,,N,,,,,,FALSE
+4488,712,,0,,N,,,,,,FALSE
+4489,712,,0,,N,,,,,,FALSE
+4490,712,,0,,N,,,,,,FALSE
+4491,712,,0,,N,,,,,,FALSE
+4492,712,,0,,N,,,,,,FALSE
+4493,712,,0,,N,,,,,,FALSE
+4494,712,,0,,N,,,,,,FALSE
+4495,713,,0,,N,,,,,,FALSE
+4496,713,,0,,N,,,,,,FALSE
+4497,713,,0,,N,,,,,,FALSE
+4498,713,,0,,N,,,,,,FALSE
+4499,713,,0,,N,,,,,,FALSE
+4500,713,,0,,N,,,,,,FALSE
+4501,713,,0,,N,,,,,,FALSE
+4502,713,,0,,N,,,,,,FALSE
+4503,713,,0,,N,,,,,,FALSE
+4504,714,,0,,N,,,,,,FALSE
+4505,714,,0,,N,,,,,,FALSE
+4506,714,,0,,N,,,,,,FALSE
+4507,714,,0,,N,,,,,,FALSE
+4508,714,,0,,N,,,,,,FALSE
+4509,714,,0,,N,,,,,,FALSE
+4510,714,,0,,N,,,,,,FALSE
+4511,714,,0,,N,,,,,,FALSE
+4512,714,,0,,N,,,,,,FALSE
+4513,783,,0,,N,,,,,,FALSE
+4514,783,,0,,N,,,,,,FALSE
+4515,783,,0,,N,,,,,,FALSE
+4516,783,,0,,N,,,,,,FALSE
+4517,783,,0,,N,,,,,,FALSE
+4518,783,,0,,N,,,,,,FALSE
+4519,783,,0,,N,,,,,,FALSE
+4520,783,,0,,N,,,,,,FALSE
+4521,783,,0,,N,,,,,,FALSE
+4522,789,,0,,N,,,,,,FALSE
+4523,789,,0,,N,,,,,,FALSE
+4524,789,,0,,N,,,,,,FALSE
+4525,789,,0,,N,,,,,,FALSE
+4526,789,,0,,N,,,,,,FALSE
+4527,789,,0,,N,,,,,,FALSE
+4528,789,,0,,N,,,,,,FALSE
+4529,789,,0,,N,,,,,,FALSE
+4530,789,,0,,N,,,,,,FALSE
+4531,494,,0,,N,,,,,,FALSE
+4532,494,,0,,N,,,,,,FALSE
+4533,494,,0,,N,,,,,,FALSE
+4534,494,,0,,N,,,,,,FALSE
+4535,494,,0,,N,,,,,,FALSE
+4536,494,,0,,N,,,,,,FALSE
+4537,494,,0,,N,,,,,,FALSE
+4538,494,,0,,N,,,,,,FALSE
+4539,494,,0,,N,,,,,,FALSE
+4540,717,,0,,N,,,,,,FALSE
+4541,717,,0,,N,,,,,,FALSE
+4542,717,,0,,N,,,,,,FALSE
+4543,717,,0,,N,,,,,,FALSE
+4544,717,,0,,N,,,,,,FALSE
+4545,717,,0,,N,,,,,,FALSE
+4546,717,,0,,N,,,,,,FALSE
+4547,717,,0,,N,,,,,,FALSE
+4548,717,,0,,N,,,,,,FALSE
+4549,501,,0,,N,,,,,,FALSE
+4550,501,,0,,N,,,,,,FALSE
+4551,501,,0,,N,,,,,,FALSE
+4552,501,,0,,N,,,,,,FALSE
+4553,501,,0,,N,,,,,,FALSE
+4554,501,,0,,N,,,,,,FALSE
+4555,501,,0,,N,,,,,,FALSE
+4556,501,,0,,N,,,,,,FALSE
+4557,501,,0,,N,,,,,,FALSE
+4558,502,,0,,N,,,,,,FALSE
+4559,502,,0,,N,,,,,,FALSE
+4560,502,,0,,N,,,,,,FALSE
+4561,502,,0,,N,,,,,,FALSE
+4562,502,,0,,N,,,,,,FALSE
+4563,502,,0,,N,,,,,,FALSE
+4564,502,,0,,N,,,,,,FALSE
+4565,502,,0,,N,,,,,,FALSE
+4566,502,,0,,N,,,,,,FALSE
+4567,504,,0,,N,,,,,,FALSE
+4568,504,,0,,N,,,,,,FALSE
+4569,504,,0,,N,,,,,,FALSE
+4570,504,,0,,N,,,,,,FALSE
+4571,504,,0,,N,,,,,,FALSE
+4572,504,,0,,N,,,,,,FALSE
+4573,504,,0,,N,,,,,,FALSE
+4574,504,,0,,N,,,,,,FALSE
+4575,504,,0,,N,,,,,,FALSE
+4576,506,,0,,N,,,,,,FALSE
+4577,506,,0,,N,,,,,,FALSE
+4578,506,,0,,N,,,,,,FALSE
+4579,506,,0,,N,,,,,,FALSE
+4580,506,,0,,N,,,,,,FALSE
+4581,506,,0,,N,,,,,,FALSE
+4582,506,,0,,N,,,,,,FALSE
+4583,506,,0,,N,,,,,,FALSE
+4584,506,,0,,N,,,,,,FALSE
+4585,512,,0,,N,,,,,,FALSE
+4586,512,,0,,N,,,,,,FALSE
+4587,512,,0,,N,,,,,,FALSE
+4588,512,,0,,N,,,,,,FALSE
+4589,512,,0,,N,,,,,,FALSE
+4590,512,,0,,N,,,,,,FALSE
+4591,512,,0,,N,,,,,,FALSE
+4592,512,,0,,N,,,,,,FALSE
+4593,512,,0,,N,,,,,,FALSE
+4594,515,,0,,N,,,,,,FALSE
+4595,515,,0,,N,,,,,,FALSE
+4596,515,,0,,N,,,,,,FALSE
+4597,515,,0,,N,,,,,,FALSE
+4598,515,,0,,N,,,,,,FALSE
+4599,515,,0,,N,,,,,,FALSE
+4600,515,,0,,N,,,,,,FALSE
+4601,515,,0,,N,,,,,,FALSE
+4602,515,,0,,N,,,,,,FALSE
+4603,516,,0,,N,,,,,,FALSE
+4604,516,,0,,N,,,,,,FALSE
+4605,516,,0,,N,,,,,,FALSE
+4606,516,,0,,N,,,,,,FALSE
+4607,516,,0,,N,,,,,,FALSE
+4608,516,,0,,N,,,,,,FALSE
+4609,516,,0,,N,,,,,,FALSE
+4610,516,,0,,N,,,,,,FALSE
+4611,516,,0,,N,,,,,,FALSE
+4612,517,,0,,N,,,,,,FALSE
+4613,517,,0,,N,,,,,,FALSE
+4614,517,,0,,N,,,,,,FALSE
+4615,517,,0,,N,,,,,,FALSE
+4616,517,,0,,N,,,,,,FALSE
+4617,517,,0,,N,,,,,,FALSE
+4618,517,,0,,N,,,,,,FALSE
+4619,517,,0,,N,,,,,,FALSE
+4620,517,,0,,N,,,,,,FALSE
+4621,518,,0,,N,,,,,,FALSE
+4622,518,,0,,N,,,,,,FALSE
+4623,518,,0,,N,,,,,,FALSE
+4624,518,,0,,N,,,,,,FALSE
+4625,518,,0,,N,,,,,,FALSE
+4626,518,,0,,N,,,,,,FALSE
+4627,518,,0,,N,,,,,,FALSE
+4628,518,,0,,N,,,,,,FALSE
+4629,518,,0,,N,,,,,,FALSE
+4630,520,,0,,N,,,,,,FALSE
+4631,520,,0,,N,,,,,,FALSE
+4632,520,,0,,N,,,,,,FALSE
+4633,520,,0,,N,,,,,,FALSE
+4634,520,,0,,N,,,,,,FALSE
+4635,520,,0,,N,,,,,,FALSE
+4636,520,,0,,N,,,,,,FALSE
+4637,520,,0,,N,,,,,,FALSE
+4638,520,,0,,N,,,,,,FALSE
+4639,835,,0,,N,,,,,,FALSE
+4640,835,,0,,N,,,,,,FALSE
+4641,835,,0,,N,,,,,,FALSE
+4642,835,,0,,N,,,,,,FALSE
+4643,835,,0,,N,,,,,,FALSE
+4644,835,,0,,N,,,,,,FALSE
+4645,835,,0,,N,,,,,,FALSE
+4646,835,,0,,N,,,,,,FALSE
+4647,835,,0,,N,,,,,,FALSE
+4648,836,,0,,N,,,,,,FALSE
+4649,836,,0,,N,,,,,,FALSE
+4650,836,,0,,N,,,,,,FALSE
+4651,836,,0,,N,,,,,,FALSE
+4652,836,,0,,N,,,,,,FALSE
+4653,836,,0,,N,,,,,,FALSE
+4654,836,,0,,N,,,,,,FALSE
+4655,836,,0,,N,,,,,,FALSE
+4656,836,,0,,N,,,,,,FALSE
+4657,715,,0,,N,,,,,,FALSE
+4658,715,,0,,N,,,,,,FALSE
+4659,715,,0,,N,,,,,,FALSE
+4660,715,,0,,N,,,,,,FALSE
+4661,715,,0,,N,,,,,,FALSE
+4662,715,,0,,N,,,,,,FALSE
+4663,715,,0,,N,,,,,,FALSE
+4664,715,,0,,N,,,,,,FALSE
+4665,715,,0,,N,,,,,,FALSE
+4666,716,,0,,N,,,,,,FALSE
+4667,716,,0,,N,,,,,,FALSE
+4668,716,,0,,N,,,,,,FALSE
+4669,716,,0,,N,,,,,,FALSE
+4670,716,,0,,N,,,,,,FALSE
+4671,716,,0,,N,,,,,,FALSE
+4672,716,,0,,N,,,,,,FALSE
+4673,716,,0,,N,,,,,,FALSE
+4674,716,,0,,N,,,,,,FALSE
+4675,838,,0,,N,,,,,,FALSE
+4676,838,,0,,N,,,,,,FALSE
+4677,838,,0,,N,,,,,,FALSE
+4678,838,,0,,N,,,,,,FALSE
+4679,838,,0,,N,,,,,,FALSE
+4680,838,,0,,N,,,,,,FALSE
+4681,838,,0,,N,,,,,,FALSE
+4682,838,,0,,N,,,,,,FALSE
+4683,838,,0,,N,,,,,,FALSE
+4684,791,,0,,N,,,,,,FALSE
+4685,791,,0,,N,,,,,,FALSE
+4686,791,,0,,N,,,,,,FALSE
+4687,791,,0,,N,,,,,,FALSE
+4688,791,,0,,N,,,,,,FALSE
+4689,791,,0,,N,,,,,,FALSE
+4690,791,,0,,N,,,,,,FALSE
+4691,791,,0,,N,,,,,,FALSE
+4692,791,,0,,N,,,,,,FALSE
+4693,839,,0,,N,,,,,,FALSE
+4694,839,,0,,N,,,,,,FALSE
+4695,839,,0,,N,,,,,,FALSE
+4696,839,,0,,N,,,,,,FALSE
+4697,839,,0,,N,,,,,,FALSE
+4698,839,,0,,N,,,,,,FALSE
+4699,839,,0,,N,,,,,,FALSE
+4700,839,,0,,N,,,,,,FALSE
+4701,839,,0,,N,,,,,,FALSE
+4702,840,,0,,N,,,,,,FALSE
+4703,840,,0,,N,,,,,,FALSE
+4704,840,,0,,N,,,,,,FALSE
+4705,840,,0,,N,,,,,,FALSE
+4706,840,,0,,N,,,,,,FALSE
+4707,840,,0,,N,,,,,,FALSE
+4708,840,,0,,N,,,,,,FALSE
+4709,840,,0,,N,,,,,,FALSE
+4710,840,,0,,N,,,,,,FALSE
+4711,566,,0,,N,,,,,,FALSE
+4712,566,,0,,N,,,,,,FALSE
+4713,566,,0,,N,,,,,,FALSE
+4714,566,,0,,N,,,,,,FALSE
+4715,566,,0,,N,,,,,,FALSE
+4716,566,,0,,N,,,,,,FALSE
+4717,566,,0,,N,,,,,,FALSE
+4718,566,,0,,N,,,,,,FALSE
+4719,566,,0,,N,,,,,,FALSE
+4720,567,,0,,N,,,,,,FALSE
+4721,567,,0,,N,,,,,,FALSE
+4722,567,,0,,N,,,,,,FALSE
+4723,567,,0,,N,,,,,,FALSE
+4724,567,,0,,N,,,,,,FALSE
+4725,567,,0,,N,,,,,,FALSE
+4726,567,,0,,N,,,,,,FALSE
+4727,567,,0,,N,,,,,,FALSE
+4728,567,,0,,N,,,,,,FALSE
+4729,570,,0,,N,,,,,,FALSE
+4730,570,,0,,N,,,,,,FALSE
+4731,570,,0,,N,,,,,,FALSE
+4732,570,,0,,N,,,,,,FALSE
+4733,570,,0,,N,,,,,,FALSE
+4734,570,,0,,N,,,,,,FALSE
+4735,570,,0,,N,,,,,,FALSE
+4736,570,,0,,N,,,,,,FALSE
+4737,570,,0,,N,,,,,,FALSE
+4738,841,,0,,N,,,,,,FALSE
+4739,841,,0,,N,,,,,,FALSE
+4740,841,,0,,N,,,,,,FALSE
+4741,841,,0,,N,,,,,,FALSE
+4742,841,,0,,N,,,,,,FALSE
+4743,841,,0,,N,,,,,,FALSE
+4744,841,,0,,N,,,,,,FALSE
+4745,841,,0,,N,,,,,,FALSE
+4746,841,,0,,N,,,,,,FALSE
+4747,842,,0,,N,,,,,,FALSE
+4748,842,,0,,N,,,,,,FALSE
+4749,842,,0,,N,,,,,,FALSE
+4750,842,,0,,N,,,,,,FALSE
+4751,842,,0,,N,,,,,,FALSE
+4752,842,,0,,N,,,,,,FALSE
+4753,842,,0,,N,,,,,,FALSE
+4754,842,,0,,N,,,,,,FALSE
+4755,842,,0,,N,,,,,,FALSE
+4756,843,,0,,N,,,,,,FALSE
+4757,843,,0,,N,,,,,,FALSE
+4758,843,,0,,N,,,,,,FALSE
+4759,843,,0,,N,,,,,,FALSE
+4760,843,,0,,N,,,,,,FALSE
+4761,843,,0,,N,,,,,,FALSE
+4762,843,,0,,N,,,,,,FALSE
+4763,843,,0,,N,,,,,,FALSE
+4764,843,,0,,N,,,,,,FALSE
+4765,844,,0,,N,,,,,,FALSE
+4766,844,,0,,N,,,,,,FALSE
+4767,844,,0,,N,,,,,,FALSE
+4768,844,,0,,N,,,,,,FALSE
+4769,844,,0,,N,,,,,,FALSE
+4770,844,,0,,N,,,,,,FALSE
+4771,844,,0,,N,,,,,,FALSE
+4772,844,,0,,N,,,,,,FALSE
+4773,844,,0,,N,,,,,,FALSE
+4774,574,,0,,N,,,,,,FALSE
+4775,574,,0,,N,,,,,,FALSE
+4776,574,,0,,N,,,,,,FALSE
+4777,574,,0,,N,,,,,,FALSE
+4778,574,,0,,N,,,,,,FALSE
+4779,574,,0,,N,,,,,,FALSE
+4780,574,,0,,N,,,,,,FALSE
+4781,574,,0,,N,,,,,,FALSE
+4782,574,,0,,N,,,,,,FALSE
+4783,575,,0,,N,,,,,,FALSE
+4784,575,,0,,N,,,,,,FALSE
+4785,575,,0,,N,,,,,,FALSE
+4786,575,,0,,N,,,,,,FALSE
+4787,575,,0,,N,,,,,,FALSE
+4788,575,,0,,N,,,,,,FALSE
+4789,575,,0,,N,,,,,,FALSE
+4790,575,,0,,N,,,,,,FALSE
+4791,575,,0,,N,,,,,,FALSE
+4792,580,,0,,N,,,,,,FALSE
+4793,580,,0,,N,,,,,,FALSE
+4794,580,,0,,N,,,,,,FALSE
+4795,580,,0,,N,,,,,,FALSE
+4796,580,,0,,N,,,,,,FALSE
+4797,580,,0,,N,,,,,,FALSE
+4798,580,,0,,N,,,,,,FALSE
+4799,580,,0,,N,,,,,,FALSE
+4800,580,,0,,N,,,,,,FALSE
+4801,582,,0,,N,,,,,,FALSE
+4802,582,,0,,N,,,,,,FALSE
+4803,582,,0,,N,,,,,,FALSE
+4804,582,,0,,N,,,,,,FALSE
+4805,582,,0,,N,,,,,,FALSE
+4806,582,,0,,N,,,,,,FALSE
+4807,582,,0,,N,,,,,,FALSE
+4808,582,,0,,N,,,,,,FALSE
+4809,582,,0,,N,,,,,,FALSE
+4818,586,,0,,N,,,,,,FALSE
+4819,586,,0,,N,,,,,,FALSE
+4820,586,,0,,N,,,,,,FALSE
+4821,586,,0,,N,,,,,,FALSE
+4822,586,,0,,N,,,,,,FALSE
+4823,586,,0,,N,,,,,,FALSE
+4824,586,,0,,N,,,,,,FALSE
+4825,586,,0,,N,,,,,,FALSE
+4826,586,,0,,N,,,,,,FALSE
+4827,864,,0,,N,,,,,,FALSE
+4828,864,,0,,N,,,,,,FALSE
+4829,864,,0,,N,,,,,,FALSE
+4830,864,,0,,N,,,,,,FALSE
+4831,864,,0,,N,,,,,,FALSE
+4832,864,,0,,N,,,,,,FALSE
+4833,864,,0,,N,,,,,,FALSE
+4834,864,,0,,N,,,,,,FALSE
+4835,864,,0,,N,,,,,,FALSE
+4836,865,,0,,N,,,,,,FALSE
+4837,865,,0,,N,,,,,,FALSE
+4838,865,,0,,N,,,,,,FALSE
+4839,865,,0,,N,,,,,,FALSE
+4840,865,,0,,N,,,,,,FALSE
+4841,865,,0,,N,,,,,,FALSE
+4842,865,,0,,N,,,,,,FALSE
+4843,865,,0,,N,,,,,,FALSE
+4844,865,,0,,N,,,,,,FALSE
+4845,867,,0,,N,,,,,,FALSE
+4846,867,,0,,N,,,,,,FALSE
+4847,867,,0,,N,,,,,,FALSE
+4848,867,,0,,N,,,,,,FALSE
+4849,867,,0,,N,,,,,,FALSE
+4850,867,,0,,N,,,,,,FALSE
+4851,867,,0,,N,,,,,,FALSE
+4852,867,,0,,N,,,,,,FALSE
+4853,867,,0,,N,,,,,,FALSE
+4854,,,0,,N,,,,,,FALSE
+4855,,,0,,N,,,,,,FALSE
+4856,,,0,,N,,,,,,FALSE
+4857,,,0,,N,,,,,,FALSE
+4858,,,0,,N,,,,,,FALSE
+4859,,,0,,N,,,,,,FALSE
+4860,,,0,,N,,,,,,FALSE
+4861,,,0,,N,,,,,,FALSE
+4862,,,0,,N,,,,,,FALSE
+4863,801,Poikilocytosis,0,,N,,,,,,FALSE
+4864,801,Hypochromia,0,,N,,,,,,FALSE
+4865,801,Ovalocytosis,0,,N,,,,,,FALSE
+4866,801,Tear Drop Cells,0,,N,,,,,,FALSE
+4867,801,Schistocytosis,0,,N,,,,,,FALSE
+4868,801,Basophilic Stippling,0,,N,,,,,,FALSE
+4869,801,Burr Cells,0,,N,,,,,,FALSE
+4870,801,Loptocytes,0,,N,,,,,,FALSE
+4871,318,Total Lipids,0,,N,,mg/dl,,450 - 1000,450 - 1000,FALSE
+4872,257,Myelocytes,0,,N,,%,,,,FALSE
+4873,257,Promyelocytes,0,,N,,%,,,,FALSE
+4874,257,Metamyelocyte,2,,N,,%,,,,FALSE
+4875,257,Blasts,2,,N,,%,,,,FALSE
+4876,257,Normoblasts,2,,N,,%,,,,FALSE
+4877,257,NRB's,2,,N,,%,,,,FALSE
+4911,257,ESR,3,,N,,mm/1st Hr,,Less Than: 10.00,Less Than: 10.00,FALSE

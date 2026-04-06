@@ -1,0 +1,686 @@
+TestNo,TestID,Test Description,Charges,Sample Require,Carry Out,Report,Category,After Days,ReportType,ReportHead,Selected
+2,100,l,"Rs1,600.00 ",17-Ketosteroids (24 Hrs Urine),Everyday,After 7 Days,Routine,3,5,SPECIAL TEST REPORT,TRUE
+3,101,Dengue (NS1)  Screening,"Rs1,500.00 ",Serum/Blood,Everyday,After 7 Days,Routine,3,4,SPECIAL TEST REPORT,TRUE
+4,102,17-Ketosteroids (24 Hrs Urine),"Rs2,060.00 ",24 Hrs Urine,Everyday,After 7 Days,Special,7,5,17-Ketosteroids (24 Hrs Urine),FALSE
+5,103,17-OH CBCB (17-OHP),"Rs1,350.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,17-OH Progesterone,FALSE
+11,104,Vitamin D3,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Weeks,Special,14,5,SPECIAL TEST REPORT:,TRUE
+12,105,5 - HIAA (Hydroxy Indole Acetic Acid),"Rs1,100.00 ",24 Hrs Urine,Everyday,After 5 Days,Special,5,5,5 - H.I.A.A. Report,FALSE
+13,106,A/G Ratio,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,FALSE
+612,107,Abnormal Hb Quantitation,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+24,108,Absolute Eosinophil Count,Rs90.00 ,3 cc Blood In EDTA,Everyday,Sameday,Special,0,5,Absolute Eosinophil Count Report,FALSE
+28,109,Absolute Values/Cell Counts,Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Special,0,5,Absolute Values/Cell Counts,FALSE
+14,110,ACE (Angiotensin Converting Enzyme),"Rs1,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,SPECIAL CHEMISTRY REPORT,FALSE
+614,111,Acid Phosphatase,Rs860.00 ,3-5 cc Clotted Blood/Serum,Everday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,FALSE
+616,112,AMH,"Rs6,500.00 ",3-5 cc Clotted Blood/Serum,Everday,Next Day,Special,1,5,,FALSE
+615,113,Acid Phosphatase (Total),Rs860.00 ,3-5 cc Clotted Blood/Serum,Everday,Next Day,Special,1,5,Acid Phosphatase (Total),FALSE
+613,114,Acnthamoba Keratitis (Conjuctive),Rs800.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+16,115,ACTH,"Rs2,700.00 ",3-5 cc Blood in EDTA/Serum,Everyday,After 2 Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+652,116,AFB Smear,"Rs1,000.00 ",Any Specimen,Everday,Sameday,Routine,0,5,,FALSE
+792,117,ALA Urine,Rs900.00 ,24 Hrs Urine/Random Urine,Everyday,After 1-Week,Special,7,5,ALA Urine,FALSE
+30,118,Albumin,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+649,119,Albumine (Urine),Rs250.00 ,24 Hrs Urine/Random Urine,Everday,Next Day,Routine,1,5,MISC. CHEMISTRY REPORT:,TRUE
+31,120,Alcohol Level,Rs790.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,Alcohol Level Report,FALSE
+32,121,Aldolase,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,TRUE
+33,122,Aldosterone Level,"Rs4,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Aldosterone Level,FALSE
+34,123,Alkaline Phosphate,Rs350.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+35,124,ALPHA 1-Anti Trypsin Level (L-1),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,CARDIAC ENZYMES REPORT,FALSE
+36,125,ALPHA Feto-protein (AFP),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Nextday,Special,1,5,TUMOUR MARKERS REPORT,TRUE
+847,126,Alpha-MDBH,Rs800.00 ,3-5cc Clotted Blood/Serum,Everyday,Nextday,Special,1,5,CARDIAC ENZYMES REPORT,FALSE
+617,127,Amino Acid,Rs950.00 ,24 Hrs Urine,Everday,After 1 Week,Special,7,5,Amino Acid,FALSE
+618,128,Amino Acid Chromatography,Rs950.00 ,24 Hrs Urine,Everday,After 1 Week,Special,7,5,Amino Acid Chromatography,FALSE
+38,129,Aminophylline / Theophylline,Rs500.00 ,3-5 cc Clotted Blood/seum,Everyday,After 2 Days,Special,2,5,Aminophylline / Theophylline,FALSE
+39,130,Ammonia (NH3),"Rs2,200.00 ",3-5 cc Blood In EDTA,Everyday,Nextday,Special,1,5,SERUM ELECTROLYTES REPORT,FALSE
+40,131,Amylase,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BIO-CHEMISTRY REPORT:,FALSE
+41,132,Amylase (Urine),Rs760.00 ,24 Hrs Urine/Random Urine,Everyday,Sameday,Routine,0,5,SPECIAL CHEMISTRY REPORT,FALSE
+19,133,ANA,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SEROLOGY REPORT,TRUE
+20,134,ANA By Elisa,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Wednesday,Friday,Special,3,5,A.N.A. By Elisa,FALSE
+21,135,ANCA-C,"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Thursday,After 1-Week,Special,7,5,A.N.C.A - C,FALSE
+619,136,ANCA-C (IgG),"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+620,137,ANCA-C (IgM),"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,ANCA-C (IgM),FALSE
+22,138,ANCA-P,"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Thursday,After 1-Week,Special,7,5,A.N.C.A.,FALSE
+43,139,Androgen Level,"Rs3,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Androgen Level,FALSE
+44,140,Androstenidione Level,"Rs2,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Androstenidione Level,FALSE
+621,141,Anemia Absolute Values,Rs200.00 ,2-3 Blood in EDTA,Everday,Next Day,Routine,1,5,,FALSE
+623,142,Anti B2-Glycoprotein (IgG/IgM),Rs700.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+622,143,Anti B2-Glycoprotein 1 Screen,Rs700.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+624,144,Anti Cardiac Abs (IFA Method),Rs700.00 ,,Everday,After 1 Week,Special,7,5,BIO-CHEMISTRY REPORT,TRUE
+45,145,Anti Cardiolipin lgG,"Rs3,500.00 ",3-5 cc Clotted Blood/Serum,Thursday,After 1-Week,Special,7,5,Anti Cardiolipin lgG,FALSE
+46,146,Anti Cardiolipin lgM,"Rs3,500.00 ",3-5 cc Clotted Blood/Serum,Thursday,After 1-Week,Special,7,5,Anti Cardiolipin lgM,FALSE
+47,147,Anti Centromer Abs,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Centromer Abs,FALSE
+48,148,Anti Cytoplasmic Antibodies,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Cytoplasmic Antibodies,FALSE
+625,149,Anti ds DNA,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everday,Next Day,Routine,1,5,,FALSE
+49,150,anti,Rs650.00 ,3-5 cc Clotted Blood/Serum,Wednesday,After 1-Week,Special,7,5,SEROLOGY REPORT,FALSE
+626,151,Anti DS DNA IgG,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+627,152,Anti DS DNA IgM,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+50,153,Anti Endomysial Abs,"Rs1,700.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Endomysial Abs,TRUE
+628,154,Anti Epstein Barr Virus IgG (EBV),Rs700.00 ,3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+629,155,Anti Epstein Barr Virus IgM (EBV),Rs700.00 ,3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+51,156,Anti GBM (Glomerular Basement Membrane),"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti G.B.M.,FALSE
+52,157,Anti Gliadin Antibodies lgA,"Rs2,060.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Gliadin lgA,FALSE
+53,158,Anti Gliadin Antibodies lgG,"Rs2,060.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Gliadin lgG,FALSE
+54,159,Anti Gliadin Antibodies lgM,"Rs2,060.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Gliadin lgM,FALSE
+650,160,Anti HB core (Total),"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everday,After 4-Days,Special,4,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+56,161,Anti HB core lgG,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Tue/Fri,After 1-Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+57,162,Anti HB core lgM,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Tue/Fri,After 1-Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+58,163,Anti HBe,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Tue/Fri,After 1-Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+59,164,Anti HbSAg  (ELISA),"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+61,165,Anti HCV (ELISA),"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+60,167,Anti HCV  (Screening),Rs350.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,2,SCREENING REPORT,TRUE
+651,168,Anti HDV IgM,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+62,169,Anti HEV lgG,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Tue/Fri,After 3-Days,Special,3,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+63,170,Anti HEV lgM,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Tue/Fri,After 3-Days,Special,3,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+630,171,Anti HGB,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+774,172,Anti HGV IgG,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3 Days,Special,3,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+773,173,Anti HGV IgM,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3 Days,Special,3,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+66,174,Anti HIV - 1 & 2 (ELISA),"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,4,AIDS TEST,TRUE
+65,175,Anti HIV (Screening),Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,2,SCREENING REPORT,TRUE
+631,176,Anti HSV IgG (1+2),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+632,177,Anti HSV IgM (1+2),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,4,HEPATITIS VIROLOGICAL REPORT,FALSE
+67,178,Anti JO-1,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti JO-1,FALSE
+68,179,Anti KLM (Kidney Liver Microsomal Abs),"Rs1,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti L.K.M,FALSE
+633,180,Anti Lacto Ferrin,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+634,181,Anti Leucocyte Plasma Abs,"Rs1,050.00 ",2-3 cc Blood in EDTA,Everday,After 1 Week,Special,7,5,,FALSE
+69,182,Anti Microsomal Abs (AMA),"Rs1,225.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Microsomal Abs,FALSE
+70,183,Anti Mitochondrial Antibody,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Wednesday,After 1-Week,Special,7,5,Anti Mitochondrial Antibody,FALSE
+635,184,Anti Nucleosome (Lupus Abs SLE),"Rs1,900.00 ",,Everday,After 1 Week,Special,7,5,,FALSE
+636,185,Anti Nucleotide Abs,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+72,186,Anti Phospholipid lgG,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Wednesday,After 1-Week,Special,7,4,SPECIAL CHEMISTRY REPORT,TRUE
+73,187,Anti Phospholipid lgM,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Wednesday,After 1-Week,Special,7,5,Anti Phospholipid lgM,FALSE
+639,188,Anti Prothrombine (Screen),Rs950.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+637,189,Anti Prothrombine IgA,Rs950.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+638,190,Anti Prothrombine IgG,Rs950.00 ,,Everday,After 1 Week,Special,7,5,,FALSE
+75,191,Anti SCL-70,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti SCL-70,FALSE
+76,192,Anti Smooth Muscle Abs (SMA),"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Wednesday,After 1-Week,Special,7,5,Anti Smooth Muscle Abs,FALSE
+77,193,Anti Sperm Antibodies,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Anti Sperm Antibodies,FALSE
+640,194,Anti SS-A (RO),"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+641,195,Anti SS-B (LA),"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+78,196,Anti Thrombin-III,"Rs2,150.00 ",Citrate Tube (From Lab),1st & 3rd,After 2-Week,Special,14,5,Anti Thrombin-III,FALSE
+79,197,Anti Thyroglobulin Antibodies,,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Anti Thyroglobulin Antibodies,FALSE
+642,198,Anti Tissue Transgludaminase IgA,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,4,SPECIAL REPORT,TRUE
+643,199,Anti Tissue Transgludaminase IgG & IgA,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,SPECIAL REPORT,TRUE
+644,200,APO Lipoprotein A,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+645,201,APO Lipoprotein B,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everday,After 1 Week,Special,7,5,,FALSE
+23,202,APTT (Activated Partial Thromboplastin Time),Rs350.00 ,Citrate Tube (From Lab),Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+81,203,Arterial Blood Gases (ABG's),Rs800.00 ,3-5 cc Aterial Heparnized Sample,Everyday,Sameday,Special,0,5,Arterial Blood Gases (ABG's),TRUE
+82,204,Ascitic Fluid For AFB Culture,"Rs2,000.00 ",Specimen Fluid,Everyday,After 6-Weeks,Special,42,5,Ascitic Fluid For AFB Culture,TRUE
+83,205,Ascitic Fluid For AFB Smear / Z.N.,Rs800.00 ,Specimen Fluid,Everyday,Sameday,Routine,0,5,Ascitic Fluid For AFB Smear / Z.N.,TRUE
+84,206,Ascitic Fluid For Amylase,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Ascitic Fluid For Amylase,TRUE
+85,207,Ascitic Fluid For Analysis (C/E),"Rs1,800.00 ",Specimen Fluid,Everyday,Next Day,Routine,1,5,Ascitic Fluid Analysis (C/E) Report,TRUE
+86,208,Ascitic Fluid For C / S,"Rs2,000.00 ",Specimen Fluid,Everyday,After 7 Days,Special,7,5,Ascitic Fluid For C / S,TRUE
+87,209,Ascitic Fluid For Cytology,"Rs1,600.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Ascitic Fluid For Cytology,TRUE
+88,210,Ascitic Fluid For Gram Stain,Rs400.00 ,Specimen Fluid,Everyday,Sameday,Routine,0,5,Ascitic Fluid For Gram Stain,TRUE
+89,211,Ascitic Fluid For LDH,"Rs1,000.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Ascitic Fluid For L.D.H.,TRUE
+646,212,Ascitic Fluid for Malignant Cell,"Rs2,000.00 ",Specimen Fluid,Everday,Next Day,Special,1,5,,TRUE
+90,213,Ascitic Fluid For MTB By PCR,"Rs4,000.00 ",Specimen Fluid,Everyday,After 10 Days,Special,10,5,Ascitic Fluid For MTB By PCR,TRUE
+647,214,Ascitic Fluid for Protein,"Rs1,000.00 ",Specimen Fluid,Everday,Sameday,Routine,7,5,,TRUE
+91,215,ASO TITRE,"Rs1,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SEROLOGY REPORT,TRUE
+92,216,Asperrgillus Abs,"Rs2,050.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Asperrgillus Abs,FALSE
+845,217,AST (SGOT),Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,CARDIAC ENZYMES REPORT,TRUE
+94,218,Atypical Lymphocytes,Rs150.00 ,3 cc Blood In EDTA,Everyday,After 1-Week,Special,7,5,Atypical Lymphocytes,FALSE
+648,219,Azure Granules,Rs300.00 ,Random Urine,Everday,Next Day,Special,1,5,,FALSE
+96,220,B-2 Micro Globulin,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,B-2 Micro Globulin,FALSE
+837,221,Bacterial Colony Count,"Rs1,200.00 ",Any Specimen,Everyday,After 3-Days,Special,3,5,,FALSE
+98,222,Bence Jones Protein (Urine),"Rs1,000.00 ",Random Urine,Everyday,Sameday,Routine,0,5,Bence Jones Protein (Urine),FALSE
+99,223,Beta HCG,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,7,5,ENDOCRINOLOGY REPORT,TRUE
+101,224,Bicarbonate (HCO3),"Rs1,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SERUM ELECTROLYTES REPORT,TRUE
+659,225,Bicorbonate (HCO3) (Urine),"Rs1,100.00 ",24 Hrs Urine,Everyday,Sameday,Routine,0,5,,FALSE
+102,226,BIL SGPT SGOT ALK  PROT ALB,Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BIL SGPT SGOT ALK  PROT ALB,FALSE
+655,227,BIL SGPT SGOT ALK  PROT ALB GGT,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,FALSE
+104,228,Bilirubin Direct (Conjugated),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+106,229,Bilirubin Indirect (Unconjugated),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+105,230,Bilirubin Total,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+663,231,Biopsy (Large),"Rs5,500.00 ",Specimen,Everyday,After 1-Week,Special,7,5,,FALSE
+107,232,Biopsy For H/P (Small),"Rs2,800.00 ",Specimen,Everyday,After 1-Week,Special,7,5,HISTOPATHOLOGY REPORT,FALSE
+656,233,Biopsy for H/P Review,"Rs2,000.00 ",Specimen,Everyday,After 1-Week,Special,7,5,HISTOPATHOLOGY REPORT,FALSE
+662,234,Biopsy Extra  Large,"Rs6,500.00 ",Specimen,Everyday,After 1-Week,Special,7,5,HISTOPATHOLOGY REPORT,FALSE
+661,235,Biopsy Large,"Rs5,500.00 ",Specimen,Everyday,After 1-Week,Special,7,5,HISTOPATHOLOGY REPORT,FALSE
+660,236,Biopsy Small,"Rs2,800.00 ",Specimen,Everyday,After 1-Week,Special,7,2,HISTOPATHOLOGY REPORT,TRUE
+108,237,Bleeding Time,Rs300.00 ,Contact Lab,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+110,238,Retic Count,"Rs1,000.00 ",3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,Blood C/E Retic Count,FALSE
+257,239,CBC-Blood Complete Examination,Rs800.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT:,TRUE
+111,240,Heamogram,Rs300.00 ,3 cc Blood in EDTA,Everyday,Same day,Special,0,5,Blood Count Report:,TRUE
+112,241,Blood Culture For Anaerobic,"Rs2,200.00 ",Culture Vial,Everyday,After 1-Week,Special,7,5,Blood Culture For Anaerobic,FALSE
+664,242,Blood Eosinophil Count,Rs370.00 ,2-3 cc Blood In EDTA,Everyday,Next Day,Special,1,5,,FALSE
+113,243,Blood Film For Filariasis    x,Rs600.00 ,3 cc Blood In EDTA,Everyday,Next Day,Special,1,5,Blood Film For Filariasis,FALSE
+114,244,Blood For C/S,"Rs2,500.00 ",Culture Vial,Everyday,After 1-Week,Special,7,5,Blood For C/S,TRUE
+665,245,Blood for MTB by PCR,"Rs5,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,,TRUE
+117,246,Blood Group & Cross Match,Rs800.00 ,3 cc Blood In EDTA/Clotted,Everyday,Sameday,Routine,0,5,BLOOD GROUP & CROSS MATCHING REPORT,TRUE
+118,247,Blood Group & Rh Factor,Rs200.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,BLOOD GROUP REPORT,TRUE
+666,248,Blood Osmolalty    x,Rs650.00 ,2-3 cc Blood In EDTA,Everyday,After 2-Days,Special,2,5,,FALSE
+667,249,Blood Smear for MP,Rs500.00 ,2-3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,,TRUE
+109,250,RFT/Renal Function,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,RENAL FUNCTION REPORT:,TRUE
+119,251,Biopsy Medium,"Rs4,000.00 ",Specimen,On Call,After 4-Days,Special,7,5,Bone Marrow Biopsy Report,FALSE
+674,252,Bone Marrow Slides Review,"Rs1,600.00 ",Slides,Everyday,After 5-Days,Special,7,5,Bone Marrow Biopsy Report,FALSE
+668,253,Breast Milk for C/E         x,Rs800.00 ,Breast Milk,Everyday,Next Day,Routine,1,5,MILK ANALYSIS REPORT,TRUE
+669,254,Breast Milk for Culture,"Rs1,200.00 ",Breast Milk,Everyday,After 3-Days,Special,7,5,,FALSE
+670,255,Breast Milk for Cytology,Rs600.00 ,Breast Milk,Everyday,After 3-Days,Special,7,5,,FALSE
+671,256,Breast Milk for Gram Stains,Rs600.00 ,Breast Milk,Everyday,Sameday,Routine,7,5,,FALSE
+672,257,Breast Milk for ZN,Rs600.00 ,Breast Milk,Everyday,Sameday,Routine,0,5,,FALSE
+121,258,Bronchial Washing AFB Culture,"Rs1,500.00 ",Specimen Fluid,Everyday,After 6-Weeks,Special,6,5,Bronchial Washing AFB Culture,FALSE
+122,259,Bronchial Washing C/S,"Rs1,200.00 ",Specimen Fluid,Everyday,After 3-Days,Special,6,5,Bronchial Washing C/S,FALSE
+120,260,Bronchial Washing for Analysis,Rs900.00 ,Specimen Fluid,Everyday,Next Day,Special,7,5,Bronchial Washing,FALSE
+673,261,Bronchial Washing for Cytology,"Rs1,000.00 ",Specimen Fluid,Everyday,After 3-Days,Special,7,5,,FALSE
+123,262,Bronchial Washing For Gram,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,7,5,Bronchial Washing For Gram,FALSE
+124,263,Bronchial Washing For ZN,Rs500.00 ,Specimen Fluid,Everyday,Sameday,Routine,7,5,Bronchial Washing For ZN,FALSE
+125,264,Bronchial Washing MTB By PCR,"Rs6,000.00 ",Specimen Fluid,Everyday,After 10-Days,Special,10,5,Bronchial Washing MTB By PCR,FALSE
+126,265,Brucella Test,Rs275.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,4,Brucella Test,TRUE
+127,266,Buceal Smear for Bar Bodies    x,Rs550.00 ,Contact Lab,Everyday,Next Day,Special,1,5,Buceal Smear for Bar Bodies,FALSE
+128,267,BUN,Rs450.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,RENAL FUNCTION REPORT:,TRUE
+131,268,C-2 Monitring   x,"Rs1,400.00 ",3 cc Blood in EDTA,Everyday,After 2-Days,Special,2,5,C-2 Monitring,FALSE
+132,269,C-3,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 5-Days,Special,5,5,SPECIAL BIO-CHEMISTRY REPORT,TRUE
+133,270,C-4,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 5-Days,Special,5,5,SPECIAL BIO-CHEMISTRY REPORT,TRUE
+134,271,CA 125,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,5,5,TUMOUR MARKERS REPORT,TRUE
+135,272,CA 15-3,"Rs3,600.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,TUMOUR MARKERS REPORT,FALSE
+136,273,CA 19-9,"Rs2,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,TUMOUR MARKERS REPORT,TRUE
+722,274,CA 72-4    x,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,TUMOUR MARKERS REPORT,FALSE
+137,275,Calcitonin    x,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Calcitonin,FALSE
+138,276,Calcium,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,1,5,SERUM ELECTROLYTES REPORT,TRUE
+680,277,Calcium (Urine),"Rs1,000.00 ",24 Hours/Random Urine,Everyday,Sameday,Routine,1,5,Calcium (Urine) Report,TRUE
+675,278,Calcium Ionized    x,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Calcium Ionized Report,FALSE
+723,279,Calcium/Creatinine Ratio,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Routine,1,5,Calcium/Creatinine Ratio,FALSE
+724,280,Calculi Analysis (Stone)  x,"Rs1,400.00 ",Specimen Stone,Everyday,After 1 Week,Special,7,5,Calculi Analysis (Stone),FALSE
+725,281,Calculi Analysis (Urine)   x,Rs800.00 ,24 Hrs Urine/Random Urine,Everyday,After 1 Week,Special,7,5,Calculi Analysis (Urine),FALSE
+726,282,Candida Albicans Abs   x,Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,Candida Albicans Abs,FALSE
+141,283,"Carbamazepine (Tegretol,Epilepin)",Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,DRUGS REPORT,FALSE
+142,284,"Cardiac Enzymes (CPK,CKMB,SGOT,LDH)","Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Routine,1,5,CARDIAC ENZYMES REPORT-Profile,TRUE
+727,285,Casoni       x,Rs900.00 ,,Everyday,After 10 Days,Special,10,5,,FALSE
+143,286,Catecholamines (24 Hrs)    x,"Rs1,200.00 ",24 Hours Urine,Everyday,After 1-Week,Special,7,5,Catecholamines (24 Hrs),FALSE
+129,287,CEA,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,TUMOUR MARKERS REPORT,TRUE
+144,288,Ceruloplasmin,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Ceruloplasmin,FALSE
+728,289,Cervical Biopsy   x,"Rs1,200.00 ",Cervical Biopsy,Everyday,After 10 Days,Special,10,5,,FALSE
+729,290,Cervical Cone Biopsy   x,"Rs1,200.00 ",Cervical Cone Biopsy,Everyday,After 10 Days,Special,10,5,,FALSE
+730,291,Cervical Swab C/S,"Rs1,200.00 ",Cervical Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+145,292,Chickenpox Abs    x,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Chickenpox abs,FALSE
+676,293,Chickenpox IgG    x,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Chickenpox abs,FALSE
+677,294,Chickenpox IgM    x,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Chickenpox abs,FALSE
+146,295,Chloride,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SERUM ELECTROLYTES REPORT,TRUE
+731,296,Chloride (Urine),Rs150.00 ,24 Hrs Urine/Random Urine,Everyday,Next Day,Routine,1,5,,FALSE
+147,297,Cholesterol,Rs400.00 ,3-5 cc Clotted Blood/,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+172,298,Chylomicrons    x,Rs250.00 ,3-5 cc Clotted Blood/,Everyday,Sameday,,0,5,LIPID PROFILE REPORT,FALSE
+149,299,CK-MB,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Routine,1,5,CLINICAL CHEMISTRY:,TRUE
+150,300,Clotting Time,Rs300.00 ,Contact Lab,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+151,301,CMV lgG,"Rs1,600.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,CYTO MAGALO VIRUS REPORT,TRUE
+152,302,CMV lgM,"Rs1,600.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,CYTO MAGALO VIRUS REPORT,TRUE
+153,303,Cocaine,Rs650.00 ,Random Urine,Everyday,After 2-Days,Special,2,5,Cocaine,FALSE
+154,304,Cold Agglutination Test,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Cold Agglutination Test,FALSE
+156,305,Coomb's Test (Direct),"Rs1,200.00 ",3 cc Blood in EDTA,Everyday,Sameday,Routine,0,5,COOMB's TEST REPORT,TRUE
+157,306,Coomb's Test (Indirect),"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,COOMB's TEST REPORT,TRUE
+158,307,Copper,"Rs1,700.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,SERUM ELECTROLYTES REPORT,FALSE
+678,308,Copper (Urine),"Rs1,650.00 ",24 Hours/Random Urine,Everyday,After 1-Week,Special,7,5,Copper (Urine) Report,FALSE
+159,309,Coprophyrins (Corporphyrins)  x,Rs250.00 ,Random Urine,Everyday,After 2-Days,Special,2,5,Coprophyrins,FALSE
+160,310,Cortisol (A.M.),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT:,TRUE
+161,311,Cortisol (P.M.),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT:,TRUE
+163,312,Cortisol (Random Urine),"Rs2,000.00 ",Random Urine,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+162,313,Cortisol (Urine 24 Hours),"Rs2,000.00 ",24 Hours Urine,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+164,314,C-Peptide Level,"Rs3,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+721,315,C-Peptide Level (Urine),"Rs2,000.00 ",24 Hrs Urine/Random Urine,Everyday,After 1 Week,Special,7,5,ENDOCRINOLOGY REPORT,FALSE
+165,316,CPK,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Routine,1,5,CLINICAL CHEMISTRY:,TRUE
+166,317,Creatinine,Rs350.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,RENAL FUNCTION REPORT:,TRUE
+679,318,Creatinine (Urine),Rs600.00 ,24 Hours/Random Urine,Everyday,Sameday,Routine,0,5,URINARY/RENAL FUNCTION REPORT,FALSE
+168,319,Creatinine Clearance,Rs600.00 ,3-5 cc Clotted Blood/24 Hrs Urine,Everyday,Sameday,Routine,0,5,URINARY/RENAL FUNCTION REPORT,TRUE
+170,320,Cross Matching & Blood Group,Rs800.00 ,3 cc Blood in EDTA/Clotted-Donor & Patient,Everyday,Sameday,Routine,0,5,CROSS MATCHING REPORT,TRUE
+169,321,Cross Matching With Elisa    x,"Rs3,800.00 ",3 cc Blood in EDTA/Clotted-Donor & Patient,Everyday,Next Day,Special,1,4,CROSS MATCHING WITH ELISA REPORT,TRUE
+732,322,Cross Matching with Screening,"Rs1,800.00 ",Patient/Donor,Everyday,Sameday,Routine,0,5,CROSS MATCHING WITH SCREENING REPORT,TRUE
+171,323,CRP (High Sensitivity),"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SPECIAL CHEMISTRY PROTEIN,TRUE
+173,324,Cryoglobulin Level,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,Cryoglobulin Level Report,FALSE
+174,325,CSF For AFB Culture,"Rs1,500.00 ",Specimen CSF Fluid,Everyday,After 6 Weeks,Special,36,5,CSF For AFB Culture,FALSE
+175,326,CSF For Analysis,"Rs2,200.00 ",Specimen CSF Fluid,Everyday,Next Day,Routine,1,5,CEREBROSPINAL FLUID ANALYSIS  REPORT,FALSE
+682,327,CSF for C/S,"Rs2,500.00 ",Specimen CSF Fluid,Everyday,After 3-Days,Special,3,5,CSF for C/S Report,FALSE
+735,328,CSF for Chloride   x,Rs200.00 ,CSF,Everyday,Sameday,Routine,0,5,,FALSE
+178,329,CSF For Cytology,"Rs1,600.00 ",Specimen CSF Fluid,Everyday,Next Day,Special,1,5,CSF For Cytology,FALSE
+734,330,CSF for Glucose,Rs700.00 ,CSF,Everyday,Sameday,Routine,0,5,,FALSE
+179,331,CSF For Gram Stain,Rs800.00 ,Specimen CSF Fluid,Everyday,Sameday,Routine,0,5,CSF For Gram Stain,FALSE
+180,332,CSF For Lactate Level   x,"Rs1,000.00 ",Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For Lactate Level,FALSE
+181,333,CSF For LDH,Rs800.00 ,Specimen CSF Fluid,Everyday,Next Day,Routine,1,5,CSF For LDH,FALSE
+182,334,CSF For lgA,Rs900.00 ,Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For lgA,FALSE
+183,335,CSF For lgG,Rs900.00 ,Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For lgG,FALSE
+184,336,CSF For lgM,Rs600.00 ,Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For lgM,FALSE
+185,337,CSF For Measels lgG,"Rs1,100.00 ",Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For Measels lgG,FALSE
+186,338,CSF For Measels lgM,"Rs1,100.00 ",Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For Measels lgM,FALSE
+187,339,CSF For MTB By PCR,"Rs4,000.00 ",Specimen CSF Fluid,Everyday,After 10 Days,Special,10,5,CSF For MTB By PCR,FALSE
+188,340,CSF For Mumps Abs,"Rs1,100.00 ",Specimen CSF Fluid,Everyday,After 1 Week,Special,7,5,CSF For Mumps abs,FALSE
+189,341,CSF For Oligloconal Bands,"Rs1,300.00 ",Specimen CSF Fluid,Everyday,After 1-Week,Special,7,5,CSF For Oligloconal Bands,FALSE
+733,342,CSF for Protein,Rs700.00 ,CSF,Everyday,Sameday,Routine,0,5,,FALSE
+736,345,CSF for Pyrupat  x,Rs300.00 ,CSF,Everyday,After 2-Days,Special,2,5,,FALSE
+737,346,CSF for Xanthochromia,Rs50.00 ,CSF,Everyday,Sameday,Routine,0,5,,FALSE
+190,347,CSF For Z.N. Stain,Rs400.00 ,Specimen CSF Fluid,Everyday,Sameday,Routine,0,5,CSF For Z.N. Stain,FALSE
+191,348,CVP TIP For C/S,"Rs1,000.00 ",Specimen,Everyday,After 3-Days,Special,3,5,CVP TIP For C/S,FALSE
+192,349,Cyclosporin Level,"Rs3,200.00 ",3 cc Blood in EDTA,Everyday,After 2-Days,Special,2,5,Cyclosporin Level Report,FALSE
+745,350,Cyst Fluid for AFB/ZN,Rs150.00 ,Cyst Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+738,351,Cyst Fluid for Amylase  x,Rs500.00 ,Cyst Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+744,352,Cyst Fluid for C/E,Rs500.00 ,Cyst Fluid,Everyday,Next Day,Special,1,5,Cyst Fluid Analysis (C/E) Report,FALSE
+739,353,Cyst Fluid for C/S,"Rs1,000.00 ",Cyst Fluid,Everyday,After 3-Days,Special,3,5,,FALSE
+740,354,Cyst Fluid for Cytology,"Rs1,000.00 ",Cyst Fluid,Everyday,Next Day,Special,1,5,,FALSE
+741,355,Cyst Fluid for Gram Stain,Rs150.00 ,Cyst Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+742,356,Cyst Fluid for Malignant Cell,Rs500.00 ,Cyst Fluid,Everyday,Next Day,Special,1,5,,FALSE
+743,357,Cyst Fluid for Protein,Rs150.00 ,Cyst Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+193,358,Cytology (Slides),Rs600.00 ,Slides,Everyday,After 4-Days,Special,4,5,Cytology Report,FALSE
+746,359,D-Dimer   x,"Rs2,000.00 ",3cc Blood in EDTA,Everyday,Next Day,Special,1,5,HAEMATOLOGY REPORT,FALSE
+196,360,DHEA SO4,"Rs4,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,TRUE
+747,361,Dengue (IgG & IgM) Screening,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,7,5,SEROLOGY REPORT,TRUE
+197,362,Dengue Virus IgG,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,DRUGS REPORT,FALSE
+198,363,Dengue Virus IgM,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,DRUGS REPORT,FALSE
+199,364,DLC (Differential Lecucyte Count),Rs200.00 ,3-5 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+204,365,E.B.V. Abs (Monospot),Rs300.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,E.B.V. Abs,FALSE
+205,366,Ear Swab For AFB C/S,"Rs1,000.00 ",Swab,Everyday,After 6-Weeks,Special,42,5,Ear Swab For AFB C/S Report,FALSE
+206,367,Ear Swab For AFB Staining (Smear),Rs400.00 ,Swab,Everyday,Sameday,Routine,0,5,Ear Swab For AFB Staining Report,FALSE
+207,368,Ear Swab For C/S,"Rs1,000.00 ",Swab,Everyday,After 3-Days,Special,3,5,Ear Swab For C/S,FALSE
+208,369,Ear Swab For Gram Staining,Rs200.00 ,Swab,Everyday,Sameday,Routine,0,5,Ear Swab For Gram Staining,FALSE
+748,370,Echynococcus Granulosus Abs,"Rs1,100.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+210,372,ENA Profile,"Rs9,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Weeks,Special,14,5,ENA Profile,FALSE
+749,373,Endo Cervical Swab Cytology,Rs800.00 ,,Everyday,After 1-Week,Special,7,5,,FALSE
+750,374,Entamoeba Histolytica Abs,Rs800.00 ,,Everyday,After 1-Week,Special,7,5,,FALSE
+212,375,Eosinophil Count,Rs400.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+215,376,ESR,Rs400.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+216,378,"Estradiol (Estrogen Level, E2)","Rs1,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+751,379,"Estradiol (Estrogen Level, E2)-Urine","Rs1,100.00 ",24 Hrs Urine,Everyday,After 1-Week,Special,7,5,ENDOCRINOLOGY REPORT,FALSE
+684,380,"Estrogen Level, Progesterone Receptor","Rs3,000.00 ",Blocks,Everyday,After 2-Weeks,Special,14,5,"Estrogen Level, Progesterone Receptor",FALSE
+752,381,Eye Scraping for Fungus,Rs200.00 ,Eye Scraping,Everyday,Next Day,Special,1,5,,FALSE
+753,382,Eye Swab C/S,Rs500.00 ,Eye Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+219,383,FDP's,Rs800.00 ,Citrate Tube (From Lab),Everyday,Next Day,Special,1,5,HAEMATOLOGY REPORT,TRUE
+221,384,F.N.A.C.,"Rs2,500.00 ",Contact Lab,Daily,After 1-Week,Special,7,5,F.N.A.C. Report,FALSE
+222,385,F.N.A.C. Slids for Review,"Rs1,200.00 ",Contact Lab/Slides,Everyday,After 3-Days,Special,3,5,F.N.A.C. Slids Report,FALSE
+757,386,Factor - IX,"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+754,387,Factor - V (Accelerator Globulin),"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+755,388,Factor - VII (Procenvertine-Stuart),"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+756,389,Factor - VIII (Anti Hemophilic Globulin),"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+758,390,Factor - X (Stuart-Factor),"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+759,391,Factor - XI,"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+760,392,Factor - XII (Hageman Factor),"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+761,393,Factor - XIII,"Rs1,150.00 ",,Everyday,After 1-Week,Special,7,5,,FALSE
+223,394,Factor IX Level,"Rs1,150.00 ",Citrate Tube (From Lab),Everyday,After 3-Days,Special,3,5,Factor IX Level Report,FALSE
+224,395,Factor VIII Level,"Rs1,150.00 ",Citrate Tube (From Lab),Everyday,After 3-Days,Special,3,5,Factor VIII Level Report,FALSE
+226,396,Ferritin,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL BIO-CHEMISTRY REPORT,TRUE
+762,397,Fetal HB (Electrophoreses),"Rs2,500.00 ",3cc Blood in EDTA,Everyday,After 1-Week,Special,7,5,,FALSE
+763,398,FFA (Free Fatty Acid),Rs800.00 ,,Everyday,After 1-Week,Special,7,5,,FALSE
+227,399,FFP's,"Rs1,200.00 ",Blood Bag,Everyday,Next Day,Special,1,5,FFP's  Report,FALSE
+228,400,FFP's With X-Matching,"Rs1,200.00 ",Blood Bag/Patient/Donor,Everyday,Next Day,Special,1,5,FFP's With X-Matching Report,FALSE
+229,401,Fibrinogen (Factor-1),Rs600.00 ,Citrate Tube (From Lab),Everyday,Next Day,Special,1,5,HAEMATOLOGY REPORT,TRUE
+231,402,Fluid For C/E,"Rs2,000.00 ",Specimen Fluid,Everyday,Next Day,Routine,1,5,FLUID COMPLETE EXAMINATION,FALSE
+232,403,Fluid For C/S,"Rs2,500.00 ",Specimen Fluid,Everyday,After 3-Days,Special,3,5,Fluid For C/S,FALSE
+234,404,Folic Acid (Folate),"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,FALSE
+236,405,Free PSA,"Rs2,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Free PSA,FALSE
+686,406,Free PSA/PSA Ratio,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3-Days,Special,3,5,Free PSA/PSA Ratio Report,FALSE
+238,407,Free T-3 (Free Tri-Iodoethyronine),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3-Days,Special,7,5,ENDOCRINOLOGY REPORT,TRUE
+239,408,Free T-4 (Free Thyroxine),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,7,5,ENDOCRINOLOGY REPORT,TRUE
+240,409,Free Testosterone,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT:,TRUE
+241,410,Free Thyroxin Index,"Rs1,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3-Days,Special,3,5,Free Thyroxin Index,FALSE
+242,411,Frozen Section,"Rs3,000.00 ",Contact Lab,Everyday,After 2-Days,Special,2,5,Frozen Section Report,FALSE
+243,412,FSH (Follicle Stimulating Hormone),"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT - FSH,TRUE
+764,413,FSH (Follicle Stimulating Hormone) Urine,"Rs2,000.00 ",24 Hour Urine,Everyday,Next Day,Special,1,5,,FALSE
+244,414,Fungus Culture,"Rs1,000.00 ",Contact Lab,Everyday,After 1 Week,Special,7,5,Fungus Culture Report,FALSE
+765,415,Fungus Smear,Rs400.00 ,Any Specimen,Everyday,Next Day,Routine,1,5,,FALSE
+245,416,G-6 PD Test,"Rs2,400.00 ",3 cc Blood in EDTA,Everyday,Next Day,Special,1,5,G-6 PD Test,FALSE
+782,417,G6PD (Glucose 6 Phosphate Dehdrogenase),"Rs1,000.00 ",2 cc Clotted Blood/EDTA Blood,Everyday,After 5 Days,Special,5,5,,FALSE
+687,418,Gall Bladder Stone for Analysis,"Rs2,500.00 ",Stone,Everyday,Next Day,Special,1,5,Gall Bladder Stone for Analysis,FALSE
+246,419,Gamma GT (Gamma Glutamyl Transpeptidase),Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+776,420,Gastric Aspirate Analysis,"Rs2,000.00 ",Gastric Aspirate,Everyday,Next Day,Special,1,5,,FALSE
+769,421,Gastric Aspirate for C/S,"Rs1,000.00 ",Gastric Aspirate,Everyday,After 3 Days,Special,3,5,,FALSE
+247,422,Gastrin Level,"Rs5,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 5-Days,Special,5,5,Gastrin Level,FALSE
+248,423,GCT (Glucose Challenge Test),Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,GCT (Glucose Challenge Test) Report,FALSE
+798,424,Genital Specimen for C/S,Rs500.00 ,Genital Specimen,Everyday,After 3 Days,Special,3,5,,FALSE
+249,425,Glomerular Filtration Rate (GFR),Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,RENAL FUNCTION REPORT :,TRUE
+252,426,GH (Growth Hormone),"Rs2,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,TRUE
+781,427,GH (Growth Hormone) after Exercise,"Rs2,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+250,428,Globulins,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+251,429,Gram Stain,Rs600.00 ,Specimen,Everyday,Sameday,Routine,0,5,MICROBIOLOGY REPORT,TRUE
+254,430,GTT (Glucose Tolerance Tests),Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,GLUCOSE TOLERANCE TESTS REPORT,TRUE
+780,431,Gum Swab for C/S,Rs500.00 ,Gum Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+689,432,Haemagglutination Test for E.Granulosus Test,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,Haemagglutination Test for E.Granulosus Test,FALSE
+258,433,Haemagglutination Test For Echinococcus,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,Haemagglutination Test For Echinococcus,FALSE
+688,434,Haemagglutination Test for Entamoeba Histolytica,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,Haemagglutination Test for Entamoeba Histolytica,FALSE
+690,435,Haemagglutination Test for Hydatid Test,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,Haemagglutination Test for Hydatid Test,FALSE
+775,436,Haemagglutination Test for Rubella,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,,FALSE
+779,437,Haemoglobin A2 (Electrophoresis),"Rs3,000.00 ",3 cc Blood In EDTA,Everyday,After 1 Week,Special,7,5,,FALSE
+259,438,Haptoglobin,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Weak,Special,7,5,Haptoglobin Report,FALSE
+260,439,Anti HAV lgG,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+261,440,Anti HAV lgM,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+263,441,HB,Rs250.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+264,442,HB Electrophoresis,"Rs2,500.00 ",3 cc Blood In EDTA,Everyday,After 10 Days,Special,10,5,HB Electrophoresis Reports,TRUE
+265,443,HbA1C (Glycosylated Haemoglobin),"Rs1,500.00 ",3 cc Blood In EDTA,Everyday,Sameday,Special,0,5,SPECIAL CHEMISTRY REPORT,TRUE
+266,445,HBeAg,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3 Days,Special,3,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+267,446,HBsAg (ELISA),"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,0,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+268,447,HBsAg (Screening),Rs300.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,2,SCREENING REPORT,TRUE
+269,448,HBV DNA by PCR (QL),"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HBV DNA BY PCR  (QL) REPORT,TRUE
+270,449,HBV DNA by PCR (QN),"Rs5,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HBV DNA BY PCR (QN) REPORT,TRUE
+691,450,HCT (Haemtocrit) (PCV),Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+273,451,HCV Genotyping,"Rs7,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HCV GENOTYPING REPORT,TRUE
+271,452,HCV RNA by PCR (QL),"Rs4,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HCV RNA PCR (QL) REPORT,TRUE
+849,453,HCV RNA by PCR (QN),"Rs5,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HCV RNA PCR (QN) REPORT,TRUE
+275,454,HCV Genotyping,"Rs5,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10 Days,Special,10,5,HCV SEROTYPING REPORT,TRUE
+256,455,HDL (Cholesterol),Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+830,456,HDV Antigen,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+276,457,"Helicobacter Pylori Abs (lgG,IgA)","Rs2,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,4,SEROLOGY REPORTS:,TRUE
+770,458,Helicobacter Pylori Abs (Screening),Rs650.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SEROLOGY REPORT,TRUE
+277,459,"Hepatitis ""B"" Profile","Rs5,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 5 Days,Special,5,5,"Hepatitis ""B"" Profile",FALSE
+278,460,Hepatitis Virological Profile,"Rs11,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 5 Days,Special,5,4,HEPATITIS VIROLOGICAL REPORT-Profile,FALSE
+279,461,HER 2-NEU (Staining),"Rs3,500.00 ",Blocks,Everyday,After 15-Days,Special,15,5,HER 2-NEU (Staining),FALSE
+281,462,HCV RNA Detection by Real Time PCR-QL,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,2,HCV RNA Detection by Real Time PCR-Qualitative,TRUE
+282,463,HCV RNA Detection by Real Time PCR-QN,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,2,HCV RNA Detection by Real Time PCR-Quantative,TRUE
+280,464,HIV (Aids) by ELISA,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Nextday,Special,1,4,HIV (Aids) TEST REPORT,TRUE
+283,465,HIV (Aids) by Screening,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SCREENING REPORT,FALSE
+772,466,HCV Genotyping by Real Time PCR,"Rs5,500.00 ",24 Hrs Urine/Random Urine,Everyday,After 1 Week,Special,7,5,HCV Genotyping by Real Time PCR,TRUE
+284,467,HLA Typing,"Rs9,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Weeks,Special,14,5,HLA Typing Report,FALSE
+285,468,Homocystine Level,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,SPECIAL CHEMISTRY REPORT,TRUE
+771,469,Homocystine Level Urine,Rs800.00 ,24 Hrs Urine/Random Urine,Everyday,After 2 Days,Special,2,5,,FALSE
+286,470,HVS For AFB Smear-ZN Stain,Rs400.00 ,Swab,Everyday,Nextday,Routine,1,5,HVS For AFB Smear-ZN Stain,FALSE
+287,471,HVS For C / S,"Rs1,000.00 ",Swab,Everyday,After 3 Days,Special,3,5,HVS For C / S Report,FALSE
+288,472,HVS For Gram Stain / Wet Smear,Rs200.00 ,Swab,Everyday,Nextday,Routine,1,5,HVS For Gram Stain / Wet Smear,FALSE
+289,473,ICT Malaria,Rs600.00 ,3-5 cc Blood in EDTA,Everyday,Next Day,Special,1,5,HAEMATOLOGY REPORT,FALSE
+692,474,IgA,"Rs2,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,IMMUNOLOGY REPORT,FALSE
+693,475,IgE,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,SPECIAL BIO-CHEMISTRY REPORT,FALSE
+694,476,IgG,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,IMMUNOLOGY REPORT,FALSE
+695,477,IgM,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,IMMUNOLOGY REPORT,FALSE
+292,478,Immunofixation Electrophoresis,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Weeks,Special,14,5,Immunofixation Electrophoresis,FALSE
+832,479,INR,Rs400.00 ,Citrate Tube from Lab,Everyday,Sameday,Routine,0,5,I.N.R.  REPORT,FALSE
+295,480,Insulin,"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,TRUE
+296,481,Insulin (After 1-Hr),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (After 1-Hr),FALSE
+297,482,Insulin (After 2-Hrs),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (After 2-Hrs),FALSE
+298,483,Insulin (After 3-Hrs),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (After 3-Hrs),FALSE
+299,484,Insulin (After 4-Hrs),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (After 4-Hrs),FALSE
+300,485,Insulin (After 5-Hrs),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (After 5-Hrs),FALSE
+301,486,Insulin (Fasting),"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Insulin (Fasting),FALSE
+302,487,Intact Parathormone,"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,Intact Parathormone Report,FALSE
+305,488,Iron (Fe),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,TRUE
+306,489,Joint Fluid For AFB Culture,"Rs1,800.00 ",Specimen Fluid,Everyday,After 6-Weeks,Special,42,5,Joint Fluid For AFB Culture,FALSE
+701,490,Joint Fluid For AFB Smear/ZN,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Joint Fluid For AFB Smear/ZN,FALSE
+307,491,Joint Fluid For Analysis,"Rs2,000.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Joint Fluid For Analysis,FALSE
+696,492,Joint Fluid For C/S,"Rs2,500.00 ",Specimen Fluid,Everyday,After 3-Days,Special,3,5,Joint Fluid For C/S Report,FALSE
+697,493,Joint Fluid For Cytology,"Rs1,600.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Joint Fluid For Cytology,FALSE
+698,494,Joint Fluid For Gram Stain,Rs200.00 ,Specimen Fluid,Everyday,Sameday,Routine,0,5,Joint Fluid For Gram Stain,FALSE
+699,495,Joint Fluid For LDH,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Joint Fluid For LDH,FALSE
+700,496,Joint Fluid For MTB by PCR,"Rs2,500.00 ",Specimen Fluid,Everyday,After 10-Days,Special,10,5,Joint Fluid For MTB by PCR,FALSE
+778,497,KAHN Test,"Rs1,000.00 ",,Everyday,After 1 Week,Special,7,5,,FALSE
+703,498,Kidney Stone for Analysis,"Rs2,500.00 ",Specimen Stone,Everyday,Next Day,Special,1,5,KIDNEY STONE ANALYSIS REPORT,TRUE
+823,499,Knee Joint Fluid Cytology,Rs600.00 ,Knee Joint Fluid,Everyday,After 3 Days,Special,3,5,,FALSE
+815,500,Knee Joint Fluid for C/S,"Rs2,000.00 ",Knee Joint Fluid,Everyday,After 3 Days,Special,3,5,,FALSE
+816,501,Knee Joint Fluid for Gram Stain,Rs800.00 ,Knee Joint Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+817,502,Knee Joint Fluid for ZN Stain,Rs800.00 ,Knee Joint Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+818,503,Knee Joint Malignant Cell,Rs500.00 ,Knee Joint Fluid,Everyday,After 2 Days,Special,2,5,,FALSE
+819,504,Knee Joint Protein,Rs150.00 ,Knee Joint Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+820,505,Knee Joint Routine Examination,Rs600.00 ,Knee Joint Fluid,Everyday,Next Day,Special,1,5,,FALSE
+831,506,Knee Joint Uric Acid,Rs200.00 ,Knee Joint Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+822,507,Knee Joint Uric Acid Crystals,Rs200.00 ,Knee Joint Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+310,508,Lactate Level (Lactic Acid),"Rs1,050.00 ",3-5 cc Blood in EDTA,Everyday,After 1-Week,Special,7,5,Lactate Level Report,FALSE
+311,509,LAP Score Level (Leucocyte Alkaline Phosphatase),"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Weeks,Special,14,5,LAP Score Level,FALSE
+705,510,LDH (Lactic Dehydrogenase),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,CLINICAL CHEMISTRY:,TRUE
+609,511,LDL Cholestrol,Rs650.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+704,512,LE Cells,Rs500.00 ,10 cc Clotted Blood,Everyday,Next Day,Special,1,5,LE CELLS REPORT,FALSE
+768,513,LE Phenomenon,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,,FALSE
+312,514,Lead Level,"Rs1,800.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Lead Level,FALSE
+824,515,Legionella Antibodies,Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,,FALSE
+825,516,Leishmania Donovi Antibodies,Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,,FALSE
+826,517,Leishmania Tropica Antibodies,Rs900.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,7,5,,FALSE
+313,518,Leptospiral Abs,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,Leptospiral Abs,FALSE
+309,519,LH (Luteinhizing Hormone),"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT - LH,TRUE
+706,520,Lipase,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,TRUE
+318,521,Lipid Profile,"Rs1,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT-Profile,TRUE
+319,522,Lithium (Li),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SERUM ELECTROLYTES REPORT,TRUE
+578,523,LFT-Liver Functions Tests,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTION REPORT-Profile,TRUE
+320,524,Lupus Anticoagulant Abs,"Rs2,700.00 ",Citrate Tube (From Lab),Everyday,After 10-Days,Special,10,5,Lupus Anticoagulant abs,TRUE
+321,525,Magnesium,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SERUM ELECTROLYTES REPORT,FALSE
+827,526,Magnesium Urine,Rs400.00 ,24 Hrs Urine/Random Urine,Everyday,Next Day,Special,1,5,,FALSE
+322,527,Malarial Parasite Smear (MP),Rs400.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+323,528,Mantoux Test (Heafs Test),Rs500.00 ,Injection,Everyday,After 72-Hours,Routine,3,5,MANTOUX TEST REPORT,TRUE
+324,529,MCA,"Rs1,300.00 ",3 cc Blood In EDTA,Everyday,After 2-Days,Special,2,5,TUMOUR MARKERS REPORT,FALSE
+325,530,MCH,Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+326,531,MCHC,Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+327,532,MCV,Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+328,533,Measles lgG Abs,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Measles lgG Abs,FALSE
+329,534,Measles lgM Abs,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Measles lgM Abs,FALSE
+330,535,Metabolic Studies For Stone,"Rs1,100.00 ",24 Hours Urine/Blood,Everyday,After 2-Days,Special,2,5,Metabolic Studies for Stone Report,FALSE
+331,536,Met-Heamoglobin,Rs400.00 ,3 cc Blood In EDTA,Everyday,After 2-Days,Special,2,5,Met-Heamoglobin Report,FALSE
+332,537,Microalbumin Urea (Urine),Rs950.00 ,24 Hours Urine/Random Urine,Everyday,Sameday,Special,0,5,URINARY REPORT:,TRUE
+334,538,Milk For AFB C/S,Rs650.00 ,Milk,Everyday,After 6-Weeks,Special,42,5,Milk For AFB C/S Report,FALSE
+333,539,Milk For C/S,Rs500.00 ,Milk,Everyday,After 3-Days,Special,3,5,Milk For C/S Report,FALSE
+335,540,Milk For Cytology,Rs500.00 ,Milk,Everyday,After 2-Days,Special,2,5,Milk For Cytology Report,FALSE
+336,541,Milk For Gram Stain,Rs200.00 ,Milk,Everyday,Sameday,Routine,0,5,Milk For Gram Stain,FALSE
+337,542,Milk For Z.N. Stain,Rs200.00 ,Milk,Everyday,Sameday,Routine,0,5,Milk For Z.N. Stain,FALSE
+338,543,Monospot,"Rs3,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SEROLOGY REPORT,FALSE
+339,544,Morphine Derivatives,Rs500.00 ,Random Urine,Everyday,Next Day,Special,1,5,SPECIAL BIO-CHEMISTRY REPORT,FALSE
+828,545,Mouth Swab for C/S,Rs500.00 ,Mouth Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+340,546,MTB By PCR (QL),"Rs3,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,MTB By PCR (QL) REPORT,TRUE
+341,547,Mumps Antibodies,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Mumps Antibodies Report,FALSE
+342,548,Mumps lgG,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Mumps Antibodies Report,FALSE
+707,549,Mumps lgM,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Mumps Antibodies Report,FALSE
+343,550,TB-SCREENING,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SPECIAL REPORT,TRUE
+821,551,Mycodot IgG,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,4,SPECIAL REPORT,TRUE
+800,552,Mycodot IgM,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,4,SEROLOGY REPORT,TRUE
+344,553,Mycoplasma Abs,"Rs1,200.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Mycoplasma Abs Report,FALSE
+345,554,Myoglobin,Rs600.00 ,3-5 cc Blood in Heparine,Everyday,After 2-Days,Special,2,5,Myoglobin Report,FALSE
+784,555,Myoglobin (Urine),Rs600.00 ,24 Hrs Urine/Random Urine,Everyday,After 2-Days,Special,2,5,,FALSE
+805,556,Nail Scraping for Fungus,Rs200.00 ,Nail Scraping,Everyday,Next Day,Routine,1,5,,FALSE
+346,557,Nasal Screation C/S,Rs500.00 ,Nasal Screation,Everyday,After 72-Hours,Special,3,5,Nasal Screation C/S,FALSE
+829,558,Nasal Swab for C/S,"Rs1,000.00 ",Nasal Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+804,559,Neonatal Rectum C/S,Rs500.00 ,Neonatal Rectum,Everyday,After 3-Days,Special,3,5,,FALSE
+803,560,Neonatal Umbilicus C/S,Rs500.00 ,Neonatal Umbilicus,Everyday,After 3-Days,Special,3,5,,FALSE
+802,561,Nipple Discharge C/S,Rs500.00 ,Nipple Discharge,Everyday,After 3-Days,Special,3,5,,FALSE
+348,562,ovalution test,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,OVALUTION TEST REPORT,TRUE
+349,563,Osmolality (Urine),Rs600.00 ,24 Hrs Urine / Random Urine,Everyday,After 2-Days,Special,2,5,Osmolality Urine,FALSE
+350,564,Osmotic Fagility (RBC),Rs700.00 ,3 cc Blood In EDTA & 3cc in Heperine,Everyday,After 4-Days,Special,4,5,Osmotic Fagility,FALSE
+352,565,Pack Cell,"Rs1,200.00 ",Blood Bag/Donor,Everyday,Sameday,Special,0,5,Pack Cell,FALSE
+353,566,Pack Cell With X-Matching,"Rs2,300.00 ",Blood Bag/Donor/Patient,Everyday,Sameday,Special,0,5,Pack Cell With X-Matching,FALSE
+354,567,PAP Smear For Cytology,Rs900.00 ,Slides,Everyday,After 1-Week,Special,7,5,PAP Smear For Cytology Repor,FALSE
+801,568,Peripheral Smear,"Rs1,000.00 ",2cc Blood in EDTA,Everyday,Next Day,Special,1,5,PERIPHERAL BLOOD PICTURE (PBP),FALSE
+355,569,Peritoneal Fluid For AFB C/S,"Rs2,000.00 ",Specimen Fluid,Everyday,After 6-Weeks,Special,42,5,Peritoneal Fluid For AFB,FALSE
+786,570,Peritoneal Fluid for Amylase,"Rs1,000.00 ",Peritoneal Fluid,Everyday,Next Day,Routine,1,5,,FALSE
+356,571,Peritoneal Fluid For Analysis,"Rs1,800.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Peritoneal Fluid Analysis (C/E) Report,FALSE
+357,572,Peritoneal Fluid For C/S,"Rs2,000.00 ",Specimen Fluid,Everyday,After 72 hours,Special,3,5,Peritoneal Fluid For C/S,FALSE
+358,573,Peritoneal Fluid For Cytology,"Rs1,600.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Peritoneal Fluid For Cytology,FALSE
+359,574,Peritoneal Fluid For Gram,Rs800.00 ,Specimen Fluid,Everyday,Sameday,Routine,0,5,Peritoneal Fluid For Gram,FALSE
+360,575,Peritoneal Fluid For LDH,Rs800.00 ,Specimen Fluid,Everyday,Next Day,Routine,1,5,Peritoneal Fluid For LDH,FALSE
+809,576,Peritoneal Fluid for Malignant Cell,"Rs1,200.00 ",Peritoneal Fluid,Everyday,Next Day,Special,1,5,,FALSE
+361,577,Peritoneal Fluid For MTB by PCR,"Rs2,000.00 ",Specimen Fluid,Everyday,After 10-Days,Special,10,5,Peritoneal Fluid For MTB by PCR,FALSE
+362,578,Peritoneal Fluid For NZ Stain,Rs800.00 ,Specimen Fluid,Everyday,Sameday,Routine,0,5,Peritoneal Fluid For NZ Stain,FALSE
+806,579,Peritoneal Fluid for Protein,Rs800.00 ,Peritoneal Fluid,Everyday,Sameday,Routine,0,5,,FALSE
+363,580,Phenobarbitone,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,DRUGS REPORT,FALSE
+364,581,Phenytoin (Dilantin),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,DRUGS REPORT,FALSE
+365,582,Phosphorous (Phosphate) (PO4),Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SERUM ELECTROLYTES REPORT,TRUE
+808,583,Phosphorous (Phosphate) (PO4) Urine,Rs200.00 ,24 Hrs Urine/Random Urine,Everyday,Sameday,Routine,0,5,,FALSE
+367,584,Plasma Renin Level,"Rs1,800.00 ",3 cc Blood In EDTA,Everyday,After 2-Weeks,Special,14,5,Plasma Renin Level,FALSE
+368,585,Platelet Count,Rs350.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+370,586,Pleural Fluid For AFB Culture,"Rs1,000.00 ",Specimen Fluid,Everyday,After 6-Weeks,Special,42,5,Pleural Fluid For AFB Culture,FALSE
+371,587,Pleural Fluid For AFB Smear,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Pleural Fluid For AFB Smear,FALSE
+372,588,Pleural Fluid For Analysis,"Rs1,800.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Pleural Fluid For Analysis,FALSE
+373,589,Pleural Fluid For C/S,"Rs2,500.00 ",Specimen Fluid,Everyday,After 3-Days,Special,3,5,Pleural Fluid For C/S,FALSE
+374,590,Pleural Fluid for Cytology,"Rs2,000.00 ",Specimen Fluid,Everyday,Next Day,Special,1,5,Pleural Fluid for Cytology,FALSE
+375,591,Pleural Fluid For Gram Stain,"Rs1,200.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Pleural Fluid For Gram Stain,FALSE
+376,592,Pleural Fluid For LDH,"Rs1,000.00 ",Specimen Fluid,Everyday,Sameday,Routine,0,5,Pleural Fluid For LDH,FALSE
+807,593,Pleural Fluid for Malignant Cells,"Rs1,200.00 ",Pleural Fluid,Everyday,Next Day,Special,0,5,,FALSE
+377,594,Pleural Fluid For MTB by PCR,"Rs8,000.00 ",Specimen Fluid,Everyday,After 10-Days,Special,10,5,Pleural Fluid For MTB by PCR,FALSE
+812,595,Pneumococcal Abs,"Rs1,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,0,5,,FALSE
+814,596,Porphyrin,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,URINARY REPORT,FALSE
+378,597,Potassium (K),Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SERUM ELECTROLYTES REPORT,TRUE
+379,598,Potassium (Urine),Rs250.00 ,Random Urine,Everyday,Next Day,Special,1,5,SERUM ELECTROLYTES REPORT,FALSE
+380,599,Pregnancy Test,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,2,SEROLOGY REPORT,TRUE
+381,600,Pre-Natal Profile,"Rs3,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 4-Days,Special,4,5,Pre-Natal Profile,FALSE
+382,601,Progesterone,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+383,602,Prolactin,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT - Prolactin,TRUE
+384,603,Protein Electrophoresis,"Rs5,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,Protein Electrophoresis,TRUE
+385,604,Protein-C,"Rs4,500.00 ",Citrate Tube (From Lab),Everyday,After 15-Days,Special,15,5,Protein-C,FALSE
+387,605,Protein-S,"Rs4,500.00 ",Citrate Tube (From Lab),Everyday,After 15-Days,Special,15,5,Protein-S,FALSE
+237,606,PSA,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,TUMOUR MARKERS REPORT:,TRUE
+388,607,PT (Prothrombin Time) Factor-II,Rs350.00 ,Citrate Tube (From Lab),Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+785,608,PTH (Parathyroid Hormone),"Rs2,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 3-Days,Special,3,5,ENDOCRINOLOGY REPORT,TRUE
+389,609,PUS For AFB Culture,"Rs2,000.00 ",Pus,Everyday,After 6-Weeks,Special,42,5,PUS For AFB Culture,FALSE
+390,610,PUS For AFB Smear- Z.N. Stain,Rs200.00 ,Pus,Everyday,Sameday,Routine,0,5,PUS For AFB Smear- Z.N. Stain,FALSE
+391,611,"PUS 
+
+PUS C / S",Rs500.00 ,Pus,Everyday,After 72 Hours,Special,3,5,PUS For C / S,FALSE
+392,612,PUS For Cytology,Rs500.00 ,Pus,Everyday,Next Day,Special,1,5,PUS For Cytology,FALSE
+393,613,PUS For Gram Stain,Rs400.00 ,Pus,Everyday,Sameday,Routine,0,5,PUS For Gram Stain,FALSE
+394,614,PUS for MTB by PCR,"Rs3,000.00 ",Pus,Everyday,After 10-Days,Special,10,5,PUS for MTB by PCR,FALSE
+799,615,Pyruvate Level,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 1 Week,Special,0,5,,FALSE
+396,616,RA Factor (QN),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SEROLOGY REPORT,TRUE
+811,617,"RBC Indices Test (HCT,MCV,MCH,MCHC)",Rs350.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMOTOLOGY REPORT,FALSE
+482,618,RBC's Count,Rs350.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,FALSE
+398,619,RBC's Morphology,Rs350.00 ,3 cc Blood In EDTA,Everyday,Sameday,Special,0,5,HAEMATOLOGY REPORT:,TRUE
+794,620,RDW (RDW-CV),Rs300.00 ,3 cc Blood In EDTA,Everyday,Sameday,Routine,0,5,HAEMOTOLOGY REPORT,FALSE
+399,621,Red Cell Folic Acid,"Rs1,000.00 ",3 cc Blood In EDTA,Everyday,After 15-Days,Special,15,5,Red Cell Folic Acid,FALSE
+400,622,Reducing Substances (Urine),Rs80.00 ,Random Urine,Everyday,Sameday,Routine,0,5,Reducing Substances (Urine),FALSE
+401,623,Retics Count (Reticulocyte),Rs250.00 ,3 cc Blood In EDTA,Everyday,Sameday,Special,0,5,HAEMATOLOGY REPORT,TRUE
+397,624,RH Antibodies,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,R.H. Antibodies,TRUE
+795,625,Rheketsia Abs,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2 Days,Special,2,5,,FALSE
+402,626,Rota Virus,Rs500.00 ,24 Hours Stool,Everyday,After 1-Week,Special,7,5,Rota Virus,FALSE
+810,627,Rota Virus IgG,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 3 Days,Special,3,5,,FALSE
+796,628,Rota Virus IgM,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 3 Days,Special,3,5,,FALSE
+404,629,Rubella lgG,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,4,TORCH PROFILE REPORT,FALSE
+405,630,Rubella lgM,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,4,TORCH PROFILE REPORT,TRUE
+409,631,Semen Analysis,Rs500.00 ,Specimen Semen,Everyday,Sameday,Routine,0,5,SEMEN ANALYSIS REPORT:,TRUE
+797,632,Semen for AFB C/S,"Rs2,000.00 ",Semen,Everyday,After 6 Weeks,Special,42,5,,FALSE
+788,633,Semen for AFB Smear,Rs400.00 ,Semen,Everyday,Sameday,Routine,0,5,,FALSE
+410,634,Semen For C/S,"Rs1,000.00 ",Specimen Semen,Everyday,After 72 Hours,Special,3,5,Semen Culture/Sensitivity Report,FALSE
+412,635,"Serum Electrolytes (Na,K,Cl,HCO3)",Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SERUM ELECTROLYTES REPORT-Profile,TRUE
+413,636,Serum Oxalate,"Rs2,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Serum Oxalate Report,FALSE
+406,637,SGOT (AST),Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+407,638,SGPT (ALT),Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+408,639,SHBG (Sex Hormone Binding Globulin),"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 4-Days,Special,4,5,ENDOCRINOLOGY REPORT,FALSE
+766,640,Sinus Swab for C/S,Rs500.00 ,Sinus Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+415,641,Skin Scraping For Fungus,Rs400.00 ,Contact Lab,Everyday,Next Day,Special,1,5,Skin Scraping For Fungus Report,FALSE
+416,642,Sodium (Na),Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SERUM ELECTROLYTES REPORT,TRUE
+708,643,Sodium (Urine),Rs250.00 ,24 Hours Urine/Random Urine,Everyday,Next Day,Routine,1,5,SERUM ELECTROLYTES REPORT,FALSE
+426,644,Sputum For AFB C/S,Rs800.00 ,Specimen Sputum,Everyday,After 6-Weeks,Special,42,5,Sputum For AFB C / S,FALSE
+427,645,Sputum For AFB Smear / Z.N.,"Rs1,000.00 ",Specimen Sputum,Everyday,Sameday,Routine,0,5,Sputum for AFB Report,TRUE
+428,646,Sputum For C/S,"Rs1,200.00 ",Specimen Sputum,Everyday,After 72 Hours,Special,3,5,Sputum For C / S,FALSE
+429,647,Sputum For Cytology,"Rs1,000.00 ",Specimen Sputum,Everyday,Next Day,Special,1,5,Sputum For Cytology,FALSE
+790,648,Sputum for Fungus Smear,Rs700.00 ,Sputum,Everyday,Next Day,Routine,1,5,,FALSE
+430,649,Sputum For Gram Stain,"Rs1,000.00 ",Specimen Sputum,Everyday,Sameday,Routine,0,5,Sputum For Gram Stain,FALSE
+431,650,Sputum For Malignant Cells,"Rs1,700.00 ",Specimen Sputum,Everyday,After 2-Days,Special,2,5,Sputum For Malignant Cells,FALSE
+432,651,Sputum For MTB by PCR,"Rs5,000.00 ",Specimen Sputum,Everyday,After 10-Days,Special,10,5,Sputum For MTB by PCR,FALSE
+433,652,Stool Culture & Sensitivity,"Rs2,400.00 ",Specimen Stool,Everyday,After 72 hours,Special,3,5,STOOL EXAMINATION REPORT,FALSE
+434,653,Stool For C/E,"Rs1,200.00 ",Specimen Stool,Everyday,Sameday,Routine,0,5,STOOL (FAECES) COMPLETE EXAMINATION REPORT,TRUE
+435,654,Stool For Clostridium Difficile,"Rs1,500.00 ",Specimen Stool,Everyday,After 5-Days,Special,5,5,STOOL EXAMINATION REPORT,FALSE
+436,655,Stool For Fecal FAT,Rs700.00 ,Specimen Stool,Everyday,After 2-Days,Special,2,5,STOOL EXAMINATION REPORT,FALSE
+787,656,Stool for H.Pylori Antigen,"Rs2,400.00 ",Stool,Everyday,Next Day,Special,1,5,FAECES REPORT,TRUE
+437,657,Stool For Occult Blood,"Rs1,000.00 ",Specimen Stool,Everyday,Sameday,Routine,0,5,STOOL EXAMINATION REPORT,TRUE
+438,658,Stool PH & Reducing Substance,Rs250.00 ,Specimen Stool,Everyday,Sameday,Routine,0,5,STOOL EXAMINATION REPORT,FALSE
+439,659,Sugar 1 Hour ABF,Rs250.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+440,660,Sugar 1 Hour After 75 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+442,661,Sugar 1/2 Hour ABF,Rs250.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+443,662,Sugar 1/2 Hrs After 50 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+444,663,Sugar 1/2 Hrs After 75 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+445,664,Sugar 1-1/2 Hrs ABF,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+447,665,Sugar 1-1/2 Hrs After 75 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+449,667,Sugar 2-1/2 Hrs ABF,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+450,668,Sugar 2-Hours ABF,Rs200.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+451,669,Sugar 2-Hours After 50 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+452,670,Sugar 2-Hours After 75 Grams,Rs400.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+455,671,Sugar 3-Hours ABF,Rs50.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+461,672,Sugar After Dinner,Rs50.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+462,673,Sugar After Lunch,Rs50.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+463,674,Sugar Before Dinner,Rs50.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+464,675,Sugar Before Lunch,Rs50.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+225,676,Sugar Fasting,Rs100.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+465,677,Sugar Random,Rs100.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,BLOOD GLUCOSE REPORT,FALSE
+709,678,T3 (Free),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,FALSE
+467,679,T3 (Tri-Iodoethronine),"Rs1,000.00 ",3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+468,680,T3 Uptake,Rs900.00 ,3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,FALSE
+469,681,"T3, T4, TSH","Rs3,000.00 ",3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+710,682,T4 (Free),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,FALSE
+470,683,T4 (Throxine),"Rs1,000.00 ",3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+471,684,Tacrolimus (FK Level),"Rs3,000.00 ",3 cc Blood In EDTA,Everyday,After 2-Weeks,Special,14,5,Tacrolimus,FALSE
+472,685,Testosterone,"Rs2,000.00 ",3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+473,686,Throat Swab For AFB Smear/ZN,Rs400.00 ,Swab,Everyday,Sameday,Routine,0,5,Throat Swab For AFB Smear/ZN,FALSE
+474,687,Throat Swab For C/S,"Rs1,000.00 ",Swab,Everyday,After 72 Hrs,Special,3,5,Throat Swab For C/S,FALSE
+475,688,Throat Swab For Gram Stain,Rs400.00 ,Swab,Everyday,Sameday,Routine,0,5,Throat Swab For Gram Stain,FALSE
+466,689,TIBC (Total Iron Binding Capacity),"Rs1,200.00 ",3-5 cc Clooted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,TRUE
+712,690,Tissue Typing,"Rs6,000.00 ",Contact Lab,Everyday,After 15-Days,Special,15,5,TISSUE TYPING REPORT,FALSE
+713,691,Tissue Typing (Patient/Donor X-Match),"Rs12,000.00 ",Contact Lab,Everyday,After 15-Days,Special,15,5,TISSUE TYPING REPORT,FALSE
+714,692,Tissue Typing (X-Matching),"Rs3,500.00 ",Contact Lab,Everyday,After 15-Days,Special,15,5,TISSUE TYPING REPORT,FALSE
+783,693,Tongue Swab for C/S,Rs500.00 ,Tongue Swab,Everyday,After 3 Days,Special,3,5,,FALSE
+711,694,Torch Profile,"Rs8,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,4,TORCH PROFILE REPORT,TRUE
+480,695,Total Lipids,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+481,696,Total Protein,"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIVER FUNCTIONS REPORT,TRUE
+483,697,Toxoplasma lgG,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,4,TORCH PROFILE REPORT,FALSE
+484,698,Toxoplasma lgM,"Rs2,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,4,TORCH PROFILE REPORT,FALSE
+485,699,TPHA (Triponema Pallidium),"Rs2,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,4,SEROLOGY REPORT,TRUE
+487,700,Transferrin Saturation (Iron),Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,SPECIAL CHEMISTRY REPORT,FALSE
+488,701,Triglycerides,Rs250.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+489,702,Triple Test,"Rs3,500.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Weeks,Special,14,5,Triple Test,FALSE
+490,703,Troponin-I,"Rs2,500.00 ",3 cc Blood In EDTA,Everyday,Next Day,Special,1,5,Troponin-I,FALSE
+491,704,Troponin-T,"Rs2,500.00 ",3 cc Blood In EDTA,Everyday,Next Day,Special,1,4,MISC. CHEMISTRY:,TRUE
+492,705,TSH (Thyroid Stimulating Hormone),"Rs1,000.00 ",3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,ENDOCRINOLOGY REPORT,TRUE
+789,706,TT (Thrombin Time),Rs300.00 ,Citrate Tube from Lab,Everyday,After 2 Days,Special,2,5,,FALSE
+813,707,Typhidot IgG Secrening,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SEROLOGY REPORT,FALSE
+767,708,Typhidot IgM Secrening,Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SEROLOGY REPORT,FALSE
+493,709,Typhidot Test,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Special,0,5,SEROLOGY REPORT,TRUE
+494,710,Unconjugated Estriol,Rs950.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 4-Days,Special,4,5,Unconjugated Estriol,FALSE
+495,711,Urea,Rs350.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,RENAL FUNCTION REPORT:,TRUE
+718,712,Urea (Urine),Rs600.00 ,24 Hrs Urine / Random,Everyday,Sameday,Routine,0,5,URINARY/RENAL FUNCTION REPORT,FALSE
+793,713,Urea Clearance,Rs400.00 ,24 Hrs Urine,Everyday,Next Day,Routine,1,5,URINARY/RENAL FUNCTION REPORT,FALSE
+498,714,Uric Acid,Rs200.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,RENAL FUNCTION REPORT:,TRUE
+719,715,Uric Acid (Urine),Rs400.00 ,24 Hrs Urine / Random,Everyday,Sameday,Routine,0,5,URINARY/RENAL FUNCTION REPORT,FALSE
+717,716,Urinar Protein Electrophoresis,"Rs1,000.00 ",Random Urine,Everyday,After 10-Days,Special,10,5,Urinar Protein Electrophoresis,FALSE
+501,717,Urinary Amino Acid,Rs900.00 ,Random Urine,Everyday,After 1-Week,Special,14,5,URINARY REPORT,FALSE
+502,718,Urinary Amphetamines,"Rs1,100.00 ",Random Urine,Everyday,After 10-Days,Special,10,5,URINARY REPORT,FALSE
+504,719,Urinary Benzodiazepine,Rs800.00 ,24 Hrs Urine / Random,Everyday,After 2-Days,Special,2,5,URINARY REPORT,FALSE
+505,720,Urinary Calcium,Rs600.00 ,24 Hrs Urine / Random,Everyday,Sameday,Routine,0,5,URINARY REPORT,FALSE
+506,721,Urinary Cannabinoids,Rs600.00 ,Random Urine,Everyday,After 3-Days,Special,3,5,URINARY REPORT,FALSE
+512,722,Urinary Immunofixation Electrophoresis,"Rs3,000.00 ",24 Hrs Urine / Random,Everyday,After 2-Weeks,Special,14,5,Urinary Immunofixation Electrophoresis,FALSE
+515,723,Urinary Metachromatic,"Rs1,000.00 ",24 Hrs Urine / Random,Everyday,After 10-Days,Special,10,5,URINARY REPORT,FALSE
+516,724,Urinary Mucopoly Saccbindes,"Rs1,000.00 ",24 Hrs Urine / Random,Everyday,After 10-Days,Special,10,5,URINARY REPORT,FALSE
+517,725,Urinary Myoglobulin,Rs600.00 ,Random Urine,Everyday,After 2-Days,Special,2,5,URINARY REPORT,FALSE
+518,726,Urinary Oxalate,Rs800.00 ,24 Hrs Urine / Random,Everyday,After 4-Days,Special,4,5,URINARY REPORT,FALSE
+519,727,Urinary Phosphate,Rs150.00 ,Random Urine,Everyday,Next Day,Routine,1,5,URINARY REPORT,FALSE
+520,728,Urinary Porphyrin,Rs300.00 ,Random Urine,Everyday,After 10-Days,Special,10,5,URINARY REPORT,FALSE
+522,729,Urinary Protein,Rs150.00 ,Random Urine,Everyday,Next Day,Routine,1,5,URINARY/RENAL FUNCTION REPORT,TRUE
+523,730,Urinary Protein (24 Hrs),Rs500.00 ,24 Hrs Urine,Everyday,Next Day,Routine,1,5,URINARY/RENAL FUNCTION REPORT,TRUE
+528,731,Urine Complete Examination,Rs300.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE COMPLETE EXAMINATION REPORT,TRUE
+835,732,Urine for AFB Smear,Rs200.00 ,Urine,Everyday,Sameday,Routine,0,5,,FALSE
+836,733,Urine for Bacterial Count,Rs200.00 ,Urine,Everyday,After 3-Days,Special,3,5,,FALSE
+715,734,Urine For Bile Pigment,Rs100.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE EXAMINATION REPORT,FALSE
+716,735,Urine For Bile Salt,Rs100.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE EXAMINATION REPORT,FALSE
+531,736,Urine For C/S,"Rs1,800.00 ",Random Urine,Everyday,After 72 Hours,Special,3,5,URINE CULTURE SENSTIVITY REPORT,TRUE
+536,737,Urine For Hash Metabolites,"Rs1,000.00 ",24 Hrs Urine / Random,Everyday,After 2-Days,Special,2,5,URINE EXAMINATION REPORT,FALSE
+537,738,Urine For Heamoglobin,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE EXAMINATION REPORT,FALSE
+548,739,Urine For Ketones,Rs250.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE EXAMINATION REPORT,TRUE
+539,740,Urine For Lactate Level,"Rs1,100.00 ",Random Urine,Everyday,After 4-Days,Special,4,5,URINE EXAMINATION REPORT,FALSE
+540,741,Urine For Metanephrines,"Rs1,200.00 ",Random Urine,Everyday,After 10-Days,Special,10,5,URINE EXAMINATION REPORT,FALSE
+542,742,Urine For Opiates,Rs800.00 ,Random Urine,Everyday,After 2-Days,Special,2,5,URINE EXAMINATION REPORT,FALSE
+544,743,Urine For Porphobilinogen,Rs900.00 ,Random Urine,Everyday,After 4-Days,Special,4,5,URINE EXAMINATION REPORT,FALSE
+838,744,Urine for Urea Creatinine Ratio,Rs600.00 ,24 Hrs Urine/Random Urine,Everyday,Next Day,Routine,1,5,,FALSE
+791,745,Urine Protein Creatinine Ratio,Rs600.00 ,24 Hrs Urine/Random Urine,Everyday,Next Day,Routine,1,5,,FALSE
+550,746,Urine Sugar,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,TRUE
+554,747,Urine Sugar 1 Hr ABF,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+553,748,Urine Sugar 1/2 Hr ABF,Rs300.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+555,749,Urine Sugar 1-1/2 Hrs ABF,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+556,750,Urine Sugar 2 Hrs ABF,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+557,751,Urine Sugar 2-1/2 Hr ABF,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+558,752,Urine Sugar 3 Hrs ABF,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+562,753,Urine Sugar After Dinner,Rs100.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+560,754,Urine Sugar After Lunch,Rs300.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+561,755,Urine Sugar Before Dinner,Rs300.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+559,756,Urine Sugar Before Lunch,Rs300.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+551,757,Urine Sugar Fasting,Rs100.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+552,758,Urine Sugar Random,Rs100.00 ,Random Urine,Everyday,Sameday,Routine,0,5,URINE GLUCOSE REPORT,FALSE
+839,759,Urobilinogen,Rs150.00 ,Random Urine,Everyday,Sameday,Routine,0,5,,FALSE
+840,760,Vaginal Smear,Rs300.00 ,Vaginal Smear,Everyday,Next Day,Routine,1,5,,FALSE
+565,761,"Valporic Acid (Epival, Epilium)",Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,DRUGS REPORT,FALSE
+566,762,Vancomycin,Rs600.00 ,3-5 cc Clotted Blood/Serum,Everyday,Next Day,Special,1,5,DRUGS REPORT,FALSE
+567,763,Varicella Zoster Abs,"Rs1,100.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Varicella Zoster abs,FALSE
+563,764,VDRL (RPR),Rs500.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,SEROLOGY REPORT,TRUE
+568,765,Vitamin B-12,"Rs2,400.00 ",3-5 cc Clotted Blood/Serum,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,TRUE
+564,766,VLDL,Rs800.00 ,3-5 cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,5,LIPID PROFILE REPORT,TRUE
+569,767,VMA (Vanillymandellic Acid),Rs700.00 ,24 Hrs Urine,Everyday,After 2-Days,Special,2,5,ENDOCRINOLOGY REPORT,FALSE
+570,768,Vomitus For Occult Blood,Rs100.00 ,Vomit,Everyday,Next Day,Special,1,5,Vomitus For Occult Blood,FALSE
+841,769,Warm Agglutination Test,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,,FALSE
+842,770,Warm Antibodies,Rs700.00 ,3-5 cc Clotted Blood/Serum,Everyday,After 10-Days,Special,10,5,,FALSE
+571,771,WBC Count (TLC),Rs350.00 ,3cc Blood in EDTA,Everyday,Sameday,Routine,0,5,HAEMATOLOGY REPORT,TRUE
+572,772,WBC's Morphology,Rs350.00 ,3cc Blood in EDTA,Everyday,Next Day,Special,1,5,HAEMATOLOGY REPORT,FALSE
+843,773,Wet Smear Microscopy,Rs200.00 ,Any Specimen,Everyday,Sameday,Routine,0,5,,FALSE
+573,774,Widal Test,Rs600.00 ,3-5cc Clotted Blood/Serum,Everyday,Sameday,Routine,0,widal,Widal Test,TRUE
+844,775,Worm in Stool,Rs300.00 ,Stool,Everyday,Sameday,Routine,0,5,,FALSE
+574,776,Wound Secretion For C/S,Rs500.00 ,Specimen Wound Secretion,Everyday,After 72-Hours,Special,3,5,Wound Secretion For C/S,FALSE
+575,777,Wound Swab For AFB Smear - ZN,Rs200.00 ,Swab,Everyday,Sameday,Routine,0,5,Wound Swab For AFB Smear - ZN,FALSE
+580,778,Wound Swab For C / S,Rs500.00 ,Swab,Everyday,After 72-Hours,Special,3,5,Wound Swab For C / S,FALSE
+582,779,Wound Swap For Gram Stain,Rs200.00 ,Swab,Everyday,Sameday,Routine,0,5,Wound Swap For Gram Stain,FALSE
+583,780,X-Ray,Rs200.00 ,Contact Diagnostic Centre,Everyday,Sameday,Special,0,5,X-Ray,FALSE
+585,781,Z.N. Staining / AFB Smear,"Rs1,000.00 ",Any Specimen,Everyday,Sameday,Routine,0,2,MICROBIOLOGY REPORT,TRUE
+586,782,Zinc Level,"Rs3,000.00 ",3-5cc Clotted Blood/Serum,Everyday,After 1-Week,Special,7,5,Zinc Level,FALSE
+587,783,Zinc Level (24 Hrs. Urine),Rs800.00 ,24 Hour Urine,Everyday,After 1-Week,Special,7,5,Zinc Level (24 Hrs. Urine),FALSE
+850,784,Anti HDV IgG,"Rs1,600.00 ",Blood,,,,0,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+851,785,Anti HDV IgM,"Rs1,600.00 ",Blood,,,,0,4,HEPATITIS VIROLOGICAL REPORT,TRUE
+864,786,USG,Rs300.00 ,,,Daily,,0,5,,TRUE
+865,787,ECG,Rs300.00 ,,,Daily,,0,5,,TRUE
+867,788,--,"Rs2,000.00 ",3-5cc Clotted Blood/Serum,,Next Day,SERUM,2,5,,FALSE
+868,5777,Dengue (NS1) Screening,"Rs1,500.00 ",3-5 cc Clotted Blood/Serum,,Sameday,Routine,0,,,FALSE

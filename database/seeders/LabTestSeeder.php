@@ -36,6 +36,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 800.00,
                 'unit'        => null,
                 'is_active'   => true,
+                'test_frequency'    => 'Everyday',
+                'report_turnaround' => 'Same Day',
             ]
         );
 
@@ -114,6 +116,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 1500.00,
                 'unit'        => 'mg/dL',
                 'is_active'   => true,
+                'test_frequency'    => 'Everyday',
+                'report_turnaround' => 'Same Day',
             ]
         );
 
@@ -170,6 +174,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 400.00,
                 'unit'        => 'mg/dL',
                 'is_active'   => true,
+                'test_frequency'    => 'Everyday',
+                'report_turnaround' => 'Same Day',
             ]
         );
 
@@ -194,6 +200,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 1200.00,
                 'unit'        => null,
                 'is_active'   => true,
+                'test_frequency'    => 'Everyday',
+                'report_turnaround' => 'Next Day',
             ]
         );
 
@@ -248,6 +256,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 2000.00,
                 'unit'        => null,
                 'is_active'   => true,
+                'test_frequency'    => 'Twice a Week',
+                'report_turnaround' => 'After 4 Days',
             ]
         );
 
@@ -285,6 +295,8 @@ class LabTestSeeder extends Seeder
                 'price'       => 1000.00,
                 'unit'        => null,
                 'is_active'   => true,
+                'test_frequency'    => 'Everyday',
+                'report_turnaround' => 'Next Day',
             ]
         );
 

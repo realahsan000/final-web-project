@@ -92,6 +92,67 @@
         </div>
     </div>
 
+    {{-- Today's Reports SMS Tracker --}}
+    <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+            <h3>Today's Reports SMS Status</h3>
+        </div>
+        <div class="card-body" style="padding:0">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Report #</th>
+                            <th>Patient Name</th>
+                            <th>MR Number</th>
+                            <th>Phone</th>
+                            <th>SMS Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($todaysReports as $report)
+                            @php
+                                // Check if this patient got an SMS today
+                                $smsLog = \App\Models\SmsNotification::where('patient_id', $report->patient_id)
+                                    ->whereDate('created_at', now()->toDateString())
+                                    ->latest()
+                                    ->first();
+                            @endphp
+                            <tr>
+                                <td><strong>{{ $report->report_number }}</strong></td>
+                                <td>{{ $report->patient?->name ?? '—' }}</td>
+                                <td>{{ $report->patient?->mr_number ?? '—' }}</td>
+                                <td>{{ $report->patient?->phone ?? '—' }}</td>
+                                <td>
+                                    @if($smsLog && $smsLog->isSent())
+                                        <span class="status completed">Sent</span>
+                                    @elseif($smsLog && $smsLog->isFailed())
+                                        <span class="status" style="background:rgba(239,68,68,0.1);color:#ef4444">Failed</span>
+                                    @else
+                                        <span class="status" style="background:rgba(245,158,11,0.1);color:#f59e0b">Pending</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if(!$smsLog || !$smsLog->isSent())
+                                        <a href="{{ route('lab-reports.show', $report) }}" class="btn btn-outline" style="padding:4px 10px;font-size:12px;color:#3b82f6;border-color:#93c5fd;display:flex;align-items:center;gap:4px; max-width:120px;justify-content:center;">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            Send SMS
+                                        </a>
+                                    @else
+                                        <span style="font-size:12px;color:var(--gray-500)">Message Details Sent</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:24px">No lab reports found for today.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     {{-- SMS Table --}}
     <div class="card">
         <div class="card-header">

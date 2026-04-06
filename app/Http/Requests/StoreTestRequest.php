@@ -29,6 +29,8 @@ class StoreTestRequest extends FormRequest
             'price'       => ['required', 'numeric', 'min:0'],
             'unit'        => ['nullable', 'string', 'max:50'],
             'is_active'   => ['nullable', 'boolean'],
+            'test_frequency'    => ['nullable', 'string', 'max:50'],
+            'report_turnaround' => ['nullable', 'string', 'max:50'],
         ];
     }
 

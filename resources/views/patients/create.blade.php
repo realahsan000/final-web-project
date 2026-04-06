@@ -55,8 +55,15 @@
             {{-- Form Fields Full-Screen Grid --}}
             <div style="padding:10px 16px">
                 <div style="display:grid;grid-template-columns:repeat(6, 1fr);gap:8px 12px;width:100%">
+                    {{-- Sample No (Auto-filled, Read-only) --}}
+                    <div class="form-group" style="grid-column: span 1;">
+                        <label class="form-label" style="font-weight:700;color:#065f46;font-size:13px;margin-bottom:2px;display:block">🔬 Sample No</label>
+                        <input type="text" value="{{ $nextSpecimenId ?? '—' }}" readonly
+                               style="width:100%;height:34px;padding:0 10px;border:2px solid #86efac;border-radius:8px;font-size:14px;font-weight:800;color:#065f46;background:#ecfdf5;cursor:default;outline:none;letter-spacing:0.5px">
+                    </div>
+
                     {{-- Patient Name --}}
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group" style="grid-column: span 1;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Patient Name <span style="color:#ef4444">*</span></label>
                         <input type="text" name="name" class="form-input @error('name') is-invalid @enderror"
                                placeholder="Enter name" value="{{ old('name', isset($labReport) ? $labReport->patient->name : (isset($reusePatient) ? $reusePatient->name : '')) }}" required
@@ -123,10 +130,10 @@
                     </div>
 
                     {{-- Phone --}}
-                    <div class="form-group" style="grid-column: span 2; position:relative">
-                        <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Phone <span style="color:#ef4444">*</span></label>
+                    <div class="form-group" style="grid-column: span 1; position:relative">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Phone <span style="color:#94a3b8;font-weight:500;font-size:11px">(opt)</span></label>
                         <input type="text" name="phone" id="patientPhone" class="form-input @error('phone') is-invalid @enderror"
-                               placeholder="03xx-xxxxxxx" value="{{ old('phone', isset($labReport) ? $labReport->patient->phone : (isset($reusePatient) ? $reusePatient->phone : '')) }}" required autocomplete="off"
+                               placeholder="03xx-xxxxxxx" value="{{ old('phone', isset($labReport) ? $labReport->patient->phone : (isset($reusePatient) ? $reusePatient->phone : '')) }}" autocomplete="off"
                                style="width:100%;height:34px;padding:0 10px;border:2px solid #cbd5e1;border-radius:8px;font-size:14px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         
                         {{-- Autocomplete Dropdown --}}
@@ -137,11 +144,12 @@
                         @enderror
                     </div>
 
-                    {{-- CNIC --}}
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">CNIC <span style="color:#94a3b8;font-weight:500;font-size:11px">(opt)</span></label>
-                        <input type="text" name="cnic" class="form-input @error('cnic') is-invalid @enderror"
-                               placeholder="35202-xxxxxxx-x" value="{{ old('cnic', isset($labReport) ? $labReport->patient->cnic : (isset($reusePatient) ? $reusePatient->cnic : '')) }}"
+                    {{-- NIC --}}
+                    <div class="form-group" style="grid-column: span 1;">
+                        <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">NIC <span style="color:#94a3b8;font-weight:500;font-size:11px">(opt)</span></label>
+                        <input type="text" name="cnic" id="nicInput" class="form-input @error('cnic') is-invalid @enderror"
+                               placeholder="XXXXX-XXXXXXX-X" value="{{ old('cnic', isset($labReport) ? $labReport->patient->cnic : (isset($reusePatient) ? $reusePatient->cnic : '')) }}"
+                               maxlength="15"
                                style="width:100%;height:34px;padding:0 10px;border:2px solid #cbd5e1;border-radius:8px;font-size:14px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc">
                         @error('cnic')
                             <span class="form-error" style="color:#ef4444;font-size:13px;margin-top:6px;display:block;font-weight:500">{{ $message }}</span>
@@ -149,7 +157,7 @@
                     </div>
                     
                     {{-- Email --}}
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group" style="grid-column: span 1;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Email <span style="color:#94a3b8;font-weight:500;font-size:11px">(opt)</span></label>
                         <input type="email" name="email" class="form-input @error('email') is-invalid @enderror"
                                placeholder="email@example.com" value="{{ old('email', isset($labReport) ? $labReport->patient->email : (isset($reusePatient) ? $reusePatient->email : '')) }}"
@@ -160,7 +168,7 @@
                     </div>
 
                     {{-- Referring Doctor --}}
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group" style="grid-column: span 1;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Referring Doctor</label>
                         <select name="doctor_id" id="doctorSelect" class="form-input form-select @error('doctor_id') is-invalid @enderror"
                                 style="width:100%;height:34px;padding:0 8px;border:2px solid #cbd5e1;border-radius:8px;font-size:14px;color:#1e293b;transition:all 0.2s;outline:none;background:#f8fafc;cursor:pointer">
@@ -183,7 +191,7 @@
                     </div>
                     
                     {{-- Consultant Doctor --}}
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group" style="grid-column: span 1;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Consultant</label>
                         <input type="text" name="consultant_doctor" class="form-input @error('consultant_doctor') is-invalid @enderror"
                                placeholder="Consultant name" value="{{ old('consultant_doctor', isset($labReport) ? $labReport->patient->consultant_doctor : (isset($reusePatient) ? $reusePatient->consultant_doctor : '')) }}"
@@ -194,7 +202,7 @@
                     </div>
 
                     {{-- Address (full width) --}}
-                    <div class="form-group" style="grid-column: span 2;">
+                    <div class="form-group" style="grid-column: span 1;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:2px;display:block">Address</label>
                         <input type="text" name="address" class="form-input @error('address') is-invalid @enderror"
                                placeholder="Full address" value="{{ old('address', isset($labReport) ? $labReport->patient->address : (isset($reusePatient) ? $reusePatient->address : '')) }}"
@@ -214,7 +222,7 @@
                         ];
                         $currentSource = old('sample_source', isset($reusePatient) ? $reusePatient->sample_source : 'Collected at Lab');
                     @endphp
-                    <div class="form-group" style="grid-column: span 4;">
+                    <div class="form-group" style="grid-column: span 6;">
                         <label class="form-label" style="font-weight:700;color:#334155;font-size:13px;margin-bottom:3px;display:block;">
                             📋 Sample Source
                         </label>
@@ -249,7 +257,10 @@
                         <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v11l-3 3-3-3V3z"/><path d="M6 21h12"/></svg>
                         </div>
-                        <h3 style="margin:0;font-size:15px;font-weight:800;color:#065f46">Tests to Perform</h3>
+                        <div style="display:flex;flex-direction:column;">
+                            <h3 style="margin:0;font-size:15px;font-weight:800;color:#065f46;line-height:1.2">Tests to Perform</h3>
+                            <span style="font-size:11px;font-weight:700;color:#059669;"><span id="headerSelectedCount">0</span> Selected</span>
+                        </div>
                     </div>
                 </div>
                 <div style="padding:10px 12px">
@@ -263,12 +274,14 @@
 
                     <div class="table-wrapper" id="testsTableWrapper" style="display:none;border-radius:6px;overflow:hidden;border:2px solid #e2e8f0;max-height:280px;overflow-y:auto">
                         <table class="data-table" id="testsTable" style="width:100%;border-collapse:collapse">
-                            <thead style="position:sticky;top:0;z-index:10">
-                                <tr style="background:linear-gradient(135deg,#10b981,#059669)">
-                                    <th style="width:40px;padding:6px;color:#fff;font-weight:700;font-size:12px;text-align:center">Sl.</th>
-                                    <th style="width:70px;padding:6px;color:#fff;font-weight:700;font-size:12px;text-align:left">ID</th>
-                                    <th style="padding:6px;color:#fff;font-weight:700;font-size:12px;text-align:left">Test Name</th>
-                                    <th style="padding:6px;text-align:right;color:#fff;font-weight:700;font-size:12px">₨</th>
+                            <thead style="position:sticky;top:0;z-index:10;background:#f8fafc">
+                                <tr style="border-bottom:2px solid #cbd5e1">
+                                    <th style="width:40px;padding:12px 6px;color:#334155;font-weight:700;font-size:12px;text-align:center">✓</th>
+                                    <th style="width:60px;padding:12px 6px;color:#334155;font-weight:700;font-size:12px;text-align:left">ID</th>
+                                    <th style="padding:12px 6px;color:#334155;font-weight:700;font-size:12px;text-align:left">Test Name</th>
+                                    <th style="width:115px;padding:12px 6px;color:#334155;font-weight:800;font-size:12px;text-align:left">Sampling</th>
+                                    <th style="width:115px;padding:12px 6px;color:#334155;font-weight:800;font-size:12px;text-align:left">Turnaround Time</th>
+                                    <th style="width:85px;padding:12px 6px;text-align:right;color:#334155;font-weight:700;font-size:12px">Price (₨)</th>
                                 </tr>
                             </thead>
                             <tbody id="testsTableBody">
@@ -289,20 +302,30 @@
                                                 #{{ $test->id }}
                                             </label>
                                         </td>
-                                        <td style="padding:6px">
-                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:600;color:#1e293b;font-size:13px">
+                                        <td style="padding:12px 6px;vertical-align:middle">
+                                            <label for="test_{{ $test->id }}" style="cursor:pointer;font-weight:600;color:#1e293b;font-size:14px">
                                                 {{ $test->name }}
                                             </label>
                                         </td>
+                                        <td style="padding:12px 6px;vertical-align:middle">
+                                            <div style="font-weight:600;color:#64748b;font-size:11px;white-space:nowrap" title="Sample Requirement">
+                                                {{ $test->sample_required ?: '3-5cc EDTA Vial' }}
+                                            </div>
+                                        </td>
+                                        <td style="padding:12px 6px;vertical-align:middle">
+                                            <div style="display:inline-flex;align-items:center;padding:5px 8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:6px;color:#059669;font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap" title="Report Turnaround">
+                                                {{ $test->report_turnaround ?: 'SAME DAY' }}
+                                            </div>
+                                        </td>
                                         <td style="padding:6px;text-align:right;font-weight:700;color:#0f172a;font-size:13px">
-                                            {{ number_format($test->price, 0) }}
+                                            {{ number_format($test->price ?? 0, 0) }}
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr style="background:linear-gradient(135deg,#eef2ff,#e0e7ff)">
-                                    <td colspan="3" style="text-align:right;font-weight:800;padding:8px 12px;color:#312e81;font-size:14px">
+                                    <td colspan="5" style="text-align:right;font-weight:800;padding:8px 12px;color:#312e81;font-size:14px">
                                         Total (<span id="selectedCount">0</span>):
                                     </td>
                                     <td style="text-align:right;font-weight:800;font-size:14px;color:#6366f1;padding:8px 12px">
@@ -395,24 +418,63 @@
             </div>
         </div>
 
-        {{-- Compact Action Buttons --}}
-        <div style="display:flex;gap:8px;padding-bottom:10px;width:100%;align-items:center">
-            <button type="submit" name="action" value="save_and_result" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);flex:1.5;justify-content:center;transition:all 0.2s;box-shadow:0 4px 10px rgba(99,102,241,0.3)" class="action-btn-main">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-                Register & Result Entry
-            </button>
+        {{-- Advanced Action Buttons Grid --}}
+        <div style="display:flex; flex-direction:column; gap:8px; padding-bottom:10px; width:100%;">
             
-            <button type="submit" name="action" value="save_and_bill" style="display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid #f59e0b;color:#d97706;background:#fff;flex:1;justify-content:center;transition:all 0.2s" class="action-btn-sec">
-                Register & Generat Bill
-            </button>
+            {{-- Top Row: Primary Actions --}}
+            <div style="display:flex; gap:8px; align-items:stretch;">
+                <button type="submit" name="action" value="save_and_result" style="display:inline-flex;align-items:center;gap:6px;padding:12px 14px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);flex:1.5;justify-content:center;transition:all 0.2s;box-shadow:0 4px 10px rgba(99,102,241,0.3)" class="action-btn-main">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Register & Result Entry
+                </button>
 
-            <button type="submit" name="action" value="save" style="display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid #10b981;color:#059669;background:#fff;flex:1;justify-content:center;transition:all 0.2s" class="action-btn-sec">
-                Register Only
-            </button>
+                <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+                    <button type="submit" name="action" value="save_and_bill" style="display:inline-flex;align-items:center;gap:6px;padding:12px 12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;border:none;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);width:100%;height:100%;justify-content:center;transition:all 0.2s;box-shadow:0 4px 10px rgba(245,158,11,0.3)" class="action-btn-main">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3v18"/><path d="M3 15h18"/><path d="M3 9h18"/></svg>
+                        Register & Bill
+                    </button>
+                </div>
+            </div>
 
-            <a href="{{ route('patients.index') }}" style="display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;background:#f1f5f9;color:#475569;text-decoration:none;transition:all 0.2s;flex:0.8;justify-content:center" class="action-btn-sec">Cancel</a>
+            {{-- Bottom Row: Secondary Actions & Report Time --}}
+            <div style="display:flex; gap:8px; align-items:stretch;">
+                
+                {{-- Set Report Time Button (Colorful & Interactive) --}}
+                <div style="flex:1.5; position:relative; display:flex; gap:6px; align-items:stretch;">
+                    <input type="datetime-local" id="expected_report_date_input" name="expected_report_date" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;" onchange="
+                        if(this.value) { 
+                            let d = new Date(this.value); 
+                            document.getElementById('displayReportTimeText').innerText = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                            document.getElementById('displayReportTimeText').style.color = '#047857';
+                            document.getElementById('reportTimeBtn').style.background = '#d1fae5';
+                            document.getElementById('reportTimeBtn').style.borderColor = '#10b981';
+                        } else { 
+                            document.getElementById('displayReportTimeText').innerText = 'Set Report Time (Optional)';
+                            document.getElementById('displayReportTimeText').style.color = '#be185d';
+                            document.getElementById('reportTimeBtn').style.background = '#fdf2f8';
+                            document.getElementById('reportTimeBtn').style.borderColor = '#f43f5e';
+                        }
+                    ">
+                    <button type="button" id="reportTimeBtn" onclick="try { document.getElementById('expected_report_date_input').showPicker(); } catch(e) { document.getElementById('expected_report_date_input').focus(); }" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;border:2px dashed #f43f5e;color:#be185d;background:#fdf2f8;flex:1;justify-content:center;transition:all 0.3s;box-shadow:0 2px 5px rgba(244,63,94,0.1)" class="action-btn-sec">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span id="displayReportTimeText">Set Expected Report Time</span>
+                    </button>
+                    
+                    {{-- Dual Slip Checkbox inline --}}
+                    <label style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;padding:0 12px;border-radius:8px;border:1px solid #cbd5e1;white-space:nowrap;transition:all 0.2s" class="action-btn-sec">
+                        <input type="checkbox" name="print_dual_slip" value="1" style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer">
+                        Dual Slip
+                    </label>
+                </div>
+
+                <button type="submit" name="action" value="save" style="display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;border:1px solid #10b981;color:#059669;background:#fff;flex:0.8;justify-content:center;transition:all 0.2s" class="action-btn-sec">
+                    Register Only
+                </button>
+
+                <a href="{{ route('patients.index') }}" style="display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:800;background:#f1f5f9;color:#475569;text-decoration:none;transition:all 0.2s;flex:0.5;justify-content:center" class="action-btn-sec">Cancel</a>
+            </div>
         </div>
     </form>
     
@@ -463,6 +525,25 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // ── NIC Auto-formatter ──
+    const nicInput = document.getElementById('nicInput');
+    if (nicInput) {
+        nicInput.addEventListener('input', function (e) {
+            let val = e.target.value.replace(/\D/g, ''); // keep only digits
+            let formatted = '';
+            if (val.length > 0) {
+                formatted = val.substring(0, 5);
+            }
+            if (val.length > 5) {
+                formatted += '-' + val.substring(5, 12);
+            }
+            if (val.length > 12) {
+                formatted += '-' + val.substring(12, 13);
+            }
+            e.target.value = formatted;
+        });
+    }
+
     // ── Doctor select toggle ──
     const doctorSelect = document.getElementById('doctorSelect');
     const manualInput = document.getElementById('referringDoctorManual');
@@ -482,24 +563,62 @@ document.addEventListener('DOMContentLoaded', function () {
         toggleManualDoctor();
     }
 
-    // ── Enter key moves to next field in the form ──
+    // ── Keyboard Navigation: Enter / Arrow Keys ──
     const formInputs = Array.from(document.querySelectorAll('.user-form input:not([type="hidden"]):not(.test-checkbox), .user-form select'));
     formInputs.forEach(function(input, index) {
         input.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                if (input.id === 'testSearchId' || input.id === 'testSearchName') {
-                    // Let specific listeners handle Enter for search inputs
-                    return;
-                }
-                e.preventDefault();
-                var nextIndex = index + 1;
-                while (nextIndex < formInputs.length) {
-                    var next = formInputs[nextIndex];
-                    if (next.offsetParent !== null) { // Skip hidden elements
-                        next.focus();
-                        break;
+            // Ignore for search/filter inputs unless specialized handling needed
+            if (input.id === 'testSearchUnified') return;
+
+            const isBack = e.key === 'ArrowLeft';
+            const isForward = e.key === 'ArrowRight' || e.key === 'Enter';
+
+            if (isBack || isForward) {
+                const isText = ['text', 'number', 'email', 'tel', 'password'].includes(input.type) || input.tagName === 'INPUT' && !input.type;
+                const isSelect = input.tagName === 'SELECT';
+                const isRadio = input.type === 'radio';
+                
+                let shouldNavigate = false;
+
+                if (isForward) {
+                    if (e.key === 'Enter') {
+                        shouldNavigate = true;
+                    } else if (e.key === 'ArrowRight') {
+                        // Forward on ArrowRight if it's not a text field or cursor is at the end
+                        if (isSelect || isRadio) {
+                            shouldNavigate = true;
+                        } else if (isText) {
+                            shouldNavigate = (input.selectionEnd === input.value.length);
+                        }
                     }
-                    nextIndex++;
+                } else if (isBack) {
+                    // Backward on ArrowLeft if it's not a text field or cursor is at the start
+                    if (isSelect || isRadio) {
+                        shouldNavigate = true;
+                    } else if (isText) {
+                        shouldNavigate = (input.selectionStart === 0);
+                    }
+                }
+
+                if (shouldNavigate) {
+                    e.preventDefault();
+                    let nextIndex = index + (isForward ? 1 : -1);
+                    
+                    // Special handling for Radio Groups: skip other radios in same group when moving forward/backward globally?
+                    // For now, simple indexing works since they are separate stops.
+                    
+                    while (nextIndex >= 0 && nextIndex < formInputs.length) {
+                        const next = formInputs[nextIndex];
+                        // Skip hidden, disabled, or readonly
+                        if (next.offsetParent !== null && !next.disabled && !next.readOnly) {
+                            next.focus();
+                            if (next.tagName === 'INPUT' && ['text', 'number', 'email', 'tel'].includes(next.type)) {
+                                next.select(); // Highlight content for quick edits
+                            }
+                            break;
+                        }
+                        nextIndex += (isForward ? 1 : -1);
+                    }
                 }
             }
         });
@@ -533,6 +652,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Tests table summary
         totalEl.textContent = subtotal.toLocaleString();
         countEl.textContent = count;
+        const headerCountEl = document.getElementById('headerSelectedCount');
+        if (headerCountEl) headerCountEl.textContent = count;
 
         // Billing Summary
         if (calcSubtotal) {
@@ -590,32 +711,76 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        rows.forEach(function (row) {
-            var testId   = row.dataset.testId;
-            var testName = row.dataset.testName;
+        var tbody = document.getElementById('testsTableBody');
+        var rowsArray = Array.from(rows);
+
+        rowsArray.forEach(function(row, index) {
+            var testId   = row.dataset.testId ? row.dataset.testId.toLowerCase() : '';
+            var testName = row.dataset.testName ? row.dataset.testName.toLowerCase() : '';
             var cb = row.querySelector('.test-checkbox');
             var isChecked = cb && cb.checked;
             
-            if (isChecked) {
-                row.classList.remove('hidden-row');
-                visibleCount++;
-                return;
+            var score = 0;
+            
+            if (hasQuery) {
+                // Exact Match
+                if (testName === query) {
+                    score = 100;
+                } 
+                // ID Match
+                else if (testId === query || ('#' + testId) === query) {
+                    score = 90;
+                } 
+                // Starts With Match
+                else if (testName.startsWith(query)) {
+                    score = 80;
+                } 
+                // Word Boundary Match (e.g., "17-OH CBC" includes "-cbc" or " cbc")
+                else if (testName.indexOf(' ' + query) !== -1 || testName.indexOf('-' + query) !== -1 || testName.indexOf('(' + query) !== -1) {
+                    score = 60;
+                } 
+                // Substring Match
+                else if (testName.indexOf(query) !== -1 || testId.indexOf(query) !== -1) {
+                    score = 40;
+                } 
+                else {
+                    score = 0; // Hide it if it doesn't match query, EVEN if checked.
+                }
+
+                if (score > 0 && isChecked) {
+                    score = score / 1000; // Push selected items to the bottom of the list
+                }
+            } else {
+                // No query: purely group checked items at the top.
+                if (isChecked) {
+                    score = 10;
+                } else {
+                    score = 0; // Hide unselected tests when there is no query
+                }
             }
+            
+            row._score = score;
+            row._originalIndex = index;
 
-            if (!hasQuery) {
-                row.classList.add('hidden-row');
-                return;
-            }
-
-            var idMatches   = !query || testId.indexOf(query) !== -1 || ('#' + testId).indexOf(query) !== -1;
-            var nameMatches = !query || testName.indexOf(query) !== -1;
-
-            if (idMatches || nameMatches) {
+            if (score > 0) {
                 row.classList.remove('hidden-row');
                 visibleCount++;
             } else {
                 row.classList.add('hidden-row');
             }
+        });
+
+        // Sort rows: higher score first. If tied, original order.
+        rowsArray.sort(function(a, b) {
+            if (b._score !== a._score) {
+                return b._score - a._score;
+            }
+            return a._originalIndex - b._originalIndex;
+        });
+
+        // Detach and re-append in sorting order
+        rowsArray.forEach(function(row) {
+            tbody.appendChild(row);
         });
 
         if (noResultsMsg) {
@@ -632,7 +797,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Helper to select the first visible unselected test
     function selectFirstVisibleTest() {
-        var visibleRows = Array.from(rows).filter(r => !r.classList.contains('hidden-row'));
+        var currentDomRows = document.getElementById('testsTableBody').querySelectorAll('.test-row');
+        var visibleRows = Array.from(currentDomRows).filter(r => !r.classList.contains('hidden-row'));
         for (var i = 0; i < visibleRows.length; i++) {
             var cb = visibleRows[i].querySelector('.test-checkbox');
             if (cb && !cb.checked) {
@@ -657,11 +823,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         searchUnifiedInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
+                e.stopImmediatePropagation();
                 e.preventDefault();
                 const query = this.value.trim();
                 if (query !== '') {
                     if (selectFirstVisibleTest()) {
-                        this.value = '';
+                        this.value = ''; // Clear text to allow a fresh search immediately
                         filterTests();
                     }
                 } else {

@@ -566,4 +566,52 @@ class LabReportController extends Controller
 
         return response()->json($test);
     }
+
+    /**
+     * Send selected test results via SMS to the patient.
+     */
+    public function sendSms(Request $request, LabReport $labReport, \App\Services\SmsService $smsService): RedirectResponse
+    {
+        $request->validate([
+            'component_ids'   => 'nullable|array',
+            'component_ids.*' => 'exists:report_results,id',
+        ]);
+
+        $labReport->load('patient');
+        $patient = $labReport->patient;
+
+        if (!$patient || empty($patient->phone)) {
+            return redirect()->back()->with('error', 'Patient does not have a valid phone number.');
+        }
+
+        $ids = $request->input('component_ids', []);
+
+        if (!empty($ids)) {
+            $results = \App\Models\ReportResult::whereIn('id', $ids)
+                ->where('lab_report_id', $labReport->id)
+                ->with('test')
+                ->get();
+
+            if ($results->isEmpty()) {
+                return redirect()->back()->with('error', 'No valid results selected.');
+            }
+
+            $messageLines = ["Dear {$patient->name}, your test results:"];
+            foreach ($results as $result) {
+                $testName = $result->test ? $result->test->name : 'Test';
+                $unit = $result->unit ? " {$result->unit}" : "";
+                $messageLines[] = "- {$testName} ({$result->test_component_name}): {$result->result_value}{$unit}";
+            }
+            $messageLines[] = "Regards, Allied Clinical Lab";
+            $message = implode("\n", $messageLines);
+        } else {
+            // General message if no components selected
+            $message = "Dear {$patient->name}, your lab report #{$labReport->report_number} is ready. Please collect it from the lab or check online.";
+        }
+
+        // Send SMS
+        $smsService->send($patient->phone, $message, $patient->id);
+
+        return redirect()->back()->with('success', 'SMS queued for sending.');
+    }
 }

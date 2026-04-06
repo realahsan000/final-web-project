@@ -33,7 +33,8 @@ class SmsNotificationController extends Controller
             $query->where(function ($q) use ($term) {
                 $q->where('phone_number', 'like', "%{$term}%")
                   ->orWhereHas('patient', function ($pq) use ($term) {
-                      $pq->where('name', 'like', "%{$term}%");
+                      $pq->where('name', 'like', "%{$term}%")
+                         ->orWhere('mr_number', 'like', "%{$term}%");
                   });
             });
         }
@@ -46,8 +47,23 @@ class SmsNotificationController extends Controller
         $failedCount  = SmsNotification::where('status', SmsNotification::STATUS_FAILED)->count();
         $pendingCount = SmsNotification::where('status', SmsNotification::STATUS_PENDING)->count();
 
+        // ─── Today's Lab Reports SMS Tracker ───
+        $todaysReportsQuery = \App\Models\LabReport::whereDate('created_at', now()->toDateString())
+            ->with(['patient']);
+
+        if ($request->filled('search')) {
+            $term = $request->input('search');
+            $todaysReportsQuery->whereHas('patient', function ($q) use ($term) {
+                $q->where('name', 'like', "%{$term}%")
+                  ->orWhere('phone', 'like', "%{$term}%")
+                  ->orWhere('mr_number', 'like', "%{$term}%");
+            });
+        }
+        $todaysReports = $todaysReportsQuery->orderByDesc('created_at')->get();
+
         return view('sms-notifications.index', compact(
             'notifications',
+            'todaysReports',
             'totalCount',
             'sentCount',
             'failedCount',

@@ -13,21 +13,9 @@
 <body>
     {{-- ===== LEFT SIDEBAR ===== --}}
     <aside class="sidebar">
-        <div class="sidebar-logo">
-            <a href="{{ route('dashboard') }}" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-                <div style="flex-shrink:0; display:flex; align-items:center; justify-content:center; width:38px; height:38px;">
-                    <svg viewBox="0 0 100 100" style="width:100%; height:100%; transform:scale(1.1)">
-                        <!-- Geometric "A" Icon -->
-                        <!-- Black/Dark Left Slant -->
-                        <path d="M15 90 L42 28 L58 28 L31 90 H15Z" fill="#ffffff" /> <!-- White to be visible on dark sidebar -->
-                        <!-- Red Accent Top & Right -->
-                        <path d="M42 28 L60 10 L90 90 L74 90 L58 28 H42Z" fill="#ef4444" />
-                    </svg>
-                </div>
-                <div style="display:flex; flex-direction:column; line-height:1.1">
-                    <span style="font-size:16px; font-weight:400; color:#fff; letter-spacing:0.8px; opacity:0.9">Allied</span>
-                    <span style="font-size:14px; font-weight:800; color:#ef4444; letter-spacing:-0.4px">ClinicalLab</span>
-                </div>
+        <div class="sidebar-logo" style="background-color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 20px; border-bottom: 3px solid #ef4444; margin-bottom: 15px;">
+            <a href="{{ route('dashboard') }}" style="display: block; text-decoration: none;">
+                <img src="{{ asset('images/logo.png') }}" alt="Allied Lab" style="width: 100%; max-width: 200px; height: auto; display: block;">
             </a>
         </div>
 

@@ -1,0 +1,1268 @@
+Here is the comprehensive list of tests with their components, headers (Report Heading), and Male/Female reference ranges:
+
+**A/G Ratio** | Header: LIVER FUNCTIONS REPORT
+- A/G Ratio (%) | M: - | F: -
+
+**ACE (Angiotensin Converting Enzyme)** | Header: SPECIAL CHEMISTRY REPORT
+- Serum A.C.Enzyme (U/I) | M: 0.00-52.00 | F: 0.00-52.00
+
+**Acid Phosphatase** | Header: SPECIAL CHEMISTRY REPORT
+- Total (IU/l) | M: 0.00-6.50 | F: 0.00-6.50
+- Prostatic (U/l) | M: 0.00-3.50 | F: 0.00-3.50
+
+**ACTH** | Header: ENDOCRINOLOGY REPORT
+- ACTH (pg/ml) | M: 0.00-50.00 | F: 0.00-50.00
+
+**Albumin** | Header: LIVER FUNCTIONS REPORT
+- Albumin (g/dl) | M: 3.80-4.80 | F: 3.80-4.80
+
+**Albumine (Urine)** | Header: MISC. CHEMISTRY REPORT:
+- Albumin(Urine) | M: - | F: -
+
+**Aldolase** | Header: SPECIAL CHEMISTRY REPORT
+- Serum Aldolase (U/l) | M: 0.00-7.60 | F: 0.00-7.60
+
+**Alkaline Phosphate** | Header: LIVER FUNCTIONS REPORT
+- Alkaline Phosphate (U/L) | M: 0.00-150.00 | F: 0.00-150.00
+
+**ALPHA 1-Anti Trypsin Level (L-1)** | Header: CARDIAC ENZYMES REPORT
+- Alpha-MBDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+
+**ALPHA Feto-protein (AFP)** | Header: TUMOUR MARKERS REPORT
+- ALPHA Feto-Protein (IU/ml) | M: 0.46-6.41 | F: 0.46-6.41
+
+**Alpha-MDBH** | Header: CARDIAC ENZYMES REPORT
+- Alpha MDBH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+
+**Ammonia (NH3)** | Header: SERUM ELECTROLYTES REPORT
+- Ammonia (NH3) (umol/L) | M: 11.20-48.20 | F: 11.20-48.20
+
+**Amylase** | Header: BIO-CHEMISTRY REPORT:
+- Serum Amylase (U/l) | M: 28.00-100.00 | F: 28.00-100.00
+
+**Amylase (Urine)** | Header: SPECIAL CHEMISTRY REPORT
+- Urinary Amylase (AU/Hour) | M: 0.00-260.00 | F: 0.00-260.00
+
+**ANA** | Header: SEROLOGY REPORT
+- ANA | M: - | F: -
+
+**anti** | Header: SEROLOGY REPORT
+- Anti ds DNA | M: - | F: -
+
+**Anti Cardiac Abs (IFA Method)** | Header: BIO-CHEMISTRY REPORT
+- Anti CCP (Anti Cyclic Citrullinated Peptide) (U/ml) | M: - | F: -
+
+**Anti HAV lgG** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HAV lgG | M: - | F: -
+
+**Anti HAV lgM** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HAV lgM (0.105) | M: - | F: -
+
+**Anti HB core (Total)** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HBc (Total) (2.0) | M: - | F: -
+
+**Anti HB core lgG** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HBc lgG (1.500) | M: - | F: -
+
+**Anti HB core lgM** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HBc lgM (0.280) | M: - | F: -
+
+**Anti HBe** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HBe | M: - | F: -
+
+**Anti HbSAg  (ELISA)** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HBs (10.0) | M: - | F: -
+
+**Anti HCV  (Screening)** | Header: SCREENING REPORT
+- Anti HCV | M: - | F: -
+
+**Anti HCV (ELISA)** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HCV | M: - | F: -
+
+**Anti HDV IgG** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HDV IgG (2.0) | M: - | F: -
+
+**Anti HDV IgM** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HDV (Total) (2.0) | M: - | F: -
+- Anti HDV IgM (2.0) | M: - | F: -
+
+**Anti HEV lgG** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HEV IgG (1.00) | M: - | F: -
+
+**Anti HEV lgM** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HEV IgM (0.300) | M: - | F: -
+
+**Anti HGB** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HGB (2.0) | M: - | F: -
+
+**Anti HGV IgG** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HGV IgG (2.0) | M: - | F: -
+
+**Anti HGV IgM** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HGV IgM (2.0) | M: - | F: -
+
+**Anti HIV - 1 & 2 (ELISA)** | Header: AIDS TEST
+- Anti HIV - 1 & 2 | M: - | F: -
+
+**Anti HIV (Screening)** | Header: SCREENING REPORT
+- Anti HIV (Screening) | M: - | F: -
+
+**Anti HSV IgG (1+2)** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HSV IgG (1+2) (2.0) | M: - | F: -
+
+**Anti HSV IgM (1+2)** | Header: HEPATITIS VIROLOGICAL REPORT
+- Anti HSV IgM (1+2) (2.0) | M: - | F: -
+
+**Anti Phospholipid lgG** | Header: SPECIAL CHEMISTRY REPORT
+- Anti phopholipid IgG (10.0) | M: - | F: -
+
+**Anti Sperm Antibodies** | Header: Anti Sperm Antibodies
+- Anti Sperm Abs (Scamual) (U/ml) | M: - | F: -
+
+**Anti Tissue Transgludaminase IgA** | Header: SPECIAL REPORT
+- Anti Tissue Transgludaminase IgA (10.0) | M: - | F: -
+
+**Anti Tissue Transgludaminase IgG & IgA** | Header: SPECIAL REPORT
+- Anti Tissue Transgludaminase IgG & IgA (combined) (U/ml) | M: - | F: -
+
+**APTT (Activated Partial Thromboplastin Time)** | Header: HAEMATOLOGY REPORT
+- APTT (Sec.) | M: - | F: -
+- Control (Sec.) | M: - | F: -
+
+**Ascitic Fluid For Analysis (C/E)** | Header: Ascitic Fluid Analysis (C/E) Report
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (g/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBC's (/Cmm) | M: - | F: -
+- RBC's (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H&E | M: - | F: -
+
+**ASO TITRE** | Header: SEROLOGY REPORT
+- ASOT Titre (IU/ml) | M: 0.00-200.00 | F: 0.00-200.00
+
+**AST (SGOT)** | Header: CARDIAC ENZYMES REPORT
+- AST (SGOT) (U/l) | M: 5.00-38.00 | F: 5.00-32.00
+
+**Beta HCG** | Header: ENDOCRINOLOGY REPORT
+- Beta HCG (IU/L) | M: - | F: -
+
+**Bicarbonate (HCO3)** | Header: SERUM ELECTROLYTES REPORT
+- Bicarbonate (HCO3) (mmol/L) | M: 24.00-30.00 | F: 24.00-30.00
+
+**Bilirubin Direct (Conjugated)** | Header: LIVER FUNCTIONS REPORT
+- Bilirubin (Direct) (mg/dl) | M: 0.10-0.40 | F: 0.10-0.40
+
+**Bilirubin Indirect (Unconjugated)** | Header: LIVER FUNCTIONS REPORT
+- Bilirubin (Indirect) (mg/dl) | M: 0.10-0.40 | F: 0.10-0.40
+
+**Bilirubin Total** | Header: LIVER FUNCTIONS REPORT
+- Bilirubin (Total) (mg/dl) | M: 0.20-1.10 | F: 0.20-1.10
+
+**Biopsy Small** | Header: HISTOPATHOLOGY REPORT
+- SPECIMEN | M: - | F: -
+- GROSS EXAMINATION | M: - | F: -
+- MACRO EXAMINATION | M: - | F: -
+- MICRO EXAMINATION | M: - | F: -
+- OPINION | M: - | F: -
+
+**Bleeding Time** | Header: HAEMATOLOGY REPORT
+- Bleeding Time (Minute / Seconds) | M: 2.00-7.00 | F: 2.00-7.00
+
+**Blood Group & Rh Factor** | Header: BLOOD GROUP REPORT
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+
+**Breast Milk for C/E         x** | Header: MILK ANALYSIS REPORT
+- S I D E (LEFT) | M: - | F: -
+- Quantity (00 ml) | M: - | F: -
+- Colour (White) | M: - | F: -
+- Sp. Gravity | M: - | F: -
+- Sugar | M: - | F: -
+- Protein | M: - | F: -
+- pH. | M: - | F: -
+- Pus Cells | M: - | F: -
+- Epithelial Cells | M: - | F: -
+- RBC Cells | M: - | F: -
+- Fat Globules | M: - | F: -
+- Lactobaccili | M: - | F: -
+
+**Brucella Test** | Header: Brucella Test
+- Plz Dble Click at Tst-Name | M: - | F: -
+
+**BUN** | Header: RENAL FUNCTION REPORT:
+- BUN (mg/dl) | M: 8.00-25.00 | F: 8.00-25.00
+
+**C-3** | Header: SPECIAL BIO-CHEMISTRY REPORT
+- C-3 (mg/dl) | M: 89.00-154.00 | F: 89.00-154.00
+
+**C-4** | Header: SPECIAL BIO-CHEMISTRY REPORT
+- C-4 (mg/dl) | M: 20.00-50.00 | F: 20.00-50.00
+
+**C-Peptide Level** | Header: ENDOCRINOLOGY REPORT
+- C-Peptide Level (ng/ml) | M: 0.00-3.20 | F: 0.00-3.20
+
+**C-Peptide Level (Urine)** | Header: ENDOCRINOLOGY REPORT
+- C-Peptide Level (Urine) | M: - | F: -
+
+**CA 125** | Header: TUMOUR MARKERS REPORT
+- CA 125 (U/ml) | M: 0.00-35.00 | F: 0.00-35.00
+
+**CA 15-3** | Header: TUMOUR MARKERS REPORT
+- CA 15-3 (U/ml) | M: 7.60-53.00 | F: 7.60-53.00
+
+**CA 19-9** | Header: TUMOUR MARKERS REPORT
+- CA 19-9 (U/ml) | M: - | F: -
+
+**CA 72-4    x** | Header: TUMOUR MARKERS REPORT
+- CA 72-4 (U/ml) | M: 50.00-150.00 | F: 50.00-150.00
+
+**Calcium** | Header: SERUM ELECTROLYTES REPORT
+- Calcium (Ca+) (mg/dl) | M: 8.50-10.50 | F: 8.50-10.50
+
+**Carbamazepine (Tegretol,Epilepin)** | Header: DRUGS REPORT
+- Carbamazepine (Tegretol) | M: - | F: -
+
+**Cardiac Enzymes (CPK,CKMB,SGOT,LDH)** | Header: CARDIAC ENZYMES REPORT-Profile
+- CPK (U/I) | M: 0.00-196.00 | F: 0.00-196.00
+- CKMB (U/I) | M: 0.00-25.00 | F: 0.00-25.00
+- AST (SGOT) (U/I) | M: 5.00-38.00 | F: 5.00-32.00
+- LDH (U/I) | M: 225.00-450.00 | F: 225.00-450.00
+- Alpha MBDH (U/I) | M: 55.00-140.00 | F: 55.00-140.00
+
+**CBC-Blood Complete Examination** | Header: HAEMATOLOGY REPORT:
+- Haemoglobin (g/dl) | M: 13.00-18.00 | F: 11.50-16.00
+- WBC (TLC) (x10  /uL) | M: 4.00-11.00 | F: 4.00-11.00
+- Total RBC (x10  /uL) | M: 4.50-6.50 | F: 4.00-5.50
+- MCV (fL) | M: 80.00-96.00 | F: 76.00-96.00
+- RDW % (%) | M: - | F: -
+- HCT (PVC) (%) | M: 38.00-52.00 | F: 36.00-46.00
+- Platelets (x10  /uL) | M: 150.00-450.00 | F: 150.00-450.00
+- MPV (um    .) | M: - | F: -
+- MCH (%) | M: 27.00-32.00 | F: 27.00-32.00
+- MCHC (%) | M: 30.00-35.00 | F: 30.00-35.00
+- Neutrophils (%) | M: 40.00-75.00 | F: 40.00-75.00
+- Lymphocytes (%) | M: 20.00-45.00 | F: 20.00-45.00
+- Monocytes (%) | M: 2.00-10.00 | F: 2.00-10.00
+- Eosinophils (%) | M: 1.00-6.00 | F: 1.00-6.00
+- Basophils (%) | M: 0.00-1.00 | F: 0.00-1.00
+- Band Cells (%) | M: - | F: -
+- Myelocytes (%) | M: - | F: -
+- Promyelocytes (%) | M: - | F: -
+- Metamyelocyte (%) | M: - | F: -
+- Blasts (%) | M: - | F: -
+- Normoblasts (%) | M: - | F: -
+- NRB's (%) | M: - | F: -
+- ESR (mm/1st Hr) | M: 0.00-10.00 | F: 0.00-10.00
+
+**CEA** | Header: TUMOUR MARKERS REPORT
+- CEA (ng/ml) | M: - | F: -
+
+**Chloride** | Header: SERUM ELECTROLYTES REPORT
+- Chloride (Cl-) (mmol/L) | M: 92.00-108.00 | F: 92.00-108.00
+
+**Cholesterol** | Header: LIPID PROFILE REPORT
+- Cholesterol (mg/dl) | M: 0.00-200.00 | F: 0.00-200.00
+
+**Chylomicrons    x** | Header: LIPID PROFILE REPORT
+- Chylomicrons (mg/dl) | M: 0.00-100.00 | F: 0.00-100.00
+
+**CK-MB** | Header: CLINICAL CHEMISTRY:
+- CK-MB (U/l) | M: 0.00-25.00 | F: 0.00-25.00
+
+**Clotting Time** | Header: HAEMATOLOGY REPORT
+- Clotting Time (Minutes / Seconds.) | M: 5.00-11.00 | F: 5.00-11.00
+
+**CMV lgG** | Header: CYTO MAGALO VIRUS REPORT
+- CMV IgG (12.0) | M: - | F: -
+
+**CMV lgM** | Header: CYTO MAGALO VIRUS REPORT
+- CMV IgM (1.0) | M: - | F: -
+
+**Coomb's Test (Direct)** | Header: COOMB's TEST REPORT
+- Direct | M: - | F: -
+
+**Coomb's Test (Indirect)** | Header: COOMB's TEST REPORT
+- Indirect | M: - | F: -
+
+**Copper** | Header: SERUM ELECTROLYTES REPORT
+- Copper (ug/dl) | M: - | F: -
+
+**Cortisol (A.M.)** | Header: ENDOCRINOLOGY REPORT:
+- Cortisol (AM) (ug/dl) | M: 3.00-16.00 | F: 3.00-16.00
+
+**Cortisol (P.M.)** | Header: ENDOCRINOLOGY REPORT:
+- Cortisol (PM) (ug/dl) | M: 3.00-16.00 | F: 3.00-16.00
+
+**Cortisol (Random Urine)** | Header: ENDOCRINOLOGY REPORT
+- Cortisol (Random Urine) (mlU/L) | M: - | F: -
+
+**Cortisol (Urine 24 Hours)** | Header: ENDOCRINOLOGY REPORT
+- Cortisol (Urine 24 Hours) (ug/24 Hrs) | M: 42.00-218.00 | F: 42.00-218.00
+
+**CPK** | Header: CLINICAL CHEMISTRY:
+- CPK (U/l) | M: 24.00-195.00 | F: 24.00-170.00
+
+**Creatinine** | Header: RENAL FUNCTION REPORT:
+- Creatinine (mg/dl) | M: 0.50-1.40 | F: 0.50-1.20
+
+**Creatinine (Urine)** | Header: URINARY/RENAL FUNCTION REPORT
+- Creatinine (Urine) (mg/dl) | M: - | F: -
+
+**Creatinine Clearance** | Header: URINARY/RENAL FUNCTION REPORT
+- Creatinine Clearance (ml/min) | M: 95.00-160.00 | F: 95.00-160.00
+
+**Cross Matching & Blood Group** | Header: CROSS MATCHING REPORT
+- PATIENT's NAME: | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- DONOR's NAME: | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- Blood Bag No | M: - | F: -
+- CROSS MATCHING | M: - | F: -
+
+**Cross Matching With Elisa    x** | Header: CROSS MATCHING WITH ELISA REPORT
+- Patient-Name | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- Donor-Name | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- Blood Bag No | M: - | F: -
+- Cross Matching | M: - | F: -
+- HBsAg (0.250) | M: - | F: -
+- Anti HCV (0.310) | M: - | F: -
+- HIV (1.100) | M: - | F: -
+- VDRL | M: - | F: -
+
+**Cross Matching with Screening** | Header: CROSS MATCHING WITH SCREENING REPORT
+- Name | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- Name | M: - | F: -
+- Blood Group | M: - | F: -
+- Rh Factor | M: - | F: -
+- Blood Bag No | M: - | F: -
+- Cross Matching | M: - | F: -
+- HBsAg | M: - | F: -
+- Anti HCV | M: - | F: -
+- HIV | M: - | F: -
+- VDRL | M: - | F: -
+- MP | M: - | F: -
+- HB | M: - | F: -
+
+**CRP (High Sensitivity)** | Header: SPECIAL CHEMISTRY PROTEIN
+- C-Reactive Protein (mg/L) | M: - | F: -
+
+**CSF For Analysis** | Header: CEREBROSPINAL FLUID ANALYSIS  REPORT
+- Volume | M: - | F: -
+- Appearance | M: - | F: -
+- Xanthochromia | M: - | F: -
+- Turbidity | M: - | F: -
+- Deposit | M: - | F: -
+- Clotting | M: - | F: -
+- Glucose (mg/dl) | M: 40.00-75.00 | F: 40.00-75.00
+- Protein (mg/dl) | M: 20.00-45.00 | F: 20.00-45.00
+- Chloride (mEq/l) | M: 112.00-130.00 | F: 112.00-130.00
+- WBC's (/cmm) | M: 0.00-5.00 | F: 0.00-5.00
+- RBC's (/cmm) | M: - | F: -
+- Neutrophils | M: - | F: -
+- Lymphocytes | M: - | F: -
+- Gram's | M: - | F: -
+- Z-N | M: - | F: -
+
+**Cyst Fluid for C/E** | Header: Cyst Fluid Analysis (C/E) Report
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (g/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH. | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBCs (/Cmm) | M: - | F: -
+- RBCs (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H & E | M: - | F: -
+
+**D-Dimer   x** | Header: HAEMATOLOGY REPORT
+- D-Dimer (ng/ml) | M: 0.00-250.00 | F: 0.00-250.00
+
+**Dengue (IgG & IgM) Screening** | Header: SEROLOGY REPORT
+- Dengue Virus (IgG) | M: - | F: -
+- Dengue Virus (IgM) | M: - | F: -
+- IgM Positive only | M: - | F: -
+- IgG Positive only | M: - | F: -
+- IgM & IgG Positive | M: - | F: -
+- IgM & IgG Negative | M: - | F: -
+
+**Dengue (NS1)  Screening** | Header: SPECIAL TEST REPORT
+- Dengue (IgM) | M: - | F: -
+
+**Dengue Virus IgG** | Header: DRUGS REPORT
+- Digoxin (ug/ml) | M: - | F: -
+
+**DHEA SO4** | Header: ENDOCRINOLOGY REPORT
+- DHEA-SO4 (ug/ml) | M: 80.00-560.00 | F: 35.00-430.00
+
+**DLC (Differential Lecucyte Count)** | Header: HAEMATOLOGY REPORT
+- Neutrophils (%) | M: 40.00-75.00 | F: 40.00-75.00
+- Lymphocytes (%) | M: 20.00-45.00 | F: 20.00-45.00
+- Monocytes (%) | M: 2.00-10.00 | F: 2.00-10.00
+- Eosinophils (%) | M: 1.00-6.00 | F: 1.00-6.00
+- Basophils (%) | M: 0.00-1.00 | F: 0.00-1.00
+- Bands (%) | M: - | F: -
+- Metamyelocytes (%) | M: - | F: -
+- Myelocytes (%) | M: - | F: -
+- Promyelocytes (%) | M: - | F: -
+- Blasts (%) | M: - | F: -
+- Normoblasts (%) | M: - | F: -
+
+**Eosinophil Count** | Header: HAEMATOLOGY REPORT
+- Eosinophils Count (x10   /uL) | M: 1.00-6.00 | F: 1.00-6.00
+
+**ESR** | Header: HAEMATOLOGY REPORT
+- ESR (mm/1st Hour) | M: 1.00-10.00 | F: 1.00-20.00
+
+**Estradiol (Estrogen Level, E2)** | Header: ENDOCRINOLOGY REPORT
+- Estradiol (pg/ml) | M: - | F: -
+
+**F.N.A.C.** | Header: F.N.A.C. Report
+- F.N.A.C. | M: - | F: -
+
+**Factor - XIII** | Header: *(No Header)*
+- Factor-XIII (%) | M: 60.00-120.00 | F: 60.00-120.00
+
+**FDP's** | Header: HAEMATOLOGY REPORT
+- FDPs (ug/ml) | M: 0.00-5.00 | F: 0.00-5.00
+
+**Ferritin** | Header: SPECIAL BIO-CHEMISTRY REPORT
+- Ferritin (ng/ml) | M: - | F: -
+
+**Fibrinogen (Factor-1)** | Header: HAEMATOLOGY REPORT
+- Fibrinogen (mg/dl) | M: 200.00-400.00 | F: 200.00-400.00
+
+**Fluid For C/E** | Header: FLUID COMPLETE EXAMINATION
+- SPECIMEN: | M: - | F: -
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (G/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH. | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBC's (/Cmm) | M: - | F: -
+- RBCs (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H & E | M: - | F: -
+
+**Folic Acid (Folate)** | Header: ENDOCRINOLOGY REPORT
+- Folic Acid (Folate) (ng/ml) | M: 3.60-22.40 | F: 3.60-22.40
+
+**Free T-3 (Free Tri-Iodoethyronine)** | Header: ENDOCRINOLOGY REPORT
+- Free T-3 (Pmol/L) | M: 2.50-5.80 | F: 2.50-5.80
+
+**Free T-4 (Free Thyroxine)** | Header: ENDOCRINOLOGY REPORT
+- Free T-4 (Thyroxine) (Pmol/L) | M: 11.50-23.00 | F: 11.50-23.00
+
+**Free Testosterone** | Header: ENDOCRINOLOGY REPORT:
+- Free Testosterone (pg/ml) | M: 3.84-34.17 | F: 0.01-7.01
+
+**FSH (Follicle Stimulating Hormone)** | Header: ENDOCRINOLOGY REPORT - FSH
+- FSH (IU/L) | M: - | F: -
+
+**Gamma GT (Gamma Glutamyl Transpeptidase)** | Header: LIVER FUNCTIONS REPORT
+- Gamma GT (U/l) | M: 10.00-50.00 | F: 10.00-50.00
+
+**GH (Growth Hormone)** | Header: ENDOCRINOLOGY REPORT
+- Growth Hormone (mlU/L) | M: 0.00-20.00 | F: 0.00-20.00
+
+**Globulins** | Header: LIVER FUNCTIONS REPORT
+- Globulin (g/dl) | M: 3.40-4.80 | F: 3.40-4.80
+
+**Glomerular Filtration Rate (GFR)** | Header: RENAL FUNCTION REPORT :
+- Glomerular Filtration Rate (GFR) (mL/Min/1.73m^2) | M: - | F: -
+
+**Gram Stain** | Header: MICROBIOLOGY REPORT
+- Gram Stain | M: - | F: -
+
+**GTT (Glucose Tolerance Tests)** | Header: GLUCOSE TOLERANCE TESTS REPORT
+- Random (mg/dl) | M: 70.00-150.00 | F: 70.00-150.00
+- Fasting (mg/dl) | M: 60.00-120.00 | F: 60.00-120.00
+- 1/2 Hr. ABF (mg/dl) | M: - | F: -
+- 1 Hr. ABF (mg/dl) | M: - | F: -
+- 1-1/2 Hrs. ABF (mg/dl) | M: - | F: -
+- 2 Hrs. ABF (mg/dl) | M: - | F: -
+- 2-1/2 Hrs. ABF (mg/dl) | M: - | F: -
+
+**HB** | Header: HAEMATOLOGY REPORT
+- Haemoglobin (g/dl) | M: 13.00-18.00 | F: 11.50-16.00
+
+**HB Electrophoresis** | Header: HB Electrophoresis Reports
+- HB A (%) | M: 95.00-98.00 | F: 95.00-98.00
+- HB A2 (%
+
+
+
+
+
+
+
+
+
+
+
+%) | M: 1.50-3.50 | F: 1.50-3.50
+
+**HbA1C (Glycosylated Haemoglobin)** | Header: SPECIAL CHEMISTRY REPORT
+- HbA1C (%) | M: 4.00-6.00 | F: 4.00-6.00
+
+**HBeAg** | Header: HEPATITIS VIROLOGICAL REPORT
+- HBeAg (0.200) | M: - | F: -
+
+**HBsAg (ELISA)** | Header: HEPATITIS VIROLOGICAL REPORT
+- HBsAg | M: - | F: -
+
+**HBsAg (Screening)** | Header: SCREENING REPORT
+- HBsAg | M: - | F: -
+
+**HBV DNA by PCR (QL)** | Header: HBV DNA BY PCR  (QL) REPORT
+- Interpretation | M: - | F: -
+- - DNA Extraction | M: - | F: -
+- - Nested PCR | M: - | F: -
+- - Examination on Gel | M: - | F: -
+
+**HBV DNA by PCR (QN)** | Header: HBV DNA BY PCR (QN) REPORT
+- Interpretation | M: - | F: -
+- Standard Gel Method | M: - | F: -
+
+**HCT (Haemtocrit) (PCV)** | Header: HAEMATOLOGY REPORT
+- HCT (PCV) (%) | M: 40.00-54.00 | F: 37.00-47.00
+
+**HCV Genotyping** | Header: HCV GENOTYPING REPORT
+- Interpretation | M: - | F: -
+- Interpretation | M: - | F: -
+
+**HCV Genotyping by Real Time PCR** | Header: HCV Genotyping by Real Time PCR
+- Interpretation: | M: - | F: -
+
+**HCV RNA by PCR (QL)** | Header: HCV RNA PCR (QL) REPORT
+- Interpretation | M: - | F: -
+- - RNA Extraction | M: - | F: -
+- - Nested PCR | M: - | F: -
+- - Examination on Gel | M: - | F: -
+
+**HCV RNA by PCR (QN)** | Header: HCV RNA PCR (QN) REPORT
+- Interpretation | M: - | F: -
+- Standard Gel Method | M: - | F: -
+
+**HCV RNA Detection by Real Time PCR-QL** | Header: HCV RNA Detection by Real Time PCR-Qualitative
+- Interpretation | M: - | F: -
+
+**HCV RNA Detection by Real Time PCR-QN** | Header: HCV RNA Detection by Real Time PCR-Quantative
+- Viral Load | M: - | F: -
+- Interpretation | M: - | F: -
+
+**HDL (Cholesterol)** | Header: LIPID PROFILE REPORT
+- HDL Cholesterol (mg/dl) | M: 35.00-45.00 | F: 35.00-55.00
+
+**HDV Antigen** | Header: HEPATITIS VIROLOGICAL REPORT
+- HDV Antigen (2.0) | M: - | F: -
+
+**Heamogram** | Header: Blood Count Report:
+- Haemoglobin (g/dl) | M: 13.00-18.00 | F: 11.00-15.00
+- WBC (TLC) (x10  /uL) | M: 4.00-11.00 | F: 4.00-11.00
+- Platelets (x10  /uL) | M: 150.00-450.00 | F: 150.00-450.00
+
+**Helicobacter Pylori Abs (lgG,IgA)** | Header: SEROLOGY REPORTS:
+- Anti H. Pylori IgG (15.0) | M: - | F: -
+- Anti H. Pylori IgA (15.0) | M: - | F: -
+
+**Helicobacter Pylori Abs (Screening)** | Header: SEROLOGY REPORT
+- H-Pylori | M: - | F: -
+
+**Hepatitis Virological Profile** | Header: HEPATITIS VIROLOGICAL REPORT-Profile
+- Anti HAV lgG (2.02) | M: - | F: -
+- Anti HAV lgM (2.0) | M: - | F: -
+- HBsAg (0.250) | M: - | F: -
+- Anti HBs (2.0) | M: - | F: -
+- Anti HBc lgG (2.0) | M: - | F: -
+- Anti HBc lgM (2.0) | M: - | F: -
+- HBe Ag (2.0) | M: - | F: -
+- Anti HBe (2.0) | M: - | F: -
+- Anti HCV (0.300) | M: - | F: -
+- Anti HDV lgM (2.0) | M: - | F: -
+- Anti HDV IgG (2.0) | M: - | F: -
+- Anti HEV IgG (2.0) | M: - | F: -
+- Anti HEV IgM (2.0) | M: - | F: -
+
+**HIV (Aids) by ELISA** | Header: HIV (Aids) TEST REPORT
+- Anti HIV-1, 2 (1.10) | M: - | F: -
+
+**HIV (Aids) by Screening** | Header: SCREENING REPORT
+- HIV (Aids) | M: - | F: -
+
+**Homocystine Level** | Header: SPECIAL CHEMISTRY REPORT
+- S.Homocystine Level (umol/l) | M: 5.00-15.00 | F: 5.00-15.00
+
+**ICT Malaria** | Header: HAEMATOLOGY REPORT
+- ICT Malaria | M: - | F: -
+
+**IgE** | Header: SPECIAL BIO-CHEMISTRY REPORT
+- Ig E (IU/ml) | M: - | F: -
+
+**INR** | Header: I.N.R.  REPORT
+- INR | M: - | F: -
+
+**Insulin** | Header: ENDOCRINOLOGY REPORT
+- Insulin (ulU/ml) | M: 2.50-23.00 | F: 2.50-23.00
+
+**Iron (Fe)** | Header: SPECIAL CHEMISTRY REPORT
+- S. Iron (ug/dl) | M: 59.00-148.00 | F: 50.00-150.00
+
+**Joint Fluid For Analysis** | Header: Joint Fluid For Analysis
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (g/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH. | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBC's (/Cmm) | M: - | F: -
+- RBC's (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H & E | M: - | F: -
+
+**Kidney Stone for Analysis** | Header: KIDNEY STONE ANALYSIS REPORT
+- No of Stones | M: - | F: -
+- Size | M: - | F: -
+- Colour | M: - | F: -
+- Shape | M: - | F: -
+- Surface | M: - | F: -
+- Calcium (%) | M: - | F: -
+- Oxalate (%) | M: - | F: -
+- Phosphate (%) | M: - | F: -
+- Magnesium (%) | M: - | F: -
+- Ammonium (%) | M: - | F: -
+- Uric Acid (%) | M: - | F: -
+- Cystine (%) | M: - | F: -
+
+**LDH (Lactic Dehydrogenase)** | Header: CLINICAL CHEMISTRY:
+- LDH (U/l) | M: 0.00-480.00 | F: 0.00-480.00
+
+**LDL Cholestrol** | Header: LIPID PROFILE REPORT
+- LDL Cholesterol (mg/dl) | M: 0.00-150.00 | F: 0.00-150.00
+
+**LFT-Liver Functions Tests** | Header: LIVER FUNCTION REPORT-Profile
+- Bilirubin Total (mg/dl) | M: 0.20-1.10 | F: 0.20-1.10
+- Bilirubin Direct (mg/dl) | M: 0.10-0.70 | F: 0.10-0.70
+- Bilirubin Indirect (mg/dl) | M: 0.10-0.40 | F: 0.10-0.40
+- SGPT (ALT) (U/L) | M: 5.00-42.00 | F: 5.00-42.00
+- SGOT (AST) (U/L) | M: 5.00-40.00 | F: 5.00-40.00
+- Alkaline Phasphatase (U/L) | M: 65.00-306.00 | F: 65.00-306.00
+- Gamma G.T. (U/L) | M: 7.00-32.00 | F: 7.00-32.00
+- Total Proteins (g/dl) | M: 6.40-8.30 | F: 6.40-8.30
+- Albumin (g/dl) | M: 3.40-5.40 | F: 3.40-5.40
+- Globulin (g/dl) | M: 2.50-3.50 | F: 2.50-3.50
+- A/G Ratio (%) | M: - | F: -
+
+**LH (Luteinhizing Hormone)** | Header: ENDOCRINOLOGY REPORT - LH
+- LH (IU/L) | M: - | F: -
+
+**Lipase** | Header: SPECIAL CHEMISTRY REPORT
+- Serum Lipase (U/l) | M: 0.00-60.00 | F: 0.00-60.00
+
+**Lipid Profile** | Header: LIPID PROFILE REPORT-Profile
+- Cholesterol (mg/dl) | M: 0.00-200.00 | F: 0.00-200.00
+- Triglycerides (mg/dl) | M: 50.00-150.00 | F: 50.00-150.00
+- HDL Cholestrol (mg/dl) | M: 35.00-45.00 | F: 35.00-60.00
+- LDL Cholestrol (mg/dl) | M: 0.00-150.00 | F: 0.00-150.00
+- VLDL Cholestrol (mg/dl) | M: 0.00-25.00 | F: 0.00-25.00
+- Chylomicrons (mg/dl) | M: 0.00-100.00 | F: 0.00-100.00
+- Risk Factor | M: - | F: -
+- Total Lipids (mg/dl) | M: 450.00-1000.00 | F: 450.00-1000.00
+
+**Lithium (Li)** | Header: SERUM ELECTROLYTES REPORT
+- Lithium (Li) (mmol/L) | M: - | F: -
+
+**Magnesium** | Header: SERUM ELECTROLYTES REPORT
+- Magnesium (mg/dl) | M: 2.50-5.00 | F: 2.50-5.00
+
+**Malarial Parasite Smear (MP)** | Header: HAEMATOLOGY REPORT
+- Malarial Parasite | M: - | F: -
+
+**Mantoux Test (Heafs Test)** | Header: MANTOUX TEST REPORT
+- Mantoux | M: - | F: -
+- INTERPRETATION: | M: - | F: -
+- POSITIVE REACTION: | M: - | F: -
+- NEGATIVE REACTION: | M: - | F: -
+- DOUBTFULL CASE: | M: - | F: -
+
+**MCA** | Header: TUMOUR MARKERS REPORT
+- MCA (U/ml) | M: 1.00-10.00 | F: 1.00-10.00
+
+**MCH** | Header: HAEMATOLOGY REPORT
+- MCH (pg) | M: 27.00-32.00 | F: 27.00-32.00
+
+**MCHC** | Header: HAEMATOLOGY REPORT
+- MCHC (g/dl) | M: 30.00-35.00 | F: 30.00-35.00
+
+**MCV** | Header: HAEMATOLOGY REPORT
+- MCV (fL) | M: 76.00-96.00 | F: 76.00-96.00
+
+**Microalbumin Urea (Urine)** | Header: URINARY REPORT:
+- Microalbuminurea (Urine) (mg/l) | M: 0.00-30.00 | F: 0.00-30.00
+
+**Monospot** | Header: SEROLOGY REPORT
+- Monospot | M: - | F: -
+
+**Morphine Derivatives** | Header: SPECIAL BIO-CHEMISTRY REPORT
+- Morphine Derivatives | M: - | F: -
+
+**MTB By PCR (QL)** | Header: MTB By PCR (QL) REPORT
+- Interpretation | M: - | F: -
+- -DNA Extraction | M: - | F: -
+- -Nested PCR | M: - | F: -
+- -Examination on Gel | M: - | F: -
+
+**Mycodot IgG** | Header: SPECIAL REPORT
+- Mycodot IgG (1.000) | M: - | F: -
+
+**Mycodot IgM** | Header: SEROLOGY REPORT
+- Mycodot IgG (0.147) | M: - | F: -
+- Mycodot IgM | M: - | F: -
+
+**ovalution test** | Header: OVALUTION TEST REPORT
+- Ovalution test | M: - | F: -
+
+**Peripheral Smear** | Header: PERIPHERAL BLOOD PICTURE (PBP)
+- Anisocytosis | M: - | F: -
+- Microcytosis | M: - | F: -
+- Macrocytosis | M: - | F: -
+- Pencil Cells | M: - | F: -
+- Target Cells | M: - | F: -
+- Polychromasia | M: - | F: -
+- Spherocytes | M: - | F: -
+- Rouleaux Formation | M: - | F: -
+- Dimorphia | M: - | F: -
+- Poikilocytosis | M: - | F: -
+- Hypochromia | M: - | F: -
+- Ovalocytosis | M: - | F: -
+- Tear Drop Cells | M: - | F: -
+- Schistocytosis | M: - | F: -
+- Basophilic Stippling | M: - | F: -
+- Burr Cells | M: - | F: -
+- Loptocytes | M: - | F: -
+
+**Peritoneal Fluid For Analysis** | Header: Peritoneal Fluid Analysis (C/E) Report
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (G/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH. | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBCs (/Cmm) | M: - | F: -
+- RBCs (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H & E | M: - | F: -
+
+**Phenobarbitone** | Header: DRUGS REPORT
+- Phenobarbitone (ug/ml) | M: - | F: -
+
+**Phenytoin (Dilantin)** | Header: DRUGS REPORT
+- Phenytoin (Dilantin) (ug/ml) | M: - | F: -
+
+**Phosphorous (Phosphate) (PO4)** | Header: SERUM ELECTROLYTES REPORT
+- Phosphorous (PO4) (mg/dl) | M: - | F: -
+
+**Platelet Count** | Header: HAEMATOLOGY REPORT
+- Platelets (x10  /uL) | M: 150.00-450.00 | F: 150.00-450.00
+
+**Pleural Fluid For Analysis** | Header: Pleural Fluid For Analysis
+- Colour | M: - | F: -
+- Quantity | M: - | F: -
+- Turbidity | M: - | F: -
+- Clot Formation | M: - | F: -
+- Sediment | M: - | F: -
+- Glucose (mg/dl) | M: 80.00-180.00 | F: 80.00-180.00
+- Protein (G/dl) | M: - | F: -
+- Chloride (mmol/l) | M: 94.00-111.00 | F: 94.00-111.00
+- pH. | M: - | F: -
+- Amylase (U/l) | M: 0.00-220.00 | F: 0.00-220.00
+- LDH (U/l) | M: 55.00-140.00 | F: 55.00-140.00
+- WBC's (/Cmm) | M: - | F: -
+- RBC's (/Cmm) | M: - | F: -
+- Neutrophils (%) | M: - | F: -
+- Lymphocytes (%) | M: - | F: -
+- Z-N | M: - | F: -
+- Gram's | M: - | F: -
+- H & E | M: - | F: -
+
+**Potassium (K)** | Header: SERUM ELECTROLYTES REPORT
+- Potassium (K+) (mmol/L) | M: 3.50-5.50 | F: 3.50-5.50
+
+**Pregnancy Test** | Header: SEROLOGY REPORT
+- Pregnancy Test | M: - | F: -
+
+**Progesterone** | Header: ENDOCRINOLOGY REPORT
+- Progesterone (ng/ml) | M: 0.13-1.26 | F: -
+
+**Prolactin** | Header: ENDOCRINOLOGY REPORT - Prolactin
+- Prolactin (ng/ml) | M: 1.00-18.00 | F: -
+
+**PSA** | Header: TUMOUR MARKERS REPORT:
+- PSA (ng/ml) | M: 0.00-4.00 | F: 0.00-4.00
+
+**PT (Prothrombin Time) Factor-II** | Header: HAEMATOLOGY REPORT
+- Prothrombin Time (Sec.) | M: - | F: -
+- Control (Sec.) | M: - | F: -
+- INR | M: - | F: -
+- ISI Value as per KIT (1.1) | M: - | F: -
+
+**PTH (Parathyroid Hormone)** | Header: ENDOCRINOLOGY REPORT
+- Parathyroid Hormone (pg/ml) | M: 12.00-88.00 | F: 12.00-88.00
+
+**RA Factor (QN)** | Header: SEROLOGY REPORT
+- R.A. Factor Qn (IU/mL) | M: 0.00-8.00 | F: 0.00-8.00
+
+**RBC's Count** | Header: HAEMATOLOGY REPORT
+- RBC (x10  /uL) | M: 4.50-6.50 | F: 3.80-5.80
+
+**RBC's Morphology** | Header: HAEMATOLOGY REPORT:
+- Anisocytosis | M: - | F: -
+- Microcytosis | M: - | F: -
+- Hypochromia | M: - | F: -
+- Spherocytes | M: - | F: -
+- Elliptocytes | M: - | F: -
+- Reticulocytes | M: - | F: -
+- Poikilocytosis | M: - | F: -
+- Macrocytosis | M: - | F: -
+- Polychromsia | M: - | F: -
+- RBC Fragmentation | M: - | F: -
+- Target Cells | M: - | F: -
+
+**Retics Count (Reticulocyte)** | Header: HAEMATOLOGY REPORT
+- Retics Count (%) | M: 0.50-2.50 | F: 0.50-2.50
+
+**RFT/Renal Function** | Header: RENAL FUNCTION REPORT:
+- Urea (mg/dl) | M: 10.00-50.00 | F: 10.00-50.00
+- Creatinine (mg/dl) | M: 0.50-1.20 | F: 0.50-1.10
+- GFR (mg/dl) | M: - | F: -
+
+**RH Antibodies** | Header: R.H. Antibodies
+- Saline Phase | M: - | F: -
+- Albumin Phase | M: - | F: -
+- Coombs Phase | M: - | F: -
+
+**Rubella lgG** | Header: TORCH PROFILE REPORT
+- S. Rubella IgG (2.00) | M: - | F: -
+
+**Rubella lgM** | Header: TORCH PROFILE REPORT
+- S. Rubella IgM (2.5) | M: - | F: -
+
+**Semen Analysis** | Header: SEMEN ANALYSIS REPORT:
+- Colour | M: - | F: -
+- Viscosity | M: - | F: -
+- Volume (ml) | M: 1.50-5.00 | F: -
+- PH | M: 7.70-8.00 | F: -
+- Liquefaction Time (min) | M: - | F: -
+- Oders | M: 50.00-120.00 | F: -
+- Total Sperm Count (million/ml) | M: 50.00-120.00 | F: -
+- Pus Cells (/HPF) | M: - | F: -
+- RBC's (/HPF) | M: - | F: -
+- Epithelial Cells (/HPF) | M: - | F: -
+- Crystal (/HPF) | M: - | F: -
+- Excellent Motile (%) | M: - | F: -
+- Good Active Motile (%) | M: - | F: -
+- Sluggish Motile (%) | M: - | F: -
+- Non Motile (%) | M: - | F: -
+- Normal (%) | M: - | F: -
+- Abnormal (%) | M: - | F: -
+- Giant Head (%) | M: - | F: -
+- Pin Head (%) | M: - | F: -
+- Double Head (%) | M: - | F: -
+- Head Pieces (%) | M: - | F: -
+- Tail Pieces (%) | M: - | F: -
+- NOTE:: | M: - | F: -
+
+**Serum Electrolytes (Na,K,Cl,HCO3)** | Header: SERUM ELECTROLYTES REPORT-Profile
+- Sodium (Na+) (mmol/L) | M: 135.00-155.00 | F: 135.00-155.00
+- Potassium (K+} (mmol/L) | M: 3.40-5.50 | F: 3.40-5.50
+- Chloride (Cl-) (mg/dl) | M: 92.00-108.00 | F: 92.00-108.00
+- Bicorbonate (HCO3) (mmol/L) | M: 24.00-30.00 | F: 24.00-30.00
+
+**SGOT (AST)** | Header: LIVER FUNCTIONS REPORT
+- SGOT (AST) (U/L) | M: 5.00-40.00 | F: 5.00-40.00
+
+**SGPT (ALT)** | Header: LIVER FUNCTIONS REPORT
+- SGPT (ALT) (U/L) | M: 5.00-42.00 | F: 5.00-42.00
+
+**Sodium (Na)** | Header: SERUM ELECTROLYTES REPORT
+- Sodium (Na+) (mmol/L) | M: 135.00-155.00 | F: 135.00-155.00
+
+**Sputum For AFB Smear / Z.N.** | Header: Sputum for AFB Report
+- Z.N. Staining | M: - | F: -
+
+**Stool For C/E** | Header: STOOL (FAECES) COMPLETE EXAMINATION REPORT
+- Appearance | M: - | F: -
+- Mucous | M: - | F: -
+- Consistency | M: - | F: -
+- Blood | M: - | F: -
+- Occult Blood | M: - | F: -
+- pH | M: - | F: -
+- Reducing Sub | M: - | F: -
+- Trypsin | M: - | F: -
+- Pus Cells | M: - | F: -
+- RBC | M: - | F: -
+- Mucous | M: - | F: -
+- Vegetative | M: - | F: -
+- Ova | M: - | F: -
+- Cysts | M: - | F: -
+- Undigested Food Prticles | M: - | F: -
+- Misc. | M: - | F: -
+
+**Stool for H.Pylori Antigen** | Header: FAECES REPORT
+- Stool for H.Pylori Antigen | M: - | F: -
+
+**Stool For Occult Blood** | Header: STOOL EXAMINATION REPORT
+- Occult Blood | M: - | F: -
+
+**Sugar 1 Hour ABF** | Header: BLOOD GLUCOSE REPORT
+- 1 Hour ABF (mg/dl) | M: 0.00-140.00 | F: 0.00-140.00
+
+**Sugar 1 Hour After 75 Grams** | Header: BLOOD GLUCOSE REPORT
+- 1 Hour after 75 Gms (mg/dl) | M: 0.00-140.00 | F: 0.00-140.00
+
+**Sugar 1-1/2 Hrs ABF** | Header: BLOOD GLUCOSE REPORT
+- 1-1/2 Hrs ABF (mg/dl) | M: 0.00-150.00 | F: 0.00-150.00
+
+**Sugar 1-1/2 Hrs After 75 Grams** | Header: BLOOD GLUCOSE REPORT
+- 1-1/2 Hrs after 75 Gms (mg/dl) | M: 0.00-150.00 | F: 0.00-150.00
+
+**Sugar 1/2 Hour ABF** | Header: BLOOD GLUCOSE REPORT
+- 1/2 Hour ABF (mg/dl) | M: 0.00-130.00 | F: 0.00-130.00
+
+**Sugar 1/2 Hrs After 50 Grams** | Header: BLOOD GLUCOSE REPORT
+- 1/2 Hrs ABF after 50 Gms (mg/dl) | M: 0.00-130.00 | F: 0.00-130.00
+
+**Sugar 1/2 Hrs After 75 Grams** | Header: BLOOD GLUCOSE REPORT
+- 1/2 Hrs after 75 Gms (mg/dl) | M: 0.00-130.00 | F: 0.00-130.00
+
+**Sugar 2-1/2 Hrs ABF** | Header: BLOOD GLUCOSE REPORT
+- 2-1/2 Hrs ABF (mg/dl) | M: 0.00-170.00 | F: 0.00-170.00
+
+**Sugar 2-Hours ABF** | Header: BLOOD GLUCOSE REPORT
+- 2-Hrs ABF (mg/dl) | M: 0.00-160.00 | F: 0.00-160.00
+
+**Sugar 2-Hours After 50 Grams** | Header: BLOOD GLUCOSE REPORT
+- 2-Hrs after 50 Gms (mg/dl) | M: 0.00-160.00 | F: 0.00-160.00
+
+**Sugar 2-Hours After 75 Grams** | Header: BLOOD GLUCOSE REPORT
+- 2-Hrs after 75 Gms (mg/dl) | M: 0.00-160.00 | F: 0.00-160.00
+
+**Sugar 3-Hours ABF** | Header: BLOOD GLUCOSE REPORT
+- 3-Hrs ABF (mg/dl) | M: 0.00-180.00 | F: 0.00-180.00
+
+**Sugar After Dinner** | Header: BLOOD GLUCOSE REPORT
+- After Dinner (mg/dl) | M: 70.00-160.00 | F: 70.00-160.00
+
+**Sugar After Lunch** | Header: BLOOD GLUCOSE REPORT
+- After Lunch (mg/dl) | M: 70.00-160.00 | F: 70.00-160.00
+
+**Sugar Before Dinner** | Header: BLOOD GLUCOSE REPORT
+- Before Dinner (mg/dl) | M: 70.00-160.00 | F: 70.00-160.00
+
+**Sugar Before Lunch** | Header: BLOOD GLUCOSE REPORT
+- Before Lunch (mg/dl) | M: 70.00-160.00 | F: 70.00-160.00
+
+**Sugar Fasting** | Header: BLOOD GLUCOSE REPORT
+- Fasting (mg/dl) | M: 60.00-120.00 | F: 60.00-120.00
+
+**Sugar Random** | Header: BLOOD GLUCOSE REPORT
+- Glucose Random (mg/dl) | M: 0.00-160.00 | F: 0.00-160.00
+
+**T3 (Free)** | Header: ENDOCRINOLOGY REPORT
+- T3 (Free) (pg/ml) | M: - | F: 1.80-4.20
+
+**T3 (Tri-Iodoethronine)** | Header: ENDOCRINOLOGY REPORT
+- T3 (nmol/L) | M: 0.90-3.00 | F: 0.90-3.00
+
+**T3 Uptake** | Header: ENDOCRINOLOGY REPORT
+- T3 Uptake | M: - | F: -
+
+**T3, T4, TSH** | Header: ENDOCRINOLOGY REPORT
+- T3 (nmol/L) | M: 0.90-3.00 | F: 0.90-3.00
+- T4 (nmol/L) | M: 65.00-175.00 | F: 65.00-175.00
+- TSH (mlU/L) | M: 0.20-4.00 | F: 0.20-4.00
+
+**T4 (Free)** | Header: ENDOCRINOLOGY REPORT
+- T4 (Free) (ng/dl) | M: 0.80-2.00 | F: 0.80-2.20
+
+**T4 (Throxine)** | Header: ENDOCRINOLOGY REPORT
+- T4 (Throxine) (nmol/L) | M: 65.00-175.00 | F: 65.00-175.00
+
+**TB-SCREENING** | Header: SPECIAL REPORT
+- Mycodot | M: - | F: -
+
+**Testosterone** | Header: ENDOCRINOLOGY REPORT
+- Testosterone (ng/ml) | M: 3.00-12.00 | F: 0.07-0.65
+
+**TIBC (Total Iron Binding Capacity)** | Header: SPECIAL CHEMISTRY REPORT
+- T.I.B.C. (ug/dl) | M: 250.00-400.00 | F: 250.00-400.00
+
+**Torch Profile** | Header: TORCH PROFILE REPORT
+- S. Toxoplasma IgG (45.2) | M: - | F: -
+- S. Toxoplasma IgM (2.5) | M: - | F: -
+- S. Rubella  IgG (1.1) | M: - | F: -
+- S. Rubella  IgM (2.5) | M: - | F: -
+- Cytomegalovirus  IgG (2.5) | M: - | F: -
+- Cytomegalovirus  IgM (2.5) | M: - | F: -
+- Herpes (Simplex 1) (1.1) | M: - | F: -
+
+**Total Lipids** | Header: LIPID PROFILE REPORT
+- Total Lipids (mg/dl) | M: 450.00-1000.00 | F: 450.00-1000.00
+
+**Total Protein** | Header: LIVER FUNCTIONS REPORT
+- Total Protein (g/dl) | M: 8.40-8.30 | F: 8.40-8.30
+
+**Toxoplasma lgG** | Header: TORCH PROFILE REPORT
+- S. Toxoplasma IgG (45.2) | M: - | F: -
+
+**Toxoplasma lgM** | Header: TORCH PROFILE REPORT
+- S. Toxoplasma IgM (2.5) | M: - | F: -
+
+**TPHA (Triponema Pallidium)** | Header: SEROLOGY REPORT
+- TPHA | M: - | F: -
+
+**Transferrin Saturation (Iron)** | Header: SPECIAL CHEMISTRY REPORT
+- Transferrin Saturation (Iron) (%) | M: - | F: -
+
+**Triglycerides** | Header: LIPID PROFILE REPORT
+- Triglycerides (mg/dl) | M: 50.00-150.00 | F: 50.00-150.00
+
+**Triple Test** | Header: Triple Test
+- TB Screening | M: - | F: -
+
+**Troponin-I** | Header: Troponin-I
+- Troponin-I | M: - | F: -
+
+**Troponin-T** | Header: MISC. CHEMISTRY:
+- Troponin-T (0.30) | M: - | F: -
+
+**TSH (Thyroid Stimulating Hormone)** | Header: ENDOCRINOLOGY REPORT
+- TSH (mIU/L) | M: 0.20-4.00 | F: 0.20-4.00
+
+**Typhidot IgG Secrening** | Header: SEROLOGY REPORT
+- Typhidot IgG | M: - | F: -
+- IgG Positive only: | M: - | F: -
+- IgG & IgM Positive: | M: - | F: -
+- IgG & IgM Negative: | M: - | F: -
+
+**Typhidot IgM Secrening** | Header: SEROLOGY REPORT
+- Typhidot IgM | M: - | F: -
+- IgM Positive only: | M: - | F: -
+- IgM & IgG Positive | M: - | F: -
+- IgM & IgG Negative: | M: - | F: -
+
+**Typhidot Test** | Header: SEROLOGY REPORT
+- Typhidot IgG | M: - | F: -
+- Typhidot IgM | M: - | F: -
+- IgM Positive only: | M: - | F: -
+- IgG & IgM Positive | M: - | F: -
+- IgG & IgM Negative | M: - | F: -
+
+**Urea** | Header: RENAL FUNCTION REPORT:
+- Urea (mg/dl) | M: 10.00-50.00 | F: 10.00-50.00
+
+**Urea (Urine)** | Header: URINARY/RENAL FUNCTION REPORT
+- Urea (Urine) (mg/dl) | M: - | F: -
+
+**Urea Clearance** | Header: URINARY/RENAL FUNCTION REPORT
+- Urea Clearance (ml/min) | M: 64.00-99.00 | F: 63.00-99.00
+
+**Uric Acid** | Header: RENAL FUNCTION REPORT:
+- Uric Acid (mg/dl) | M: 3.40-7.00 | F: 2.40-5.70
+
+**Uric Acid (Urine)** | Header: URINARY/RENAL FUNCTION REPORT
+- Uric Acid (Urine) (mg/dl) | M: - | F: -
+
+**Urinary Calcium** | Header: URINARY REPORT
+- Calcium (mg/24 Hrs) | M: 100.00-249.00 | F: 100.00-249.00
+
+**Urinary Phosphate** | Header: URINARY REPORT
+- Phosphate (gm/24 Hrs) | M: 0.70-1.50 | F: 0.70-1.50
+
+**Urinary Protein** | Header: URINARY/RENAL FUNCTION REPORT
+- Urinary Protein (Spot) (mg/dl) | M: 0.00-15.00 | F: 0.00-15.00
+
+**Urinary Protein (24 Hrs)** | Header: URINARY/RENAL FUNCTION REPORT
+- Urinary Protein (24-Hrs) (gm/24 Hrs) | M: 0.04-0.12 | F: 0.04-0.12
+
+**Urine Complete Examination** | Header: URINE COMPLETE EXAMINATION REPORT
+- Color | M: - | F: -
+- Turbidity | M: - | F: -
+- Deposit | M: - | F: -
+- Sp. Gravity | M: - | F: -
+- pH | M: - | F: -
+- Glucose | M: - | F: -
+- Protein | M: - | F: -
+- Ketone | M: - | F: -
+- Urobilinogen | M: - | F: -
+- Bilirubin | M: - | F: -
+- Blood | M: - | F: -
+- Leucocytes | M: - | F: -
+- Pus Cells (/HPF) | M: - | F: -
+- Epithelial Cell (/HPF) | M: - | F: -
+- RBC (/HPF) | M: - | F: -
+- Crystals (/HPF) | M: - | F: -
+- Casts (/HPF) | M: - | F: -
+- Amorphous (/HPF) | M: - | F: -
+- Yeast Cells (/HPF) | M: - | F: -
+- Spermatozoa (/HPF) | M: - | F: -
+- Bacteria (/HPF) | M: - | F: -
+- Mucous (/HPF) | M: - | F: -
+- Msc. (/HPF) | M: - | F: -
+
+**Urine For C/S** | Header: URINE CULTURE SENSTIVITY REPORT
+- Urine Culture senstivity | M: - | F: -
+
+**Urine For Hash Metabolites** | Header: URINE EXAMINATION REPORT
+- Hash Metabolites | M: - | F: -
+
+**Urine For Heamoglobin** | Header: URINE EXAMINATION REPORT
+- Heamoglobin | M: - | F: -
+
+**Urine For Ketones** | Header: URINE EXAMINATION REPORT
+- Ketones | M: - | F: -
+
+**Urine For Lactate Level** | Header: URINE EXAMINATION REPORT
+- Lactate Level | M: - | F: -
+
+**Urine For Metanephrines** | Header: URINE EXAMINATION REPORT
+- Metanephrines | M: - | F: -
+
+**Urine For Opiates** | Header: URINE EXAMINATION REPORT
+- Opiates | M: - | F: -
+
+**Urine For Porphobilinogen** | Header: URINE EXAMINATION REPORT
+- Porphobilinogen | M: - | F: -
+
+**Urine Sugar** | Header: URINE GLUCOSE REPORT
+- Urine Sugar | M: - | F: -
+
+**Urine Sugar 1 Hr ABF** | Header: URINE GLUCOSE REPORT
+- 1 Hour ABF | M: - | F: -
+
+**Urine Sugar 1-1/2 Hrs ABF** | Header: URINE GLUCOSE REPORT
+- 1-1/2 Hrs ABF | M: - | F: -
+
+**Urine Sugar 1/2 Hr ABF** | Header: URINE GLUCOSE REPORT
+- 1/2 Hour ABF | M: - | F: -
+
+**Urine Sugar 2 Hrs ABF** | Header: URINE GLUCOSE REPORT
+- 2 Hours ABF | M: - | F: -
+
+**Urine Sugar 2-1/2 Hr ABF** | Header: URINE GLUCOSE REPORT
+- 2-1/2 Hours ABF | M: - | F: -
+
+**Urine Sugar 3 Hrs ABF** | Header: URINE GLUCOSE REPORT
+- 3-Hours ABF | M: - | F: -
+
+**Urine Sugar After Dinner** | Header: URINE GLUCOSE REPORT
+- After Dinner | M: - | F: -
+
+**Urine Sugar After Lunch** | Header: URINE GLUCOSE REPORT
+- After Lunch | M: - | F: -
+
+**Urine Sugar Before Dinner** | Header: URINE GLUCOSE REPORT
+- Before Dinner | M: - | F: -
+
+**Urine Sugar Before Lunch** | Header: URINE GLUCOSE REPORT
+- Before Lunch | M: - | F: -
+
+**Urine Sugar Fasting** | Header: URINE GLUCOSE REPORT
+- Fasting | M: - | F: -
+
+**Urine Sugar Random** | Header: URINE GLUCOSE REPORT
+- Random | M: - | F: -
+
+**Valporic Acid (Epival, Epilium)** | Header: DRUGS REPORT
+- Valporic Acid (Epival) | M: - | F: -
+
+**Vitamin B-12** | Header: ENDOCRINOLOGY REPORT
+- Vitamin B-12 (pg/ml) | M: - | F: -
+
+**VLDL** | Header: LIPID PROFILE REPORT
+- VLDL (mg/dl) | M: 0.00-25.00 | F: 0.00-25.00
+
+**VMA (Vanillymandellic Acid)** | Header: ENDOCRINOLOGY REPORT
+- VMA (24 Hrs Urine) (mg/24 Hrs) | M: 2.00-8.00 | F: 2.00-8.00
+
+**WBC Count (TLC)** | Header: HAEMATOLOGY REPORT
+- WBC (TLC) (x10  /uL) | M: 4.00-11.00 | F: 4.00-11.00
+
+**WBC's Morphology** | Header: HAEMATOLOGY REPORT
+- Anisocytosis | M: - | F: -
+- Microcytosis | M: - | F: -
+- Hypochromia | M: - | F: -
+- Spherocytes | M: - | F: -
+- Elliptocytes | M: - | F: -
+- Reticulocytes | M: - | F: -
+- Poikilocytosis | M: - | F: -
+- Marcrocytosis | M: - | F: -
+- Polychromsia | M: - | F: -
+- RBC Fragmentation | M: - | F: -
+- Target Cells | M: - | F: -
+
+**Widal Test** | Header: Widal Test
+- Plz double click on test name | M: - | F: -
+
+**X-Ray** | Header: X-Ray
+- Xray | M: - | F: -
+
+**Z.N. Staining / AFB Smear** | Header: MICROBIOLOGY REPORT
+- Z.N.Staining | M: - | F: -
+
+**Zinc Level (24 Hrs. Urine)** | Header: Zinc Level (24 Hrs. Urine)
+- Zinc Level | M: - | F: -
+

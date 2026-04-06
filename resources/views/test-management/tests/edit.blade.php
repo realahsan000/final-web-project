@@ -76,6 +76,34 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="form-label">Test Frequency <span class="optional">(optional)</span></label>
+                        <select name="test_frequency" class="form-input form-select @error('test_frequency') is-invalid @enderror">
+                            <option value="">Select Frequency</option>
+                            <option value="Everyday" {{ old('test_frequency', $test->test_frequency) == 'Everyday' ? 'selected' : '' }}>Everyday</option>
+                            <option value="Twice a Week" {{ old('test_frequency', $test->test_frequency) == 'Twice a Week' ? 'selected' : '' }}>Twice a Week</option>
+                            <option value="Weekly" {{ old('test_frequency', $test->test_frequency) == 'Weekly' ? 'selected' : '' }}>Weekly</option>
+                            <option value="Monthly" {{ old('test_frequency', $test->test_frequency) == 'Monthly' ? 'selected' : '' }}>Monthly</option>
+                        </select>
+                        @error('test_frequency')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Report Turnaround <span class="optional">(optional)</span></label>
+                        <select name="report_turnaround" class="form-input form-select @error('report_turnaround') is-invalid @enderror">
+                            <option value="">Select Turnaround</option>
+                            <option value="Same Day" {{ old('report_turnaround', $test->report_turnaround) == 'Same Day' ? 'selected' : '' }}>Same Day</option>
+                            <option value="Next Day" {{ old('report_turnaround', $test->report_turnaround) == 'Next Day' ? 'selected' : '' }}>Next Day</option>
+                            <option value="After 4 Days" {{ old('report_turnaround', $test->report_turnaround) == 'After 4 Days' ? 'selected' : '' }}>After 4 Days</option>
+                            <option value="After 10 Days" {{ old('report_turnaround', $test->report_turnaround) == 'After 10 Days' ? 'selected' : '' }}>After 10 Days</option>
+                        </select>
+                        @error('report_turnaround')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
                         <label class="form-label">Status</label>
                         <select name="is_active" class="form-input form-select">
                             <option value="1" {{ old('is_active', $test->is_active) ? 'selected' : '' }}>Active</option>

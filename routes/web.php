@@ -253,6 +253,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/generate-pdf', [\App\Http\Controllers\ReportPdfController::class , 'generate'])->name('generate-pdf');
             Route::get('/download', [\App\Http\Controllers\ReportPdfController::class , 'download'])->name('download');
             Route::get('/print', [\App\Http\Controllers\ReportPdfController::class , 'print'])->name('print');
+            Route::post('/send-sms', [\App\Http\Controllers\LabReportController::class, 'sendSms'])->name('send-sms');
         }
         );
 

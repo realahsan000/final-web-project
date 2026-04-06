@@ -52,7 +52,10 @@ class PatientController extends Controller
             $reusePatient = Patient::find(request()->input('reuse_patient_id'));
         }
 
-        return view('patients.create', compact('tests', 'doctors', 'reusePatient'));
+        // Pre-generate next specimen ID for display on the form
+        $nextSpecimenId = app(\App\Services\SpecimenIdGenerator::class)->generate();
+
+        return view('patients.create', compact('tests', 'doctors', 'reusePatient', 'nextSpecimenId'));
     }
 
     /**
@@ -147,7 +150,8 @@ class PatientController extends Controller
                     auth()->id(),
                     $request->discount_type,
                     $request->discount_value,
-                    $labReport?->id
+                    $labReport?->id,
+                    $request->expected_report_date
                 );
 
                 if ($request->filled('paid_amount') && $request->paid_amount > 0) {
@@ -177,8 +181,10 @@ class PatientController extends Controller
         // Redirect to invoice/receipt page if bill was generated
         if (!empty($result['invoice'])) {
             $msg .= " | Invoice {$result['invoice']->invoice_number} generated.";
-            return redirect()->route('invoices.show', $result['invoice']->id)
-                ->with('success', $msg);
+            return redirect()->route('invoices.show', [
+                'invoice' => $result['invoice']->id,
+                'dual_slip' => request()->has('print_dual_slip') ? 1 : 0
+            ])->with('success', $msg);
         }
 
         return redirect()->back()->with('success', $msg);

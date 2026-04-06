@@ -28,7 +28,9 @@ class TestController extends Controller
             ->when($request->input('search'), function ($q, $search) {
                 $q->where(function ($query) use ($search) {
                     $query->where('name', 'like', "%{$search}%")
-                          ->orWhere('short_name', 'like', "%{$search}%");
+                          ->orWhere('short_name', 'like', "%{$search}%")
+                          ->orWhere('id', $search)
+                          ->orWhere('test_code', $search);
                 });
             })
             ->orderByDesc('created_at')
@@ -62,6 +64,8 @@ class TestController extends Controller
             'price'       => $request->price,
             'unit'        => $request->unit,
             'is_active'   => $request->boolean('is_active', true),
+            'test_frequency'    => $request->test_frequency,
+            'report_turnaround' => $request->report_turnaround,
         ]);
 
         return redirect()->route('test-management.tests.index')
@@ -100,6 +104,8 @@ class TestController extends Controller
             'price'       => $request->price,
             'unit'        => $request->unit,
             'is_active'   => $request->boolean('is_active', true),
+            'test_frequency'    => $request->test_frequency,
+            'report_turnaround' => $request->report_turnaround,
         ]);
 
         return redirect()->route('test-management.tests.show', $test)

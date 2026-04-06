@@ -12,16 +12,20 @@ class TestComponent extends Model
         'component_name',
         'unit',
         'normal_range',
+        'default_result',
         'normal_range_min',
         'normal_range_max',
         'child_min',
         'child_max',
         'male_min',
         'male_max',
+        'male_range',
         'female_min',
         'female_max',
+        'female_range',
         'methodology',
         'sort_order',
+        'options',
     ];
 
     protected function casts(): array
@@ -36,6 +40,7 @@ class TestComponent extends Model
             'female_min'       => 'decimal:2',
             'female_max'       => 'decimal:2',
             'sort_order'       => 'integer',
+            'options'          => 'array',
         ];
     }
 

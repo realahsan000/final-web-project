@@ -4,6 +4,11 @@
 @section('breadcrumb', 'Home / Dashboard')
 
 @section('content')
+    {{-- Motivational Headline Ticker --}}
+    <div style="background: linear-gradient(90deg, #1e293b, #334155); color: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-style: italic; font-weight: 500; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        "Providing Excellence and Quality Service"
+    </div>
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
         <div>
             <h2>Dashboard</h2>
@@ -313,6 +318,7 @@
     justify-content: center;
     color: #fff;
     backdrop-filter: blur(4px);
+    margin-top: 15px; /* Shifted icons downwards as requested */
 }
 .vc-bottom {
     position: relative;
