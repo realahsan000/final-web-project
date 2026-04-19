@@ -13,18 +13,15 @@
             font-size: 10pt;
             color: #1a1a1a;
             line-height: 1.35;
-            position: relative;
-            min-height: 100%;
             margin: 0 !important;
+            padding: 0 !important;
         }
 
         /* ── Page Wrapper ──────────────────────────────── */
         .page-wrapper {
             width: 100%;
-            min-height: 100%;
             padding: 0;
-            position: relative;
-            padding-bottom: 15px;
+            padding-bottom: 40px;
         }
 
         /* ── Report Title Banner ───────────────────────── */
@@ -184,17 +181,47 @@
         .val-high  { color: #cc0000; font-weight: 800; }
         .val-low   { color: #0033cc; font-weight: 800; }
 
-        /* ── Footer space ──────────────────────────────── */
-        .footer-spacer {
-            height: 60px;
+        /* ── Footer Section (fixed to page bottom for PDF) ──────── */
+        .report-footer-fixed {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0 10mm;
         }
-
-        /* ── Accreditation ─────────────────────────────── */
-        .accreditation-note {
-            font-size: 7.5pt;
-            color: #666;
-            padding: 6px 0 4px 0;
-            margin-top: 15px;
+        /* In preview mode (embedded in app layout), footer flows inline */
+        .report-footer-inline {
+            margin-top: auto;
+            padding: 0;
+        }
+        .report-footer-heading {
+            font-size: 7pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 3px;
+            letter-spacing: 0.2px;
+        }
+        .report-footer-double-rule {
+            border: none;
+            border-top: 1.5px solid #222;
+            margin: 0;
+            padding: 0;
+        }
+        .report-footer-double-rule-2 {
+            border: none;
+            border-top: 0.6px solid #222;
+            margin: 2px 0 0 0;
+            padding: 0;
+        }
+        .report-footer-disclaimer {
+            font-size: 6pt;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            padding: 4px 10px 2px 10px;
         }
 
         /* ── Results Border Box ────────────────────────── */
@@ -411,8 +438,15 @@
 
         @if(!isset($withoutHeading) || !$withoutHeading)
         <!-- ═══════════ HEADER LOGO ═══════════ -->
-        <div class="report-header" style="text-align: center; margin-bottom: 5px; padding-top: 10px;">
-            <img src="{{ public_path('images/logo.png') }}" style="max-height: 85px; width: auto;" alt="Allied Lab">
+        @php
+            // Centralized logo path — to change the logo, simply replace public/images/logo.png
+            // Works with PNG, SVG, JPG, etc. — just keep the same filename or update this one line.
+            $logoFile = 'images/logo.png';
+            // Use asset() URL for browser rendering (preview & print), public_path() for DomPDF
+            $logoSrc = (isset($forPrint) && $forPrint) || (isset($is_include) && $is_include) ? asset($logoFile) : public_path($logoFile);
+        @endphp
+        <div class="report-header" style="text-align: left; margin-bottom: 5px; padding-top: 10px;">
+            <img src="{{ $logoSrc }}" style="max-height: 130px; width: auto;" alt="Allied Lab">
         </div>
 
         <!-- ═══════════ LABORATORY REPORT TITLE ═══════════ -->
@@ -1183,11 +1217,6 @@
         </div>
         @endif
 
-        <!-- ═══════════ ACCREDITATION NOTE ═══════════ -->
-        <div class="accreditation-note">
-            * &nbsp;Tests performed under strict quality control system
-        </div>
-        
                     </td>
                 </tr>
             </tbody>
@@ -1195,10 +1224,16 @@
 
     </div><!-- end .page-wrapper -->
 
-    <!-- ═══════════ FOOTER SPACE ═══════════ -->
-    <div class="footer-spacer"></div>
-
-
+    <!-- ═══════════ FOOTER (fixed for PDF, inline for preview) ═══════════ -->
+    <div class="{{ (isset($is_include) && $is_include) ? 'report-footer-inline' : 'report-footer-fixed' }}">
+        <div class="report-footer-heading">Electronically Verified Reports No Signature Required</div>
+        <hr class="report-footer-double-rule">
+        <hr class="report-footer-double-rule-2">
+        <div class="report-footer-disclaimer">
+            All the Tests are performed under strict quality control system, even then all the samples are been preserved for 48 hrs for rechecking.<br>
+            This report is not valid for court or law purpose.
+        </div>
+    </div>
 @if(isset($forPrint) && $forPrint)
 <script>
     window.onload = function() {
@@ -1206,7 +1241,6 @@
     }
 </script>
 @endif
-
 @if(!isset($is_include))
 </body>
 </html>
