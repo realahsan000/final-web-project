@@ -104,7 +104,7 @@
                             <input type="checkbox" name="remember" id="remember">
                             <span class="checkbox-label">Remember me</span>
                         </label>
-                        <a href="{{ route('patient.password.request') }}" style="font-size:13px;color:var(--primary-600);font-weight:500;">Forgot password?</a>
+                        <a href="{{ route('patient.password.request') }}" style="font-size:13px;color:var(--accent);font-weight:500;">Forgot password?</a>
                     </div>
 
                     <button type="submit" class="btn-login">
@@ -114,7 +114,7 @@
                 </form>
 
                 <div style="text-align:center;margin-top:20px;font-size:13px;color:var(--gray-500);">
-                    Don't have a portal account? <a href="{{ route('patient.register') }}" style="color:var(--primary-600);font-weight:600;">Register here</a>
+                    Don't have a portal account? <a href="{{ route('patient.register') }}" style="color:var(--accent);font-weight:600;">Register here</a>
                 </div>
 
                 <div style="text-align:center;margin-top:12px;font-size:12px;">

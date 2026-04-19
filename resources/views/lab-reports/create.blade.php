@@ -112,7 +112,7 @@
                             <label class="test-checkbox-card" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--border-color);border-radius:8px;cursor:pointer;transition:all 0.15s">
                                 <input type="checkbox" name="test_ids[]" value="{{ $test->id }}"
                                     {{ in_array($test->id, old('test_ids', [])) ? 'checked' : '' }}
-                                    style="width:18px;height:18px;accent-color:var(--primary)">
+                                    style="width:18px;height:18px;accent-color:var(--accent)">
                                 <div>
                                     <strong style="display:block">{{ $test->name }}</strong>
                                     <small style="color:var(--text-secondary)">
@@ -136,11 +136,11 @@
 
     <style>
         .test-checkbox-card:hover {
-            border-color: var(--primary) !important;
+            border-color: var(--accent) !important;
             background: rgba(var(--primary-rgb, 99,102,241), 0.04);
         }
         .test-checkbox-card:has(input:checked) {
-            border-color: var(--primary) !important;
+            border-color: var(--accent) !important;
             background: rgba(var(--primary-rgb, 99,102,241), 0.08);
         }
     </style>

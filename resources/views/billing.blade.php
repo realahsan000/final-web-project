@@ -69,8 +69,8 @@
         
         <!-- Table 1: Tests Pending -->
         <div class="card">
-            <div class="card-header" style="background:#fff3cd; color:#856404;">
-                <h3 style="margin:0">⏳ Tests Pending</h3>
+            <div class="card-header" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #92400e; border-bottom: 1px solid #fde68a;">
+                <h3 style="margin:0; color: #92400e;">⏳ Tests Pending</h3>
             </div>
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">
@@ -100,8 +100,8 @@
 
         <!-- Table 2: Payment Due (Interactive) -->
         <div class="card">
-            <div class="card-header" style="background:#f8d7da; color:#721c24;">
-                <h3 style="margin:0">💰 Payment Due</h3>
+            <div class="card-header" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #991b1b; border-bottom: 1px solid #fecaca;">
+                <h3 style="margin:0; color: #991b1b;">💰 Payment Due</h3>
             </div>
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">
@@ -147,8 +147,8 @@
 
         <!-- Table 3: Recent Paid Invoices -->
         <div class="card">
-            <div class="card-header" style="background:#d4edda; color:#155724;">
-                <h3 style="margin:0">✅ Recent Invoices (Paid)</h3>
+            <div class="card-header" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #166534; border-bottom: 1px solid #bbf7d0;">
+                <h3 style="margin:0; color: #166534;">✅ Recent Invoices (Paid)</h3>
             </div>
             <div class="card-body" style="padding:0">
                 <div class="table-wrapper">

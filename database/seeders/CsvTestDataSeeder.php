@@ -364,7 +364,7 @@ class CsvTestDataSeeder extends Seeder
             return ['Nil', 'Present', 'Trace', '+', '++'];
         }
 
-        if (in_array($comp, ['blood group'])) {
+        if (in_array($comp, ['blood group', 'cross match'])) {
             return ['A Positive', 'A Negative', 'B Positive', 'B Negative', 'AB Positive', 'AB Negative', 'O Positive', 'O Negative'];
         }
 

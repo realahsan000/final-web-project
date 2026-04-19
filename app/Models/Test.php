@@ -30,6 +30,9 @@ class Test extends Model
         'sample_required',
         'after_days',
         'report_heading',
+        'report_format',
+        'report_description',
+        'report_reference',
     ];
 
     /**

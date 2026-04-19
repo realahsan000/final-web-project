@@ -55,7 +55,7 @@
                                 <td>{{ $invoice->created_at?->format('d M Y') }}</td>
                                 <td>Rs. {{ number_format($invoice->total_amount, 2) }}</td>
                                 <td style="color:var(--gray-600)">Rs. {{ number_format($invoice->paid_amount, 2) }}</td>
-                                <td style="font-weight:bold; color: {{ ($invoice->total_amount - $invoice->paid_amount) > 0 ? 'var(--danger-color)' : 'var(--success-color)' }}">
+                                <td style="font-weight:bold; color: {{ ($invoice->total_amount - $invoice->paid_amount) > 0 ? 'var(--danger)' : 'var(--success)' }}">
                                     Rs. {{ number_format($invoice->total_amount - $invoice->paid_amount, 2) }}
                                 </td>
                                 <td>

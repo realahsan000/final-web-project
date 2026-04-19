@@ -12,35 +12,14 @@
 </head>
 <body class="login-body">
     <div class="login-container">
-        {{-- Left Panel — Branding --}}
-        <div class="login-brand">
-            <div class="brand-content">
-                <div class="brand-logo">
-                    <img src="{{ asset('images/logo.png') }}" alt="Allied Clinical Lab" style="height: 60px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 10px;">
-                </div>
-                <h1 class="brand-title">Laboratory<br>Management System</h1>
-                <p class="brand-subtitle">Streamline your lab operations with precision and efficiency. Manage tests, patients, and reports — all in one place.</p>
-                <div class="brand-features">
-                    <div class="brand-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <span>Patient Management</span>
-                    </div>
-                    <div class="brand-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <span>Test Tracking</span>
-                    </div>
-                    <div class="brand-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <span>Role-Based Access</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Right Panel — Login Form --}}
+        {{-- Centered Login Form --}}
         <div class="login-form-panel">
             <div class="login-form-wrapper">
-                <div class="login-header">
+                <div class="brand-logo" style="display: flex; justify-content: center; margin-bottom: 16px;">
+                    <img src="{{ asset('images/logo.png') }}" alt="Allied Clinical Lab" style="height: 65px; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;">
+                </div>
+                
+                <div class="login-header" style="text-align: center; margin-bottom: 32px;">
                     <h2>Welcome Back</h2>
                     <p>Sign in to your account to continue</p>
                 </div>

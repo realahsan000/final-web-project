@@ -66,9 +66,9 @@
         </div>
     </div>
     <div class="stat-card" style="display:flex;">
-        <div class="stat-icon" style="color:#7c3aed; background:rgba(124,58,237,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <div class="stat-icon" style="color:var(--accent-dark); background:rgba(13,148,136,0.1);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
         <div class="stat-body">
-            <span class="stat-value" style="color:#7c3aed;">{{ $statement['profit_margin'] }}%</span>
+            <span class="stat-value" style="color:var(--accent-dark);">{{ $statement['profit_margin'] }}%</span>
             <span class="stat-label">Profit Margin</span>
         </div>
     </div>
@@ -159,9 +159,9 @@
                         <td style="padding:10px 0;">Online Collections</td>
                         <td style="text-align:right; font-weight:bold;">₨ {{ number_format($statement['online_collected'], 2) }}</td>
                     </tr>
-                    <tr style="border-bottom:2px solid var(--primary); background:#f8fafc;">
+                    <tr style="border-bottom:2px solid var(--accent); background:#f8fafc;">
                         <td style="padding:12px 0; font-weight:bold;">Total Collected</td>
-                        <td style="text-align:right; font-weight:bold; color:var(--primary);">₨ {{ number_format($statement['total_collected'], 2) }}</td>
+                        <td style="text-align:right; font-weight:bold; color:var(--accent-dark);">₨ {{ number_format($statement['total_collected'], 2) }}</td>
                     </tr>
                     <tr>
                         <td style="padding:12px 0; color:#eab308;">Pending Receivables</td>

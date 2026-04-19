@@ -121,6 +121,7 @@ class PatientController extends Controller
                                 'normal_range'        => $component->normal_range,
                                 'normal_range_min'    => $component->normal_range_min,
                                 'normal_range_max'    => $component->normal_range_max,
+                                'sort_order'          => $component->sort_order,
                             ]);
                         }
                     } else {
@@ -129,14 +130,15 @@ class PatientController extends Controller
                             'test_id'             => $test->id,
                             'test_component_name' => $test->name,
                             'unit'                => $test->unit,
+                            'sort_order'          => 0,
                         ]);
                     }
                 }
             }
 
-            // If action is save_and_bill, auto-create an invoice from the selected tests
+            // If action is save_and_bill or save_and_result, auto-create an invoice from the selected tests
             $invoice = null;
-            if (request()->input('action') === 'save_and_bill' && !empty($testIds)) {
+            if (in_array(request()->input('action'), ['save_and_bill', 'save_and_result']) && !empty($testIds)) {
                 $billingService = app(BillingService::class);
                 $itemsData = collect($testIds)->map(fn($id) => [
                     'type' => 'test',
@@ -183,7 +185,8 @@ class PatientController extends Controller
             $msg .= " | Invoice {$result['invoice']->invoice_number} generated.";
             return redirect()->route('invoices.show', [
                 'invoice' => $result['invoice']->id,
-                'dual_slip' => request()->has('print_dual_slip') ? 1 : 0
+                'dual_slip' => request()->has('print_dual_slip') ? 1 : 0,
+                'auto_print' => 1
             ])->with('success', $msg);
         }
 
@@ -211,6 +214,7 @@ class PatientController extends Controller
      */
     public function edit(Patient $patient): View
     {
+
         $doctors = Doctor::active()->orderBy('doctor_name')->get();
         return view('patients.edit', compact('patient', 'doctors'));
     }
@@ -220,6 +224,7 @@ class PatientController extends Controller
      */
     public function update(UpdatePatientRequest $request, Patient $patient): RedirectResponse
     {
+
         $patient->update([
             'name'             => $request->name,
             'age'              => $request->age,
@@ -256,8 +261,14 @@ class PatientController extends Controller
     /**
      * Record a new visit for an existing patient (Admin + Receptionist).
      */
-    public function storeVisit(StorePatientVisitRequest $request, Patient $patient): RedirectResponse
+    public function storeVisit(Request $request, Patient $patient): RedirectResponse
     {
+
+        $request->validate([
+            'visit_date' => 'required|date',
+            'notes'      => 'nullable|string',
+        ]);
+
         PatientVisit::create([
             'patient_id' => $patient->id,
             'visit_date' => $request->visit_date,

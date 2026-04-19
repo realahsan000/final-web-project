@@ -5,8 +5,8 @@
 
 @section('content')
     {{-- Motivational Headline Ticker --}}
-    <div style="background: linear-gradient(90deg, #1e293b, #334155); color: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-style: italic; font-weight: 500; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <div style="background: linear-gradient(135deg, #0a1628 0%, #162d54 60%, #0d9488 100%); color: #fff; padding: 14px 20px; border-radius: 12px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-style: italic; font-weight: 500; font-size: 15px; box-shadow: 0 4px 15px -3px rgba(10, 22, 40, 0.25); letter-spacing: 0.01em;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px; flex-shrink: 0;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         "Providing Excellence and Quality Service"
     </div>
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
@@ -123,7 +123,7 @@
                                             $testNames = \App\Models\Test::whereIn('id', $uniqueTests)->pluck('short_name')->take(2)->implode(', ');
                                             if (count($uniqueTests) > 2) $testNames .= '...';
                                         @endphp
-                                        <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none; color:var(--primary)">{{ $testNames ?: 'Tests' }}</a>
+                                        <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none; color:var(--accent)">{{ $testNames ?: 'Tests' }}</a>
                                     </td>
                                     <td>
                                         <span class="status {{ $report->isCompleted() ? 'completed' : 'pending' }}">
@@ -270,36 +270,36 @@
     min-height: 140px;
 }
 .vibrant-card:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2), 0 8px 16px -8px rgba(0, 0, 0, 0.1);
 }
 .vibrant-card::before {
     content: '';
     position: absolute;
-    top: -20px;
-    right: -20px;
-    width: 100px;
-    height: 100px;
+    top: -25px;
+    right: -25px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
 }
 .vibrant-card::after {
     content: '';
     position: absolute;
-    bottom: -15px;
-    right: 40px;
-    width: 60px;
-    height: 60px;
+    bottom: -20px;
+    right: 35px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* Card Themes */
-.card-indigo { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
-.card-emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-.card-amber { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-.card-rose { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
-.card-violet { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+/* Card Themes — Deeper gradients with more contrast */
+.card-indigo { background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%); }
+.card-emerald { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+.card-amber { background: linear-gradient(135deg, #d97706 0%, #ea580c 100%); }
+.card-rose { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); }
+.card-violet { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); }
 
 .vc-top {
     display: flex;
@@ -333,12 +333,12 @@
     text-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 .vc-label {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    opacity: 0.9;
+    opacity: 0.85;
     margin-top: 8px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     display: block;
 }
 

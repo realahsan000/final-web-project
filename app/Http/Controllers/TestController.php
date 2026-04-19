@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateNormalRangeRequest;
 use App\Http\Requests\UpdateTestRequest;
 use App\Models\Test;
 use App\Models\TestCategory;
+use App\Models\TestComponent;
 use App\Models\TestNormalRange;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -66,6 +67,9 @@ class TestController extends Controller
             'is_active'   => $request->boolean('is_active', true),
             'test_frequency'    => $request->test_frequency,
             'report_turnaround' => $request->report_turnaround,
+            'report_format'      => $request->report_format ?? 'standard',
+            'report_description' => $request->report_description,
+            'report_reference'   => $request->report_reference,
         ]);
 
         return redirect()->route('test-management.tests.index')
@@ -77,7 +81,7 @@ class TestController extends Controller
      */
     public function show(Test $test): View
     {
-        $test->load(['category', 'normalRanges']);
+        $test->load(['category', 'normalRanges', 'components']);
 
         return view('test-management.tests.show', compact('test'));
     }
@@ -106,6 +110,9 @@ class TestController extends Controller
             'is_active'   => $request->boolean('is_active', true),
             'test_frequency'    => $request->test_frequency,
             'report_turnaround' => $request->report_turnaround,
+            'report_format'      => $request->report_format ?? 'standard',
+            'report_description' => $request->report_description,
+            'report_reference'   => $request->report_reference,
         ]);
 
         return redirect()->route('test-management.tests.show', $test)
@@ -182,5 +189,81 @@ class TestController extends Controller
 
         return redirect()->route('test-management.tests.show', $test)
             ->with('success', 'Normal range deleted successfully.');
+    }
+
+    // ─── Component Management (nested on test) ─────────────
+
+    /**
+     * Update a test component's details (name, unit, min/max ranges).
+     */
+    public function updateComponent(Request $request, Test $test, TestComponent $component): RedirectResponse
+    {
+        // Verify component belongs to this test
+        if ($component->test_id !== $test->id) {
+            abort(404);
+        }
+
+        $validated = $request->validate([
+            'component_name'   => 'required|string|max:255',
+            'unit'             => 'nullable|string|max:50',
+            'normal_range_min' => 'nullable|numeric',
+            'normal_range_max' => 'nullable|numeric',
+            'male_min'         => 'nullable|numeric',
+            'male_max'         => 'nullable|numeric',
+            'female_min'       => 'nullable|numeric',
+            'female_max'       => 'nullable|numeric',
+            'child_min'        => 'nullable|numeric',
+            'child_max'        => 'nullable|numeric',
+        ]);
+
+        // Build normal_range text from min/max if both present
+        $normalRangeText = null;
+        if ($validated['normal_range_min'] !== null && $validated['normal_range_max'] !== null) {
+            $normalRangeText = $validated['normal_range_min'] . ' - ' . $validated['normal_range_max'];
+        }
+
+        $component->update(array_merge($validated, [
+            'normal_range' => $normalRangeText,
+        ]));
+
+        return redirect()->route('test-management.tests.show', $test)
+            ->with('success', 'Component "' . $component->component_name . '" updated successfully.');
+    }
+
+    /**
+     * Reorder a component (move up or down).
+     */
+    public function reorderComponent(Request $request, Test $test, TestComponent $component): RedirectResponse
+    {
+        if ($component->test_id !== $test->id) {
+            abort(404);
+        }
+
+        $direction = $request->input('direction', 'up');
+
+        // Get all components for this test ordered by sort_order
+        $components = $test->components()->orderBy('sort_order')->get();
+
+        $currentIndex = $components->search(fn($c) => $c->id === $component->id);
+
+        if ($currentIndex === false) {
+            return redirect()->back()->with('error', 'Component not found.');
+        }
+
+        if ($direction === 'up' && $currentIndex > 0) {
+            $swapWith = $components[$currentIndex - 1];
+        } elseif ($direction === 'down' && $currentIndex < $components->count() - 1) {
+            $swapWith = $components[$currentIndex + 1];
+        } else {
+            return redirect()->back();
+        }
+
+        // Swap sort_order values
+        $tempOrder = $component->sort_order;
+        $component->update(['sort_order' => $swapWith->sort_order]);
+        $swapWith->update(['sort_order' => $tempOrder]);
+
+        return redirect()->route('test-management.tests.show', $test)
+            ->with('success', 'Component order updated.');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateDoctorRequest extends FormRequest
 {
@@ -20,6 +21,8 @@ class UpdateDoctorRequest extends FormRequest
             'commission_value' => ['required', 'numeric', 'min:0'],
             'status'           => ['required', 'in:active,inactive'],
             'photo'            => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'shortcut_id'      => ['nullable', 'integer', 'min:1',
+                                   Rule::unique('doctors', 'shortcut_id')->ignore($this->route('doctor'))],
         ];
     }
 

@@ -117,6 +117,39 @@
                             <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Inactive</option>
                         </select>
                     </div>
+
+                    {{-- Report Format --}}
+                    <div class="form-group">
+                        <label class="form-label">Report Format</label>
+                        <select name="report_format" id="report_format" class="form-input form-select @error('report_format') is-invalid @enderror">
+                            <option value="standard" {{ old('report_format') == 'standard' ? 'selected' : '' }}>Standard Table</option>
+                            <option value="graphical_trend" {{ old('report_format') == 'graphical_trend' ? 'selected' : '' }}>Graphical Trend (e.g. ESR)</option>
+                            <option value="glucose_bar" {{ old('report_format') == 'glucose_bar' ? 'selected' : '' }}>Glucose Bar Chart (e.g. Sugar)</option>
+                        </select>
+                        @error('report_format')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Report Description (for glucose_bar format) --}}
+                    <div class="form-group" id="report_description_group" style="display: none;">
+                        <label class="form-label">Report Description <span class="optional">(optional)</span></label>
+                        <textarea name="report_description" class="form-input @error('report_description') is-invalid @enderror"
+                                  rows="4" placeholder="e.g. A blood sample requires fasting of 12 hours...">{{ old('report_description') }}</textarea>
+                        @error('report_description')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- Report Reference (for glucose_bar format) --}}
+                    <div class="form-group" id="report_reference_group" style="display: none;">
+                        <label class="form-label">Report Reference <span class="optional">(optional)</span></label>
+                        <input type="text" name="report_reference" class="form-input @error('report_reference') is-invalid @enderror"
+                               placeholder="e.g. American Diabetes Association (ADA). Standards of medical care in diabetes - 2017" value="{{ old('report_reference') }}">
+                        @error('report_reference')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="form-actions">
@@ -129,4 +162,23 @@
             </form>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const formatSelect = document.getElementById('report_format');
+        const descGroup = document.getElementById('report_description_group');
+        const refGroup = document.getElementById('report_reference_group');
+
+        function toggleGlucoseFields() {
+            const show = formatSelect.value === 'glucose_bar';
+            descGroup.style.display = show ? '' : 'none';
+            refGroup.style.display = show ? '' : 'none';
+        }
+
+        formatSelect.addEventListener('change', toggleGlucoseFields);
+        toggleGlucoseFields(); // Run on page load
+    });
+</script>
 @endsection

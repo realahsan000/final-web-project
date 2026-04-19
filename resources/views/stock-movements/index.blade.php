@@ -47,7 +47,7 @@
                     <input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control" style="width:100%;height:40px;border:1px solid var(--gray-300);border-radius:6px;padding:0 12px;">
                 </div>
                 <div>
-                    <button type="submit" class="btn" style="background:var(--primary);color:#fff;border:none;padding:0 20px;height:40px;border-radius:6px;font-weight:500;">Filter</button>
+                    <button type="submit" class="btn" style="background:var(--accent);color:#fff;border:none;padding:0 20px;height:40px;border-radius:6px;font-weight:500;">Filter</button>
                     @if(request()->anyFilled(['reagent_id', 'movement_type', 'start_date', 'end_date']))
                         <a href="{{ route('stock-movements.index') }}" class="btn" style="background:#f3f4f6;color:var(--gray-700);border:1px solid var(--gray-300);padding:8px 16px;height:40px;border-radius:6px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;margin-left:8px;">Clear</a>
                     @endif
@@ -80,7 +80,7 @@
                                     <div style="font-size:12px;color:var(--gray-500);">{{ $movement->created_at->format('h:i A') }}</div>
                                 </td>
                                 <td style="padding:16px;">
-                                    <a href="{{ route('reagents.edit', $movement->reagent_id) }}" style="font-weight:500;color:var(--primary);text-decoration:none;">{{ $movement->reagent->name }}</a>
+                                    <a href="{{ route('reagents.edit', $movement->reagent_id) }}" style="font-weight:500;color:var(--accent);text-decoration:none;">{{ $movement->reagent->name }}</a>
                                     <div style="font-size:12px;color:var(--gray-500);">{{ $movement->reagent->item_code }}</div>
                                 </td>
                                 <td style="padding:16px;color:var(--gray-700);">

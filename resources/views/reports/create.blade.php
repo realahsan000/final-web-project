@@ -90,9 +90,9 @@
 
                 {{-- Package Tests Preview --}}
                 <div id="packageTestsPreview" style="display:none;margin-top:20px;">
-                    <div class="card" style="border:1px dashed var(--primary-300);background:var(--primary-50)">
+                    <div class="card" style="border:1.5px dashed var(--accent);background:rgba(13,148,136,0.05)">
                         <div class="card-body" style="padding:16px">
-                            <strong style="color:var(--primary-700);font-size:13px;">
+                            <strong style="color:var(--accent-dark);font-size:13px;">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                                 Package Tests:
                             </strong>
@@ -165,7 +165,7 @@
             .then(data => {
                 if (data.tests && data.tests.length > 0) {
                     list.innerHTML = data.tests.map(t =>
-                        `<span style="display:inline-block;padding:4px 10px;margin:3px;background:#fff;border:1px solid var(--primary-200);border-radius:var(--radius-sm);font-size:12px">${t.name} <span style="color:var(--gray-400)">(${t.category})</span></span>`
+                        `<span style="display:inline-block;padding:4px 10px;margin:3px;background:#fff;border:1px solid var(--accent);border-radius:var(--radius-sm);font-size:12px;color:var(--accent-dark)">${t.name} <span style="color:var(--gray-400)">(${t.category})</span></span>`
                     ).join('');
                     preview.style.display = 'block';
                 } else {

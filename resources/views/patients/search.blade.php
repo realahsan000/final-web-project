@@ -61,14 +61,14 @@
 
             {{-- Search Hints --}}
             <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
-                <span onclick="document.getElementById('searchInput').value='LAB-2026-00012'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
-                    MR# — <code style="color:var(--primary-400)">LAB-2026-00012</code>
+                <span onclick="document.getElementById('searchInput').value='LAB-2026-00012'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-800);padding:4px 10px;border-radius:6px;cursor:pointer;">
+                    MR# — <code style="color:var(--accent)">LAB-2026-00012</code>
                 </span>
-                <span onclick="document.getElementById('searchInput').value='Ahmad'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
-                    Name — <code style="color:var(--primary-400)">Ahmad</code>
+                <span onclick="document.getElementById('searchInput').value='Ahmad'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-800);padding:4px 10px;border-radius:6px;cursor:pointer;">
+                    Name — <code style="color:var(--accent)">Ahmad</code>
                 </span>
-                <span onclick="document.getElementById('searchInput').value='0301'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-700);padding:4px 10px;border-radius:6px;cursor:pointer;">
-                    Phone — <code style="color:var(--primary-400)">0301</code>
+                <span onclick="document.getElementById('searchInput').value='0301'; document.getElementById('searchForm').submit();" style="font-size:12px;color:var(--gray-400);background:var(--gray-800);padding:4px 10px;border-radius:6px;cursor:pointer;">
+                    Phone — <code style="color:var(--accent)">0301</code>
                 </span>
             </div>
         </div>

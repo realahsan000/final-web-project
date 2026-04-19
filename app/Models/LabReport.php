@@ -37,6 +37,8 @@ class LabReport extends Model
         'collected_on',
         'reported_on',
         'verified_at',
+        'comments',
+        'remarks',
     ];
 
     /**
@@ -72,6 +74,20 @@ class LabReport extends Model
             }
             if (!$model->collected_on) {
                 $model->collected_on = now();
+            }
+
+            // Calculate visit number based on phone number history
+            if ($model->patient_id) {
+                $patient = \App\Models\Patient::find($model->patient_id);
+                if ($patient && $patient->phone) {
+                    $phone = $patient->phone;
+                    $previousVisits = \App\Models\LabReport::whereHas('patient', function ($q) use ($phone) {
+                        $q->where('phone', $phone);
+                    })->count();
+                    $model->visit_number = $previousVisits + 1;
+                } else {
+                    $model->visit_number = 1;
+                }
             }
         });
     }
@@ -165,9 +181,6 @@ class LabReport extends Model
         return $this->status === self::STATUS_COMPLETED;
     }
 
-    /**
-     * Check if all result rows have a value entered.
-     */
     public function allResultsFilled(): bool
     {
         if ($this->results()->count() === 0) {

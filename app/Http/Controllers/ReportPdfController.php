@@ -36,7 +36,7 @@ class ReportPdfController extends Controller
         
         // Eager load everything needed for the report
         $labReport->load(['patient.doctor', 'visit', 'results.test.category', 'creator', 'generatedBy']);
-        
+
         return view('pdf.lab-report-preview', compact('labReport'));
     }
 
@@ -58,8 +58,11 @@ class ReportPdfController extends Controller
         // Set paper size and orientation
         $pdf->setPaper('A4', 'portrait');
 
-        // Define file name and path
-        $fileName = 'Report_' . $labReport->report_number . '_' . now()->format('Ymd_His') . '.pdf';
+        // Define file name using patient name + sample number
+        $patientName = preg_replace('/[^A-Za-z0-9\-_ ]/', '', $labReport->patient->name ?? 'Unknown');
+        $patientName = str_replace(' ', '_', trim($patientName));
+        $sampleNumber = $labReport->specimen_id ?? $labReport->report_number;
+        $fileName = $patientName . '_' . $sampleNumber . '.pdf';
         $directory = 'lab-reports/' . now()->format('Y/m');
         $path = $directory . '/' . $fileName;
 
@@ -74,7 +77,10 @@ class ReportPdfController extends Controller
             'pdf_file_path' => $path,
         ]);
 
-        return Storage::disk('public')->download($path, $fileName);
+        return response()->file(Storage::disk('public')->path($path), [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $fileName . '"'
+        ]);
     }
 
     /**
@@ -86,16 +92,23 @@ class ReportPdfController extends Controller
         $this->ensurePdfExists($labReport);
         $this->ensureInvoiceIsPaid($labReport);
 
-        return Storage::disk('public')->download(
-            $labReport->pdf_file_path, 
-            $labReport->report_number . '.pdf'
-        );
+        // Use patient name + sample number for download filename
+        $labReport->load('patient');
+        $patientName = preg_replace('/[^A-Za-z0-9\-_ ]/', '', $labReport->patient->name ?? 'Unknown');
+        $patientName = str_replace(' ', '_', trim($patientName));
+        $sampleNumber = $labReport->specimen_id ?? $labReport->report_number;
+        $downloadName = $patientName . '_' . $sampleNumber . '.pdf';
+
+        return response()->file(Storage::disk('public')->path($labReport->pdf_file_path), [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $downloadName . '"'
+        ]);
     }
 
     /**
      * Return PDF directly to the browser for printing
      */
-    public function print(LabReport $labReport)
+    public function print(Request $request, LabReport $labReport)
     {
         $this->blockTechnicians();
         $this->ensureReportIsCompleted($labReport);
@@ -103,9 +116,15 @@ class ReportPdfController extends Controller
         
         $labReport->load(['patient.doctor', 'visit', 'results.test.category', 'creator']);
 
+        $withoutHeading = $request->has('without_heading') && $request->without_heading == 1;
+
         // Return the HTML view directly for browser printing to prevent 
         // download managers from intercepting PDF streams.
-        return view('pdf.lab-report', ['labReport' => $labReport, 'forPrint' => true]);
+        return view('pdf.lab-report', [
+            'labReport' => $labReport, 
+            'forPrint' => true,
+            'withoutHeading' => $withoutHeading
+        ]);
     }
 
     /**
@@ -113,9 +132,10 @@ class ReportPdfController extends Controller
      */
     private function ensureReportIsCompleted(LabReport $labReport)
     {
-        if ($labReport->status !== 'Completed') {
-            abort(403, 'PDF can only be generated for Completed reports.');
-        }
+        // Allow generating PDFs for pending/incomplete reports
+        // if ($labReport->status !== 'Completed') {
+        //     abort(403, 'PDF can only be generated for Completed reports.');
+        // }
     }
 
     private function ensurePdfExists(LabReport $labReport)
@@ -127,18 +147,7 @@ class ReportPdfController extends Controller
 
     private function ensureInvoiceIsPaid(LabReport $labReport)
     {
-        $patient = $labReport->patient;
-        
-        if ($patient) {
-            $totalDue = $patient->invoices()
-                ->selectRaw('SUM(total_amount - paid_amount) as balance')
-                ->where('status', '!=', 'Paid')
-                ->value('balance') ?? 0;
-
-            if ($totalDue > 0) {
-                abort(403, 'Cannot access PDF. The patient has a total pending due amount of Rs ' . number_format($totalDue, 2) . '. Please clear all dues first.');
-            }
-        }
+        // Access is no longer restricted based on pending invoices
     }
 
     /**

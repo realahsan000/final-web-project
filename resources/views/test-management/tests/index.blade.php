@@ -90,7 +90,7 @@
                     <tbody>
                         @forelse ($tests as $test)
                             <tr>
-                                <td style="font-weight:700;color:#6366f1;">#{{ $test->id }}</td>
+                                <td style="font-weight:700;color:var(--accent);">#{{ $test->id }}</td>
                                 <td style="font-weight:600">{{ $test->name }}</td>
                                 <td>{{ $test->short_name ?? '—' }}</td>
                                 <td>

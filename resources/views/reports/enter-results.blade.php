@@ -4,6 +4,7 @@
 @section('breadcrumb', 'Home / Reports / ' . $report->report_number . ' / Enter Results')
 
 @section('content')
+
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
         <div>
             <h2>Enter Results — {{ $report->report_number }}</h2>
@@ -71,14 +72,14 @@
                                     <td>{{ $rt->test?->unit ?? '—' }}</td>
                                     <td>
                                         @if ($rt->normal_min !== null)
-                                            <span style="color:var(--primary-600);font-weight:500">{{ number_format($rt->normal_min, 2) }}</span>
+                                            <span style="color:var(--accent-dark);font-weight:500">{{ number_format($rt->normal_min, 2) }}</span>
                                         @else
                                             <span style="color:var(--gray-400)">—</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if ($rt->normal_max !== null)
-                                            <span style="color:var(--primary-600);font-weight:500">{{ number_format($rt->normal_max, 2) }}</span>
+                                            <span style="color:var(--accent-dark);font-weight:500">{{ number_format($rt->normal_max, 2) }}</span>
                                         @else
                                             <span style="color:var(--gray-400)">—</span>
                                         @endif

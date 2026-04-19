@@ -44,12 +44,12 @@
                             <td>{{ $entry->entry_date->format('d M Y, h:i A') }}</td>
                             <td>
                                 @if($entry->type === 'in')
-                                    <span style="color:var(--success-color);font-weight:600;display:flex;align-items:center;gap:4px">
+                                    <span style="color:var(--success);font-weight:600;display:flex;align-items:center;gap:4px">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
                                         IN
                                     </span>
                                 @else
-                                    <span style="color:var(--danger-color);font-weight:600;display:flex;align-items:center;gap:4px">
+                                    <span style="color:var(--danger);font-weight:600;display:flex;align-items:center;gap:4px">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
                                         OUT
                                     </span>
@@ -60,7 +60,7 @@
                                     {{ ucwords(str_replace('_', ' ', $entry->category)) }}
                                 </span>
                             </td>
-                            <td style="font-weight:bold;color:{{ $entry->type === 'in' ? 'var(--success-color)' : 'var(--danger-color)' }}">
+                            <td style="font-weight:bold;color:{{ $entry->type === 'in' ? 'var(--success)' : 'var(--danger)' }}">
                                 {{ $entry->type === 'in' ? '+' : '-' }} Rs. {{ number_format($entry->amount, 2) }}
                             </td>
                             <td style="color:#64748b">{{ $entry->reason ?? '—' }}</td>

@@ -17,7 +17,7 @@
         </h2>
         <p style="margin:4px 0 0 0;color:var(--gray-500)">Manage clinic staff, their salaries, and track payment history.</p>
     </div>
-    <button type="button" class="action-btn-main" onclick="openStaffModal()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer">
+    <button type="button" class="action-btn-main" onclick="openStaffModal()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="me-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         Add New Staff
     </button>
@@ -120,7 +120,7 @@
                     <tr>
                         <td style="padding-left:24px">
                             <div style="display:flex;align-items:center;gap:12px">
-                                <div style="background:var(--primary);color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:bold">
+                                <div style="background:var(--accent);color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:bold">
                                     {{ strtoupper(substr($staff->name, 0, 1)) }}
                                 </div>
                                 <div>
@@ -136,7 +136,7 @@
                         </td>
                         <td style="color:var(--gray-600)">{{ $staff->joining_date->format('d M, Y') }}</td>
                         <td style="font-weight:600;color:#059669">₨ {{ number_format($staff->salary) }}</td>
-                        <td style="font-weight:600;color:#4f46e5">₨ {{ number_format($staff->total_taken) }}</td>
+                        <td style="font-weight:600;color:var(--accent-dark)">₨ {{ number_format($staff->total_taken) }}</td>
                         <td style="padding-right:24px;text-align:right">
                             <div style="display:flex;justify-content:flex-end;gap:8px">
                                 @if($staff->is_active)
@@ -208,7 +208,7 @@
             </div>
             <div style="padding:16px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:12px">
                 <button type="button" onclick="closeStaffModal()" style="padding:10px 16px;background:#fff;border:1px solid #cbd5e1;color:#475569;border-radius:6px;font-weight:600;cursor:pointer">Cancel</button>
-                <button type="submit" id="staffSubmitBtn" style="padding:10px 16px;background:#3b82f6;border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Save Staff</button>
+                <button type="submit" id="staffSubmitBtn" style="padding:10px 16px;background:var(--accent);border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Save Staff</button>
             </div>
         </form>
     </div>

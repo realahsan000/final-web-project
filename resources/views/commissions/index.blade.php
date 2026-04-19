@@ -27,7 +27,7 @@
     <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem">
         <div class="stat-card" style="background:var(--card-bg,#fff);border-radius:12px;padding:1.25rem;border:1px solid var(--border,#e5e7eb)">
             <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px">Total Doctors</div>
-            <div style="font-size:1.75rem;font-weight:700;color:var(--primary,#6366f1)">{{ $totalDoctors }}</div>
+            <div style="font-size:1.75rem;font-weight:700;color:var(--accent)">{{ $totalDoctors }}</div>
         </div>
         <div class="stat-card" style="background:var(--card-bg,#fff);border-radius:12px;padding:1.25rem;border:1px solid var(--border,#e5e7eb)">
             <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px">Commission This Month</div>
@@ -39,7 +39,7 @@
         </div>
         <div class="stat-card" style="background:var(--card-bg,#fff);border-radius:12px;padding:1.25rem;border:1px solid var(--border,#e5e7eb)">
             <div style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px">Referred Patients</div>
-            <div style="font-size:1.75rem;font-weight:700;color:var(--primary,#6366f1)">{{ $totalReferred }}</div>
+            <div style="font-size:1.75rem;font-weight:700;color:var(--accent)">{{ $totalReferred }}</div>
         </div>
     </div>
 
@@ -144,7 +144,7 @@
                             <td>{{ $comm->patient->name ?? '—' }} <br><small style="color:var(--text-secondary)">{{ $comm->patient->mr_number ?? '' }}</small></td>
                             <td>
                                 @if($comm->invoice)
-                                    <a href="{{ route('invoices.show', $comm->invoice_id) }}" style="color:var(--primary,#6366f1);font-weight:500">
+                                    <a href="{{ route('invoices.show', $comm->invoice_id) }}" style="color:var(--accent);font-weight:500">
                                         {{ $comm->invoice->invoice_number }}
                                     </a>
                                 @else

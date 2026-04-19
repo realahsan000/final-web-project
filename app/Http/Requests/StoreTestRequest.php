@@ -31,6 +31,9 @@ class StoreTestRequest extends FormRequest
             'is_active'   => ['nullable', 'boolean'],
             'test_frequency'    => ['nullable', 'string', 'max:50'],
             'report_turnaround' => ['nullable', 'string', 'max:50'],
+            'report_format'      => ['nullable', 'string', 'in:standard,graphical_trend,glucose_bar'],
+            'report_description' => ['nullable', 'string', 'max:2000'],
+            'report_reference'   => ['nullable', 'string', 'max:500'],
         ];
     }
 

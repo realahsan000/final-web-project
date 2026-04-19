@@ -128,6 +128,7 @@ class LabReportController extends Controller
                             'normal_range_min'    => $range['min'],
                             'normal_range_max'    => $range['max'],
                             'methodology'         => $component->methodology,
+                            'sort_order'          => $component->sort_order,
                         ]);
                     }
                 } else {
@@ -137,6 +138,7 @@ class LabReportController extends Controller
                         'test_id'             => $testId,
                         'test_component_name' => $test->name,
                         'unit'                => $test->unit,
+                        'sort_order'          => 0,
                     ]);
                 }
             }
@@ -157,6 +159,7 @@ class LabReportController extends Controller
         if (!$user->isAdmin()) {
             abort(403, 'Unauthorized action.');
         }
+
 
         $labReport->load([
             'patient',
@@ -188,6 +191,7 @@ class LabReportController extends Controller
         if (!$user->isAdmin()) {
             abort(403, 'Unauthorized action.');
         }
+
 
         $request->validate([
             'name'        => 'required|string|max:255',
@@ -233,6 +237,8 @@ class LabReportController extends Controller
                             'normal_range'        => $component->normal_range,
                             'normal_range_min'    => $component->normal_range_min,
                             'normal_range_max'    => $component->normal_range_max,
+                            'methodology'         => $component->methodology,
+                            'sort_order'          => $component->sort_order,
                         ]);
                     }
                 } else {
@@ -241,6 +247,7 @@ class LabReportController extends Controller
                         'test_id'             => $test->id,
                         'test_component_name' => $test->name,
                         'unit'                => $test->unit,
+                        'sort_order'          => 0,
                     ]);
                 }
             }
@@ -315,11 +322,16 @@ class LabReportController extends Controller
      */
     public function enterResults(LabReport $labReport): View
     {
-        // Only Admin can edit completed reports
         $user = auth()->user();
+
+
+        // Only Admin can edit completed reports
         if ($labReport->isCompleted() && ! $user->isAdmin()) {
             abort(403, 'This report has been completed and cannot be edited.');
         }
+
+        // Store active report ID in session for dynamic UI lock check on registration page
+        session(['last_visited_report_id' => $labReport->id]);
 
         $labReport->load([
             'patient',
@@ -327,7 +339,32 @@ class LabReportController extends Controller
             'results.test.category',
         ]);
 
-        return view('lab-reports.enter-results', compact('labReport'));
+        // Calculate total outstanding balance for due check
+        $totalDue = 0;
+        if ($labReport->patient) {
+            $totalDue = $labReport->patient->invoices()
+                ->where('status', '!=', 'Paid')
+                ->sum(DB::raw('total_amount - paid_amount'));
+            
+            // Ensure no negative totals (e.g. if overpaid on one invoice but unpaid on another)
+            $totalDue = max(0, $totalDue);
+        }
+
+        // Fetch the invoice linked to this specific lab report
+        $invoice = Invoice::where('lab_report_id', $labReport->id)->first();
+
+        // Determine payment status
+        if (!$invoice) {
+            $paymentStatus = 'no_invoice';
+        } elseif ($invoice->status === 'Paid') {
+            $paymentStatus = 'paid';
+        } elseif ($invoice->status === 'Partial') {
+            $paymentStatus = 'partial';
+        } else {
+            $paymentStatus = 'unpaid';
+        }
+
+        return view('lab-reports.enter-results', compact('labReport', 'totalDue', 'invoice', 'paymentStatus'));
     }
 
     /**
@@ -335,8 +372,10 @@ class LabReportController extends Controller
      */
     public function saveResults(SaveReportResultsRequest $request, LabReport $labReport): RedirectResponse
     {
-        // Only Admin can edit completed reports
         $user = auth()->user();
+
+
+        // Only Admin can edit completed reports
         if ($labReport->isCompleted() && ! $user->isAdmin()) {
             abort(403, 'This report has been completed and cannot be edited.');
         }
@@ -380,9 +419,19 @@ class LabReportController extends Controller
                     'normal_range_min'    => $min,
                     'normal_range_max'    => $max,
                     'methodology'         => $component ? $component->methodology : null,
+                    'sort_order'          => $component ? $component->sort_order : 0,
                 ]);
             }
+
+            // Save comments and remarks
+            $labReport->update([
+                'comments' => $request->input('comments'),
+                'remarks'  => $request->input('remarks'),
+            ]);
         });
+
+        // Auto-generate screening panel comment if applicable
+        $this->applyScreeningPanelComment($labReport);
 
         // Auto-complete if all results now have values
         $labReport->refresh();
@@ -613,5 +662,137 @@ class LabReportController extends Controller
         $smsService->send($patient->phone, $message, $patient->id);
 
         return redirect()->back()->with('success', 'SMS queued for sending.');
+    }
+
+    /**
+     * Check the lock status of the most recent report in the current session.
+     * Used for dynamic UI locking when backing up to registration forms.
+     */
+    public function checkRecentLock(\Illuminate\Http\Request $request): \Illuminate\Http\JsonResponse
+    {
+        $reportId = session('last_visited_report_id');
+        
+        if (!$reportId) {
+            return response()->json(['locked' => false]);
+        }
+
+        $report = \App\Models\LabReport::find($reportId);
+        
+        if (!$report) {
+            return response()->json(['locked' => false]);
+        }
+
+        return response()->json([
+            'locked' => false,
+            'report_id' => $report->id,
+            'report_number' => $report->report_number
+        ]);
+    }
+
+    /**
+     * API: Check visit count for a phone number (Rxx)
+     */
+    public function checkVisitCount(Request $request): JsonResponse
+    {
+        $phone = $request->input('phone');
+        
+        if (empty($phone)) {
+            return response()->json(['count' => 0]);
+        }
+
+        $count = \App\Models\LabReport::whereHas('patient', function ($q) use ($phone) {
+            $q->where('phone', $phone);
+        })->count();
+
+        return response()->json([
+            'count' => $count,
+            'next_visit' => $count + 1
+        ]);
+    }
+
+    // ─── Screening Panel Auto-Comment ──────────────────────
+
+    /**
+     * Screening test IDs for auto-comment logic.
+     */
+    private const SCREENING_TEST_IDS = [
+        'hbsag' => 447,   // HBsAg (Screening)
+        'hcv'   => 167,   // Anti HCV (Screening)
+        'hiv'   => 465,   // HIV (Aids) by Screening
+    ];
+
+    /**
+     * Auto-generate a clinical comment when all 3 screening tests
+     * (HBsAg, Anti-HCV, HIV) are present in the report results.
+     */
+    private function applyScreeningPanelComment(LabReport $labReport): void
+    {
+        $labReport->load('results');
+
+        // Collect result values for each screening test (case-insensitive)
+        $screeningResults = [];
+        foreach ($labReport->results as $result) {
+            $testId = (int) $result->test_id;
+            if ($testId === self::SCREENING_TEST_IDS['hbsag']) {
+                $screeningResults['hbsag'] = strtoupper(trim($result->result_value ?? ''));
+            } elseif ($testId === self::SCREENING_TEST_IDS['hcv']) {
+                $screeningResults['hcv'] = strtoupper(trim($result->result_value ?? ''));
+            } elseif ($testId === self::SCREENING_TEST_IDS['hiv']) {
+                $screeningResults['hiv'] = strtoupper(trim($result->result_value ?? ''));
+            }
+        }
+
+        // All 3 screening tests must be present with a value
+        if (count($screeningResults) !== 3 ||
+            empty($screeningResults['hbsag']) ||
+            empty($screeningResults['hcv']) ||
+            empty($screeningResults['hiv'])) {
+            return;
+        }
+
+        $hbsReactive = (str_contains($screeningResults['hbsag'], 'POSITIVE') || (str_contains($screeningResults['hbsag'], 'REACTIVE') && !str_contains($screeningResults['hbsag'], 'NON')));
+        $hcvReactive = (str_contains($screeningResults['hcv'], 'POSITIVE') || (str_contains($screeningResults['hcv'], 'REACTIVE') && !str_contains($screeningResults['hcv'], 'NON')));
+        $hivReactive = (str_contains($screeningResults['hiv'], 'POSITIVE') || (str_contains($screeningResults['hiv'], 'REACTIVE') && !str_contains($screeningResults['hiv'], 'NON')));
+
+        $comment = $this->getScreeningComment($hbsReactive, $hcvReactive, $hivReactive);
+
+        if ($comment !== null) {
+            $labReport->update(['comments' => $comment]);
+        }
+    }
+
+    /**
+     * Return the appropriate clinical comment for the given screening scenario.
+     * Returns null if the combination doesn't match any predefined scenario.
+     */
+    private function getScreeningComment(bool $hbs, bool $hcv, bool $hiv): ?string
+    {
+        // Scenario 1: All Reactive
+        if ($hbs && $hcv && $hiv) {
+            return 'HBsAg, Anti-HCV and HIV I & II are reactive by Immunochromatographic (rapid) method. These are screening tests; confirmation by ELISA/CLIA and nucleic acid testing (HBV DNA PCR, HCV RNA PCR, and HIV viral load) is strongly recommended. Clinical correlation is advised.';
+        }
+
+        // Scenario 2: Only HBV Reactive
+        if ($hbs && !$hcv && !$hiv) {
+            return 'HBsAg is reactive while Anti-HCV and HIV I & II are non-reactive by Immunochromatographic (rapid) method. HBsAg is a screening test; confirmation by ELISA/CLIA and HBV DNA PCR is recommended.';
+        }
+
+        // Scenario 3: Only HCV Reactive
+        if (!$hbs && $hcv && !$hiv) {
+            return 'Anti-HCV is reactive while HBsAg and HIV I & II are non-reactive by Immunochromatographic (rapid) method. Anti-HCV is a screening test; confirmation by ELISA/CLIA and HCV RNA PCR is recommended.';
+        }
+
+        // Scenario 4: Only HIV Reactive
+        if (!$hbs && !$hcv && $hiv) {
+            return 'HIV I & II are reactive while HBsAg and Anti-HCV are non-reactive by Immunochromatographic (rapid) method. This is a screening test; confirmation by ELISA/CLIA and further evaluation as per standard HIV testing algorithm is recommended.';
+        }
+
+        // Scenario 5: All Non-Reactive
+        if (!$hbs && !$hcv && !$hiv) {
+            return 'HBsAg, Anti-HCV and HIV I & II are non-reactive by Immunochromatographic (rapid) method. These are screening tests; results should be interpreted in clinical context. If clinically indicated, repeat testing may be considered.';
+        }
+
+        // Mixed scenarios not covered — don't auto-set comment
+        return null;
     }
 }

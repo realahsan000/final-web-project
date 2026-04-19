@@ -67,7 +67,7 @@
                 </form>
 
                 <div style="text-align:center;margin-top:20px;font-size:13px;color:var(--gray-500);">
-                    Remember your password? <a href="{{ route('patient.login') }}" style="color:var(--primary-600);font-weight:600;">Sign in</a>
+                    Remember your password? <a href="{{ route('patient.login') }}" style="color:var(--accent);font-weight:600;">Sign in</a>
                 </div>
 
                 <div class="login-footer">

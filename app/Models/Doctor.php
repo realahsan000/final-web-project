@@ -14,6 +14,7 @@ class Doctor extends Model
     protected $fillable = [
         'doctor_name',
         'phone',
+        'shortcut_id',
         'photo_path',
         'commission_type',
         'commission_value',

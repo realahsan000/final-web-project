@@ -36,10 +36,10 @@
         </div>
     @endif
 
-    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+    <div class="print-container-wrapper" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
 
         {{-- Invoices Container --}}
-        <div style="flex:1;min-width:600px;display:flex;flex-direction:column;gap:24px;">
+        <div class="print-invoices-column" style="flex:1;min-width:600px;display:flex;flex-direction:column;gap:24px;">
 
             @php
                 $itemCount = $invoice->items->count();
@@ -109,13 +109,25 @@
                                 MR: {{ $invoice->patient?->mr_number }}
                             </span>
                             <span style="display:inline-flex;align-items:center;gap:4px;color:#64748b;font-size:13px">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path
-                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72" />
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72" />
                                 </svg>
                                 {{ $invoice->patient?->phone ?? 'N/A' }}
                             </span>
+                            <span style="display:inline-flex;align-items:center;gap:4px;color:#64748b;font-size:13px">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Dr: {{ $invoice->patient?->doctor?->doctor_name ?? ($invoice->patient?->referring_doctor ?: 'Self') }}
+                            </span>
+                            @if($invoice->labReport)
+                            <span style="display:inline-flex;align-items:center;gap:4px;color:#64748b;font-size:13px; font-weight:700;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                Spl: {{ $invoice->labReport->specimen_id ?: $invoice->labReport->report_number }}
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div style="text-align:right">
@@ -374,6 +386,10 @@
                                     {{ $invoice->patient?->age }}Y / {{ $invoice->patient?->gender }}</p>
                                 <p style="margin:4px 0 0 0;font-weight:600;font-size:12px;color:#64748b">Source:
                                     {{ $invoice->patient?->sample_source ?? 'N/A' }}</p>
+                                @if($invoice->labReport)
+                                <p style="margin:4px 0 0 0;font-weight:700;font-size:12px;color:#059669">Spl:
+                                    {{ $invoice->labReport->specimen_id ?: $invoice->labReport->report_number }}</p>
+                                @endif
                             </div>
 
                             {{-- Doctor Info --}}
@@ -550,10 +566,7 @@
     <style>
         @media print {
             @page {
-                margin-top: 0.676in;
-                margin-right: 0.162in;
-                margin-bottom: 8.313in;
-                margin-left: 0.157in;
+                margin: 0.3in;
             }
 
             /* Hide all non-invoice elements */
@@ -573,12 +586,14 @@
                 display: none !important;
             }
 
-            /* Make content full-width */
-            .main-wrapper {
+            /* Make content full-width and remove flex on print wrappers to prevent page truncation */
+            .main-wrapper, .print-container-wrapper, .print-invoices-column {
                 margin: 0 !important;
                 margin-left: 0 !important;
                 padding: 0 !important;
                 width: 100% !important;
+                display: block !important;
+                min-width: auto !important;
             }
 
             .content {
@@ -622,4 +637,16 @@
             }
         }
     </style>
+
+    {{-- Auto-print when redirected from registration --}}
+    @if(request('auto_print') == '1')
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            // Small delay to ensure the page is fully rendered before printing
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        });
+    </script>
+    @endif
 @endsection

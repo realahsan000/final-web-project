@@ -17,7 +17,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             Salesman Ledger
         </a>
-        <button type="button" onclick="openAddModal()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer">
+        <button type="button" onclick="openAddModal()" style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Add Salesman
         </button>
@@ -92,7 +92,7 @@
                         <td style="padding-right:24px;text-align:right">
                             <div style="display:flex;justify-content:flex-end;gap:6px">
                                 @if($sm->is_active)
-                                <button onclick="openPurchaseModal({{ $sm->id }}, '{{ addslashes($sm->name) }}')" style="background:#3b82f6;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px" title="Add Stock">
+                                <button onclick="openPurchaseModal({{ $sm->id }}, '{{ addslashes($sm->name) }}')" style="background:var(--accent);color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px" title="Add Stock">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
                                     Stock
                                 </button>
@@ -155,7 +155,7 @@
             </div>
             <div style="padding:16px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:12px">
                 <button type="button" onclick="closeSalesmanModal()" style="padding:10px 16px;background:#fff;border:1px solid #cbd5e1;color:#475569;border-radius:6px;font-weight:600;cursor:pointer">Cancel</button>
-                <button type="submit" id="smSubmitBtn" style="padding:10px 16px;background:#6366f1;border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Save Salesman</button>
+                <button type="submit" id="smSubmitBtn" style="padding:10px 16px;background:var(--accent);border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Save Salesman</button>
             </div>
         </form>
     </div>
@@ -167,7 +167,7 @@
         <form id="purchaseForm" method="POST" action="">
             @csrf
             {{-- Header --}}
-            <div style="padding:20px 24px;display:flex;justify-content:space-between;align-items:center;background:#3b82f6;color:#fff;flex-shrink:0">
+            <div style="padding:20px 24px;display:flex;justify-content:space-between;align-items:center;background:var(--accent);color:#fff;flex-shrink:0">
                 <h3 style="margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
                     Record Stock Purchases
@@ -221,7 +221,7 @@
             {{-- Footer --}}
             <div style="padding:16px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:12px;flex-shrink:0">
                 <button type="button" onclick="closePurchaseModal()" style="padding:10px 16px;background:#fff;border:1px solid #cbd5e1;color:#475569;border-radius:6px;font-weight:600;cursor:pointer">Cancel</button>
-                <button type="submit" style="padding:10px 16px;background:#3b82f6;border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Record All Purchases</button>
+                <button type="submit" style="padding:10px 16px;background:var(--accent);border:none;color:#fff;border-radius:6px;font-weight:600;cursor:pointer">Record All Purchases</button>
             </div>
         </form>
     </div>

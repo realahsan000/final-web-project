@@ -103,8 +103,8 @@
                             b.style.borderColor = 'var(--gray-200)';
                             b.style.color = 'inherit';
                         });
-                        this.style.background = '#3b82f6';
-                        this.style.borderColor = '#3b82f6';
+                        this.style.background = 'var(--accent)';
+                        this.style.borderColor = 'var(--accent)';
                         this.style.color = '#fff';
                         timeInput.value = slot;
                     });

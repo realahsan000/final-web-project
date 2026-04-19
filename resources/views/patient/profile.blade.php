@@ -18,7 +18,7 @@
             </div>
             <div class="card-body">
                 <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-                    <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, var(--primary-500), var(--primary-700));color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent-dark));color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                         {{ strtoupper(substr($patient->name, 0, 1)) }}
                     </div>
                     <div>

@@ -105,6 +105,7 @@ class PatientSearchController extends Controller
                 if ($patient->recent_test_date) {
                     $patient->recent_test_date_formatted = \Carbon\Carbon::parse($patient->recent_test_date)->format('d M, Y');
                 }
+                $patient->append('outstanding_dues');
                 return $patient;
             });
 

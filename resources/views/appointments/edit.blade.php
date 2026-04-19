@@ -83,7 +83,7 @@
                         $colors = [
                             'pending'   => 'background:rgba(234,179,8,0.15);color:#b45309;border:1px solid rgba(234,179,8,0.3)',
                             'confirmed' => 'background:rgba(16,185,129,0.15);color:#065f46;border:1px solid rgba(16,185,129,0.3)',
-                            'completed' => 'background:rgba(59,130,246,0.15);color:#1e40af;border:1px solid rgba(59,130,246,0.3)',
+                            'completed' => 'background:rgba(13,148,136,0.15);color:var(--accent-dark);border:1px solid rgba(13,148,136,0.3)',
                             'cancelled' => 'background:rgba(239,68,68,0.15);color:#991b1b;border:1px solid rgba(239,68,68,0.3)',
                         ];
                     @endphp
@@ -109,7 +109,7 @@
                             <form method="POST" action="{{ route('appointments.update', $appointment) }}" onsubmit="return confirm('Mark as completed?')">
                                 @csrf @method('PUT')
                                 <input type="hidden" name="status" value="completed">
-                                <button type="submit" class="btn btn-primary" style="background:#3b82f6;border-color:#3b82f6;width:100%;justify-content:center">
+                                <button type="submit" class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);width:100%;justify-content:center">
                                     ✓ Mark Completed
                                 </button>
                             </form>
@@ -135,7 +135,7 @@
                 <div style="margin-top:20px;padding:12px;background:var(--gray-50);border-radius:8px">
                     <label style="font-size:12px;font-weight:600;color:var(--gray-400);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Status Flow</label>
                     <div style="font-size:13px;color:var(--gray-500);line-height:1.8">
-                        <span style="color:#b45309">Pending</span> → <span style="color:#065f46">Confirmed</span> → <span style="color:#1e40af">Completed</span><br>
+                        <span style="color:#b45309">Pending</span> → <span style="color:#065f46">Confirmed</span> → <span style="color:var(--accent-dark)">Completed</span><br>
                         <span style="color:#b45309">Pending</span> → <span style="color:#991b1b">Cancelled</span><br>
                         <span style="color:#065f46">Confirmed</span> → <span style="color:#991b1b">Cancelled</span>
                     </div>
@@ -192,15 +192,15 @@
                     btn.textContent = formatTime(slot);
                     btn.dataset.time = slot;
                     const isSelected = timeInput.value === slot;
-                    btn.style.cssText = `padding:8px 16px;border:1px solid ${isSelected ? '#3b82f6' : 'var(--gray-200)'};border-radius:6px;font-size:13px;cursor:pointer;background:${isSelected ? '#3b82f6' : '#fff'};color:${isSelected ? '#fff' : 'inherit'};transition:all 0.15s`;
+                    btn.style.cssText = `padding:8px 16px;border:1px solid ${isSelected ? 'var(--accent)' : 'var(--gray-200)'};border-radius:6px;font-size:13px;cursor:pointer;background:${isSelected ? 'var(--accent)' : '#fff'};color:${isSelected ? '#fff' : 'inherit'};transition:all 0.15s`;
                     btn.addEventListener('click', function() {
                         document.querySelectorAll('#slots-container button').forEach(b => {
                             b.style.background = '#fff';
                             b.style.borderColor = 'var(--gray-200)';
                             b.style.color = 'inherit';
                         });
-                        this.style.background = '#3b82f6';
-                        this.style.borderColor = '#3b82f6';
+                        this.style.background = 'var(--accent)';
+                        this.style.borderColor = 'var(--accent)';
                         this.style.color = '#fff';
                         timeInput.value = slot;
                     });

@@ -100,6 +100,10 @@ Route::middleware('auth')->group(function () {
     Route::post('password/change', [PasswordController::class , 'changePassword'])
         ->name('password.update');
 
+    // API for dynamic lock check
+    Route::get('/api/reports/check-recent-lock', [LabReportController::class, 'checkRecentLock'])->name('api.reports.check-recent-lock');
+    Route::get('/api/reports/check-visit-count', [LabReportController::class, 'checkVisitCount'])->name('api.reports.check-visit-count');
+
     // Dashboard — accessible by all authenticated users
     Route::get('/', [\App\Http\Controllers\DashboardController::class , 'index'])->name('dashboard');
 
@@ -187,6 +191,7 @@ Route::middleware('auth')->group(function () {
 
             Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)->except(['edit', 'update', 'destroy']);
             Route::post('invoices/{invoice}/payments', [\App\Http\Controllers\PaymentController::class , 'store'])->name('invoices.payments.store');
+            Route::get('invoices/generate-slip/{labReport}', [\App\Http\Controllers\InvoiceController::class, 'generateSlipFromReport'])->name('invoices.generate-slip');
 
             // ─── Financial Reports & Cash Entries (R13) ────────
             Route::get('/financial-reports', [FinancialReportController::class , 'dashboard'])->name('financial-reports.dashboard');
@@ -283,6 +288,10 @@ Route::middleware('auth')->group(function () {
                     Route::post('tests/{test}/normal-ranges', [TestController::class , 'storeNormalRange'])->name('tests.normal-ranges.store');
                     Route::put('tests/{test}/normal-ranges/{range}', [TestController::class , 'updateNormalRange'])->name('tests.normal-ranges.update');
                     Route::delete('tests/{test}/normal-ranges/{range}', [TestController::class , 'destroyNormalRange'])->name('tests.normal-ranges.destroy');
+
+                    // Components (nested under test)
+                    Route::put('tests/{test}/components/{component}', [TestController::class , 'updateComponent'])->name('tests.components.update');
+                    Route::patch('tests/{test}/components/{component}/reorder', [TestController::class , 'reorderComponent'])->name('tests.components.reorder');
 
                     // Packages
                     Route::get('packages/create', [PackageController::class , 'create'])->name('packages.create');

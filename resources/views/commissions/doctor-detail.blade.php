@@ -20,7 +20,7 @@
 
     {{-- Stats Summary --}}
     <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;margin-bottom:30px">
-        <div class="stat-card-premium" style="background:#4f46e5;color:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(79, 70, 229, 0.2)">
+        <div class="stat-card-premium" style="background:var(--accent-dark);color:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(13, 148, 136, 0.2)">
             <span style="font-size:12px;text-transform:uppercase;font-weight:600;opacity:0.8">Total Patients</span>
             <h2 style="margin:5px 0 0 0;font-size:24px">{{ $summary['total_patients'] }}</h2>
         </div>
@@ -32,7 +32,7 @@
             <span style="font-size:12px;text-transform:uppercase;font-weight:600;opacity:0.8">Total Commission</span>
             <h2 style="margin:5px 0 0 0;font-size:24px">₨ {{ number_format($summary['total_commission'], 0) }}</h2>
         </div>
-        <div class="stat-card-premium" style="background:#6366f1;color:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(99, 102, 241, 0.2)">
+        <div class="stat-card-premium" style="background:var(--accent);color:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(13, 148, 136, 0.2)">
             <span style="font-size:12px;text-transform:uppercase;font-weight:600;opacity:0.8">Pending Commission</span>
             <h2 style="margin:5px 0 0 0;font-size:24px">₨ {{ number_format($summary['pending_commission'], 0) }}</h2>
         </div>
@@ -92,7 +92,7 @@
                             <td style="color:#64748b">{{ $comm->patient->mr_number ?? '—' }}</td>
                             <td>
                                 @if($comm->invoice)
-                                    <span style="font-family:monospace;font-weight:600;color:#4f46e5">{{ $comm->invoice->invoice_number }}</span>
+                                    <span style="font-family:monospace;font-weight:600;color:var(--accent-dark)">{{ $comm->invoice->invoice_number }}</span>
                                 @else
                                     —
                                 @endif

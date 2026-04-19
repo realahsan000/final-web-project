@@ -135,7 +135,7 @@
                                 </td>
                                 <td>
                                     @if(!$smsLog || !$smsLog->isSent())
-                                        <a href="{{ route('lab-reports.show', $report) }}" class="btn btn-outline" style="padding:4px 10px;font-size:12px;color:#3b82f6;border-color:#93c5fd;display:flex;align-items:center;gap:4px; max-width:120px;justify-content:center;">
+                                        <a href="{{ route('lab-reports.show', $report) }}" class="btn btn-outline" style="padding:4px 10px;font-size:12px;color:var(--accent);border-color:var(--accent);display:flex;align-items:center;gap:4px; max-width:120px;justify-content:center;">
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                             Send SMS
                                         </a>
@@ -202,7 +202,7 @@
                                         @if($sms->isFailed() || $sms->isPending())
                                             <form method="POST" action="{{ route('admin.sms-notifications.resend', $sms) }}" onsubmit="return confirm('Resend this SMS?')" style="display:inline">
                                                 @csrf
-                                                <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:12px;color:#3b82f6;border-color:#93c5fd;display:flex;align-items:center;gap:4px">
+                                                <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:12px;color:var(--accent);border-color:var(--accent);display:flex;align-items:center;gap:4px">
                                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                                                     Resend
                                                 </button>
@@ -238,7 +238,7 @@
     <div class="card" style="margin-top:16px">
         <div class="card-body" style="padding:16px">
             <div style="display:flex;align-items:flex-start;gap:12px">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div style="font-size:13px;color:var(--gray-600);line-height:1.6">
                     <strong style="color:var(--gray-700)">SMS Notification System</strong><br>
                     • SMS is automatically sent when a lab report is marked as <strong>Completed</strong><br>

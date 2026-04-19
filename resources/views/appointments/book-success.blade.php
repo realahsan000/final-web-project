@@ -84,7 +84,7 @@
             border: none;
         }
         .btn-primary {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             color: #fff;
         }
         .btn-primary:hover { opacity: 0.9; }
@@ -93,7 +93,7 @@
             color: #374151;
             border: 1.5px solid #e5e7eb;
         }
-        .btn-outline:hover { border-color: #3b82f6; color: #3b82f6; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
     </style>
 </head>
 <body>

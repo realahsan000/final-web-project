@@ -74,7 +74,7 @@
                             <span>Qty: <span style="font-weight:600;color:var(--gray-700)">{{ number_format($batch->quantity, 0) }} {{ $batch->unit }}</span></span>
                         </div>
                         <div style="margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;text-align:right">
-                            <a href="{{ route('reagents.edit', $batch->reagent) }}" style="color:var(--primary);text-decoration:none;font-size:13px;font-weight:500">View Reagent →</a>
+                            <a href="{{ route('reagents.edit', $batch->reagent) }}" style="color:var(--accent);text-decoration:none;font-size:13px;font-weight:500">View Reagent →</a>
                         </div>
                     </div>
                 @endforeach
@@ -100,7 +100,7 @@
                             <span>Qty: <span style="font-weight:600;color:var(--gray-700)">{{ number_format($batch->quantity, 0) }} {{ $batch->unit }}</span></span>
                         </div>
                         <div style="margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;text-align:right">
-                            <a href="{{ route('reagents.edit', $batch->reagent) }}" style="color:var(--primary);text-decoration:none;font-size:13px;font-weight:500">View Reagent →</a>
+                            <a href="{{ route('reagents.edit', $batch->reagent) }}" style="color:var(--accent);text-decoration:none;font-size:13px;font-weight:500">View Reagent →</a>
                         </div>
                     </div>
                 @endforeach

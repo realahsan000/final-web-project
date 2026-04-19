@@ -20,6 +20,7 @@ class StoreDoctorRequest extends FormRequest
             'commission_value' => ['required', 'numeric', 'min:0'],
             'status'           => ['required', 'in:active,inactive'],
             'photo'            => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'shortcut_id'      => ['nullable', 'integer', 'min:1', 'unique:doctors,shortcut_id'],
         ];
     }
 

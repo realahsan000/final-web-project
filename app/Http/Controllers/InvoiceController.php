@@ -38,9 +38,11 @@ class InvoiceController extends Controller
     {
         try {
             $validated = $request->validated();
+            
+            $patient = Patient::findOrFail($validated['patient_id']);
 
             $invoice = $this->billingService->createInvoice(
-                Patient::findOrFail($validated['patient_id']),
+                $patient,
                 $validated['items'],
                 auth()->id(),
                 $validated['discount_type'] ?? null,
@@ -59,5 +61,44 @@ class InvoiceController extends Controller
     {
         $invoice->load(['patient', 'items.item', 'payments.receiver', 'creator', 'labReport']);
         return view('invoices.show', compact('invoice'));
+    }
+
+    /**
+     * Auto-generate an invoice from a lab report's tests (when no invoice exists yet)
+     * and redirect to the invoice show page for printing.
+     */
+    public function generateSlipFromReport(\App\Models\LabReport $labReport)
+    {
+        // Check if invoice already exists for this lab report
+        $existing = Invoice::where('lab_report_id', $labReport->id)->first();
+        if ($existing) {
+            return redirect()->route('invoices.show', ['invoice' => $existing->id, 'auto_print' => 1]);
+        }
+
+        $labReport->load('patient', 'results');
+
+        // Get unique test IDs from the lab report results
+        $testIds = $labReport->results->pluck('test_id')->unique()->filter()->values();
+
+        if ($testIds->isEmpty()) {
+            return redirect()->back()->with('error', 'No tests found in this report to generate a slip.');
+        }
+
+        $itemsData = $testIds->map(fn($id) => [
+            'type' => 'test',
+            'id' => $id,
+            'quantity' => 1,
+        ])->toArray();
+
+        $invoice = $this->billingService->createInvoice(
+            $labReport->patient,
+            $itemsData,
+            auth()->id(),
+            null, // no discount
+            null, // no discount value
+            $labReport->id
+        );
+
+        return redirect()->route('invoices.show', ['invoice' => $invoice->id, 'auto_print' => 1]);
     }
 }

@@ -47,6 +47,7 @@
                         <th style="width:50px">Photo</th>
                         <th>Doctor Name</th>
                         <th>Phone</th>
+                        <th style="width:70px;text-align:center">Shortcut</th>
                         <th>Commission Type</th>
                         <th>Commission Value</th>
                         <th>Status</th>
@@ -68,6 +69,13 @@
                             </td>
                             <td style="font-weight:600">{{ $doctor->doctor_name }}</td>
                             <td>{{ $doctor->phone ?? '—' }}</td>
+                            <td style="text-align:center">
+                                @if($doctor->shortcut_id)
+                                    <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;font-weight:800;font-size:12px;box-shadow:0 2px 4px rgba(13,148,136,0.25)">{{ $doctor->shortcut_id }}</span>
+                                @else
+                                    <span style="color:#94a3b8">—</span>
+                                @endif
+                            </td>
                             <td>
                                 <span class="status-badge {{ $doctor->commission_type === 'percentage' ? 'badge-info' : 'badge-warning' }}">
                                     {{ ucfirst($doctor->commission_type) }}
@@ -101,7 +109,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary)">
+                            <td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary)">
                                 No doctors found. <a href="{{ route('doctors.create') }}">Add the first doctor</a>.
                             </td>
                         </tr>

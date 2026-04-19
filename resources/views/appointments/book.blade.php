@@ -28,7 +28,7 @@
             overflow: hidden;
         }
         .booking-header {
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             color: #fff;
             padding: 32px 28px;
             text-align: center;
@@ -69,8 +69,8 @@
             outline: none;
         }
         .form-control:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
         }
         textarea.form-control { resize: vertical; }
         .slots-wrap {
@@ -91,10 +91,10 @@
             transition: all 0.15s;
             font-weight: 500;
         }
-        .slot-btn:hover { border-color: #3b82f6; }
+        .slot-btn:hover { border-color: var(--accent); }
         .slot-btn.active {
-            background: #3b82f6;
-            border-color: #3b82f6;
+            background: var(--accent);
+            border-color: var(--accent);
             color: #fff;
         }
         .slot-msg { font-size: 13px; color: #9ca3af; }
@@ -102,7 +102,7 @@
         .submit-btn {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             color: #fff;
             border: none;
             border-radius: 10px;
@@ -132,7 +132,7 @@
             color: #9ca3af;
         }
         .login-link a {
-            color: #3b82f6;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 500;
         }

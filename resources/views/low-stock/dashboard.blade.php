@@ -72,7 +72,7 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
                             <span style="font-size:12px;color:var(--gray-400)">{{ $item->item_code }}</span>
-                            <a href="{{ route('reagents.edit', $item) }}" style="font-size:12px;color:var(--primary);text-decoration:none">Update Stock →</a>
+                            <a href="{{ route('reagents.edit', $item) }}" style="font-size:12px;color:var(--accent);text-decoration:none">Update Stock →</a>
                         </div>
                     </div>
                 @endforeach
@@ -161,7 +161,7 @@
                         <tbody>
                             @foreach($summary['recently_updated'] as $item)
                                 <tr>
-                                    <td><a href="{{ route('reagents.edit', $item) }}" style="text-decoration:none;color:var(--primary)">{{ $item->name }}</a></td>
+                                    <td><a href="{{ route('reagents.edit', $item) }}" style="text-decoration:none;color:var(--accent)">{{ $item->name }}</a></td>
                                     <td>{{ number_format($item->quantity, 0) }} {{ $item->unit }}</td>
                                     <td>
                                         @if($item->stock_status === 'Critical')

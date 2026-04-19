@@ -85,7 +85,7 @@
                                     @if(auth()->user()->isAdmin() || auth()->user()->isReceptionist())
                                         <a href="{{ route('patients.create', ['reuse_patient_id' => $patient->id]) }}"
                                            class="btn btn-success"
-                                           style="padding:4px 12px;font-size:12px;height:auto;border-radius:6px;background-color:#10b981;color:#fff;border:none">
+                                           style="padding:4px 12px;font-size:12px;height:auto;border-radius:6px">
                                             ♻️ Reuse
                                         </a>
                                     @endif

@@ -6,11 +6,13 @@
 @section('content')
     <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
         <div>
-            <h2>{{ $patient->name }}</h2>
-            <p>MR Number: <strong>{{ $patient->mr_number }}</strong></p>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <h2 style="margin:0;">{{ $patient->name }}</h2>
+            </div>
+            <p style="margin-top:4px;">MR Number: <strong>{{ $patient->mr_number }}</strong></p>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
-            <a href="{{ route('lab-reports.index', ['search' => $patient->mr_number]) }}" class="btn btn-outline" style="border-color:var(--primary);color:var(--primary);background:rgba(var(--primary-rgb, 99,102,241), 0.05)">
+            <a href="{{ route('lab-reports.index', ['search' => $patient->mr_number]) }}" class="btn btn-outline" style="border-color:var(--accent);color:var(--accent-dark);background:rgba(13,148,136, 0.05)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>
                 </svg>
@@ -204,7 +206,7 @@
                                 <td style="text-align:right">
                                     @if($visit->labReports->isNotEmpty())
                                         @foreach($visit->labReports as $report)
-                                            <a href="{{ route('lab-reports.print', $report->id) }}" target="_blank" class="btn btn-sm btn-outline" style="border-color:var(--primary);color:var(--primary);background:rgba(var(--primary-rgb, 99,102,241), 0.05);padding:4px 10px;font-size:12px">
+                                            <a href="{{ route('lab-reports.print', $report->id) }}" target="_blank" class="btn btn-sm btn-outline" style="border-color:var(--accent);color:var(--accent-dark);background:rgba(13,148,136, 0.05);padding:4px 10px;font-size:12px">
                                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px">
                                                     <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
                                                 </svg>

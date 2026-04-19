@@ -56,12 +56,12 @@
 
 {{-- Expense Entry Form --}}
 <div class="card" style="margin-bottom:32px;border-top:4px solid #3b82f6;overflow:visible">
-    <div style="padding:20px 24px;background:linear-gradient(135deg,#eff6ff,#e0e7ff);display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0;font-size:18px;font-weight:700;color:#1e40af;display:flex;align-items:center;gap:8px">
+    <div style="padding:20px 24px;background:rgba(13,148,136,0.05);display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0;font-size:18px;font-weight:700;color:var(--accent-dark);display:flex;align-items:center;gap:8px">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span id="formTitle">Log Lab Expense</span>
         </h3>
-        <span style="font-size:13px;color:#6366f1;font-weight:600">Amounts above ₨ 5,000 require admin approval</span>
+        <span style="font-size:13px;color:var(--accent);font-weight:600">Amounts above ₨ 5,000 require admin approval</span>
     </div>
     <form action="{{ route('expenses.store') }}" method="POST" enctype="multipart/form-data" style="padding:24px">
         @csrf
@@ -128,7 +128,7 @@
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:12px;padding-top:8px;border-top:1px solid #e2e8f0">
-            <button type="submit" id="submitBtn" style="padding:12px 28px;background:linear-gradient(135deg,#3b82f6,#2563eb);border:none;color:#fff;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(59,130,246,.3);transition:all .2s">
+            <button type="submit" id="submitBtn" style="padding:12px 28px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#fff;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(13,148,136,.3);transition:all .2s">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                 <span id="submitBtnText">Record Lab Expense</span>
             </button>
@@ -151,7 +151,7 @@
                 <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
                 <option value="Rejected" {{ request('status') == 'Rejected' ? 'selected' : '' }}>Rejected</option>
             </select>
-            <button type="submit" style="height:34px;padding:0 14px;background:#6366f1;color:#fff;border:none;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">Filter</button>
+            <button type="submit" style="height:34px;padding:0 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">Filter</button>
             <a href="{{ route('expenses.index') }}" style="height:34px;padding:0 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;display:flex;align-items:center;text-decoration:none;color:#64748b" title="Reset">↺</a>
         </form>
     </div>
@@ -224,7 +224,7 @@
 .dashboard-table-header th{color:#475569;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:.8rem;padding:14px 16px}
 .dashboard-table tbody tr:nth-child(even){background-color:#f8fafc}.dashboard-table tbody tr:hover{background-color:#eef2ff}
 .dashboard-table td{padding:14px 16px;font-weight:500;color:#1e293b;border-bottom:1px solid #f1f5f9}
-.exp-tab{background:transparent;color:#64748b}.exp-tab.active{background:#fff;color:#3b82f6;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.exp-tab{background:transparent;color:#64748b}.exp-tab.active{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 </style>
 @endsection
 

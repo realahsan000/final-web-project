@@ -55,7 +55,7 @@
                                 $colors = [
                                     'pending'   => 'background:rgba(234,179,8,0.1);color:#b45309',
                                     'confirmed' => 'background:rgba(16,185,129,0.1);color:#065f46',
-                                    'completed' => 'background:rgba(59,130,246,0.1);color:#1e40af',
+                                    'completed' => 'background:rgba(13,148,136,0.1);color:var(--accent-dark)',
                                     'cancelled' => 'background:rgba(239,68,68,0.1);color:#991b1b',
                                 ];
                             @endphp
@@ -129,7 +129,7 @@
                     <form method="POST" action="{{ route('appointments.update', $appointment) }}" onsubmit="return confirm('Mark this appointment as completed?')">
                         @csrf @method('PUT')
                         <input type="hidden" name="status" value="completed">
-                        <button type="submit" class="btn btn-primary" style="background:#3b82f6;border-color:#3b82f6;display:flex;align-items:center;gap:6px">
+                        <button type="submit" class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);display:flex;align-items:center;gap:6px">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                             Mark Completed
                         </button>

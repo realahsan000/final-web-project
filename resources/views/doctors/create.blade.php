@@ -57,6 +57,19 @@
                         @enderror
                     </div>
 
+                    {{-- Shortcut ID --}}
+                    <div class="form-group">
+                        <label class="form-label">Shortcut ID <span class="optional">(optional)</span></label>
+                        <input type="number" name="shortcut_id" class="form-input @error('shortcut_id') is-invalid @enderror"
+                               placeholder="e.g. 5" value="{{ old('shortcut_id') }}" min="1">
+                        @error('shortcut_id')
+                            <span class="form-error">{{ $message }}</span>
+                        @enderror
+                        <small style="color:var(--text-secondary);margin-top:4px;display:block">
+                            Used for quick selection in patient registration. Press this number to auto-select this doctor.
+                        </small>
+                    </div>
+
                     {{-- Commission Type --}}
                     <div class="form-group">
                         <label class="form-label">Commission Type <span class="required">*</span></label>

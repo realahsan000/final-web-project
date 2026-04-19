@@ -1,0 +1,682 @@
+TestID,"Test Name","Current Department (report_heading)","Correct Department (Fill this in)"
+102,"17-Ketosteroids (24 Hrs Urine)","17-KETOSTEROIDS (24 HRS URINE)"
+103,"17-OH CBCB (17-OHP)","17-OH PROGESTERONE"
+105,"5 - HIAA (Hydroxy Indole Acetic Acid)","5 - H.I.A.A."
+106,"A/G Ratio",BIOCHEMISTRY
+107,"Abnormal Hb Quantitation",HEMATOLOGY
+108,"Absolute Eosinophil Count","ABSOLUTE EOSINOPHIL COUNT"
+109,"Absolute Values/Cell Counts","ABSOLUTE VALUES/CELL COUNTS"
+110,"ACE (Angiotensin Converting Enzyme)","SPECIAL CHEMISTRY"
+111,"Acid Phosphatase","SPECIAL CHEMISTRY"
+113,"Acid Phosphatase (Total)","ACID PHOSPHATASE (TOTAL)"
+114,"Acnthamoba Keratitis (Conjuctive)","SPECIALIZED TESTS"
+115,ACTH,ENDOCRINOLOGY
+116,"AFB Smear",MICROBIOLOGY
+117,"ALA Urine","ALA URINE"
+118,Albumin,BIOCHEMISTRY
+119,"Albumine (Urine)",BIOCHEMISTRY
+120,"Alcohol Level","ALCOHOL LEVEL"
+121,Aldolase,"SPECIAL CHEMISTRY"
+122,"Aldosterone Level","ALDOSTERONE LEVEL"
+123,"Alkaline Phosphate",BIOCHEMISTRY
+124,"ALPHA 1-Anti Trypsin Level (L-1)",BIOCHEMISTRY
+125,"ALPHA Feto-protein (AFP)","TUMOUR MARKERS"
+126,Alpha-MDBH,BIOCHEMISTRY
+112,AMH,"SPECIALIZED TESTS"
+127,"Amino Acid","AMINO ACID"
+128,"Amino Acid Chromatography","AMINO ACID CHROMATOGRAPHY"
+129,"Aminophylline / Theophylline","AMINOPHYLLINE / THEOPHYLLINE"
+130,"Ammonia (NH3)",BIOCHEMISTRY
+131,Amylase,BIOCHEMISTRY
+132,"Amylase (Urine)","SPECIAL CHEMISTRY"
+133,ANA,SEROLOGY
+134,"ANA By Elisa","A.N.A. BY ELISA"
+135,ANCA-C,"A.N.C.A - C"
+136,"ANCA-C (IgG)","SPECIALIZED TESTS"
+137,"ANCA-C (IgM)","ANCA-C (IGM)"
+138,ANCA-P,A.N.C.A.
+139,"Androgen Level","ANDROGEN LEVEL"
+140,"Androstenidione Level","ANDROSTENIDIONE LEVEL"
+141,"Anemia Absolute Values",HEMATOLOGY
+150,anti,SEROLOGY
+142,"Anti B2-Glycoprotein (IgG/IgM)","SPECIALIZED TESTS"
+143,"Anti B2-Glycoprotein 1 Screen","SPECIALIZED TESTS"
+144,"Anti Cardiac Abs (IFA Method)",BIOCHEMISTRY
+145,"Anti Cardiolipin lgG","ANTI CARDIOLIPIN LGG"
+146,"Anti Cardiolipin lgM","ANTI CARDIOLIPIN LGM"
+147,"Anti Centromer Abs","ANTI CENTROMER ABS"
+148,"Anti Cytoplasmic Antibodies","ANTI CYTOPLASMIC ANTIBODIES"
+149,"Anti ds DNA","MOLECULAR BIOLOGY"
+151,"Anti DS DNA IgG","MOLECULAR BIOLOGY"
+152,"Anti DS DNA IgM","MOLECULAR BIOLOGY"
+153,"Anti Endomysial Abs","ANTI ENDOMYSIAL ABS"
+154,"Anti Epstein Barr Virus IgG (EBV)","SPECIALIZED TESTS"
+155,"Anti Epstein Barr Virus IgM (EBV)","SPECIALIZED TESTS"
+156,"Anti GBM (Glomerular Basement Membrane)","ANTI G.B.M."
+157,"Anti Gliadin Antibodies lgA","ANTI GLIADIN LGA"
+158,"Anti Gliadin Antibodies lgG","ANTI GLIADIN LGG"
+159,"Anti Gliadin Antibodies lgM","ANTI GLIADIN LGM"
+439,"Anti HAV lgG","HEPATITIS VIROLOGICAL"
+440,"Anti HAV lgM","HEPATITIS VIROLOGICAL"
+160,"Anti HB core (Total)","HEPATITIS VIROLOGICAL"
+161,"Anti HB core lgG","HEPATITIS VIROLOGICAL"
+162,"Anti HB core lgM","HEPATITIS VIROLOGICAL"
+163,"Anti HBe","HEPATITIS VIROLOGICAL"
+164,"Anti HbSAg  (ELISA)","HEPATITIS VIROLOGICAL"
+167,"Anti HCV  (Screening)",SCREENING
+165,"Anti HCV (ELISA)","HEPATITIS VIROLOGICAL"
+784,"Anti HDV IgG","HEPATITIS VIROLOGICAL"
+168,"Anti HDV IgM","HEPATITIS VIROLOGICAL"
+169,"Anti HEV lgG","HEPATITIS VIROLOGICAL"
+170,"Anti HEV lgM","HEPATITIS VIROLOGICAL"
+171,"Anti HGB","HEPATITIS VIROLOGICAL"
+172,"Anti HGV IgG","HEPATITIS VIROLOGICAL"
+173,"Anti HGV IgM","HEPATITIS VIROLOGICAL"
+174,"Anti HIV - 1 & 2 (ELISA)","AIDS TEST"
+175,"Anti HIV (Screening)",SCREENING
+176,"Anti HSV IgG (1+2)","HEPATITIS VIROLOGICAL"
+177,"Anti HSV IgM (1+2)","HEPATITIS VIROLOGICAL"
+178,"Anti JO-1","ANTI JO-1"
+179,"Anti KLM (Kidney Liver Microsomal Abs)","ANTI L.K.M"
+180,"Anti Lacto Ferrin","SPECIALIZED TESTS"
+181,"Anti Leucocyte Plasma Abs","SPECIALIZED TESTS"
+182,"Anti Microsomal Abs (AMA)","ANTI MICROSOMAL ABS"
+183,"Anti Mitochondrial Antibody","ANTI MITOCHONDRIAL ANTIBODY"
+184,"Anti Nucleosome (Lupus Abs SLE)","SPECIALIZED TESTS"
+185,"Anti Nucleotide Abs","SPECIALIZED TESTS"
+186,"Anti Phospholipid lgG","SPECIAL CHEMISTRY"
+187,"Anti Phospholipid lgM","ANTI PHOSPHOLIPID LGM"
+188,"Anti Prothrombine (Screen)","SPECIALIZED TESTS"
+189,"Anti Prothrombine IgA","SPECIALIZED TESTS"
+190,"Anti Prothrombine IgG","SPECIALIZED TESTS"
+191,"Anti SCL-70","ANTI SCL-70"
+192,"Anti Smooth Muscle Abs (SMA)","ANTI SMOOTH MUSCLE ABS"
+193,"Anti Sperm Antibodies","ANTI SPERM ANTIBODIES"
+194,"Anti SS-A (RO)","SPECIALIZED TESTS"
+195,"Anti SS-B (LA)","SPECIALIZED TESTS"
+196,"Anti Thrombin-III","ANTI THROMBIN-III"
+197,"Anti Thyroglobulin Antibodies","ANTI THYROGLOBULIN ANTIBODIES"
+198,"Anti Tissue Transgludaminase IgA",SPECIAL
+199,"Anti Tissue Transgludaminase IgG & IgA",SPECIAL
+200,"APO Lipoprotein A","SPECIALIZED TESTS"
+201,"APO Lipoprotein B","SPECIALIZED TESTS"
+202,"APTT (Activated Partial Thromboplastin Time)",HEMATOLOGY
+203,"Arterial Blood Gases (ABG's)","ARTERIAL BLOOD GASES (ABG'S)"
+204,"Ascitic Fluid For AFB Culture","ASCITIC FLUID FOR AFB CULTURE"
+205,"Ascitic Fluid For AFB Smear / Z.N.","ASCITIC FLUID FOR AFB SMEAR / Z.N."
+206,"Ascitic Fluid For Amylase","ASCITIC FLUID FOR AMYLASE"
+207,"Ascitic Fluid For Analysis (C/E)","ASCITIC FLUID ANALYSIS (C/E)"
+208,"Ascitic Fluid For C / S","ASCITIC FLUID FOR C / S"
+209,"Ascitic Fluid For Cytology","ASCITIC FLUID FOR CYTOLOGY"
+210,"Ascitic Fluid For Gram Stain","ASCITIC FLUID FOR GRAM STAIN"
+211,"Ascitic Fluid For LDH","ASCITIC FLUID FOR L.D.H."
+212,"Ascitic Fluid for Malignant Cell","CLINICAL PATHOLOGY"
+213,"Ascitic Fluid For MTB By PCR","ASCITIC FLUID FOR MTB BY PCR"
+214,"Ascitic Fluid for Protein","CLINICAL PATHOLOGY"
+215,"ASO TITRE",SEROLOGY
+216,"Asperrgillus Abs","ASPERRGILLUS ABS"
+217,"AST (SGOT)",BIOCHEMISTRY
+218,"Atypical Lymphocytes","ATYPICAL LYMPHOCYTES"
+219,"Azure Granules","SPECIALIZED TESTS"
+220,"B-2 Micro Globulin","B-2 MICRO GLOBULIN"
+221,"Bacterial Colony Count","SPECIALIZED TESTS"
+222,"Bence Jones Protein (Urine)","BENCE JONES PROTEIN (URINE)"
+223,"Beta HCG",ENDOCRINOLOGY
+224,"Bicarbonate (HCO3)",BIOCHEMISTRY
+225,"Bicorbonate (HCO3) (Urine)","CLINICAL PATHOLOGY"
+226,"BIL SGPT SGOT ALK  PROT ALB","BIL SGPT SGOT ALK  PROT ALB"
+227,"BIL SGPT SGOT ALK  PROT ALB GGT",BIOCHEMISTRY
+228,"Bilirubin Direct (Conjugated)",BIOCHEMISTRY
+229,"Bilirubin Indirect (Unconjugated)",BIOCHEMISTRY
+230,"Bilirubin Total",BIOCHEMISTRY
+231,"Biopsy (Large)",HISTOPATHOLOGY
+234,"Biopsy Extra  Large",HISTOPATHOLOGY
+232,"Biopsy For H/P (Small)",HISTOPATHOLOGY
+233,"Biopsy for H/P Review",HISTOPATHOLOGY
+235,"Biopsy Large",HISTOPATHOLOGY
+251,"Biopsy Medium","BONE MARROW BIOPSY"
+236,"Biopsy Small",HISTOPATHOLOGY
+237,"Bleeding Time",HEMATOLOGY
+241,"Blood Culture For Anaerobic","BLOOD CULTURE FOR ANAEROBIC"
+242,"Blood Eosinophil Count","SPECIALIZED TESTS"
+243,"Blood Film For Filariasis    x","BLOOD FILM FOR FILARIASIS"
+244,"Blood For C/S","BLOOD FOR C/S"
+245,"Blood for MTB by PCR","MOLECULAR BIOLOGY"
+246,"Blood Group & Cross Match","BLOOD GROUP & CROSS MATCHING"
+247,"Blood Group & Rh Factor","BLOOD GROUP"
+248,"Blood Osmolalty    x","SPECIALIZED TESTS"
+249,"Blood Smear for MP",HEMATOLOGY
+252,"Bone Marrow Slides Review","BONE MARROW BIOPSY"
+253,"Breast Milk for C/E         x","MILK ANALYSIS"
+254,"Breast Milk for Culture",MICROBIOLOGY
+255,"Breast Milk for Cytology",HISTOPATHOLOGY
+256,"Breast Milk for Gram Stains",MICROBIOLOGY
+257,"Breast Milk for ZN","SPECIALIZED TESTS"
+258,"Bronchial Washing AFB Culture","BRONCHIAL WASHING AFB CULTURE"
+259,"Bronchial Washing C/S","BRONCHIAL WASHING C/S"
+260,"Bronchial Washing for Analysis","BRONCHIAL WASHING"
+261,"Bronchial Washing for Cytology",HISTOPATHOLOGY
+262,"Bronchial Washing For Gram","BRONCHIAL WASHING FOR GRAM"
+263,"Bronchial Washing For ZN","BRONCHIAL WASHING FOR ZN"
+264,"Bronchial Washing MTB By PCR","BRONCHIAL WASHING MTB BY PCR"
+265,"Brucella Test","BRUCELLA TEST"
+266,"Buceal Smear for Bar Bodies    x","BUCEAL SMEAR FOR BAR BODIES"
+267,BUN,BIOCHEMISTRY
+268,"C-2 Monitring   x","C-2 MONITRING"
+269,C-3,"SPECIAL BIO-CHEMISTRY"
+270,C-4,"SPECIAL BIO-CHEMISTRY"
+314,"C-Peptide Level",ENDOCRINOLOGY
+315,"C-Peptide Level (Urine)",ENDOCRINOLOGY
+271,"CA 125","TUMOUR MARKERS"
+272,"CA 15-3","TUMOUR MARKERS"
+273,"CA 19-9","TUMOUR MARKERS"
+274,"CA 72-4    x","TUMOUR MARKERS"
+275,"Calcitonin    x",CALCITONIN
+276,Calcium,BIOCHEMISTRY
+277,"Calcium (Urine)","CALCIUM (URINE)"
+278,"Calcium Ionized    x","CALCIUM IONIZED"
+279,"Calcium/Creatinine Ratio","CALCIUM/CREATININE RATIO"
+280,"Calculi Analysis (Stone)  x","CALCULI ANALYSIS (STONE)"
+281,"Calculi Analysis (Urine)   x","CALCULI ANALYSIS (URINE)"
+282,"Candida Albicans Abs   x","CANDIDA ALBICANS ABS"
+283,"Carbamazepine (Tegretol,Epilepin)",DRUGS
+284,"Cardiac Enzymes (CPK,CKMB,SGOT,LDH)",BIOCHEMISTRY
+285,"Casoni       x","SEROLOGY / IMMUNOLOGY"
+286,"Catecholamines (24 Hrs)    x","CATECHOLAMINES (24 HRS)"
+239,"CBC-Blood Complete Examination",HEMATOLOGY
+287,CEA,"TUMOUR MARKERS"
+288,Ceruloplasmin,CERULOPLASMIN
+289,"Cervical Biopsy   x",HISTOPATHOLOGY
+290,"Cervical Cone Biopsy   x",HISTOPATHOLOGY
+291,"Cervical Swab C/S","SPECIALIZED TESTS"
+292,"Chickenpox Abs    x","CHICKENPOX ABS"
+293,"Chickenpox IgG    x","CHICKENPOX ABS"
+294,"Chickenpox IgM    x","CHICKENPOX ABS"
+295,Chloride,BIOCHEMISTRY
+296,"Chloride (Urine)",BIOCHEMISTRY
+297,Cholesterol,LIPID
+298,"Chylomicrons    x",LIPID
+299,CK-MB,BIOCHEMISTRY
+300,"Clotting Time",HEMATOLOGY
+301,"CMV lgG","CYTO MAGALO VIRUS"
+302,"CMV lgM","CYTO MAGALO VIRUS"
+303,Cocaine,COCAINE
+304,"Cold Agglutination Test","COLD AGGLUTINATION TEST"
+305,"Coomb's Test (Direct)","COOMB'S TEST"
+306,"Coomb's Test (Indirect)","COOMB'S TEST"
+307,Copper,BIOCHEMISTRY
+308,"Copper (Urine)","COPPER (URINE)"
+309,"Coprophyrins (Corporphyrins)  x",COPROPHYRINS
+310,"Cortisol (A.M.)",ENDOCRINOLOGY
+311,"Cortisol (P.M.)",ENDOCRINOLOGY
+312,"Cortisol (Random Urine)",ENDOCRINOLOGY
+313,"Cortisol (Urine 24 Hours)",ENDOCRINOLOGY
+316,CPK,BIOCHEMISTRY
+317,Creatinine,BIOCHEMISTRY
+318,"Creatinine (Urine)","URINARY/RENAL FUNCTION"
+319,"Creatinine Clearance","URINARY/RENAL FUNCTION"
+320,"Cross Matching & Blood Group","CROSS MATCHING"
+321,"Cross Matching With Elisa    x","CROSS MATCHING WITH ELISA"
+322,"Cross Matching with Screening","CROSS MATCHING WITH SCREENING"
+323,"CRP (High Sensitivity)","SPECIAL CHEMISTRY"
+324,"Cryoglobulin Level","CRYOGLOBULIN LEVEL"
+325,"CSF For AFB Culture","CSF FOR AFB CULTURE"
+326,"CSF For Analysis","CEREBROSPINAL FLUID ANALYSIS"
+327,"CSF for C/S","CSF FOR C/S"
+328,"CSF for Chloride   x",BIOCHEMISTRY
+329,"CSF For Cytology","CSF FOR CYTOLOGY"
+330,"CSF for Glucose",BIOCHEMISTRY
+331,"CSF For Gram Stain","CSF FOR GRAM STAIN"
+332,"CSF For Lactate Level   x","CSF FOR LACTATE LEVEL"
+333,"CSF For LDH","CSF FOR LDH"
+334,"CSF For lgA","CSF FOR LGA"
+335,"CSF For lgG","CSF FOR LGG"
+336,"CSF For lgM","CSF FOR LGM"
+337,"CSF For Measels lgG","CSF FOR MEASELS LGG"
+338,"CSF For Measels lgM","CSF FOR MEASELS LGM"
+339,"CSF For MTB By PCR","CSF FOR MTB BY PCR"
+340,"CSF For Mumps Abs","CSF FOR MUMPS ABS"
+341,"CSF For Oligloconal Bands","CSF FOR OLIGLOCONAL BANDS"
+342,"CSF for Protein","CLINICAL PATHOLOGY"
+345,"CSF for Pyrupat  x","CLINICAL PATHOLOGY"
+346,"CSF for Xanthochromia","CLINICAL PATHOLOGY"
+347,"CSF For Z.N. Stain","CSF FOR Z.N. STAIN"
+348,"CVP TIP For C/S","CVP TIP FOR C/S"
+349,"Cyclosporin Level","CYCLOSPORIN LEVEL"
+350,"Cyst Fluid for AFB/ZN","CLINICAL PATHOLOGY"
+351,"Cyst Fluid for Amylase  x",BIOCHEMISTRY
+352,"Cyst Fluid for C/E","CYST FLUID ANALYSIS (C/E)"
+353,"Cyst Fluid for C/S","CLINICAL PATHOLOGY"
+354,"Cyst Fluid for Cytology","CLINICAL PATHOLOGY"
+355,"Cyst Fluid for Gram Stain","CLINICAL PATHOLOGY"
+356,"Cyst Fluid for Malignant Cell","CLINICAL PATHOLOGY"
+357,"Cyst Fluid for Protein","CLINICAL PATHOLOGY"
+358,"Cytology (Slides)",CYTOLOGY
+359,"D-Dimer   x",HEMATOLOGY
+361,"Dengue (IgG & IgM) Screening",SEROLOGY
+101,"Dengue (NS1)  Screening","SPECIAL TEST"
+5777,"Dengue (NS1) Screening","SEROLOGY / IMMUNOLOGY"
+362,"Dengue Virus IgG",DRUGS
+363,"Dengue Virus IgM",DRUGS
+360,"DHEA SO4",ENDOCRINOLOGY
+364,"DLC (Differential Lecucyte Count)",HEMATOLOGY
+365,"E.B.V. Abs (Monospot)","E.B.V. ABS"
+366,"Ear Swab For AFB C/S","EAR SWAB FOR AFB C/S"
+367,"Ear Swab For AFB Staining (Smear)","EAR SWAB FOR AFB STAINING"
+368,"Ear Swab For C/S","EAR SWAB FOR C/S"
+369,"Ear Swab For Gram Staining","EAR SWAB FOR GRAM STAINING"
+787,ECG,"SPECIALIZED TESTS"
+370,"Echynococcus Granulosus Abs","SPECIALIZED TESTS"
+372,"ENA Profile",ENA
+373,"Endo Cervical Swab Cytology",HISTOPATHOLOGY
+374,"Entamoeba Histolytica Abs","SPECIALIZED TESTS"
+375,"Eosinophil Count",HEMATOLOGY
+376,ESR,HEMATOLOGY
+378,"Estradiol (Estrogen Level, E2)",ENDOCRINOLOGY
+379,"Estradiol (Estrogen Level, E2)-Urine",ENDOCRINOLOGY
+380,"Estrogen Level, Progesterone Receptor","ESTROGEN LEVEL, PROGESTERONE RECEPTOR"
+381,"Eye Scraping for Fungus",MICROBIOLOGY
+382,"Eye Swab C/S","SPECIALIZED TESTS"
+384,F.N.A.C.,F.N.A.C.
+385,"F.N.A.C. Slids for Review","F.N.A.C. SLIDS"
+386,"Factor - IX","SPECIALIZED TESTS"
+387,"Factor - V (Accelerator Globulin)",BIOCHEMISTRY
+388,"Factor - VII (Procenvertine-Stuart)","SPECIALIZED TESTS"
+389,"Factor - VIII (Anti Hemophilic Globulin)",BIOCHEMISTRY
+390,"Factor - X (Stuart-Factor)","SPECIALIZED TESTS"
+391,"Factor - XI","SPECIALIZED TESTS"
+392,"Factor - XII (Hageman Factor)","SPECIALIZED TESTS"
+393,"Factor - XIII","SPECIALIZED TESTS"
+394,"Factor IX Level","FACTOR IX LEVEL"
+395,"Factor VIII Level","FACTOR VIII LEVEL"
+383,FDP's,HEMATOLOGY
+396,Ferritin,"SPECIAL BIO-CHEMISTRY"
+397,"Fetal HB (Electrophoreses)",HEMATOLOGY
+398,"FFA (Free Fatty Acid)","SPECIALIZED TESTS"
+399,FFP's,FFP'S
+400,"FFP's With X-Matching","FFP'S WITH X-MATCHING"
+401,"Fibrinogen (Factor-1)",HEMATOLOGY
+402,"Fluid For C/E","FLUID COMPLETE EXAMINATION"
+403,"Fluid For C/S","FLUID FOR C/S"
+404,"Folic Acid (Folate)",ENDOCRINOLOGY
+405,"Free PSA","FREE PSA"
+406,"Free PSA/PSA Ratio","FREE PSA/PSA RATIO"
+407,"Free T-3 (Free Tri-Iodoethyronine)",ENDOCRINOLOGY
+408,"Free T-4 (Free Thyroxine)",ENDOCRINOLOGY
+409,"Free Testosterone",ENDOCRINOLOGY
+410,"Free Thyroxin Index","FREE THYROXIN INDEX"
+411,"Frozen Section","FROZEN SECTION"
+412,"FSH (Follicle Stimulating Hormone)","ENDOCRINOLOGY  FSH"
+413,"FSH (Follicle Stimulating Hormone) Urine","CLINICAL PATHOLOGY"
+414,"Fungus Culture","FUNGUS CULTURE"
+415,"Fungus Smear",MICROBIOLOGY
+416,"G-6 PD Test","G-6 PD TEST"
+417,"G6PD (Glucose 6 Phosphate Dehdrogenase)",BIOCHEMISTRY
+418,"Gall Bladder Stone for Analysis","GALL BLADDER STONE FOR ANALYSIS"
+419,"Gamma GT (Gamma Glutamyl Transpeptidase)",BIOCHEMISTRY
+420,"Gastric Aspirate Analysis","SPECIALIZED TESTS"
+421,"Gastric Aspirate for C/S","SPECIALIZED TESTS"
+422,"Gastrin Level","GASTRIN LEVEL"
+423,"GCT (Glucose Challenge Test)","GCT (GLUCOSE CHALLENGE TEST)"
+424,"Genital Specimen for C/S","SPECIALIZED TESTS"
+426,"GH (Growth Hormone)",ENDOCRINOLOGY
+427,"GH (Growth Hormone) after Exercise",ENDOCRINOLOGY
+428,Globulins,BIOCHEMISTRY
+425,"Glomerular Filtration Rate (GFR)",BIOCHEMISTRY
+429,"Gram Stain",MICROBIOLOGY
+430,"GTT (Glucose Tolerance Tests)","GLUCOSE TOLERANCE TESTS"
+431,"Gum Swab for C/S","SPECIALIZED TESTS"
+432,"Haemagglutination Test for E.Granulosus Test","HAEMAGGLUTINATION TEST FOR E.GRANULOSUS TEST"
+433,"Haemagglutination Test For Echinococcus","HAEMAGGLUTINATION TEST FOR ECHINOCOCCUS"
+434,"Haemagglutination Test for Entamoeba Histolytica","HAEMAGGLUTINATION TEST FOR ENTAMOEBA HISTOLYTICA"
+435,"Haemagglutination Test for Hydatid Test","HAEMAGGLUTINATION TEST FOR HYDATID TEST"
+436,"Haemagglutination Test for Rubella","SPECIALIZED TESTS"
+437,"Haemoglobin A2 (Electrophoresis)",HEMATOLOGY
+438,Haptoglobin,HAPTOGLOBIN
+441,HB,HEMATOLOGY
+442,"HB Electrophoresis","HB ELECTROPHORESIS S"
+443,"HbA1C (Glycosylated Haemoglobin)","SPECIAL CHEMISTRY"
+445,HBeAg,"HEPATITIS VIROLOGICAL"
+446,"HBsAg (ELISA)","HEPATITIS VIROLOGICAL"
+447,"HBsAg (Screening)",SCREENING
+448,"HBV DNA by PCR (QL)","HBV DNA BY PCR  (QL)"
+449,"HBV DNA by PCR (QN)","HBV DNA BY PCR (QN)"
+450,"HCT (Haemtocrit) (PCV)",HEMATOLOGY
+451,"HCV Genotyping","HCV GENOTYPING"
+466,"HCV Genotyping by Real Time PCR","HCV GENOTYPING BY REAL TIME PCR"
+452,"HCV RNA by PCR (QL)","HCV RNA PCR (QL)"
+453,"HCV RNA by PCR (QN)","HCV RNA PCR (QN)"
+462,"HCV RNA Detection by Real Time PCR-QL","HCV RNA DETECTION BY REAL TIME PCR-QUALITATIVE"
+463,"HCV RNA Detection by Real Time PCR-QN","HCV RNA DETECTION BY REAL TIME PCR-QUANTATIVE"
+455,"HDL (Cholesterol)",LIPID
+456,"HDV Antigen","HEPATITIS VIROLOGICAL"
+240,Heamogram,"BLOOD COUNT"
+457,"Helicobacter Pylori Abs (lgG,IgA)","SEROLOGY S"
+458,"Helicobacter Pylori Abs (Screening)",SEROLOGY
+459,"Hepatitis ""B"" Profile","HEPATITIS ""B"""
+460,"Hepatitis Virological Profile","HEPATITIS VIROLOGICAL"
+461,"HER 2-NEU (Staining)","HER 2-NEU (STAINING)"
+464,"HIV (Aids) by ELISA","HIV (AIDS) TEST"
+465,"HIV (Aids) by Screening",SCREENING
+467,"HLA Typing","HLA TYPING"
+468,"Homocystine Level","SPECIAL CHEMISTRY"
+469,"Homocystine Level Urine","CLINICAL PATHOLOGY"
+470,"HVS For AFB Smear-ZN Stain","HVS FOR AFB SMEAR-ZN STAIN"
+471,"HVS For C / S","HVS FOR C / S"
+472,"HVS For Gram Stain / Wet Smear","HVS FOR GRAM STAIN / WET SMEAR"
+473,"ICT Malaria",HEMATOLOGY
+474,IgA,IMMUNOLOGY
+475,IgE,"SPECIAL BIO-CHEMISTRY"
+476,IgG,IMMUNOLOGY
+477,IgM,IMMUNOLOGY
+478,"Immunofixation Electrophoresis","IMMUNOFIXATION ELECTROPHORESIS"
+479,INR,I.N.R.
+480,Insulin,ENDOCRINOLOGY
+481,"Insulin (After 1-Hr)","INSULIN (AFTER 1-HR)"
+482,"Insulin (After 2-Hrs)","INSULIN (AFTER 2-HRS)"
+483,"Insulin (After 3-Hrs)","INSULIN (AFTER 3-HRS)"
+484,"Insulin (After 4-Hrs)","INSULIN (AFTER 4-HRS)"
+485,"Insulin (After 5-Hrs)","INSULIN (AFTER 5-HRS)"
+486,"Insulin (Fasting)","INSULIN (FASTING)"
+487,"Intact Parathormone","INTACT PARATHORMONE"
+488,"Iron (Fe)","SPECIAL CHEMISTRY"
+489,"Joint Fluid For AFB Culture","JOINT FLUID FOR AFB CULTURE"
+490,"Joint Fluid For AFB Smear/ZN","JOINT FLUID FOR AFB SMEAR/ZN"
+491,"Joint Fluid For Analysis","JOINT FLUID FOR ANALYSIS"
+492,"Joint Fluid For C/S","JOINT FLUID FOR C/S"
+493,"Joint Fluid For Cytology","JOINT FLUID FOR CYTOLOGY"
+494,"Joint Fluid For Gram Stain","JOINT FLUID FOR GRAM STAIN"
+495,"Joint Fluid For LDH","JOINT FLUID FOR LDH"
+496,"Joint Fluid For MTB by PCR","JOINT FLUID FOR MTB BY PCR"
+497,"KAHN Test","SPECIALIZED TESTS"
+498,"Kidney Stone for Analysis","KIDNEY STONE ANALYSIS"
+499,"Knee Joint Fluid Cytology","CLINICAL PATHOLOGY"
+500,"Knee Joint Fluid for C/S","CLINICAL PATHOLOGY"
+501,"Knee Joint Fluid for Gram Stain","CLINICAL PATHOLOGY"
+502,"Knee Joint Fluid for ZN Stain","CLINICAL PATHOLOGY"
+503,"Knee Joint Malignant Cell","SPECIALIZED TESTS"
+504,"Knee Joint Protein","SPECIALIZED TESTS"
+505,"Knee Joint Routine Examination","SPECIALIZED TESTS"
+506,"Knee Joint Uric Acid",BIOCHEMISTRY
+507,"Knee Joint Uric Acid Crystals",BIOCHEMISTRY
+508,"Lactate Level (Lactic Acid)","LACTATE LEVEL"
+509,"LAP Score Level (Leucocyte Alkaline Phosphatase)","LAP SCORE LEVEL"
+510,"LDH (Lactic Dehydrogenase)",BIOCHEMISTRY
+511,"LDL Cholestrol",LIPID
+512,"LE Cells","LE CELLS"
+513,"LE Phenomenon","SPECIALIZED TESTS"
+514,"Lead Level","LEAD LEVEL"
+515,"Legionella Antibodies","SPECIALIZED TESTS"
+516,"Leishmania Donovi Antibodies","SPECIALIZED TESTS"
+517,"Leishmania Tropica Antibodies","SPECIALIZED TESTS"
+518,"Leptospiral Abs","LEPTOSPIRAL ABS"
+523,"LFT-Liver Functions Tests","LIVER FUNCTION"
+519,"LH (Luteinhizing Hormone)","ENDOCRINOLOGY  LH"
+520,Lipase,"SPECIAL CHEMISTRY"
+521,"Lipid Profile",LIPID
+522,"Lithium (Li)",BIOCHEMISTRY
+524,"Lupus Anticoagulant Abs","LUPUS ANTICOAGULANT ABS"
+525,Magnesium,BIOCHEMISTRY
+526,"Magnesium Urine",BIOCHEMISTRY
+527,"Malarial Parasite Smear (MP)",HEMATOLOGY
+528,"Mantoux Test (Heafs Test)","MANTOUX TEST"
+529,MCA,"TUMOUR MARKERS"
+530,MCH,HEMATOLOGY
+531,MCHC,HEMATOLOGY
+532,MCV,HEMATOLOGY
+533,"Measles lgG Abs","MEASLES LGG ABS"
+534,"Measles lgM Abs","MEASLES LGM ABS"
+536,Met-Heamoglobin,MET-HEAMOGLOBIN
+535,"Metabolic Studies For Stone","METABOLIC STUDIES FOR STONE"
+537,"Microalbumin Urea (Urine)",URINARY
+538,"Milk For AFB C/S","MILK FOR AFB C/S"
+539,"Milk For C/S","MILK FOR C/S"
+540,"Milk For Cytology","MILK FOR CYTOLOGY"
+541,"Milk For Gram Stain","MILK FOR GRAM STAIN"
+542,"Milk For Z.N. Stain","MILK FOR Z.N. STAIN"
+543,Monospot,SEROLOGY
+544,"Morphine Derivatives","SPECIAL BIO-CHEMISTRY"
+545,"Mouth Swab for C/S","SPECIALIZED TESTS"
+546,"MTB By PCR (QL)","MTB BY PCR (QL)"
+547,"Mumps Antibodies","MUMPS ANTIBODIES"
+548,"Mumps lgG","MUMPS ANTIBODIES"
+549,"Mumps lgM","MUMPS ANTIBODIES"
+551,"Mycodot IgG",SPECIAL
+552,"Mycodot IgM",SEROLOGY
+553,"Mycoplasma Abs","MYCOPLASMA ABS"
+554,Myoglobin,MYOGLOBIN
+555,"Myoglobin (Urine)","CLINICAL PATHOLOGY"
+556,"Nail Scraping for Fungus",MICROBIOLOGY
+557,"Nasal Screation C/S","NASAL SCREATION C/S"
+558,"Nasal Swab for C/S","SPECIALIZED TESTS"
+559,"Neonatal Rectum C/S","SPECIALIZED TESTS"
+560,"Neonatal Umbilicus C/S","SPECIALIZED TESTS"
+561,"Nipple Discharge C/S","SPECIALIZED TESTS"
+563,"Osmolality (Urine)","OSMOLALITY URINE"
+564,"Osmotic Fagility (RBC)","OSMOTIC FAGILITY"
+562,"ovalution test","OVALUTION TEST"
+565,"Pack Cell","PACK CELL"
+566,"Pack Cell With X-Matching","PACK CELL WITH X-MATCHING"
+567,"PAP Smear For Cytology","PAP SMEAR FOR CYTOLOGY REPOR"
+568,"Peripheral Smear","PERIPHERAL BLOOD PICTURE (PBP)"
+569,"Peritoneal Fluid For AFB C/S","PERITONEAL FLUID FOR AFB"
+570,"Peritoneal Fluid for Amylase",BIOCHEMISTRY
+571,"Peritoneal Fluid For Analysis","PERITONEAL FLUID ANALYSIS (C/E)"
+572,"Peritoneal Fluid For C/S","PERITONEAL FLUID FOR C/S"
+573,"Peritoneal Fluid For Cytology","PERITONEAL FLUID FOR CYTOLOGY"
+574,"Peritoneal Fluid For Gram","PERITONEAL FLUID FOR GRAM"
+575,"Peritoneal Fluid For LDH","PERITONEAL FLUID FOR LDH"
+576,"Peritoneal Fluid for Malignant Cell","CLINICAL PATHOLOGY"
+577,"Peritoneal Fluid For MTB by PCR","PERITONEAL FLUID FOR MTB BY PCR"
+578,"Peritoneal Fluid For NZ Stain","PERITONEAL FLUID FOR NZ STAIN"
+579,"Peritoneal Fluid for Protein","CLINICAL PATHOLOGY"
+580,Phenobarbitone,DRUGS
+581,"Phenytoin (Dilantin)",DRUGS
+582,"Phosphorous (Phosphate) (PO4)",BIOCHEMISTRY
+583,"Phosphorous (Phosphate) (PO4) Urine","CLINICAL PATHOLOGY"
+584,"Plasma Renin Level","PLASMA RENIN LEVEL"
+585,"Platelet Count",HEMATOLOGY
+586,"Pleural Fluid For AFB Culture","PLEURAL FLUID FOR AFB CULTURE"
+587,"Pleural Fluid For AFB Smear","PLEURAL FLUID FOR AFB SMEAR"
+588,"Pleural Fluid For Analysis","PLEURAL FLUID FOR ANALYSIS"
+589,"Pleural Fluid For C/S","PLEURAL FLUID FOR C/S"
+590,"Pleural Fluid for Cytology","PLEURAL FLUID FOR CYTOLOGY"
+591,"Pleural Fluid For Gram Stain","PLEURAL FLUID FOR GRAM STAIN"
+592,"Pleural Fluid For LDH","PLEURAL FLUID FOR LDH"
+593,"Pleural Fluid for Malignant Cells","CLINICAL PATHOLOGY"
+594,"Pleural Fluid For MTB by PCR","PLEURAL FLUID FOR MTB BY PCR"
+595,"Pneumococcal Abs","SPECIALIZED TESTS"
+596,Porphyrin,URINARY
+597,"Potassium (K)",BIOCHEMISTRY
+598,"Potassium (Urine)",BIOCHEMISTRY
+600,"Pre-Natal Profile",PRE-NATAL
+599,"Pregnancy Test",SEROLOGY
+601,Progesterone,ENDOCRINOLOGY
+602,Prolactin,"ENDOCRINOLOGY  PROLACTIN"
+603,"Protein Electrophoresis","PROTEIN ELECTROPHORESIS"
+604,Protein-C,PROTEIN-C
+605,Protein-S,PROTEIN-S
+606,PSA,"TUMOUR MARKERS"
+607,"PT (Prothrombin Time) Factor-II",HEMATOLOGY
+608,"PTH (Parathyroid Hormone)",ENDOCRINOLOGY
+611,"PUS 
+
+PUS C / S","PUS FOR C / S"
+609,"PUS For AFB Culture","PUS FOR AFB CULTURE"
+610,"PUS For AFB Smear- Z.N. Stain","PUS FOR AFB SMEAR- Z.N. STAIN"
+612,"PUS For Cytology","PUS FOR CYTOLOGY"
+613,"PUS For Gram Stain","PUS FOR GRAM STAIN"
+614,"PUS for MTB by PCR","PUS FOR MTB BY PCR"
+615,"Pyruvate Level","SPECIALIZED TESTS"
+616,"RA Factor (QN)",SEROLOGY
+617,"RBC Indices Test (HCT,MCV,MCH,MCHC)",HAEMOTOLOGY
+618,"RBC's Count",HEMATOLOGY
+619,"RBC's Morphology",HEMATOLOGY
+620,"RDW (RDW-CV)",HAEMOTOLOGY
+621,"Red Cell Folic Acid","RED CELL FOLIC ACID"
+622,"Reducing Substances (Urine)","REDUCING SUBSTANCES (URINE)"
+238,"Retic Count","BLOOD C/E RETIC COUNT"
+623,"Retics Count (Reticulocyte)",HEMATOLOGY
+250,"RFT/Renal Function",BIOCHEMISTRY
+624,"RH Antibodies","R.H. ANTIBODIES"
+625,"Rheketsia Abs","SPECIALIZED TESTS"
+626,"Rota Virus","ROTA VIRUS"
+627,"Rota Virus IgG","SPECIALIZED TESTS"
+628,"Rota Virus IgM","SPECIALIZED TESTS"
+629,"Rubella lgG",TORCH
+630,"Rubella lgM",TORCH
+631,"Semen Analysis","SEMEN ANALYSIS"
+632,"Semen for AFB C/S","CLINICAL PATHOLOGY"
+633,"Semen for AFB Smear","CLINICAL PATHOLOGY"
+634,"Semen For C/S","SEMEN CULTURE/SENSITIVITY"
+635,"Serum Electrolytes (Na,K,Cl,HCO3)",BIOCHEMISTRY
+636,"Serum Oxalate","SERUM OXALATE"
+637,"SGOT (AST)",BIOCHEMISTRY
+638,"SGPT (ALT)",BIOCHEMISTRY
+639,"SHBG (Sex Hormone Binding Globulin)",ENDOCRINOLOGY
+640,"Sinus Swab for C/S","SPECIALIZED TESTS"
+641,"Skin Scraping For Fungus","SKIN SCRAPING FOR FUNGUS"
+642,"Sodium (Na)",BIOCHEMISTRY
+643,"Sodium (Urine)",BIOCHEMISTRY
+644,"Sputum For AFB C/S","SPUTUM FOR AFB C / S"
+645,"Sputum For AFB Smear / Z.N.","SPUTUM FOR AFB"
+646,"Sputum For C/S","SPUTUM FOR C / S"
+647,"Sputum For Cytology","SPUTUM FOR CYTOLOGY"
+648,"Sputum for Fungus Smear",MICROBIOLOGY
+649,"Sputum For Gram Stain","SPUTUM FOR GRAM STAIN"
+650,"Sputum For Malignant Cells","SPUTUM FOR MALIGNANT CELLS"
+651,"Sputum For MTB by PCR","SPUTUM FOR MTB BY PCR"
+652,"Stool Culture & Sensitivity","STOOL EXAMINATION"
+653,"Stool For C/E","STOOL (FAECES) COMPLETE EXAMINATION"
+654,"Stool For Clostridium Difficile","STOOL EXAMINATION"
+655,"Stool For Fecal FAT","STOOL EXAMINATION"
+656,"Stool for H.Pylori Antigen",FAECES
+657,"Stool For Occult Blood","STOOL EXAMINATION"
+658,"Stool PH & Reducing Substance","STOOL EXAMINATION"
+659,"Sugar 1 Hour ABF","BLOOD GLUCOSE"
+660,"Sugar 1 Hour After 75 Grams","BLOOD GLUCOSE"
+664,"Sugar 1-1/2 Hrs ABF","BLOOD GLUCOSE"
+665,"Sugar 1-1/2 Hrs After 75 Grams","BLOOD GLUCOSE"
+661,"Sugar 1/2 Hour ABF","BLOOD GLUCOSE"
+662,"Sugar 1/2 Hrs After 50 Grams","BLOOD GLUCOSE"
+663,"Sugar 1/2 Hrs After 75 Grams","BLOOD GLUCOSE"
+667,"Sugar 2-1/2 Hrs ABF","BLOOD GLUCOSE"
+668,"Sugar 2-Hours ABF","BLOOD GLUCOSE"
+669,"Sugar 2-Hours After 50 Grams","BLOOD GLUCOSE"
+670,"Sugar 2-Hours After 75 Grams","BLOOD GLUCOSE"
+671,"Sugar 3-Hours ABF","BLOOD GLUCOSE"
+672,"Sugar After Dinner","BLOOD GLUCOSE"
+673,"Sugar After Lunch","BLOOD GLUCOSE"
+674,"Sugar Before Dinner","BLOOD GLUCOSE"
+675,"Sugar Before Lunch","BLOOD GLUCOSE"
+676,"Sugar Fasting","BLOOD GLUCOSE"
+677,"Sugar Random","BLOOD GLUCOSE"
+678,"T3 (Free)",ENDOCRINOLOGY
+679,"T3 (Tri-Iodoethronine)",ENDOCRINOLOGY
+680,"T3 Uptake",ENDOCRINOLOGY
+681,"T3, T4, TSH",ENDOCRINOLOGY
+682,"T4 (Free)",ENDOCRINOLOGY
+683,"T4 (Throxine)",ENDOCRINOLOGY
+684,"Tacrolimus (FK Level)",TACROLIMUS
+550,TB-SCREENING,SPECIAL
+685,Testosterone,ENDOCRINOLOGY
+686,"Throat Swab For AFB Smear/ZN","THROAT SWAB FOR AFB SMEAR/ZN"
+687,"Throat Swab For C/S","THROAT SWAB FOR C/S"
+688,"Throat Swab For Gram Stain","THROAT SWAB FOR GRAM STAIN"
+689,"TIBC (Total Iron Binding Capacity)","SPECIAL CHEMISTRY"
+690,"Tissue Typing","TISSUE TYPING"
+691,"Tissue Typing (Patient/Donor X-Match)","TISSUE TYPING"
+692,"Tissue Typing (X-Matching)","TISSUE TYPING"
+693,"Tongue Swab for C/S","SPECIALIZED TESTS"
+694,"Torch Profile",TORCH
+695,"Total Lipids",LIPID
+696,"Total Protein",BIOCHEMISTRY
+697,"Toxoplasma lgG",TORCH
+698,"Toxoplasma lgM",TORCH
+699,"TPHA (Triponema Pallidium)",SEROLOGY
+700,"Transferrin Saturation (Iron)","SPECIAL CHEMISTRY"
+701,Triglycerides,LIPID
+702,"Triple Test","TRIPLE TEST"
+703,Troponin-I,TROPONIN-I
+704,Troponin-T,BIOCHEMISTRY
+705,"TSH (Thyroid Stimulating Hormone)",ENDOCRINOLOGY
+706,"TT (Thrombin Time)","SPECIALIZED TESTS"
+707,"Typhidot IgG Secrening",SEROLOGY
+708,"Typhidot IgM Secrening",SEROLOGY
+709,"Typhidot Test",SEROLOGY
+710,"Unconjugated Estriol","UNCONJUGATED ESTRIOL"
+711,Urea,BIOCHEMISTRY
+712,"Urea (Urine)","URINARY/RENAL FUNCTION"
+713,"Urea Clearance","URINARY/RENAL FUNCTION"
+714,"Uric Acid",BIOCHEMISTRY
+715,"Uric Acid (Urine)","URINARY/RENAL FUNCTION"
+716,"Urinar Protein Electrophoresis","URINAR PROTEIN ELECTROPHORESIS"
+717,"Urinary Amino Acid",URINARY
+718,"Urinary Amphetamines",URINARY
+719,"Urinary Benzodiazepine",URINARY
+720,"Urinary Calcium",URINARY
+721,"Urinary Cannabinoids",URINARY
+722,"Urinary Immunofixation Electrophoresis","URINARY IMMUNOFIXATION ELECTROPHORESIS"
+723,"Urinary Metachromatic",URINARY
+724,"Urinary Mucopoly Saccbindes",URINARY
+725,"Urinary Myoglobulin",URINARY
+726,"Urinary Oxalate",URINARY
+727,"Urinary Phosphate",URINARY
+728,"Urinary Porphyrin",URINARY
+729,"Urinary Protein","URINARY/RENAL FUNCTION"
+730,"Urinary Protein (24 Hrs)","URINARY/RENAL FUNCTION"
+731,"Urine Complete Examination","URINE COMPLETE EXAMINATION"
+732,"Urine for AFB Smear","CLINICAL PATHOLOGY"
+733,"Urine for Bacterial Count","CLINICAL PATHOLOGY"
+734,"Urine For Bile Pigment","URINE EXAMINATION"
+735,"Urine For Bile Salt","URINE EXAMINATION"
+736,"Urine For C/S","URINE CULTURE SENSTIVITY"
+737,"Urine For Hash Metabolites","URINE EXAMINATION"
+738,"Urine For Heamoglobin","URINE EXAMINATION"
+739,"Urine For Ketones","URINE EXAMINATION"
+740,"Urine For Lactate Level","URINE EXAMINATION"
+741,"Urine For Metanephrines","URINE EXAMINATION"
+742,"Urine For Opiates","URINE EXAMINATION"
+743,"Urine For Porphobilinogen","URINE EXAMINATION"
+744,"Urine for Urea Creatinine Ratio",BIOCHEMISTRY
+745,"Urine Protein Creatinine Ratio",BIOCHEMISTRY
+746,"Urine Sugar","URINE GLUCOSE"
+747,"Urine Sugar 1 Hr ABF","URINE GLUCOSE"
+749,"Urine Sugar 1-1/2 Hrs ABF","URINE GLUCOSE"
+748,"Urine Sugar 1/2 Hr ABF","URINE GLUCOSE"
+750,"Urine Sugar 2 Hrs ABF","URINE GLUCOSE"
+751,"Urine Sugar 2-1/2 Hr ABF","URINE GLUCOSE"
+752,"Urine Sugar 3 Hrs ABF","URINE GLUCOSE"
+753,"Urine Sugar After Dinner","URINE GLUCOSE"
+754,"Urine Sugar After Lunch","URINE GLUCOSE"
+755,"Urine Sugar Before Dinner","URINE GLUCOSE"
+756,"Urine Sugar Before Lunch","URINE GLUCOSE"
+757,"Urine Sugar Fasting","URINE GLUCOSE"
+758,"Urine Sugar Random","URINE GLUCOSE"
+759,Urobilinogen,"SPECIALIZED TESTS"
+786,USG,"SPECIALIZED TESTS"
+760,"Vaginal Smear",MICROBIOLOGY
+761,"Valporic Acid (Epival, Epilium)",DRUGS
+762,Vancomycin,DRUGS
+763,"Varicella Zoster Abs","VARICELLA ZOSTER ABS"
+764,"VDRL (RPR)",SEROLOGY
+765,"Vitamin B-12",ENDOCRINOLOGY
+104,"Vitamin D3","SPECIAL TEST"
+766,VLDL,LIPID
+767,"VMA (Vanillymandellic Acid)",ENDOCRINOLOGY
+768,"Vomitus For Occult Blood","VOMITUS FOR OCCULT BLOOD"
+769,"Warm Agglutination Test","SPECIALIZED TESTS"
+770,"Warm Antibodies","SPECIALIZED TESTS"
+771,"WBC Count (TLC)",HEMATOLOGY
+772,"WBC's Morphology",HEMATOLOGY
+773,"Wet Smear Microscopy",MICROBIOLOGY
+774,"Widal Test","WIDAL TEST"
+775,"Worm in Stool","CLINICAL PATHOLOGY"
+776,"Wound Secretion For C/S","WOUND SECRETION FOR C/S"
+777,"Wound Swab For AFB Smear - ZN","WOUND SWAB FOR AFB SMEAR - ZN"
+778,"Wound Swab For C / S","WOUND SWAB FOR C / S"
+779,"Wound Swap For Gram Stain","WOUND SWAP FOR GRAM STAIN"
+780,X-Ray,X-RAY
+781,"Z.N. Staining / AFB Smear",MICROBIOLOGY
+782,"Zinc Level","ZINC LEVEL"
+783,"Zinc Level (24 Hrs. Urine)","ZINC LEVEL (24 HRS. URINE)"

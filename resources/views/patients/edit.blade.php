@@ -29,7 +29,8 @@
             <h3>Patient Information</h3>
         </div>
         <div class="card-body">
-            <form method="POST" action="{{ route('patients.update', $patient) }}" class="user-form">
+            <form action="{{ route('patients.update', $patient->id) }}" method="POST" class="user-form">
+
                 @csrf
                 @method('PUT')
 
@@ -49,6 +50,13 @@
                         @error('name')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
+                        {{-- Visit Count Indicator --}}
+                        <div id="visitCountLabel" style="display:none;margin-top:4px;">
+                            <span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid #bae6fd;display:inline-flex;align-items:center;gap:4px">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11v6m-3-3h6"/></svg>
+                                <span id="visitCountText">Visit #1</span>
+                            </span>
+                        </div>
                     </div>
 
                     {{-- Age --}}
@@ -104,6 +112,7 @@
                                class="form-input @error('referring_doctor') is-invalid @enderror"
                                placeholder="Enter doctor name manually"
                                value="{{ old('referring_doctor', $patient->referring_doctor) }}"
+
                                style="margin-top:0.5rem;display:none">
                         @error('referring_doctor')
                             <span class="form-error">{{ $message }}</span>
@@ -164,13 +173,14 @@
                                 <input type="radio" name="sample_source" id="edit_sample_source_{{ $i }}"
                                        value="{{ $opt['value'] }}"
                                        {{ $currentSource === $opt['value'] ? 'checked' : '' }}
+
                                        style="display:none;"
-                                       onchange="document.querySelectorAll('.ss-card').forEach(c=>{ c.style.borderColor='#e2e8f0'; c.style.background='#fff'; c.querySelector('.ss-dot').style.background='#cbd5e1'; }); let card=this.closest('label').querySelector('.ss-card'); card.style.borderColor='#6366f1'; card.style.background='#eef2ff'; card.querySelector('.ss-dot').style.background='#6366f1';">
-                                <div class="ss-card" style="border:2px solid {{ $currentSource === $opt['value'] ? '#6366f1' : '#e2e8f0' }}; border-radius:12px; padding:14px 10px; text-align:center; background:{{ $currentSource === $opt['value'] ? '#eef2ff' : '#fff' }}; transition:all .2s ease; position:relative;">
+                                       onchange="document.querySelectorAll('.ss-card').forEach(c=>{ c.style.borderColor='#e2e8f0'; c.style.background='#fff'; c.querySelector('.ss-dot').style.background='#cbd5e1'; }); let card=this.closest('label').querySelector('.ss-card'); card.style.borderColor='#0d9488'; card.style.background='#f0fdfa'; card.querySelector('.ss-dot').style.background='#0d9488';">
+                                <div class="ss-card" style="border:2px solid {{ $currentSource === $opt['value'] ? '#0d9488' : '#e2e8f0' }}; border-radius:12px; padding:14px 10px; text-align:center; background:{{ $currentSource === $opt['value'] ? '#f0fdfa' : '#fff' }}; transition:all .2s ease; position:relative;">
                                     <div style="font-size:26px;margin-bottom:6px;">{{ $opt['icon'] }}</div>
                                     <div style="font-weight:700;font-size:13px;color:#1e293b;margin-bottom:2px;">{{ $opt['label'] }}</div>
                                     <div style="font-size:11px;color:#94a3b8;">{{ $opt['desc'] }}</div>
-                                    <div class="ss-dot" style="width:10px;height:10px;border-radius:50%;background:{{ $currentSource === $opt['value'] ? '#6366f1' : '#cbd5e1' }};position:absolute;top:8px;right:8px;transition:background .2s;"></div>
+                                    <div class="ss-dot" style="width:10px;height:10px;border-radius:50%;background:{{ $currentSource === $opt['value'] ? '#0d9488' : '#cbd5e1' }};position:absolute;top:8px;right:8px;transition:background .2s;"></div>
                                 </div>
                             </label>
                             @endforeach
@@ -196,6 +206,37 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const visitCountLabel = document.getElementById('visitCountLabel');
+    const visitCountText = document.getElementById('visitCountText');
+
+    function updateVisitCount(phone) {
+        if (!phone || phone.length < 5) {
+            if (visitCountLabel) visitCountLabel.style.display = 'none';
+            return;
+        }
+
+        fetch(`{{ route('api.reports.check-visit-count') }}?phone=${encodeURIComponent(phone)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.count > 0 && visitCountLabel && visitCountText) {
+                    visitCountLabel.style.display = 'block';
+                    visitCountText.textContent = `Visit #${data.next_visit}`;
+                } else if (visitCountLabel) {
+                    visitCountLabel.style.display = 'none';
+                }
+            })
+            .catch(err => console.error('Error checking visit count:', err));
+    }
+
+    const phoneInput = document.querySelector('input[name="phone"]');
+    if (phoneInput) {
+        if (phoneInput.value) updateVisitCount(phoneInput.value);
+        phoneInput.addEventListener('input', function() {
+            updateVisitCount(this.value);
+        });
+    }
+
+
     // ── Doctor select toggle ──
     const doctorSelect = document.getElementById('doctorSelect');
     const manualInput = document.getElementById('referringDoctorManual');

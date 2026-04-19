@@ -99,7 +99,7 @@ class DoctorController extends Controller
     public function activeList(): JsonResponse
     {
         $doctors = Doctor::active()
-            ->select('id', 'doctor_name')
+            ->select('id', 'doctor_name', 'shortcut_id')
             ->orderBy('doctor_name')
             ->get();
 

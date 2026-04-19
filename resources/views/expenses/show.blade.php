@@ -29,7 +29,7 @@
             @endif
         </div>
         <div class="card-body">
-            <h1 style="color:var(--primary); margin-bottom:24px; font-size:32px;">₨ {{ number_format($expense->amount, 2) }}</h1>
+            <h1 style="color:var(--accent); margin-bottom:24px; font-size:32px;">₨ {{ number_format($expense->amount, 2) }}</h1>
             
             <table style="width:100%; text-align:left; border-collapse:collapse;">
                 <tr style="border-bottom:1px solid #eee;">

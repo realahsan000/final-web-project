@@ -28,6 +28,8 @@ class SaveReportResultsRequest extends FormRequest
             'results.*.result_value'          => ['nullable', 'string', 'max:255'],
             'results.*.unit'                  => ['nullable', 'string', 'max:50'],
             'results.*.normal_range'          => ['nullable', 'string', 'max:100'],
+            'comments'                        => ['nullable', 'string', 'max:2000'],
+            'remarks'                         => ['nullable', 'string', 'max:2000'],
         ];
     }
 

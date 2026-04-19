@@ -35,111 +35,139 @@
     @endif
 
     {{-- Report Header --}}
-    <div class="card" style="margin-bottom:1.5rem">
-        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
-            <h3>Report: {{ $labReport->report_number }}</h3>
-            <span class="status {{ $labReport->isCompleted() ? 'completed' : 'pending' }}" style="font-size:0.9rem">
-                {{ $labReport->status }}
+    <div class="card" style="margin-bottom:1.5rem; border:none; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.08); border-radius:16px; overflow:hidden;">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center; background:linear-gradient(135deg, #0ea5e9, #0284c7); border-bottom: none; padding: 24px;">
+            <div style="display:flex; align-items:center; gap: 12px;">
+                <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 12px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div>
+                    <h3 style="margin:0; font-weight:800; color:white; font-size: 1.5rem; letter-spacing: 0.5px;">Report: {{ $labReport->report_number }}</h3>
+                    <div style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 4px; font-weight: 500;">Comprehensive Patient Record</div>
+                </div>
+            </div>
+            <span style="font-size:0.9rem; background: {{ $labReport->isCompleted() ? '#10b981' : '#f59e0b' }}; color: white; font-weight:800; padding:6px 16px; border-radius: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); letter-spacing: 1px; display: inline-flex; align-items: center; gap: 6px;">
+                @if($labReport->isCompleted())
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                @endif
+                {{ strtoupper($labReport->status) }}
             </span>
         </div>
-        <div class="card-body">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem">
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Patient</small>
-                    <strong>{{ $labReport->patient?->name }}</strong>
-                    <div style="color:var(--text-secondary);font-size:0.85rem">{{ $labReport->patient?->mr_number }}</div>
+        <div class="card-body" style="padding:24px; background:#f8fafc">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+                
+                {{-- Info Boxes --}}
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #3b82f6; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Patient</small>
+                    <strong style="color: #0f172a; font-size: 1.1rem; display: block;">{{ $labReport->patient?->name }}</strong>
+                    <div style="color:#3b82f6;font-size:0.85rem; font-weight: 600; margin-top: 4px;">{{ $labReport->patient?->mr_number }}</div>
                 </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Gender / Age</small>
-                    <strong>{{ $labReport->patient?->gender }}, {{ $labReport->patient?->age }} yrs</strong>
+
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #8b5cf6; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Gender / Age</small>
+                    <strong style="color: #0f172a; font-size: 1.1rem; display: block;">{{ $labReport->patient?->gender }}, {{ $labReport->patient?->age }} yrs</strong>
                 </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">NIC</small>
-                    <strong>{{ $labReport->patient?->cnic ?? '—' }}</strong>
+
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #f43f5e; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Blood Group</small>
+                    <strong style="color: {{ !empty($labReport->patient?->blood_group) ? '#e11d48' : '#0f172a' }}; font-size: 1.1rem; display: block;">{{ !empty($labReport->patient?->blood_group) ? $labReport->patient->blood_group : 'Unknown' }}</strong>
                 </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Blood Group</small>
-                    <strong>{{ !empty($labReport->patient?->blood_group) ? $labReport->patient->blood_group : 'Unknown' }}</strong>
+
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #10b981; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Visit Date</small>
+                    <strong style="color: #0f172a; font-size: 1.1rem; display: block;">{{ $labReport->visit?->visit_date?->format('d M Y') }}</strong>
                 </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Visit Date</small>
-                    <strong>{{ $labReport->visit?->visit_date?->format('d M Y') }}</strong>
+
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #14b8a6; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Report Date</small>
+                    <strong style="color: #0f172a; font-size: 1.1rem; display: block;">{{ $labReport->report_date?->format('d M Y') }}</strong>
                 </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Report Date</small>
-                    <strong>{{ $labReport->report_date?->format('d M Y') }}</strong>
-                </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Created By</small>
-                    <strong>{{ $labReport->creator?->name }}</strong>
-                </div>
-                <div>
-                    <small style="color:var(--text-secondary);display:block;margin-bottom:4px">Referring Doctor</small>
-                    <strong>{{ $labReport->patient?->referring_doctor }}</strong>
+
+                <div style="background:white; padding:16px; border-radius:12px; border-left: 4px solid #f59e0b; box-shadow:0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    @php
+                        $refD = $labReport->patient?->doctor?->doctor_name ?? ($labReport->patient?->referring_doctor ?: 'Self');
+                        $conD = $labReport->patient?->consultant_doctor;
+                    @endphp
+                    @if ($conD && $refD !== 'Self')
+                        <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Ref. Doctor / Consultant</small>
+                        <strong style="color: #b45309; font-size: 1rem; display: block; line-height: 1.4;">{{ $refD }} <br> <span style="font-size:0.9rem; color:#d97706">{{ $conD }}</span></strong>
+                    @elseif ($conD && $refD === 'Self')
+                        <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Consultant</small>
+                        <strong style="color: #b45309; font-size: 1.1rem; display: block;">{{ $conD }}</strong>
+                    @else
+                        <small style="color:#64748b;display:block;margin-bottom:6px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Referring Doctor</small>
+                        <strong style="color: #b45309; font-size: 1.1rem; display: block;">{{ $refD }}</strong>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 
     {{-- Results Table --}}
-    <div class="card" style="margin-bottom:1.5rem">
-        <div class="card-header">
-            <h3>Test Results</h3>
+    <div class="card" style="margin-bottom:1.5rem; border:none; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08); border-radius:16px; overflow:hidden;">
+        <div class="card-header" style="background:linear-gradient(135deg, #10b981, #059669); border-bottom:none; padding: 20px 24px;">
+            <div style="display:flex; align-items:center; gap: 12px;">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 10px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+                </div>
+                <h3 style="margin:0; font-weight:800; color:white; font-size: 1.3rem; letter-spacing: 0.5px;">Test Results</h3>
+            </div>
         </div>
         <div class="card-body" style="padding:0">
             <form id="smsForm" method="POST" action="{{ route('lab-reports.send-sms', $labReport) }}">
                 @csrf
                 <div class="table-wrapper">
-                    <table class="data-table">
+                    <table class="data-table" style="width:100%; border-collapse: collapse;">
                         <thead>
-                            <tr>
-                                <th class="sms-checkbox-cell" style="display:none; width:40px; text-align:center;">
+                            <tr style="background-color: #f1f5f9; border-bottom: 2px solid #e2e8f0;">
+                                <th class="sms-checkbox-cell" style="display:none; width:40px; text-align:center; padding: 14px 16px;">
                                     <input type="checkbox" id="selectAllSms" title="Select All">
                                 </th>
-                                <th>Test</th>
-                            <th>Component</th>
-                            <th>Result</th>
-                            <th>Unit</th>
-                            <th>Normal Range</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php $currentTestId = null; @endphp
-                        @forelse ($labReport->results?->sortBy('test_id') as $result)
-                            <tr>
-                                <td class="sms-checkbox-cell" style="display:none; text-align:center;">
-                                    @if($result->result_value)
-                                        <input type="checkbox" name="component_ids[]" value="{{ $result->id }}" class="sms-component-check" style="cursor:pointer;">
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($result->test_id !== $currentTestId)
-                                        <strong>{{ $result->test?->name }}</strong>
-                                        <div style="color:var(--text-secondary);font-size:0.8rem">{{ $result->test?->category?->name ?? '' }}</div>
-                                        @php $currentTestId = $result->test_id; @endphp
-                                    @endif
-                                </td>
-                                <td>{{ $result->test_component_name }}</td>
-                                <td>
-                                    @if ($result->result_value)
-                                        <strong>{{ $result->result_value }}</strong>
-                                    @else
-                                        <span style="color:var(--text-secondary);font-style:italic">Not entered</span>
-                                    @endif
-                                </td>
-                                <td>{{ $result->unit ?? '—' }}</td>
-                                <td>{{ $result->normal_range ?? '—' }}</td>
+                                <th style="padding: 14px 16px; color:#475569; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; text-align:left;">Test</th>
+                                <th style="padding: 14px 16px; color:#475569; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; text-align:left;">Component</th>
+                                <th style="padding: 14px 16px; color:#475569; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; text-align:left;">Result</th>
+                                <th style="padding: 14px 16px; color:#475569; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; text-align:left;">Unit</th>
+                                <th style="padding: 14px 16px; color:#475569; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; text-align:left;">Normal Range</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary)">
-                                    No results entered yet.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @php $currentTestId = null; @endphp
+                            @forelse ($labReport->results?->sortBy('test_id') as $index => $result)
+                                <tr style="border-bottom: 1px solid #f1f5f9; background-color: {{ $index % 2 === 0 ? '#ffffff' : '#f8fafc' }}; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f1f5f9'" onmouseout="this.style.backgroundColor='{{ $index % 2 === 0 ? '#ffffff' : '#f8fafc' }}'">
+                                    <td class="sms-checkbox-cell" style="display:none; text-align:center; padding: 16px;">
+                                        @if($result->result_value)
+                                            <input type="checkbox" name="component_ids[]" value="{{ $result->id }}" class="sms-component-check" style="cursor:pointer; width: 16px; height: 16px; accent-color: #10b981;">
+                                        @endif
+                                    </td>
+                                    <td style="padding: 16px;">
+                                        @if ($result->test_id !== $currentTestId)
+                                            <strong style="color:#0f172a; font-size: 1rem;">{{ $result->test?->name }}</strong>
+                                            <div style="color:#64748b;font-size:0.8rem; margin-top:2px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">{{ $result->test?->category?->name ?? '' }}</div>
+                                            @php $currentTestId = $result->test_id; @endphp
+                                        @endif
+                                    </td>
+                                    <td style="padding: 16px; color: #334155; font-weight: 500;">{{ $result->test_component_name }}</td>
+                                    <td style="padding: 16px;">
+                                        @if ($result->result_value)
+                                            <strong style="color: #0f172a; font-size: 1.05rem; background: rgba(16,185,129,0.1); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.2);">{{ $result->result_value }}</strong>
+                                        @else
+                                            <span style="color:#94a3b8;font-style:italic; font-size:0.9rem;">Not entered</span>
+                                        @endif
+                                    </td>
+                                    <td style="padding: 16px; color: #64748b; font-weight: 500;">{{ $result->unit ?? '—' }}</td>
+                                    <td style="padding: 16px; color: #64748b; font-weight: 500;">{{ $result->normal_range ?? '—' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" style="text-align:center;padding:3rem;color:#94a3b8; font-size:1.1rem;">
+                                        <div style="font-size:2.5rem; margin-bottom:10px;">🧪</div>
+                                        No results entered yet.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
 
             <!-- Send SMS Action Section (Hidden by default) -->
             <div id="sendSmsContainer" style="display:none; padding:16px; border-top:1px solid #e2e8f0; background:#f8fafc; text-align:right;">
@@ -151,10 +179,38 @@
         </div>
     </div>
 
+    {{-- Comments & Remarks --}}
+    @if(!empty($labReport->comments) || !empty($labReport->remarks))
+        <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+                <h3>Comments & Remarks</h3>
+            </div>
+            <div class="card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:6px;font-weight:600;">💬 Comments</small>
+                    @if(!empty($labReport->comments))
+                        <div style="background:var(--gray-50,#f8fafc); padding:12px 16px; border-radius:8px; border-left:3px solid #8b5cf6; font-size:0.9rem; line-height:1.6; white-space:pre-wrap;">{{ $labReport->comments }}</div>
+                    @else
+                        <span style="color:var(--text-secondary);font-style:italic;font-size:0.85rem;">No comments added</span>
+                    @endif
+                </div>
+                <div>
+                    <small style="color:var(--text-secondary);display:block;margin-bottom:6px;font-weight:600;">📝 Remarks</small>
+                    @if(!empty($labReport->remarks))
+                        <div style="background:var(--gray-50,#f8fafc); padding:12px 16px; border-radius:8px; border-left:3px solid #f59e0b; font-size:0.9rem; line-height:1.6; white-space:pre-wrap;">{{ $labReport->remarks }}</div>
+                    @else
+                        <span style="color:var(--text-secondary);font-style:italic;font-size:0.85rem;">No remarks added</span>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
+
+
     {{-- Action Buttons --}}
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;gap:16px;flex-wrap:wrap; margin-bottom: 2rem;">
         @if ($labReport->isPending())
-            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-primary">
+            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-primary" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; box-shadow: 0 4px 12px rgba(37,99,235,0.3); font-weight: 600; padding: 10px 20px;">
                 ✏️ Enter / Edit Results
             </a>
 
@@ -163,18 +219,19 @@
                     onsubmit="return confirm('Mark this report as completed? This action restricts further editing.')">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn btn-primary" style="background:var(--success,#10b981)">
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 4px 12px rgba(16,185,129,0.3); font-weight: 600; padding: 10px 20px;">
                         ✅ Mark as Completed
                     </button>
                 </form>
             @endif
         @elseif (auth()->user()->isAdmin())
-            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-outline">
+            <a href="{{ route('lab-reports.results.enter', $labReport) }}" class="btn btn-outline" style="border: 2px solid #3b82f6; color: #2563eb; font-weight: 600; padding: 10px 20px; border-radius: 8px;">
                 ✏️ Edit Results (Admin)
             </a>
         @endif
 
-        <a href="{{ route('lab-reports.index') }}" class="btn btn-outline">← Back to Reports</a>
+        <a href="{{ route('lab-reports.index') }}" class="btn btn-outline" style="border: 2px solid #cbd5e1; color: #475569; font-weight: 600; padding: 10px 20px; border-radius: 8px;">← Back to Reports</a>
+
     </div>
 
     {{-- R25: QR Code Verification Section --}}
@@ -210,40 +267,25 @@
                 </a>
                 
                 <!-- Print -->
-                @if($totalDue > 0)
-                    <a href="#" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-primary" style="background-color: #ef4444; border-color: #dc2626;">
-                        🖨️ Print (Due: ₨ {{ number_format($totalDue, 2) }})
-                    </a>
-                @else
-                    <a href="{{ route('lab-reports.print', $labReport) }}" target="_blank" class="btn btn-primary" style="background-color: #4f46e5; border-color: #4338ca;">
-                        🖨️ Print
-                    </a>
-                @endif
+                <a href="{{ route('lab-reports.print', $labReport) }}" target="_blank" class="btn btn-primary" style="background-color: #4f46e5; border-color: #4338ca;">
+                    🖨️ Print w/ Heading
+                </a>
+                <a href="{{ route('lab-reports.print', $labReport) }}?without_heading=1" target="_blank" class="btn btn-primary" style="background-color: #0ea5e9; border-color: #0284c7;">
+                    🖨️ Print w/o Heading
+                </a>
 
                 <!-- Export/Generate & Download -->
                 <form method="POST" action="{{ route('lab-reports.generate-pdf', $labReport) }}" style="display:inline">
                     @csrf
-                    @if($totalDue > 0)
-                        <button type="button" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-primary" style="background-color: #ef4444; border-color: #dc2626;">
-                            📄 Generate & Save PDF (Due: ₨ {{ number_format($totalDue, 2) }})
-                        </button>
-                    @else
-                        <button type="submit" class="btn btn-primary" style="background-color: #2563eb;">
-                            📄 Generate & Save PDF
-                        </button>
-                    @endif
+                    <button type="submit" class="btn btn-primary" style="background-color: #2563eb;">
+                        📄 Generate & Save PDF
+                    </button>
                 </form>
 
                 @if($labReport->pdf_file_path)
-                    @if($totalDue > 0)
-                        <a href="#" onclick="alert('Cannot access PDF. The patient has a total pending due amount of Rs {{ number_format($totalDue, 2) }}. Please clear all dues first.'); return false;" class="btn btn-outline" style="color: #ef4444; border-color: #ef4444;">
-                            ⬇️ Download Latest PDF (Due: ₨ {{ number_format($totalDue, 2) }})
-                        </a>
-                    @else
-                        <a href="{{ route('lab-reports.download', $labReport) }}" class="btn btn-outline" style="color: #10b981; border-color: #10b981;">
-                            ⬇️ Download Latest PDF
-                        </a>
-                    @endif
+                    <a href="{{ route('lab-reports.download', $labReport) }}" class="btn btn-outline" style="color: #10b981; border-color: #10b981;">
+                        ⬇️ Download Latest PDF
+                    </a>
                     <span style="font-size: 0.85rem; color: #64748b; margin-left: 10px;">
                         Last generated: {{ $labReport->generated_at->diffForHumans() }}
                     </span>

@@ -168,7 +168,7 @@
     <div class="card" style="margin-top:16px">
         <div class="card-body" style="padding:16px">
             <div style="display:flex;align-items:flex-start;gap:12px">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div style="font-size:13px;color:var(--gray-600);line-height:1.6">
                     <strong style="color:var(--gray-700)">Backup Information</strong><br>
                     • Backups are stored as SQL dump files in <code>storage/app/backups/</code><br>

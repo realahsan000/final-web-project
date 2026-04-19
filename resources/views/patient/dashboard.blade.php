@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Welcome Banner --}}
-    <div style="background:linear-gradient(135deg, var(--primary-600), var(--primary-800));border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden;">
+    <div style="background:linear-gradient(135deg, var(--accent), var(--accent-dark));border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden;">
         <div style="position:absolute;top:-30%;right:-5%;width:200px;height:200px;background:rgba(255,255,255,.08);border-radius:50%;"></div>
         <div style="position:absolute;bottom:-40%;right:10%;width:150px;height:150px;background:rgba(255,255,255,.05);border-radius:50%;"></div>
         <div style="position:relative;z-index:1;">
@@ -157,9 +157,9 @@
             @else
                 <div style="max-height:400px;overflow-y:auto;">
                     @foreach($recentNotifications as $notif)
-                        <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 24px;border-bottom:1px solid var(--gray-100);{{ $notif->isRead() ? 'opacity:.7;' : 'background:var(--primary-50);' }}">
+                        <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 24px;border-bottom:1px solid var(--gray-100);{{ $notif->isRead() ? 'opacity:.7;' : 'background:#ccfbf1;' }}">
                             <div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-                                {{ $notif->typeColor() === 'green' ? 'background:#d1fae5;color:#065f46;' : ($notif->typeColor() === 'blue' ? 'background:var(--primary-100);color:var(--primary-700);' : 'background:#fee2e2;color:#991b1b;') }}">
+                                {{ $notif->typeColor() === 'green' ? 'background:#d1fae5;color:#065f46;' : ($notif->typeColor() === 'blue' ? 'background:#99f6e4;color:var(--accent-dark);' : 'background:#fee2e2;color:#991b1b;') }}">
                                 @if($notif->type === 'report_completed')
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                                 @elseif($notif->type === 'appointment_confirmed')

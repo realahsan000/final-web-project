@@ -99,7 +99,14 @@
                         @forelse ($reports as $report)
                             <tr>
                                 <td><strong>{{ $report->report_number }}</strong></td>
-                                <td>{{ $report->patient?->name }}</td>
+                                <td>
+                                    <div style="font-weight:700;color:var(--text-primary)">{{ $report->patient?->name }}</div>
+                                    @if($report->visit_number)
+                                        <div style="font-size:10px;color:#0369a1;background:#e0f2fe;padding:1px 6px;border-radius:4px;display:inline-block;margin-top:2px;font-weight:600;border:1px solid #bae6fd">
+                                            Visit #{{ $report->visit_number }}
+                                        </div>
+                                    @endif
+                                </td>
                                 <td>{{ $report->patient?->mr_number }}</td>
                                 <td>{{ $report->visit?->visit_date?->format('d M Y') }}</td>
                                 <td>{{ $report->report_date?->format('d M Y') }}</td>

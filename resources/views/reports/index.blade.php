@@ -16,11 +16,11 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1.5rem">
         <div style="display:inline-flex;background:#f1f5f9;padding:4px;border-radius:12px;gap:4px">
             <a href="{{ route('reports.index', array_merge(request()->query(), ['period' => 'today'])) }}" 
-               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'today' ? 'background:#fff;color:#4f46e5;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Today</a>
+               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'today' ? 'background:#fff;color:#0d9488;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Today</a>
             <a href="{{ route('reports.index', array_merge(request()->query(), ['period' => 'weekly'])) }}" 
-               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'weekly' ? 'background:#fff;color:#4f46e5;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Weekly</a>
+               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'weekly' ? 'background:#fff;color:#0d9488;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Weekly</a>
             <a href="{{ route('reports.index', array_merge(request()->query(), ['period' => 'monthly'])) }}" 
-               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'monthly' ? 'background:#fff;color:#4f46e5;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Monthly</a>
+               style="padding:8px 24px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:0.2s;{{ $period === 'monthly' ? 'background:#fff;color:#0d9488;box-shadow:0 2px 4px rgba(0,0,0,0.05)' : 'color:#64748b' }}">Monthly</a>
         </div>
 
         <form method="GET" action="{{ route('reports.index') }}" style="display:flex;gap:10px;align-items:center;flex:1;max-width:600px">
