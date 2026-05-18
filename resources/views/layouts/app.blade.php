@@ -648,6 +648,34 @@
     });
     </script>
 
+
+    {{-- Global: Auto-focus first input field on page load --}}
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Find the main content area (skip topbar search)
+        var content = document.querySelector('.content');
+        if (!content) return;
+
+        // Find the first visible, focusable field in the content area
+        var firstField = content.querySelector(
+            'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([disabled]):not([readonly]),' +
+            'select:not([disabled]),' +
+            'textarea:not([disabled]):not([readonly])'
+        );
+
+        if (firstField && firstField.offsetParent !== null) {
+            // Small delay to ensure all JS initializations (select2, etc.) are done
+            setTimeout(function() {
+                firstField.focus();
+                // If it's a text input, place cursor at end
+                if (firstField.tagName === 'INPUT' && firstField.type === 'text' && firstField.value) {
+                    firstField.setSelectionRange(firstField.value.length, firstField.value.length);
+                }
+            }, 150);
+        }
+    });
+    </script>
+
     @yield('scripts')
 </body>
 </html>

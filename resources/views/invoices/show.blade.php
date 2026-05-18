@@ -43,18 +43,24 @@
 
             @php
                 $itemCount = $invoice->items->count();
-                if ($itemCount >= 16) {
-                    $s_pd = '2px 4px'; $s_pd_th = '4px 6px'; $s_fz_th = '9px'; $s_fz_desc = '11px'; $s_fz_sub = '9px'; $s_fz_val = '10px'; $s_fz_badge = '8px'; $s_pd_badge = '2px 4px';
-                    $head_pd = '12px 20px'; $head_fz = '20px'; $pat_pd = '12px 20px'; $sec_gap = '12px'; $foot_pd = '12px 20px'; $side_pd = '20px'; $marg_bot = '12px';
-                } elseif ($itemCount >= 10) {
-                    $s_pd = '4px 8px'; $s_pd_th = '8px 10px'; $s_fz_th = '10px'; $s_fz_desc = '12px'; $s_fz_sub = '10px'; $s_fz_val = '11.5px'; $s_fz_badge = '8px'; $s_pd_badge = '2px 4px';
-                    $head_pd = '16px 28px'; $head_fz = '24px'; $pat_pd = '16px 28px'; $sec_gap = '16px'; $foot_pd = '16px 28px'; $side_pd = '28px'; $marg_bot = '16px';
+                if ($itemCount >= 28) {
+                    $s_pd = '1px 2px'; $s_pd_th = '2px 4px'; $s_fz_th = '7px'; $s_fz_desc = '8px'; $s_fz_sub = '7px'; $s_fz_val = '8px'; $s_fz_badge = '6px'; $s_pd_badge = '1px 2px'; $marg_badge = '1px';
+                    $head_pd = '6px 12px'; $head_fz = '14px'; $pat_pd = '6px 12px'; $sec_gap = '4px'; $foot_pd = '6px 12px'; $side_pd = '12px'; $marg_bot = '4px';
+                } elseif ($itemCount >= 22) {
+                    $s_pd = '1px 3px'; $s_pd_th = '3px 5px'; $s_fz_th = '8px'; $s_fz_desc = '9px'; $s_fz_sub = '8px'; $s_fz_val = '9px'; $s_fz_badge = '7px'; $s_pd_badge = '1px 3px'; $marg_badge = '2px';
+                    $head_pd = '8px 16px'; $head_fz = '16px'; $pat_pd = '8px 16px'; $sec_gap = '6px'; $foot_pd = '8px 16px'; $side_pd = '16px'; $marg_bot = '6px';
+                } elseif ($itemCount >= 16) {
+                    $s_pd = '2px 4px'; $s_pd_th = '4px 6px'; $s_fz_th = '9px'; $s_fz_desc = '10px'; $s_fz_sub = '9px'; $s_fz_val = '10px'; $s_fz_badge = '8px'; $s_pd_badge = '2px 4px'; $marg_badge = '2px';
+                    $head_pd = '10px 18px'; $head_fz = '18px'; $pat_pd = '10px 18px'; $sec_gap = '8px'; $foot_pd = '10px 18px'; $side_pd = '18px'; $marg_bot = '8px';
+                } elseif ($itemCount >= 11) {
+                    $s_pd = '3px 6px'; $s_pd_th = '6px 8px'; $s_fz_th = '10px'; $s_fz_desc = '11px'; $s_fz_sub = '10px'; $s_fz_val = '11px'; $s_fz_badge = '8px'; $s_pd_badge = '2px 4px'; $marg_badge = '3px';
+                    $head_pd = '12px 24px'; $head_fz = '20px'; $pat_pd = '12px 24px'; $sec_gap = '10px'; $foot_pd = '12px 24px'; $side_pd = '24px'; $marg_bot = '10px';
                 } elseif ($itemCount >= 6) {
-                    $s_pd = '8px 12px'; $s_pd_th = '10px 14px'; $s_fz_th = '11px'; $s_fz_desc = '13.5px'; $s_fz_sub = '11px'; $s_fz_val = '13px'; $s_fz_badge = '9px'; $s_pd_badge = '3px 5px';
-                    $head_pd = '24px 34px'; $head_fz = '28px'; $pat_pd = '20px 34px'; $sec_gap = '20px'; $foot_pd = '20px 34px'; $side_pd = '34px'; $marg_bot = '20px';
+                    $s_pd = '6px 10px'; $s_pd_th = '8px 12px'; $s_fz_th = '11px'; $s_fz_desc = '13px'; $s_fz_sub = '11px'; $s_fz_val = '13px'; $s_fz_badge = '9px'; $s_pd_badge = '3px 5px'; $marg_badge = '4px';
+                    $head_pd = '16px 28px'; $head_fz = '24px'; $pat_pd = '16px 28px'; $sec_gap = '16px'; $foot_pd = '16px 28px'; $side_pd = '28px'; $marg_bot = '16px';
                 } else {
-                    $s_pd = '12px 16px'; $s_pd_th = '14px 16px'; $s_fz_th = '12px'; $s_fz_desc = '15px'; $s_fz_sub = '12px'; $s_fz_val = '14px'; $s_fz_badge = '10px'; $s_pd_badge = '4px 6px';
-                    $head_pd = '32px 40px'; $head_fz = '32px'; $pat_pd = '28px 40px'; $sec_gap = '24px'; $foot_pd = '24px 40px'; $side_pd = '40px'; $marg_bot = '24px';
+                    $s_pd = '10px 16px'; $s_pd_th = '12px 16px'; $s_fz_th = '12px'; $s_fz_desc = '15px'; $s_fz_sub = '12px'; $s_fz_val = '14px'; $s_fz_badge = '10px'; $s_pd_badge = '4px 6px'; $marg_badge = '8px';
+                    $head_pd = '24px 32px'; $head_fz = '28px'; $pat_pd = '20px 32px'; $sec_gap = '20px'; $foot_pd = '20px 32px'; $side_pd = '32px'; $marg_bot = '20px';
                 }
             @endphp
 
@@ -200,7 +206,7 @@
                                         <span style="font-weight:800;color:#1e293b;font-size:{{ $s_fz_desc }}">{{ $item->description }}</span>
                                         <br><span
                                             style="font-size:{{ $s_fz_sub }};color:#8b5cf6;font-weight:500">{{ class_basename($item->item_type) }}</span>
-                                        <div style="display:flex;gap:12px;margin-top:{{ $itemCount >= 9 ? '4px' : '8px' }}">
+                                        <div style="display:flex;gap:12px;margin-top:{{ $marg_badge }}">
                                             <div>
                                                 <div style="font-weight:700;color:#94a3b8;font-size:10px;text-transform:uppercase;margin-bottom:2px;letter-spacing:0.5px">Test</div>
                                                 <div style="display:inline-flex;align-items:center;padding:{{ $s_pd_badge }};background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:4px;color:#4f46e5;font-weight:700;font-size:{{ $s_fz_badge }};text-transform:uppercase;letter-spacing:0.2px">
@@ -438,7 +444,7 @@
                                         <td style="padding:{{ $s_pd }};text-align:center;color:#64748b;font-weight:700">{{ $index + 1 }}</td>
                                         <td style="padding:{{ $s_pd }};">
                                             <div style="font-weight:800;color:#1e293b;font-size:{{ $s_fz_desc }}">{{ $item->description }}</div>
-                                            <div style="display:flex;gap:12px;margin-top:{{ $itemCount >= 9 ? '4px' : '8px' }}">
+                                            <div style="display:flex;gap:12px;margin-top:{{ $marg_badge }}">
                                                 <div>
                                                     <div style="font-weight:700;color:#94a3b8;font-size:10px;text-transform:uppercase;margin-bottom:2px;letter-spacing:0.5px">Test</div>
                                                     <div style="display:inline-flex;align-items:center;padding:{{ $s_pd_badge }};background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:4px;color:#4f46e5;font-weight:700;font-size:{{ $s_fz_badge }};text-transform:uppercase;letter-spacing:0.2px">

@@ -150,6 +150,28 @@
             @yield('content')
         </main>
     </div>
+
+    {{-- Global: Auto-focus first input field on page load --}}
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var content = document.querySelector('.content');
+        if (!content) return;
+        var firstField = content.querySelector(
+            'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([disabled]):not([readonly]),' +
+            'select:not([disabled]),' +
+            'textarea:not([disabled]):not([readonly])'
+        );
+        if (firstField && firstField.offsetParent !== null) {
+            setTimeout(function() {
+                firstField.focus();
+                if (firstField.tagName === 'INPUT' && firstField.type === 'text' && firstField.value) {
+                    firstField.setSelectionRange(firstField.value.length, firstField.value.length);
+                }
+            }, 150);
+        }
+    });
+    </script>
+
     @yield('scripts')
 </body>
 </html>

@@ -58,11 +58,11 @@ class ReportPdfController extends Controller
         // Set paper size and orientation
         $pdf->setPaper('A4', 'portrait');
 
-        // Define file name using patient name + sample number
+        // Define file name using patient name + MR number
         $patientName = preg_replace('/[^A-Za-z0-9\-_ ]/', '', $labReport->patient->name ?? 'Unknown');
         $patientName = str_replace(' ', '_', trim($patientName));
-        $sampleNumber = $labReport->specimen_id ?? $labReport->report_number;
-        $fileName = $patientName . '_' . $sampleNumber . '.pdf';
+        $mrNumber = $labReport->patient->mr_number ?? $labReport->specimen_id ?? $labReport->report_number;
+        $fileName = $patientName . '_MR_' . $mrNumber . '.pdf';
         $directory = 'lab-reports/' . now()->format('Y/m');
         $path = $directory . '/' . $fileName;
 
@@ -92,12 +92,12 @@ class ReportPdfController extends Controller
         $this->ensurePdfExists($labReport);
         $this->ensureInvoiceIsPaid($labReport);
 
-        // Use patient name + sample number for download filename
+        // Use patient name + MR number for download filename
         $labReport->load('patient');
         $patientName = preg_replace('/[^A-Za-z0-9\-_ ]/', '', $labReport->patient->name ?? 'Unknown');
         $patientName = str_replace(' ', '_', trim($patientName));
-        $sampleNumber = $labReport->specimen_id ?? $labReport->report_number;
-        $downloadName = $patientName . '_' . $sampleNumber . '.pdf';
+        $mrNumber = $labReport->patient->mr_number ?? $labReport->specimen_id ?? $labReport->report_number;
+        $downloadName = $patientName . '_MR_' . $mrNumber . '.pdf';
 
         return response()->file(Storage::disk('public')->path($labReport->pdf_file_path), [
             'Content-Type' => 'application/pdf',

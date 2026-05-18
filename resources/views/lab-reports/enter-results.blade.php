@@ -227,6 +227,17 @@
                                             @php
                                                 $minVal = $result->normal_range_min ?? 0;
                                                 $maxVal = $result->normal_range_max ?? 0;
+
+                                                // ESR (376): Gender-specific reference range
+                                                if ((int)$testId === 376) {
+                                                    $ptGender = strtolower($patient->gender ?? 'male');
+                                                    $minVal = 0;
+                                                    $maxVal = ($ptGender === 'female') ? 20 : 15;
+                                                } elseif ((int)$testId === 323) {
+                                                    // CRP (323): Normal < 5
+                                                    $minVal = 0;
+                                                    $maxVal = 5;
+                                                }
                                             @endphp
                                             <tr class="component-row" data-row-key="{{ $testIndex }}_{{ $idx }}" style="background-color: #bae6fd; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#7dd3fc'" onmouseout="this.style.backgroundColor='#bae6fd'">
                                                 <td>
@@ -238,41 +249,57 @@
                                                     @php
                                                         $componentModel = $testComponents->get($result->test_component_name);
                                                         $options = $componentModel ? $componentModel->options : null;
+                                                        
+                                                        // Fallback dynamic options for common tests
+                                                        $compNameUpper = strtoupper($result->test_component_name);
+                                                        $isIctMalaria = ((int)$testId === 473);
+                                                        if ($isIctMalaria) {
+                                                            // ICT Malaria uses Detected / Not Detected
+                                                            $options = ['Not Detected', 'Detected'];
+                                                        } elseif (!is_array($options) || count($options) === 0) {
+                                                            if (in_array($compNameUpper, ['HBSAG', 'ANTI HCV', 'HIV', 'VDRL', 'HCV', 'SYPHILIS', 'MP ICT', 'MALARIA', 'TYPHIDOT'])) {
+                                                                $options = ['Non-Reactive', 'Reactive', 'Negative', 'Positive'];
+                                                            } elseif (in_array($compNameUpper, ['RH FACTOR', 'RH FACTOR (2)', 'RA FACTOR', 'RHEUMATOID FACTOR'])) {
+                                                                $options = ['Negative', 'Positive'];
+                                                            } elseif ($compNameUpper === 'CROSS MATCHING') {
+                                                                $options = ['Compatible', 'Incompatible', 'A Positive', 'A Negative', 'B Positive', 'B Negative', 'AB Positive', 'AB Negative', 'O Positive', 'O Negative'];
+                                                            } elseif (in_array($compNameUpper, ['BLOOD GROUP', 'BLOOD GROUP (2)', 'PATIENT BLOOD GROUP', 'DONOR BLOOD GROUP'])) {
+                                                                $options = ['A Positive', 'A Negative', 'B Positive', 'B Negative', 'AB Positive', 'AB Negative', 'O Positive', 'O Negative'];
+                                                            }
+                                                        }
+
                                                         $screeningTestIds = [447, 167, 764, 465, 473];
                                                         $isScreeningTest = in_array((int)$testId, $screeningTestIds);
                                                         $currentVal = old("results.{$testIndex}_{$idx}.result_value", $result->result_value);
-                                                        // Default to Non-Reactive for screening tests with no saved value
-                                                        if ($isScreeningTest && empty($currentVal)) {
-                                                            $currentVal = 'Non-Reactive';
+                                                        
+                                                        // Default values for tests with no saved value
+                                                        if (empty($currentVal)) {
+                                                            if ($isScreeningTest) {
+                                                                $currentVal = $isIctMalaria ? 'Not Detected' : 'Non-Reactive';
+                                                            } elseif (in_array($compNameUpper, ['RA FACTOR', 'RHEUMATOID FACTOR'])) {
+                                                                $currentVal = 'Negative';
+                                                            }
                                                         }
                                                     @endphp
                                                     
-                                                    @if($isScreeningTest)
-                                                        <select name="results[{{ $testIndex }}_{{ $idx }}][result_value]"
-                                                            class="form-control-compact result-input form-select"
-                                                            data-min="{{ $minVal }}"
-                                                            data-max="{{ $maxVal }}">
-                                                            <option value="Non-Reactive" {{ $currentVal == 'Non-Reactive' ? 'selected' : '' }}>Non-Reactive</option>
-                                                            <option value="Reactive" {{ $currentVal == 'Reactive' ? 'selected' : '' }}>Reactive</option>
-                                                            <option disabled style="font-size:0.7rem; color:#94a3b8;">──────────────────</option>
-                                                            <option value="Negative" {{ $currentVal == 'Negative' ? 'selected' : '' }}>Negative</option>
-                                                            <option value="Positive" {{ $currentVal == 'Positive' ? 'selected' : '' }}>Positive</option>
-                                                        </select>
-                                                    @elseif(is_array($options) && count($options) > 0)
+                                                    @if(is_array($options) && count($options) > 0)
                                                         <select name="results[{{ $testIndex }}_{{ $idx }}][result_value]"
                                                             class="form-control-compact result-input form-select"
                                                             data-min="{{ $minVal }}"
                                                             data-max="{{ $maxVal }}">
                                                             <option value="">Select...</option>
                                                             @foreach($options as $opt)
-                                                                <option value="{{ $opt }}" {{ old("results.{$testIndex}_{$idx}.result_value", $result->result_value) == $opt ? 'selected' : '' }}>
+                                                                @if($opt === 'Negative' && in_array('Non-Reactive', $options))
+                                                                    <option disabled style="font-size:0.7rem; color:#94a3b8;">──────────────────</option>
+                                                                @endif
+                                                                <option value="{{ $opt }}" {{ $currentVal == $opt ? 'selected' : '' }}>
                                                                     {{ $opt }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
                                                     @else
                                                         <input type="text" name="results[{{ $testIndex }}_{{ $idx }}][result_value]"
-                                                            class="form-control-compact result-input" value="{{ old("results.{$testIndex}_{$idx}.result_value", $result->result_value) }}"
+                                                            class="form-control-compact result-input" value="{{ $currentVal }}"
                                                             placeholder="Value"
                                                             autocomplete="off"
                                                             data-min="{{ $minVal }}"
@@ -955,7 +982,8 @@
             
             // ── Auto-Status Calculation ──────────────────────────
             function calcStatus(input) {
-                var val = parseFloat(input.value);
+                var valStr = input.value.trim();
+                var val = parseFloat(valStr);
                 var min = parseFloat(input.dataset.min);
                 var max = parseFloat(input.dataset.max);
                 var row = input.closest('.component-row');
@@ -964,31 +992,51 @@
                 // Reset
                 input.classList.remove('is-low', 'is-high', 'is-normal');
 
-                if (isNaN(val) || input.value.trim() === '') {
-                    badge.setAttribute('data-status', '');
-                    badge.textContent = '—';
+                if (valStr === '') {
+                    badge.setAttribute('data-status', 'pending');
+                    badge.innerHTML = '—';
+                    updateGlobalSummary();
+                    return;
+                }
+
+                if (isNaN(val)) {
+                    var upperVal = valStr.toUpperCase();
+                    var isBloodGroup = /^(A|B|AB|O)\s*(POSITIVE|NEGATIVE|\+|\-)$/.test(upperVal);
+                    
+                    if (!isBloodGroup && (upperVal === 'POSITIVE' || upperVal === 'REACTIVE' || upperVal === 'INCOMPATIBLE' || upperVal === 'DETECTED')) {
+                        badge.setAttribute('data-status', 'high');
+                        badge.innerHTML = '<span style="color:#991b1b; font-size:12px; font-weight:900; margin-right:4px;">↑</span> Abnormal';
+                        input.classList.add('is-high');
+                    } else if (!isBloodGroup && (upperVal === 'NEGATIVE' || upperVal === 'NON-REACTIVE' || upperVal === 'NON REACTIVE' || upperVal === 'COMPATIBLE' || upperVal === 'NOT DETECTED')) {
+                        badge.setAttribute('data-status', 'normal');
+                        badge.innerHTML = '<span style="color:#16a34a; font-size:12px; font-weight:800;">Normal</span>';
+                        input.classList.add('is-normal');
+                    } else {
+                        badge.setAttribute('data-status', 'pending');
+                        badge.innerHTML = '—';
+                    }
                     updateGlobalSummary();
                     return;
                 }
 
                 if (isNaN(min) || isNaN(max) || (min === 0 && max === 0)) {
-                    badge.setAttribute('data-status', '');
-                    badge.textContent = '—';
+                    badge.setAttribute('data-status', 'pending');
+                    badge.innerHTML = '—';
                     updateGlobalSummary();
                     return;
                 }
 
                 if (val < min) {
                     badge.setAttribute('data-status', 'low');
-                    badge.textContent = '⬇ Low';
+                    badge.innerHTML = '<span style="color:#1e40af; font-size:12px; font-weight:900; margin-right:4px;">↓</span> Low';
                     input.classList.add('is-low');
                 } else if (val > max) {
                     badge.setAttribute('data-status', 'high');
-                    badge.textContent = '⬆ High';
+                    badge.innerHTML = '<span style="color:#991b1b; font-size:12px; font-weight:900; margin-right:4px;">↑</span> High';
                     input.classList.add('is-high');
                 } else {
                     badge.setAttribute('data-status', 'normal');
-                    badge.textContent = '✅ Normal';
+                    badge.innerHTML = '<span style="color:#16a34a; font-size:12px; font-weight:800;">Normal</span>';
                     input.classList.add('is-normal');
                 }
 
@@ -1122,20 +1170,36 @@
                     
                     const val = parseFloat(valStr);
                     if (isNaN(val)) {
-                        // String options (like positive/negative)
-                        badge.dataset.status = 'normal';
-                        badge.innerHTML = '<span style="font-size:12px; font-weight:800;">-</span>';
-                        counts.normal++;
+                        const upperVal = valStr.toUpperCase();
+                        const isBloodGroup = /^(A|B|AB|O)\s*(POSITIVE|NEGATIVE|\+|\-)$/.test(upperVal);
+                        
+                        if (!isBloodGroup && (upperVal === 'POSITIVE' || upperVal === 'REACTIVE' || upperVal === 'INCOMPATIBLE' || upperVal === 'DETECTED')) {
+                            badge.dataset.status = 'high';
+                            badge.innerHTML = '<span style="color:#991b1b; font-size:12px; font-weight:900; margin-right:4px;">↑</span> Abnormal';
+                            counts.high++;
+                            return;
+                        } else if (!isBloodGroup && (upperVal === 'NEGATIVE' || upperVal === 'NON-REACTIVE' || upperVal === 'NON REACTIVE' || upperVal === 'COMPATIBLE' || upperVal === 'NOT DETECTED')) {
+                            badge.dataset.status = 'normal';
+                            badge.innerHTML = '<span style="color:#16a34a; font-size:12px; font-weight:800;">Normal</span>';
+                            counts.normal++;
+                            return;
+                        } else {
+                            badge.dataset.status = 'pending';
+                            badge.innerHTML = '—';
+                            counts.pending++; 
+                            return;
+                        }
+                    }
+                    
+                    if (isNaN(min) || isNaN(max) || (min === 0 && max === 0)) {
+                        badge.dataset.status = '';
+                        badge.innerHTML = '—';
+                        counts.pending++;
                         return;
                     }
-                    
+
                     let isHigh = (max !== null && !isNaN(max) && val > max && max !== 0);
                     let isLow = (min !== null && !isNaN(min) && val < min && min !== 0);
-                    
-                    // Special case: if range is 0-0, any value > 0 is High
-                    if (min === 0 && max === 0 && val > 0) {
-                        isHigh = true;
-                    }
 
                     if (isHigh) {
                         badge.dataset.status = 'high';
@@ -1147,7 +1211,7 @@
                         counts.low++;
                     } else {
                         badge.dataset.status = 'normal';
-                        badge.innerHTML = '<span style="font-size:12px; font-weight:800;">-</span>';
+                        badge.innerHTML = '<span style="color:#16a34a; font-size:12px; font-weight:800;">Normal</span>';
                         counts.normal++;
                     }
                 });
@@ -1623,6 +1687,355 @@
         })();
     </script>
 
+    {{-- ═══════ ICT MALARIA (Test 473) AUTO-COMMENT ═══════ --}}
+    <script>
+        (function() {
+            const ICT_MALARIA_TEST_ID = '473';
+
+            const ICT_COMMENTS = {
+                'DETECTED': 'Malaria antigen is detected by Immunochromatographic (ICT/Rapid) method. This is a screening test; correlation with peripheral blood smear examination is recommended for confirmation and species identification. Clinical correlation is advised.',
+                'NOT DETECTED': 'Malaria antigen is not detected by Immunochromatographic (ICT/Rapid) method. However, a negative result does not exclude malaria infection; if clinically suspected, repeat testing and/or peripheral blood smear examination is recommended.'
+            };
+
+            function getResultForTestId(testId) {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === testId) {
+                        var row = hiddenInputs[i].closest('.component-row');
+                        if (row) {
+                            var resultInput = row.querySelector('.result-input');
+                            if (resultInput) return resultInput.value;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function isIctMalariaPresent() {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === ICT_MALARIA_TEST_ID) return true;
+                }
+                return false;
+            }
+
+            function evaluateIctMalaria() {
+                if (!isIctMalariaPresent()) return;
+
+                var val = getResultForTestId(ICT_MALARIA_TEST_ID);
+                if (!val) return;
+
+                var upperVal = val.toUpperCase().trim();
+                var comment = ICT_COMMENTS[upperVal] || null;
+                if (!comment) return;
+
+                // Auto-populate the comments hidden field
+                var hidden = document.getElementById('commentsHidden');
+                if (hidden) {
+                    hidden.value = comment;
+
+                    // Update the modal textarea if it exists
+                    var textarea = document.getElementById('commentsTextarea');
+                    if (textarea) textarea.value = comment;
+
+                    // Show badge indicator
+                    var badge = document.getElementById('commentsBadge');
+                    if (badge) badge.style.display = 'inline';
+
+                    // Show auto-comment indicator on the button
+                    var btn = document.getElementById('openCommentsBtn');
+                    if (btn && !btn.querySelector('.auto-comment-tag')) {
+                        var tag = document.createElement('span');
+                        tag.className = 'auto-comment-tag';
+                        tag.style.cssText = 'font-size:0.65rem; background:#dcfce7; color:#166534; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;';
+                        tag.textContent = '🦠 Auto';
+                        btn.appendChild(tag);
+                    }
+                }
+            }
+
+            // Listen for changes on all result inputs
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('result-input')) {
+                    evaluateIctMalaria();
+                }
+            });
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('result-input')) {
+                    evaluateIctMalaria();
+                }
+            });
+
+            // Run once on page load in case values are already filled
+            evaluateIctMalaria();
+        })();
+    </script>
+
+    {{-- ═══════ ESR (Test 376) AUTO-COMMENT ═══════ --}}
+    <script>
+        (function() {
+            const ESR_TEST_ID = '376';
+            const patientGender = @json(strtolower($patient->gender ?? 'male'));
+
+            // Gender-specific normal max (Male: 0-15, Female: 0-20)
+            const normalMax = (patientGender === 'female') ? 20 : 15;
+
+            const ESR_COMMENTS = {
+                'normal': 'ESR is within normal reference limits. Clinical correlation is advised where necessary.',
+                'mild': 'ESR is mildly elevated, which may be associated with inflammatory, infectious, or other clinical conditions. Clinical correlation is recommended.',
+                'significant': 'Markedly elevated ESR may indicate significant inflammatory, infectious, autoimmune, or other pathological conditions. Further clinical evaluation and correlation with other laboratory findings are recommended.'
+            };
+
+            function getResultForTestId(testId) {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === testId) {
+                        var row = hiddenInputs[i].closest('.component-row');
+                        if (row) {
+                            var resultInput = row.querySelector('.result-input');
+                            if (resultInput) return resultInput.value;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function isEsrPresent() {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === ESR_TEST_ID) return true;
+                }
+                return false;
+            }
+
+            function evaluateEsr() {
+                if (!isEsrPresent()) return;
+
+                var val = getResultForTestId(ESR_TEST_ID);
+                if (!val || val.trim() === '') return;
+
+                var numVal = parseFloat(val);
+                if (isNaN(numVal)) return;
+
+                var comment;
+                if (numVal <= normalMax) {
+                    comment = ESR_COMMENTS.normal;
+                } else if (numVal >= 50) {
+                    comment = ESR_COMMENTS.significant;
+                } else {
+                    comment = ESR_COMMENTS.mild;
+                }
+
+                // Auto-populate the comments hidden field
+                var hidden = document.getElementById('commentsHidden');
+                if (hidden) {
+                    hidden.value = comment;
+
+                    var textarea = document.getElementById('commentsTextarea');
+                    if (textarea) textarea.value = comment;
+
+                    var badge = document.getElementById('commentsBadge');
+                    if (badge) badge.style.display = 'inline';
+
+                    var btn = document.getElementById('openCommentsBtn');
+                    if (btn && !btn.querySelector('.auto-comment-tag')) {
+                        var tag = document.createElement('span');
+                        tag.className = 'auto-comment-tag';
+                        tag.style.cssText = 'font-size:0.65rem; background:#dcfce7; color:#166534; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;';
+                        tag.textContent = '🩸 Auto';
+                        btn.appendChild(tag);
+                    }
+                }
+            }
+
+            // Listen for changes on all result inputs
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateEsr();
+            });
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateEsr();
+            });
+
+            // Run once on page load
+            evaluateEsr();
+        })();
+    </script>
+
+    {{-- ═══════ CRP (Test 323) AUTO-COMMENT ═══════ --}}
+    <script>
+        (function() {
+            const CRP_TEST_ID = '323';
+
+            const CRP_COMMENTS = {
+                'normal': 'CRP level is within normal reference limits. No significant acute inflammatory response is indicated at the time of testing. Clinical correlation is advised where necessary.',
+                'mild': 'Mild elevation of CRP may be associated with low-grade inflammation, infection, or other inflammatory conditions. Clinical correlation is recommended.',
+                'moderate': 'Moderately elevated CRP suggests an active inflammatory or infectious process. Correlation with clinical findings and other laboratory investigations is recommended.',
+                'marked': 'Markedly elevated CRP may indicate severe infection, significant inflammation, tissue injury, or other serious pathological conditions. Further clinical evaluation is strongly recommended.'
+            };
+
+            function getResultForTestId(testId) {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === testId) {
+                        var row = hiddenInputs[i].closest('.component-row');
+                        if (row) {
+                            var resultInput = row.querySelector('.result-input');
+                            if (resultInput) return resultInput.value;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function isCrpPresent() {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_id]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    if (hiddenInputs[i].value === CRP_TEST_ID) return true;
+                }
+                return false;
+            }
+
+            function evaluateCrp() {
+                if (!isCrpPresent()) return;
+
+                var val = getResultForTestId(CRP_TEST_ID);
+                if (!val || val.trim() === '') return;
+
+                var numVal = parseFloat(val);
+                if (isNaN(numVal)) return;
+
+                var comment;
+                if (numVal < 5) {
+                    comment = CRP_COMMENTS.normal;
+                } else if (numVal >= 5 && numVal <= 20) {
+                    comment = CRP_COMMENTS.mild;
+                } else if (numVal > 20 && numVal <= 100) {
+                    comment = CRP_COMMENTS.moderate;
+                } else {
+                    comment = CRP_COMMENTS.marked;
+                }
+
+                // Auto-populate the comments hidden field
+                var hidden = document.getElementById('commentsHidden');
+                if (hidden) {
+                    hidden.value = comment;
+
+                    var textarea = document.getElementById('commentsTextarea');
+                    if (textarea) textarea.value = comment;
+
+                    var badge = document.getElementById('commentsBadge');
+                    if (badge) badge.style.display = 'inline';
+
+                    var btn = document.getElementById('openCommentsBtn');
+                    if (btn && !btn.querySelector('.auto-comment-tag')) {
+                        var tag = document.createElement('span');
+                        tag.className = 'auto-comment-tag';
+                        tag.style.cssText = 'font-size:0.65rem; background:#dcfce7; color:#166534; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;';
+                        tag.textContent = '🩸 Auto';
+                        btn.appendChild(tag);
+                    }
+                }
+            }
+
+            // Listen for changes on all result inputs
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateCrp();
+            });
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateCrp();
+            });
+
+            // Run once on page load
+            evaluateCrp();
+        })();
+    </script>
+
+    {{-- ═══════ RA FACTOR AUTO-COMMENT ═══════ --}}
+    <script>
+        (function() {
+            const RA_COMMENTS = {
+                'negative': 'Rheumatoid Factor is not detected by Latex Agglutination method. A negative result does not completely exclude rheumatoid arthritis or other autoimmune disorders, as seronegative rheumatoid arthritis may occur. If clinical suspicion persists, further evaluation including Anti-CCP antibodies, ESR, CRP, ANA profile, and rheumatologic assessment is recommended. Clinical correlation is advised.',
+                'positive': 'Rheumatoid Factor is detected by Latex Agglutination method. Positive results may be associated with rheumatoid arthritis or other autoimmune/inflammatory disorders. Correlation with clinical findings and further rheumatologic evaluation is recommended.'
+            };
+
+            const COMPONENT_NAMES = ['RA FACTOR', 'RHEUMATOID FACTOR'];
+
+            function isRaPresent() {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_component_name]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    var val = hiddenInputs[i].value.trim().toUpperCase();
+                    if (COMPONENT_NAMES.includes(val)) return true;
+                }
+                return false;
+            }
+
+            function getResultForRa() {
+                var hiddenInputs = document.querySelectorAll('input[name*="[test_component_name]"]');
+                for (var i = 0; i < hiddenInputs.length; i++) {
+                    var val = hiddenInputs[i].value.trim().toUpperCase();
+                    if (COMPONENT_NAMES.includes(val)) {
+                        var row = hiddenInputs[i].closest('.component-row');
+                        if (row) {
+                            var resultInput = row.querySelector('.result-input');
+                            if (resultInput) return resultInput.value;
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function evaluateRa() {
+                if (!isRaPresent()) return;
+
+                var val = getResultForRa();
+                if (!val || val.trim() === '') return;
+
+                var strVal = val.trim().toLowerCase();
+                
+                var comment = null;
+                if (strVal === 'negative' || strVal === 'non-reactive' || strVal === 'non reactive') {
+                    comment = RA_COMMENTS.negative;
+                } else if (strVal === 'positive' || strVal === 'reactive') {
+                    comment = RA_COMMENTS.positive;
+                }
+                
+                if (!comment) return;
+
+                // Auto-populate the comments hidden field
+                var hidden = document.getElementById('commentsHidden');
+                if (hidden) {
+                    hidden.value = comment;
+
+                    var textarea = document.getElementById('commentsTextarea');
+                    if (textarea) textarea.value = comment;
+
+                    var badge = document.getElementById('commentsBadge');
+                    if (badge) badge.style.display = 'inline';
+
+                    var btn = document.getElementById('openCommentsBtn');
+                    if (btn && !btn.querySelector('.auto-comment-tag')) {
+                        var tag = document.createElement('span');
+                        tag.className = 'auto-comment-tag';
+                        tag.style.cssText = 'font-size:0.65rem; background:#dcfce7; color:#166534; padding:1px 5px; border-radius:4px; margin-left:4px; font-weight:700;';
+                        tag.textContent = '🩸 Auto';
+                        btn.appendChild(tag);
+                    }
+                }
+            }
+
+            // Listen for changes on all result inputs
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateRa();
+            });
+            document.addEventListener('change', function(e) {
+                if (e.target.classList.contains('result-input')) evaluateRa();
+            });
+
+            // Run once on page load
+            evaluateRa();
+        })();
+    </script>
+
     {{-- CBC Differential Counter UI --}}
     <div id="cbcDiffCounter" style="display:none; position:fixed; bottom:100px; right:30px; z-index:9999; padding:15px 25px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.15); font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform: translateY(20px); opacity:0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border: 2px solid #bae6fd;">
         <div style="font-size:0.7rem; color:#0369a1; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px;">Differential Count</div>
@@ -1680,20 +2093,13 @@
                 
                 if (Math.round(total) === 100) {
                     hideCounter();
-                } else if (total > 100) {
-                    showCounter();
-                    counterEl.style.borderColor = '#ef4444';
-                    totalValEl.style.color = '#b91c1c';
-                    statusTxtEl.textContent = 'Too High (>100)';
-                    statusTxtEl.style.color = '#b91c1c';
-                    statusIconEl.textContent = '⚠️';
                 } else {
                     showCounter();
                     counterEl.style.borderColor = '#0ea5e9';
                     totalValEl.style.color = '#0369a1';
-                    statusTxtEl.textContent = 'Incomplete (' + (100 - Math.round(total)) + '% left)';
+                    statusTxtEl.textContent = 'Current Sum';
                     statusTxtEl.style.color = '#0369a1';
-                    statusIconEl.textContent = '⏳';
+                    statusIconEl.textContent = '📊';
                 }
             }
 

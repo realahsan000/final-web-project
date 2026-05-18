@@ -120,7 +120,11 @@
                                     <td>
                                         @php
                                             $uniqueTests = $report->uniqueTestIds();
-                                            $testNames = \App\Models\Test::whereIn('id', $uniqueTests)->pluck('short_name')->take(2)->implode(', ');
+                                            $testNames = \App\Models\Test::whereIn('id', $uniqueTests)
+                                                ->get()
+                                                ->map(function($t) { return $t->short_name ?: $t->name; })
+                                                ->take(2)
+                                                ->implode(', ');
                                             if (count($uniqueTests) > 2) $testNames .= '...';
                                         @endphp
                                         <a href="{{ route('lab-reports.show', $report) }}" style="text-decoration:none; color:var(--accent)">{{ $testNames ?: 'Tests' }}</a>
