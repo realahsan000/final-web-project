@@ -256,7 +256,7 @@
             border: 2px solid #2980B9;
             border-top: 4px solid #2980B9;
             padding: 0 2px 10px 2px;
-            margin-top: 2px;
+            margin-top: 15px;
         }
 
 
@@ -330,7 +330,7 @@
         }
 
         .g-legend-wrap {
-            margin-top: 14px;
+            margin-top: 4px;
             padding-right: 12px;
             text-align: right;
             font-family: 'Tahoma', 'Arial', sans-serif;
@@ -659,7 +659,7 @@
                     <table style="width: 100%; border-collapse: collapse;">
                         <tr>
                             <!-- Left: Test Name -->
-                            <td style="width: 22%; vertical-align: top; padding-top: 10px;">
+                            <td style="width: 22%; vertical-align: top; padding-top: 5px; padding-left: 15px;">
                                 <div class="g-test-name">{{ $gTest->test->name }}</div>
                                 @if((int)$gTest->test->id === 323)
                                     <div style="font-size: 8pt; color: #555; margin-top: 8px; line-height: 1.3;">
@@ -801,11 +801,11 @@
         @else
             {{-- ═══════════ SMART PAGINATION: Greedy bin-packing (all modes) ═══════════ --}}
             @php
-                $PAGE_CONTENT_H = 210;
+                $PAGE_CONTENT_H = $isPdfMode ? 170 : 195;
                 $HT = [
-                    'dept_title'=>12, 'border_box'=>6, 'sample_type'=>4, 'table_header'=>14,
-                    'section_hdr'=>7, 'result_row'=>5, 'separator'=>5, 'graphical'=>75,
-                    'graphical_sep'=>14, 'glucose_bar'=>80, 'safety'=>5,
+                    'dept_title'=>12, 'border_box'=>9, 'sample_type'=>4, 'table_header'=>14,
+                    'section_hdr'=>7, 'result_row'=>5, 'separator'=>3, 'graphical'=>53,
+                    'graphical_sep'=>10, 'glucose_bar'=>80, 'safety'=>5,
                 ];
                 $graphicalTestIds = [616,711,317,123,323,376,441,230,250,638,637,677,676,714,585,771];
 
@@ -863,6 +863,9 @@
                 }
 
                 // 2) Greedy bin-packing (continue scanning after each placement)
+                if (empty($flatTests)) {
+                    $orderedBlocks = [];
+                } else {
                 $unplaced = range(0, count($flatTests)-1);
                 $placedOrder = [];
                 $pgU=0; $cD=null; $sH=false;
@@ -913,6 +916,7 @@
                     }
                     $pgU2+=$nd; $cD2=$e['dept']; if(!$e['isSpecial'])$sH2=true;
                 }
+                } // end if (!empty($flatTests))
             @endphp
 
             <!-- ═══════════ TEST RESULTS (optimized order) ═══════════ -->
@@ -1005,7 +1009,7 @@
                                 {{ $test->name }} @if($test->short_name)({{ $test->short_name }})@endif
                             </div>
                             @endif
-                            <div style="margin: 5px 0; padding: 25px 0 10px 0;">
+                            <div style="margin: 3px 0; padding: 8px 0 4px 0;">
                                 <table style="width: 100%; border-collapse: collapse;">
                                     <tr>
                                         <!-- Left: Test Name -->
@@ -1019,7 +1023,7 @@
                                                 <table style="border-collapse: collapse; width: 100%;">
                                                     @for($r = 0; $r < 6; $r++)
                                                     <tr>
-                                                        <td style="width: 35px; text-align: right; font-size: 7.5pt; font-family: Tahoma, sans-serif; padding-right: 6px; position: relative; height: 22px;">
+                                                        <td style="width: 35px; text-align: right; font-size: 7.5pt; font-family: Tahoma, sans-serif; padding-right: 6px; position: relative; height: 16px;">
                                                             <div style="position: absolute; top: -6px; right: 6px;">{{ number_format($ticks[$r], 1) }}</div>
                                                         </td>
                                                         <td style="border-top: 1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; {{ $r == 5 ? 'border-bottom: 1px solid #ccc;' : '' }}"></td>
@@ -1034,7 +1038,7 @@
                                                 </table>
                                                 
                                                 <!-- Marker exactly at center line (row 3 top border) -->
-                                                <div style="position: absolute; left: 54%; top: 57px; background-color: {{ $resultColor }}; color: #fff; padding: 1px 6px; font-size: 10pt; font-family: Tahoma, sans-serif; font-weight: bold; transform: translateX(-50%);">
+                                                <div style="position: absolute; left: 54%; top: 39px; background-color: {{ $resultColor }}; color: #fff; padding: 1px 6px; font-size: 10pt; font-family: Tahoma, sans-serif; font-weight: bold; transform: translateX(-50%);">
                                                     {{ floatval($val) }}
                                                 </div>
 
@@ -1107,13 +1111,13 @@
                                         $gType = 'qualitative';
                                     }
                                 @endphp
-                                <div class="g-container" style="margin-bottom: 0; border: none; margin-top: 0; padding: 25px 0 10px 0;">
+                                <div class="g-container" style="margin-bottom: 0; border: none; margin-top: 0; padding: 4px 0 4px 0;">
                                     {{-- Removed g-header because department title is already printed above --}}
-                                    <div class="g-body" style="padding-top: 15px; padding-bottom: 15px; width:100%;">
+                                    <div class="g-body" style="padding-top: 5px; padding-bottom: 5px; width:100%;">
                                         <table style="width: 100%; border-collapse: collapse;">
                                             <tr>
                                                 <!-- Left: Test Name -->
-                                                <td style="width: 22%; vertical-align: top; padding-top: 10px;">
+                                                <td style="width: 22%; vertical-align: top; padding-top: 5px; padding-left: 15px;">
                                                     <div class="g-test-name" style="font-size: 16pt;">{{ $gTest->test_component_name ?? $gTest->test->name }}</div>
                                                     @if((int)$gTest->test->id === 323)
                                                         <div style="font-size: 8pt; color: #555; margin-top: 8px; line-height: 1.3;">
@@ -1161,7 +1165,7 @@
                                                             <table style="border-collapse: collapse; width: 100%;">
                                                                 @for($r = 0; $r < 6; $r++)
                                                                 <tr>
-                                                                    <td style="width: 35px; text-align: right; font-size: 7.5pt; font-family: Tahoma, sans-serif; padding-right: 6px; position: relative; height: 22px;">
+                                                                    <td style="width: 35px; text-align: right; font-size: 7.5pt; font-family: Tahoma, sans-serif; padding-right: 6px; position: relative; height: 16px;">
                                                                         <div style="position: absolute; top: -6px; right: 6px;">{{ number_format($ticks[$r], 1) }}</div>
                                                                     </td>
                                                                     <td style="border-top: 1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; {{ $r == 5 ? 'border-bottom: 1px solid #ccc;' : '' }}"></td>
@@ -1176,7 +1180,7 @@
                                                             </table>
                                                             
                                                             <!-- Marker at center -->
-                                                            <div style="position: absolute; left: 54%; top: 57px; background-color: {{ $resColor }}; color: #fff; padding: 1px 6px; font-size: 9.5pt; font-weight: bold; transform: translateX(-50%); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                                            <div style="position: absolute; left: 54%; top: 39px; background-color: {{ $resColor }}; color: #fff; padding: 1px 6px; font-size: 9.5pt; font-weight: bold; transform: translateX(-50%); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
                                                                 {{ $gTest->result_value }}
                                                             </div>
 

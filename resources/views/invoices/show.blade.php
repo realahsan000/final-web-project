@@ -582,17 +582,32 @@
 
             .sidebar {
                 display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+                overflow: hidden !important;
             }
 
             .topbar {
                 display: none !important;
+                height: 0 !important;
+                overflow: hidden !important;
             }
 
             .page-header {
                 display: none !important;
             }
 
+            .alert {
+                display: none !important;
+            }
+
             /* Make content full-width and remove flex on print wrappers to prevent page truncation */
+            body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
             .main-wrapper, .print-container-wrapper, .print-invoices-column {
                 margin: 0 !important;
                 margin-left: 0 !important;
@@ -600,26 +615,23 @@
                 width: 100% !important;
                 display: block !important;
                 min-width: auto !important;
+                float: none !important;
             }
 
             .content {
                 padding: 0 !important;
                 margin: 0 !important;
+                animation: none !important;
             }
 
-            /* Clean up invoice paper */
-            body {
-                background: white !important;
-                margin: 0;
-                padding: 0;
-            }
-
+            /* Clean up invoice paper - do NOT use page-break-inside:avoid on the whole invoice */
             .invoice-paper {
                 box-shadow: none !important;
                 border: none !important;
                 min-width: 100% !important;
                 border-radius: 0 !important;
-                page-break-inside: avoid;
+                margin: 0 !important;
+                padding: 0 !important;
             }
 
             /* Ensure gradient prints */

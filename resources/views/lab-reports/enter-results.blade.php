@@ -2093,9 +2093,19 @@
                 
                 if (Math.round(total) === 100) {
                     hideCounter();
+                } else if (Math.round(total) > 100) {
+                    // Over 100 — show red warning, do NOT hide
+                    showCounter();
+                    counterEl.style.borderColor = '#ef4444';
+                    counterEl.style.background = 'rgba(254,226,226,0.97)';
+                    totalValEl.style.color = '#dc2626';
+                    statusTxtEl.textContent = 'Over 100!';
+                    statusTxtEl.style.color = '#dc2626';
+                    statusIconEl.textContent = '⚠️';
                 } else {
                     showCounter();
                     counterEl.style.borderColor = '#0ea5e9';
+                    counterEl.style.background = 'rgba(255,255,255,0.95)';
                     totalValEl.style.color = '#0369a1';
                     statusTxtEl.textContent = 'Current Sum';
                     statusTxtEl.style.color = '#0369a1';
@@ -2118,7 +2128,14 @@
                         }
                         updateCounter();
                     } else {
-                        hideCounter();
+                        // Moving to a non-CBC field: only hide if total is exactly 100 or below 100
+                        // Keep the counter visible if total > 100 so user sees the warning
+                        let total = calculateCurrentTotal();
+                        if (Math.round(total) > 100) {
+                            updateCounter();
+                        } else {
+                            hideCounter();
+                        }
                     }
                 }
             });
